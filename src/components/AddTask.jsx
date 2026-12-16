@@ -1,39 +1,56 @@
 import { useState } from "react";
 import Input from "./Input";
+import Button from "./Button";
 
-function AddTask({onTaskSubmit}) 
-{
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  // console.log({title, description});
+function AddTask({ onTaskSubmit }) {
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [error, setError] = useState("");
+
+  // Usar <form> + onSubmit faz o Enter também adicionar a tarefa
+  function handleSubmit(event) {
+    event.preventDefault(); // impede o navegador de recarregar a página
+
+    // Só o título é obrigatório; a descrição é opcional
+    if (title.trim() === "") {
+      setError("Informe o título da tarefa.");
+      return;
+    }
+
+    onTaskSubmit(title.trim(), description.trim());
+    setTitle("");
+    setDescription("");
+    setError("");
+  }
+
   return (
-    <div className="space-y-3 mt-4 p-6 bg-slate-200 rounded-md shadow-sm flex flex-col">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-3 p-6 bg-white/90 rounded-xl shadow-sm flex flex-col"
+    >
       <Input
         type="text"
         placeholder="Título da tarefa"
+        aria-label="Título da tarefa"
         value={title}
-        onChange={(event) => setTitle(event.target.value)}
+        onChange={(event) => {
+          setTitle(event.target.value);
+          if (error) setError("");
+        }}
       />
       <Input
         type="text"
-        placeholder="Descrição da tarefa"
+        placeholder="Descrição da tarefa (opcional)"
+        aria-label="Descrição da tarefa"
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />
-      <button 
-        onClick={() => {
-          // verificar se o titulo e a descrição estao preechidos
-          if(title.trim() === '' || description.trim() === ''){
-            alert('Por favor, preencha o título e a descrição da tarefa.');
-            return;
-          }
-          onTaskSubmit(title, description);
-          setTitle('');
-          setDescription(''); 
-        }}
-        className="bg-slate-500 text-white px-4 py-2" >Adicionar</button>
-    </div >
-  )
+      {error && <p className="text-sm text-red-600">{error}</p>}
+      <Button type="submit" className="px-4 font-medium bg-slate-600 hover:bg-slate-700">
+        Adicionar
+      </Button>
+    </form>
+  );
 }
 
 export default AddTask;

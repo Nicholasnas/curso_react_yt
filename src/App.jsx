@@ -5,12 +5,20 @@ import {v4} from 'uuid';
 import Title from "./components/Title.jsx";
 
 function App(){
-  // Recupera as tarefas do localStorage ou inicializa com um array vazio
-  const [tasks, setTasks] = useState(JSON.parse(localStorage.getItem('tasks')) || []); 
+  // Recupera as tarefas do localStorage ou inicializa com um array vazio.
+  // Passar uma função para o useState faz a leitura acontecer só na primeira renderização,
+  // e o try/catch evita que a tela quebre se o valor salvo estiver corrompido.
+  const [tasks, setTasks] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('tasks'));
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
 
-  // sempre que o estado de tasks for atualizado, o useEffect será chamado, 
-  // uma função de efeito colateral que será executada após a renderização do componente, 
-  // e nesse caso, ele vai exibir no console a mensagem "Tarefas foi atualizada"
+  // Sempre que o estado de tasks for atualizado, o useEffect será chamado
+  // (um efeito colateral executado após a renderização) e salva a lista no localStorage.
 
   useEffect(() => 
     {
@@ -18,20 +26,10 @@ function App(){
     },
        [tasks]);
 
-  useEffect( () => {
-    async function fetchTasks() {
-      const response = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=10',
-          {
-            method: 'GET'
-          }
-        );
-      const data = await response.json();
-
-      setTasks(data);
-    }
-    // fetchTasks(); // se quiser pode chamar esta api para consumir dados de outro lugar
-
-   }, []);
+  // Para consumir dados de uma API, crie um useEffect com [] como dependência, ex.:
+  // fetch('https://jsonplaceholder.typicode.com/todos?_limit=10')
+  //   .then((response) => response.json())
+  //   .then((data) => setTasks(data));
 
   function onTaskClick(taskId){
     const newTasks = tasks.map((task) => {
@@ -64,8 +62,8 @@ function App(){
   }
 
   return (
-    <div className="w-screen h-screen bg-slate-500 flex justify-center p-6">
-      <div className="w-[500px] space-y-2">
+    <div className="min-h-screen bg-slate-500 flex justify-center p-6">
+      <div className="w-full max-w-[500px] space-y-4">
         <Title>Gerenciador de Tarefas</Title>
         <AddTask onTaskSubmit={onTaskSubmit} />
         <Tasks tasks={tasks} 
