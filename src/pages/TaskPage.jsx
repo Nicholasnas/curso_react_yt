@@ -10,7 +10,7 @@ export default function TaskPage() {
 
     return (
         <div className="h-screen w-screen bg-slate-500 p-6"> 
-            <div className="w-[500px] space-y-4 ">
+            <div className="w-[500px] mx-auto space-y-4 ">
                 <div className="flex justify-center relative mb-6">
                     <button 
                         className="absolute left-0 top-0 buttom-0 text-slate-100"
