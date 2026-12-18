@@ -1,24 +1,16 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.jsx'
 import { createBrowserRouter, RouterProvider} from 'react-router-dom';
-import TaskPage from './pages/TaskPage';
+import { routes } from './router.jsx';
+import { TasksProvider } from './tasks/TasksContext.jsx';
 
-
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <App />,
-  },
-  {
-    path: "/task",
-    element: <TaskPage />,
-  }
-]);
+const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <TasksProvider>
+      <RouterProvider router={router} />
+    </TasksProvider>
   </StrictMode>,
 )

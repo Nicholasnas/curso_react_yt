@@ -1,20 +1,11 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
-import App from './App'
-
-function renderApp() {
-  return render(
-    <MemoryRouter>
-      <App />
-    </MemoryRouter>,
-  )
-}
+import { renderApp } from '../test/renderApp'
 
 const lerSalvas = () => JSON.parse(localStorage.getItem('tasks'))
 
-describe('App com o modelo novo', () => {
+describe('HomePage com o modelo novo', () => {
   beforeEach(() => {
     localStorage.clear()
   })
