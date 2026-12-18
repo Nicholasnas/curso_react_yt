@@ -1,7 +1,9 @@
-import { screen } from '@testing-library/react'
+import { act, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from '../test/renderApp'
+
+const salva = () => JSON.parse(localStorage.getItem('tasks'))[0]
 
 const tarefa = { id: 'a1', title: 'Pagar conta de luz', description: 'Vence dia 20' }
 
@@ -30,5 +32,61 @@ describe('TaskPage', () => {
     expect(screen.getByText('Tarefa não encontrada')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Voltar para a lista' }))
     expect(router.state.location.pathname).toBe('/')
+  })
+
+  it('adicionar um passo grava no storage', async () => {
+    renderApp('/task/a1')
+    await userEvent.type(screen.getByLabelText('Novo passo'), 'Pegar o boleto')
+    await userEvent.click(screen.getByRole('button', { name: 'Adicionar passo' }))
+    expect(salva().subtasks.map((s) => s.title)).toEqual(['Pegar o boleto'])
+    expect(screen.getByText('Agora: Pegar o boleto')).toBeInTheDocument()
+  })
+
+  it('marcar o passo grava no storage e o "Agora" volta para o título', async () => {
+    renderApp('/task/a1')
+    await userEvent.type(screen.getByLabelText('Novo passo'), 'Pegar o boleto')
+    await userEvent.click(screen.getByRole('button', { name: 'Adicionar passo' }))
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Passo feito: Pegar o boleto' }))
+    expect(salva().subtasks[0].done).toBe(true)
+    expect(screen.getByText('Agora: Pagar conta de luz')).toBeInTheDocument()
+  })
+
+  it('mudar a prioridade grava no storage', async () => {
+    renderApp('/task/a1')
+    await userEvent.selectOptions(screen.getByLabelText('Prioridade'), 'alta')
+    expect(salva().priority).toBe('alta')
+  })
+
+  it('a estimativa fora do intervalo é limitada e gravada', () => {
+    renderApp('/task/a1')
+    fireEvent.change(screen.getByLabelText('Pomodoros estimados'), { target: { value: '30' } })
+    expect(salva().pomodorosEstimated).toBe(20)
+  })
+
+  describe('com relógio simulado', () => {
+    beforeEach(() => {
+      vi.useFakeTimers()
+      vi.setSystemTime(new Date(2026, 11, 18, 9, 0))
+    })
+
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('25 minutos de foco somam 1 em pomodorosDone no storage', () => {
+      renderApp('/task/a1')
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      act(() => vi.advanceTimersByTime(25 * 60_000 + 1_000))
+      expect(salva().pomodorosDone).toBe(1)
+      expect(screen.getByText('1 de 1 pomodoros')).toBeInTheDocument()
+    })
+
+    it('sair da página com o timer rodando não deixa timer pendente', () => {
+      const { unmount } = renderApp('/task/a1')
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      expect(vi.getTimerCount()).toBeGreaterThan(0)
+      unmount()
+      expect(vi.getTimerCount()).toBe(0)
+    })
   })
 })

@@ -24,7 +24,7 @@ App de lista de tarefas em React, de uso diário e projeto de prática. Publicad
 4. Reordenar: primeiro à mão (↑ ↓ e arrastar nativo), depois com dnd-kit (alça, mouse, toque, teclado).
 5. Detalhes: roteiro de subtarefas reordenável, prioridade, Pomodoro 25/5/15 com o passo atual.
 6. vercel.json com fallback de SPA.
-Status: atualize esta linha a cada etapa concluída → Etapa atual: 5 (não iniciada). Etapas 1 a 4 concluídas.
+Status: atualize esta linha a cada etapa concluída → Etapa atual: 6 (não iniciada). Etapas 1 a 5 concluídas.
 
 ## Regras
 - Nunca perder as tarefas salvas: toda mudança de formato passa por `normalizar()`.
