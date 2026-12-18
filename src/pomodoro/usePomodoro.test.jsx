@@ -1,0 +1,84 @@
+import { StrictMode } from 'react'
+import { act, renderHook } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { usePomodoro } from './usePomodoro'
+
+const MIN = 60_000
+
+function renderPomodoro(onFocoConcluido = vi.fn()) {
+  const resultado = renderHook(() => usePomodoro({ onFocoConcluido }), { wrapper: StrictMode })
+  return { ...resultado, onFocoConcluido }
+}
+
+describe('usePomodoro', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 11, 18, 9, 0))
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('começa pausado em foco com 25 minutos e sem timer ativo', () => {
+    const { result } = renderPomodoro()
+    expect(result.current.estado.periodo).toBe('foco')
+    expect(result.current.estado.rodando).toBe(false)
+    expect(result.current.restanteMs).toBe(25 * MIN)
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('o tempo restante cai conforme o relógio avança', () => {
+    const { result } = renderPomodoro()
+    act(() => result.current.iniciar())
+    act(() => vi.advanceTimersByTime(MIN))
+    expect(result.current.restanteMs).toBe(24 * MIN)
+  })
+
+  it('25 minutos de foco chamam onFocoConcluido exatamente uma vez, mesmo no StrictMode', () => {
+    const { result, onFocoConcluido } = renderPomodoro()
+    act(() => result.current.iniciar())
+    act(() => vi.advanceTimersByTime(25 * MIN + 5_000))
+    expect(onFocoConcluido).toHaveBeenCalledTimes(1)
+    expect(result.current.estado.periodo).toBe('pausaCurta')
+    expect(result.current.estado.rodando).toBe(false)
+    expect(result.current.restanteMs).toBe(5 * MIN)
+  })
+
+  it('o fim de uma pausa não chama onFocoConcluido', () => {
+    const { result, onFocoConcluido } = renderPomodoro()
+    act(() => result.current.iniciar())
+    act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
+    act(() => result.current.iniciar())
+    act(() => vi.advanceTimersByTime(5 * MIN + 1_000))
+    expect(onFocoConcluido).toHaveBeenCalledTimes(1)
+    expect(result.current.estado.periodo).toBe('foco')
+  })
+
+  it('pausar congela o tempo restante', () => {
+    const { result } = renderPomodoro()
+    act(() => result.current.iniciar())
+    act(() => vi.advanceTimersByTime(2 * MIN))
+    act(() => result.current.pausar())
+    act(() => vi.advanceTimersByTime(10 * MIN))
+    expect(result.current.restanteMs).toBe(23 * MIN)
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('reiniciar volta para 25:00 pausado', () => {
+    const { result } = renderPomodoro()
+    act(() => result.current.iniciar())
+    act(() => vi.advanceTimersByTime(3 * MIN))
+    act(() => result.current.reiniciar())
+    expect(result.current.restanteMs).toBe(25 * MIN)
+    expect(result.current.estado.rodando).toBe(false)
+  })
+
+  it('ao desmontar com o timer rodando, nenhum timer fica pendente', () => {
+    const { result, unmount } = renderPomodoro()
+    act(() => result.current.iniciar())
+    expect(vi.getTimerCount()).toBe(1)
+    unmount()
+    expect(vi.getTimerCount()).toBe(0)
+  })
+})
