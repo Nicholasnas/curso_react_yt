@@ -45,6 +45,12 @@ describe('tasksReducer', () => {
     expect(tasksReducer(congelar([a, b]), { type: 'remove', id: 'a' })).toEqual([b])
   })
 
+  it('move muda só a posição e mantém todos os campos de todas as tarefas', () => {
+    const c = criarTarefa('C', 'desc C', NOW, 'c')
+    const estado = tasksReducer(congelar([a, b, c]), { type: 'move', from: 2, to: 0 })
+    expect(estado).toEqual([c, a, b])
+  })
+
   it('ação desconhecida devolve o mesmo estado', () => {
     const estado = congelar([a])
     expect(tasksReducer(estado, { type: 'inexistente' })).toBe(estado)

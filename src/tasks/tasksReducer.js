@@ -1,3 +1,4 @@
+import { arrayMove } from '../lib/arrayMove'
 import { criarTarefa } from './model'
 
 function atualizar(tasks, id, mudar) {
@@ -18,6 +19,9 @@ export function tasksReducer(tasks, action) {
 
     case 'remove':
       return tasks.filter((task) => task.id !== action.id)
+
+    case 'move':
+      return arrayMove(tasks, action.from, action.to)
 
     default:
       return tasks

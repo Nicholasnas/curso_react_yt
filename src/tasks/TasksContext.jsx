@@ -22,6 +22,7 @@ export function TasksProvider({ storage = window.localStorage, children }) {
         dispatch({ type: 'add', title, description, now: agoraIso(), id: v4() }),
       toggleTask: (id) => dispatch({ type: 'toggle', id, now: agoraIso() }),
       removeTask: (id) => dispatch({ type: 'remove', id }),
+      moveTask: (from, to) => dispatch({ type: 'move', from, to }),
     }),
     [tasks],
   )

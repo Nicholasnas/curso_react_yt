@@ -51,6 +51,15 @@ describe('useTasks', () => {
     expect(JSON.parse(storage.dados.get('tasks'))).toEqual([])
   })
 
+  it('moveTask reordena e grava a nova ordem', () => {
+    const storage = criarStorageFalso({
+      tasks: JSON.stringify([{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }]),
+    })
+    const { result } = renderUseTasks(storage)
+    act(() => result.current.moveTask(1, 0))
+    expect(JSON.parse(storage.dados.get('tasks')).map((t) => t.id)).toEqual(['b', 'a'])
+  })
+
   it('getTask devolve a tarefa pelo id ou undefined', () => {
     const storage = criarStorageFalso({ tasks: JSON.stringify([{ id: 'a', title: 'A' }]) })
     const { result } = renderUseTasks(storage)
