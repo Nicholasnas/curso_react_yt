@@ -23,6 +23,13 @@ export function TasksProvider({ storage = window.localStorage, children }) {
       toggleTask: (id) => dispatch({ type: 'toggle', id, now: agoraIso() }),
       removeTask: (id) => dispatch({ type: 'remove', id }),
       moveTask: (from, to) => dispatch({ type: 'move', from, to }),
+      setPriority: (id, priority) => dispatch({ type: 'setPriority', id, priority }),
+      setEstimate: (id, value) => dispatch({ type: 'setEstimate', id, value }),
+      addSubtask: (id, title) => dispatch({ type: 'addSubtask', id, title, subId: v4() }),
+      toggleSubtask: (id, subId) => dispatch({ type: 'toggleSubtask', id, subId }),
+      removeSubtask: (id, subId) => dispatch({ type: 'removeSubtask', id, subId }),
+      moveSubtask: (id, from, to) => dispatch({ type: 'moveSubtask', id, from, to }),
+      incrementPomodoro: (id) => dispatch({ type: 'incrementPomodoro', id }),
     }),
     [tasks],
   )

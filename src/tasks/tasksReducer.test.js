@@ -55,4 +55,77 @@ describe('tasksReducer', () => {
     const estado = congelar([a])
     expect(tasksReducer(estado, { type: 'inexistente' })).toBe(estado)
   })
+
+  describe('detalhes da tarefa', () => {
+    const comPassos = {
+      ...a,
+      subtasks: [
+        { id: 's1', title: 'Um', done: false },
+        { id: 's2', title: 'Dois', done: false },
+        { id: 's3', title: 'Três', done: true },
+      ],
+    }
+
+    it('setPriority grava a prioridade válida', () => {
+      const [t] = tasksReducer(congelar([a]), { type: 'setPriority', id: 'a', priority: 'alta' })
+      expect(t.priority).toBe('alta')
+    })
+
+    it('setPriority ignora prioridade inválida', () => {
+      const [t] = tasksReducer(congelar([a]), { type: 'setPriority', id: 'a', priority: 'urgente' })
+      expect(t.priority).toBe('media')
+    })
+
+    it.each([
+      [5, 5],
+      [0, 1],
+      [99, 20],
+      [3.6, 4],
+    ])('setEstimate com %s grava %s', (value, esperado) => {
+      const [t] = tasksReducer(congelar([a]), { type: 'setEstimate', id: 'a', value })
+      expect(t.pomodorosEstimated).toBe(esperado)
+    })
+
+    it('setEstimate ignora valor que não é número', () => {
+      const [t] = tasksReducer(congelar([a]), { type: 'setEstimate', id: 'a', value: Number.NaN })
+      expect(t.pomodorosEstimated).toBe(1)
+    })
+
+    it('addSubtask acrescenta o passo ao fim com done falso e título sem espaços nas pontas', () => {
+      const [t] = tasksReducer(congelar([comPassos]), { type: 'addSubtask', id: 'a', title: '  Quatro ', subId: 's4' })
+      expect(t.subtasks.at(-1)).toEqual({ id: 's4', title: 'Quatro', done: false })
+      expect(t.subtasks).toHaveLength(4)
+    })
+
+    it('addSubtask ignora título só com espaços', () => {
+      const estado = congelar([comPassos])
+      const [t] = tasksReducer(estado, { type: 'addSubtask', id: 'a', title: '   ', subId: 's4' })
+      expect(t.subtasks).toHaveLength(3)
+    })
+
+    it('toggleSubtask inverte o done só do passo informado', () => {
+      const [t] = tasksReducer(congelar([comPassos]), { type: 'toggleSubtask', id: 'a', subId: 's1' })
+      expect(t.subtasks.map((s) => s.done)).toEqual([true, false, true])
+    })
+
+    it('removeSubtask remove o passo', () => {
+      const [t] = tasksReducer(congelar([comPassos]), { type: 'removeSubtask', id: 'a', subId: 's2' })
+      expect(t.subtasks.map((s) => s.id)).toEqual(['s1', 's3'])
+    })
+
+    it('moveSubtask muda a posição do passo', () => {
+      const [t] = tasksReducer(congelar([comPassos]), { type: 'moveSubtask', id: 'a', from: 2, to: 0 })
+      expect(t.subtasks.map((s) => s.id)).toEqual(['s3', 's1', 's2'])
+    })
+
+    it('incrementPomodoro soma exatamente 1 em pomodorosDone', () => {
+      const [t] = tasksReducer(congelar([{ ...a, pomodorosDone: 2 }]), { type: 'incrementPomodoro', id: 'a' })
+      expect(t.pomodorosDone).toBe(3)
+    })
+
+    it('as ações de detalhe não mexem nas outras tarefas', () => {
+      const estado = tasksReducer(congelar([comPassos, b]), { type: 'incrementPomodoro', id: 'a' })
+      expect(estado[1]).toEqual(b)
+    })
+  })
 })

@@ -60,6 +60,29 @@ describe('useTasks', () => {
     expect(JSON.parse(storage.dados.get('tasks')).map((t) => t.id)).toEqual(['b', 'a'])
   })
 
+  it('as ações de detalhe gravam no storage', () => {
+    const storage = criarStorageFalso({ tasks: JSON.stringify([{ id: 'a', title: 'A' }]) })
+    const { result } = renderUseTasks(storage)
+    act(() => result.current.setPriority('a', 'baixa'))
+    act(() => result.current.setEstimate('a', 3))
+    act(() => result.current.addSubtask('a', 'Passo 1'))
+    act(() => result.current.addSubtask('a', 'Passo 2'))
+    const subId = result.current.tasks[0].subtasks[0].id
+    act(() => result.current.toggleSubtask('a', subId))
+    act(() => result.current.moveSubtask('a', 0, 1))
+    act(() => result.current.incrementPomodoro('a'))
+    const [salva] = JSON.parse(storage.dados.get('tasks'))
+    expect(salva.priority).toBe('baixa')
+    expect(salva.pomodorosEstimated).toBe(3)
+    expect(salva.pomodorosDone).toBe(1)
+    expect(salva.subtasks.map((s) => [s.title, s.done])).toEqual([
+      ['Passo 2', false],
+      ['Passo 1', true],
+    ])
+    act(() => result.current.removeSubtask('a', subId))
+    expect(JSON.parse(storage.dados.get('tasks'))[0].subtasks.map((s) => s.title)).toEqual(['Passo 2'])
+  })
+
   it('getTask devolve a tarefa pelo id ou undefined', () => {
     const storage = criarStorageFalso({ tasks: JSON.stringify([{ id: 'a', title: 'A' }]) })
     const { result } = renderUseTasks(storage)
