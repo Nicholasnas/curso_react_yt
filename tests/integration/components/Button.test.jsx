@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import Button from './Button'
+import Button from '@/components/Button'
 
 describe('Button', () => {
   it('usa type="button" quando nenhum type é informado', () => {

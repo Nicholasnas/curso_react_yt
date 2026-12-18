@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { loadTasks, saveTasks } from './storage'
+import { loadTasks, saveTasks } from '@/tasks/storage'
 
 const NOW = '2026-12-18T12:00:00.000Z'
 

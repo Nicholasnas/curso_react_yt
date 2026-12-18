@@ -30,6 +30,7 @@ Status: atualize esta linha a cada etapa concluída → Etapa atual: 6 (não ini
 - Nunca perder as tarefas salvas: toda mudança de formato passa por `normalizar()`.
 - Estado sempre imutável (spread, map, filter; copiar antes de sort/splice).
 - Ids nas keys (`key={task.id}`), nunca o índice.
+- Testes ficam fora de `src/`, na pasta `tests/`: `tests/unit/` (regras puras e hooks), `tests/integration/` (componentes, páginas e rotas), `tests/helpers/` (utilitários de teste). Imports do código usam o alias `@/` (ex.: `@/components/Button`).
 - Antes de cada commit: `npm run lint` e `npm run build` sem erros.
 - Teste no navegador o que mudou (`npm run dev`) e me diga o que conferir.
 - Nada de bibliotecas novas sem me explicar o motivo e pedir permissão (exceto dnd-kit, já aprovada para a etapa 4).

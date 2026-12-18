@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import TaskCard from './TaskCard'
+import TaskCard from '@/components/TaskCard'
 
 const HORA = 60 * 60 * 1000
 const CRIADA = new Date(2026, 0, 5, 9, 7).getTime()

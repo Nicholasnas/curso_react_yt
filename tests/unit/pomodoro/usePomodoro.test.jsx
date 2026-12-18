@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { usePomodoro } from './usePomodoro'
+import { usePomodoro } from '@/pomodoro/usePomodoro'
 
 const MIN = 60_000
 

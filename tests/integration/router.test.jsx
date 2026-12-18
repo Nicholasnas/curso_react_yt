@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { renderApp } from './test/renderApp'
+import { renderApp } from '../helpers/renderApp'
 
 describe('rotas', () => {
   beforeEach(() => {

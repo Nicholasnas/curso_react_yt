@@ -10,7 +10,7 @@ import {
   proximoPeriodo,
   reiniciar,
   restante,
-} from './pomodoro'
+} from '@/pomodoro/pomodoro'
 
 const MIN = 60_000
 const T0 = 1_000_000

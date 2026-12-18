@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { renderApp } from '../test/renderApp'
+import { renderApp } from '../../helpers/renderApp'
 
 const salva = () => JSON.parse(localStorage.getItem('tasks'))[0]
 

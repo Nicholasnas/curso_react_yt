@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { moverPeloTeclado, simularLayoutDeLista } from '../test/dnd'
-import SortableList from './SortableList'
+import { moverPeloTeclado, simularLayoutDeLista } from '../../helpers/dnd'
+import SortableList from '@/components/SortableList'
 
 const itens = [
   { id: 'a', title: 'Primeiro' },

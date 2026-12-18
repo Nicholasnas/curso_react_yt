@@ -6,7 +6,7 @@ import {
   criarTarefa,
   normalizar,
   normalizarLista,
-} from './model'
+} from '@/tasks/model'
 
 const NOW = '2026-12-18T12:00:00.000Z'
 

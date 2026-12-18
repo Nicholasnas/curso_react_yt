@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { criarTarefa } from './model'
-import { tasksReducer } from './tasksReducer'
+import { criarTarefa } from '@/tasks/model'
+import { tasksReducer } from '@/tasks/tasksReducer'
 
 const NOW = '2026-12-18T12:00:00.000Z'
 const DEPOIS = '2026-12-19T08:30:00.000Z'

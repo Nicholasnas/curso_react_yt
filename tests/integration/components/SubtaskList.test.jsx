@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { moverPeloTeclado, simularLayoutDeLista } from '../test/dnd'
-import SubtaskList from './SubtaskList'
+import { moverPeloTeclado, simularLayoutDeLista } from '../../helpers/dnd'
+import SubtaskList from '@/components/SubtaskList'
 
 const passos = [
   { id: 's1', title: 'Separar documentos', done: false },

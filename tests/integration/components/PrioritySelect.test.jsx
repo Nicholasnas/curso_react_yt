@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import PrioritySelect from './PrioritySelect'
+import PrioritySelect from '@/components/PrioritySelect'
 
 function renderSelect(extra = {}) {
   const props = { priority: 'media', estimate: 2, onPriorityChange: vi.fn(), onEstimateChange: vi.fn(), ...extra }

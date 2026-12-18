@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { arrayMove } from './arrayMove'
+import { arrayMove } from '@/lib/arrayMove'
 
 describe('arrayMove', () => {
   it('move um item para cima', () => {

@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { TasksProvider, useTasks } from './TasksContext'
+import { TasksProvider, useTasks } from '@/tasks/TasksContext'
 
 function criarStorageFalso(inicial = {}) {
   const dados = new Map(Object.entries(inicial))

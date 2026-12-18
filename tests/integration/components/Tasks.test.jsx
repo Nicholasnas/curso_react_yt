@@ -1,8 +1,8 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { moverPeloTeclado, simularLayoutDeLista } from '../test/dnd'
-import { renderApp } from '../test/renderApp'
+import { moverPeloTeclado, simularLayoutDeLista } from '../../helpers/dnd'
+import { renderApp } from '../../helpers/renderApp'
 
 const lerSalvas = () => JSON.parse(localStorage.getItem('tasks'))
 const ordemSalva = () => lerSalvas().map((t) => t.title)

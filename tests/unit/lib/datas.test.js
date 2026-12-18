@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { diasPendente, formatarCriadaEm } from './datas'
+import { diasPendente, formatarCriadaEm } from '@/lib/datas'
 
 const HORA = 60 * 60 * 1000
 const CRIADA = new Date(2026, 0, 5, 9, 7).getTime()
