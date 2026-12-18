@@ -56,7 +56,7 @@ describe('HomePage com o modelo novo', () => {
     renderApp()
     await userEvent.type(screen.getByLabelText('Título da tarefa'), 'Concluir')
     await userEvent.click(screen.getByRole('button', { name: 'Adicionar' }))
-    await userEvent.click(screen.getByRole('button', { name: /Concluir/ }))
+    await userEvent.click(screen.getByText('Concluir'))
     expect(Number.isNaN(Date.parse(lerSalvas()[0].completedAt))).toBe(false)
   })
 

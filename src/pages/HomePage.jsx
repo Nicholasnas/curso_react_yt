@@ -4,7 +4,7 @@ import Title from "../components/Title.jsx";
 import { useTasks } from "../tasks/TasksContext.jsx";
 
 function HomePage(){
-  const { tasks, addTask, toggleTask, removeTask } = useTasks();
+  const { tasks, addTask, toggleTask, removeTask, moveTask } = useTasks();
 
   return (
     <div className="min-h-screen bg-slate-500 flex justify-center p-6">
@@ -14,6 +14,7 @@ function HomePage(){
         <Tasks tasks={tasks}
           onTaskClick={toggleTask}
           onDeleteTaskClick={removeTask}
+          onMove={moveTask}
           />
       </div>
     </div>
