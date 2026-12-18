@@ -1,0 +1,60 @@
+import { act, renderHook } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { TasksProvider, useTasks } from './TasksContext'
+
+function criarStorageFalso(inicial = {}) {
+  const dados = new Map(Object.entries(inicial))
+  return {
+    dados,
+    getItem: (chave) => (dados.has(chave) ? dados.get(chave) : null),
+    setItem: (chave, valor) => dados.set(chave, String(valor)),
+  }
+}
+
+function renderUseTasks(storage) {
+  return renderHook(() => useTasks(), {
+    wrapper: ({ children }) => <TasksProvider storage={storage}>{children}</TasksProvider>,
+  })
+}
+
+describe('useTasks', () => {
+  it('lança erro claro quando usado fora do provider', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(() => renderHook(() => useTasks())).toThrow(
+      'useTasks precisa estar dentro de <TasksProvider>',
+    )
+    vi.restoreAllMocks()
+  })
+
+  it('carrega as tarefas do storage normalizadas', () => {
+    const storage = criarStorageFalso({ tasks: JSON.stringify([{ id: 'a', title: 'Antiga' }]) })
+    const { result } = renderUseTasks(storage)
+    expect(result.current.tasks).toHaveLength(1)
+    expect(result.current.tasks[0].priority).toBe('media')
+  })
+
+  it('addTask cria a tarefa e grava no storage', () => {
+    const storage = criarStorageFalso()
+    const { result } = renderUseTasks(storage)
+    act(() => result.current.addTask('Nova', 'desc'))
+    expect(result.current.tasks[0].title).toBe('Nova')
+    const salvas = JSON.parse(storage.dados.get('tasks'))
+    expect(salvas[0]).toMatchObject({ title: 'Nova', description: 'desc', iscompleted: false })
+  })
+
+  it('toggleTask e removeTask atualizam a lista gravada', () => {
+    const storage = criarStorageFalso({ tasks: JSON.stringify([{ id: 'a', title: 'A' }]) })
+    const { result } = renderUseTasks(storage)
+    act(() => result.current.toggleTask('a'))
+    expect(JSON.parse(storage.dados.get('tasks'))[0].iscompleted).toBe(true)
+    act(() => result.current.removeTask('a'))
+    expect(JSON.parse(storage.dados.get('tasks'))).toEqual([])
+  })
+
+  it('getTask devolve a tarefa pelo id ou undefined', () => {
+    const storage = criarStorageFalso({ tasks: JSON.stringify([{ id: 'a', title: 'A' }]) })
+    const { result } = renderUseTasks(storage)
+    expect(result.current.getTask('a').title).toBe('A')
+    expect(result.current.getTask('nao-existe')).toBeUndefined()
+  })
+})
