@@ -7,7 +7,7 @@ export const routes = [
     element: <HomePage />,
   },
   {
-    path: '/task',
+    path: '/task/:id',
     element: <TaskPage />,
   },
 ]

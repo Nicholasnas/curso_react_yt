@@ -6,10 +6,7 @@ function Tasks({ tasks, onTaskClick, onDeleteTaskClick }) {
   const navigate = useNavigate();
 
   function onSeeDetailsClick(task) {
-    const query = new URLSearchParams();
-    query.set("title", task.title);
-    query.set("description", task.description ?? "");
-    navigate(`/task?${query.toString()}`);
+    navigate(`/task/${encodeURIComponent(task.id)}`);
   }
 
   // Estado vazio: mostra uma mensagem em vez de uma caixa vazia
