@@ -1,0 +1,142 @@
+import { describe, expect, it } from 'vitest'
+import {
+  DURACOES,
+  avancar,
+  estadoInicial,
+  formatarMmSs,
+  iniciar,
+  passoAtual,
+  pausar,
+  proximoPeriodo,
+  reiniciar,
+  restante,
+} from './pomodoro'
+
+const MIN = 60_000
+const T0 = 1_000_000
+
+function concluirPeriodo(estado, agora) {
+  const rodando = iniciar(estado, agora)
+  return avancar(rodando, agora + rodando.restanteMs)
+}
+
+describe('pomodoro', () => {
+  it('usa foco de 25, pausa curta de 5 e pausa longa de 15 minutos', () => {
+    expect(DURACOES).toEqual({ foco: 25 * MIN, pausaCurta: 5 * MIN, pausaLonga: 15 * MIN })
+  })
+
+  it('começa em foco, pausado, com 25 minutos e nenhum foco concluído', () => {
+    expect(estadoInicial()).toEqual({
+      periodo: 'foco',
+      rodando: false,
+      fimEm: null,
+      restanteMs: 25 * MIN,
+      focosConcluidos: 0,
+    })
+  })
+
+  it('iniciar define fimEm = agora + restante', () => {
+    const s = iniciar(estadoInicial(), T0)
+    expect(s.rodando).toBe(true)
+    expect(s.fimEm).toBe(T0 + 25 * MIN)
+  })
+
+  it('restante é fimEm - agora enquanto roda', () => {
+    const s = iniciar(estadoInicial(), T0)
+    expect(restante(s, T0 + 3 * MIN)).toBe(22 * MIN)
+  })
+
+  it('restante nunca é negativo', () => {
+    const s = iniciar(estadoInicial(), T0)
+    expect(restante(s, T0 + 30 * MIN)).toBe(0)
+  })
+
+  it('pausar congela o restante e retomar continua dele', () => {
+    const pausado = pausar(iniciar(estadoInicial(), T0), T0 + 10 * MIN)
+    expect(pausado.rodando).toBe(false)
+    expect(restante(pausado, T0 + 99 * MIN)).toBe(15 * MIN)
+    const retomado = iniciar(pausado, T0 + 50 * MIN)
+    expect(retomado.fimEm).toBe(T0 + 65 * MIN)
+  })
+
+  it('reiniciar volta ao início do período atual, pausado', () => {
+    const s = reiniciar(iniciar(estadoInicial(), T0))
+    expect(s).toEqual(estadoInicial())
+  })
+
+  it('avancar antes do fim não muda nada', () => {
+    const s = iniciar(estadoInicial(), T0)
+    expect(avancar(s, T0 + MIN)).toEqual({ estado: s, focoConcluido: false })
+  })
+
+  it('fim do foco sinaliza focoConcluido e prepara a pausa curta pausada', () => {
+    const { estado, focoConcluido } = concluirPeriodo(estadoInicial(), T0)
+    expect(focoConcluido).toBe(true)
+    expect(estado).toEqual({
+      periodo: 'pausaCurta',
+      rodando: false,
+      fimEm: null,
+      restanteMs: 5 * MIN,
+      focosConcluidos: 1,
+    })
+  })
+
+  it('fim de uma pausa não sinaliza focoConcluido e volta ao foco', () => {
+    const depoisDoFoco = concluirPeriodo(estadoInicial(), T0).estado
+    const { estado, focoConcluido } = concluirPeriodo(depoisDoFoco, T0)
+    expect(focoConcluido).toBe(false)
+    expect(estado.periodo).toBe('foco')
+    expect(estado.focosConcluidos).toBe(1)
+  })
+
+  it('o ciclo é foco, curta, foco, curta, foco, curta, foco, longa', () => {
+    const periodos = []
+    let s = estadoInicial()
+    for (let i = 0; i < 8; i += 1) {
+      s = concluirPeriodo(s, T0).estado
+      periodos.push(s.periodo)
+    }
+    expect(periodos).toEqual([
+      'pausaCurta',
+      'foco',
+      'pausaCurta',
+      'foco',
+      'pausaCurta',
+      'foco',
+      'pausaLonga',
+      'foco',
+    ])
+  })
+
+  it('proximoPeriodo escolhe a pausa longa a cada 4 focos', () => {
+    expect(proximoPeriodo('foco', 4)).toBe('pausaLonga')
+    expect(proximoPeriodo('foco', 5)).toBe('pausaCurta')
+    expect(proximoPeriodo('pausaLonga', 4)).toBe('foco')
+  })
+
+  it.each([
+    [25 * MIN, '25:00'],
+    [61_000, '01:01'],
+    [59_001, '01:00'],
+    [0, '00:00'],
+  ])('formatarMmSs(%i) = %s', (ms, texto) => {
+    expect(formatarMmSs(ms)).toBe(texto)
+  })
+
+  it('passoAtual devolve o primeiro passo não feito', () => {
+    const task = {
+      title: 'Declarar IR',
+      subtasks: [
+        { id: '1', title: 'Juntar informes', done: true },
+        { id: '2', title: 'Baixar o programa', done: false },
+        { id: '3', title: 'Preencher', done: false },
+      ],
+    }
+    expect(passoAtual(task)).toBe('Baixar o programa')
+  })
+
+  it('passoAtual devolve o título da tarefa quando não há passo pendente', () => {
+    expect(passoAtual({ title: 'Declarar IR', subtasks: [{ id: '1', title: 'x', done: true }] })).toBe('Declarar IR')
+    expect(passoAtual({ title: 'Declarar IR', subtasks: [] })).toBe('Declarar IR')
+  })
+})
