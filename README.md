@@ -1,16 +1,52 @@
-# React + Vite
+# Gerenciador de Tarefas
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+App de lista de tarefas em React 19 + Vite, publicado na Vercel. As tarefas ficam salvas no
+`localStorage` do navegador, na chave `tasks`, e nunca saem do aparelho.
 
-Currently, two official plugins are available:
+## O que ele faz
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Cria, conclui e exclui tarefas, com selo "Pendente" para as abertas há 24h ou mais.
+- Reordena a lista e o roteiro de cada tarefa arrastando pela alça (mouse, toque ou teclado).
+- Na página `/task/:id`: roteiro de passos, prioridade, estimativa de pomodoros e timer
+  Pomodoro 25/5/15 que mostra o passo atual.
 
-## React Compiler
+## Rodando localmente
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Precisa do Node 22 (o arquivo `.nvmrc` fixa a versão).
 
-## Expanding the Oxlint configuration
+```bash
+nvm use
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Testes
+
+```bash
+npm test
+```
+
+Os testes usam Vitest, Testing Library e jsdom, e ficam fora de `src/`:
+
+| Pasta | O que tem |
+| ----- | --------- |
+| `tests/unit/` | Regras puras e hooks: modelo de dados, armazenamento, reducer, Pomodoro, datas |
+| `tests/integration/` | Componentes, páginas e rotas, renderizados como o usuário vê |
+| `tests/helpers/` | Utilitários compartilhados pelos testes |
+
+Dentro dos testes, o código do app é importado pelo alias `@/`, que aponta para `src/`
+(ex.: `import TaskCard from '@/components/TaskCard'`).
+
+## Antes de cada commit
+
+```bash
+npm test && npm run lint && npm run build
+```
+
+## Deploy
+
+A Vercel publica a cada push na `main`. O `vercel.json` faz duas coisas: devolve o `index.html`
+para qualquer caminho, para que abrir `/task/<id>` direto não dê 404, e envia cabeçalhos de
+segurança (Content-Security-Policy, `X-Content-Type-Options`, `Referrer-Policy`,
+`X-Frame-Options`, `Permissions-Policy`). O `npm run preview` envia os mesmos cabeçalhos, para dar
+para conferir localmente.
