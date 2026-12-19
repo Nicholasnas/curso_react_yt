@@ -33,6 +33,10 @@ describe('diasPendente', () => {
     expect(diasPendente(tarefa(), CRIADA + 49 * HORA)).toBe(2)
   })
 
+  it('arredonda para baixo mesmo passando da metade do dia: 36 horas dão 1 dia', () => {
+    expect(diasPendente(tarefa(), CRIADA + 36 * HORA)).toBe(1)
+  })
+
   it('devolve null para tarefa concluída, mesmo antiga', () => {
     expect(diasPendente(tarefa({ iscompleted: true }), CRIADA + 100 * HORA)).toBeNull()
   })

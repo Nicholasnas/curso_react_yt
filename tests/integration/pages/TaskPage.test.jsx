@@ -1,6 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { moverPeloTeclado, simularLayoutDeLista } from '../../helpers/dnd'
 import { renderApp } from '../../helpers/renderApp'
 
 const salva = () => JSON.parse(localStorage.getItem('tasks'))[0]
@@ -87,6 +88,45 @@ describe('TaskPage', () => {
       expect(vi.getTimerCount()).toBeGreaterThan(0)
       unmount()
       expect(vi.getTimerCount()).toBe(0)
+    })
+  })
+
+  describe('com um roteiro de três passos', () => {
+    const passosSalvos = () => salva().subtasks.map((s) => s.title)
+
+    beforeEach(() => {
+      simularLayoutDeLista()
+      localStorage.setItem(
+        'tasks',
+        JSON.stringify([
+          {
+            ...tarefa,
+            subtasks: [
+              { id: 's1', title: 'Pegar o boleto' },
+              { id: 's2', title: 'Abrir o app do banco' },
+              { id: 's3', title: 'Pagar' },
+            ],
+          },
+        ]),
+      )
+    })
+
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('excluir um passo remove só ele do storage e da tela', async () => {
+      renderApp('/task/a1')
+      await userEvent.click(screen.getByRole('button', { name: 'Excluir passo: Abrir o app do banco' }))
+      expect(passosSalvos()).toEqual(['Pegar o boleto', 'Pagar'])
+      expect(screen.queryByText('Abrir o app do banco')).not.toBeInTheDocument()
+    })
+
+    it('mover o último passo para o topo grava a nova ordem', async () => {
+      renderApp('/task/a1')
+      await moverPeloTeclado(screen.getByRole('button', { name: 'Arrastar: Pagar' }), -2)
+      expect(passosSalvos()).toEqual(['Pagar', 'Pegar o boleto', 'Abrir o app do banco'])
+      expect(screen.getByText('Agora: Pagar')).toBeInTheDocument()
     })
   })
 })

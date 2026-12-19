@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { moverPeloTeclado, simularLayoutDeLista } from '../../helpers/dnd'
@@ -64,5 +64,28 @@ describe('Tasks com dnd-kit', () => {
   it('a versão manual (↑ ↓) foi substituída', () => {
     renderApp('/')
     expect(screen.queryByRole('button', { name: /Mover para cima/ })).toBeNull()
+  })
+})
+
+describe('Tasks com o relógio andando', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 11, 18, 9, 0))
+    localStorage.clear()
+    localStorage.setItem(
+      'tasks',
+      JSON.stringify([{ id: 'a', title: 'A', createdAt: new Date(2026, 11, 17, 9, 0, 30).toISOString() }]),
+    )
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('o selo "Pendente" aparece sozinho quando a tarefa completa 24h com a lista aberta', () => {
+    renderApp('/')
+    expect(screen.queryByText(/Pendente há/)).not.toBeInTheDocument()
+    act(() => vi.advanceTimersByTime(60_000))
+    expect(screen.getByText('Pendente há 1 dia(s)')).toBeInTheDocument()
   })
 })
