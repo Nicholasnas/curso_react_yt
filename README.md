@@ -7,7 +7,7 @@ App de lista de tarefas em React 19 + Vite, publicado na Vercel. As tarefas fica
 
 - Cria, conclui e exclui tarefas, com selo "Pendente" para as abertas há 24h ou mais.
 - Reordena a lista e o roteiro de cada tarefa arrastando pela alça (mouse, toque ou teclado).
-- Na página `/task/:id`: roteiro de passos, prioridade, estimativa de pomodoros e timer
+- Na página `/task/:id`: edição de título e descrição, roteiro de passos, prioridade, estimativa de pomodoros e timer
   Pomodoro 25/5/15 que mostra o passo atual.
 
 ## Rodando localmente
@@ -33,6 +33,23 @@ Os testes usam Vitest, Testing Library e jsdom, e ficam fora de `src/`:
 | `tests/unit/` | Regras puras e hooks: modelo de dados, armazenamento, reducer, Pomodoro, datas |
 | `tests/integration/` | Componentes, páginas e rotas, renderizados como o usuário vê |
 | `tests/helpers/` | Utilitários compartilhados pelos testes |
+| `tests/e2e/` | Testes end-to-end com Playwright, num navegador de verdade |
+
+### Testes end-to-end (Playwright)
+
+```bash
+npm run test:e2e
+```
+
+Abrem um navegador de verdade contra o build de produção (`npm run build && npm run preview`, com os
+mesmos cabeçalhos de segurança da Vercel) e usam o app como uma pessoa: criar, concluir, excluir,
+arrastar com mouse, teclado e toque, editar, roteiro, Pomodoro (com relógio simulado, os 25 minutos
+passam em segundos), rotas diretas, CSP e XSS. Ficam em `tests/e2e/` e rodam em três perfis:
+`desktop` (Chrome), `android` (Pixel 7) e `iphone` (Safari/WebKit, toque).
+
+Na primeira vez, baixe os navegadores com `npx playwright install chromium webkit`. No Linux o
+WebKit ainda pede pacotes do sistema: `sudo npx playwright install-deps webkit`. O relatório de uma
+execução fica em `playwright-report/` (`npx playwright show-report`).
 
 Dentro dos testes, o código do app é importado pelo alias `@/`, que aponta para `src/`
 (ex.: `import TaskCard from '@/components/TaskCard'`).
