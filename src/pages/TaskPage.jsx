@@ -1,10 +1,12 @@
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
-import { ChevronLeftIcon } from "lucide-react"
+import { ChevronLeftIcon, PencilIcon } from "lucide-react"
 import Title from "../components/Title";
 import Button from "../components/Button";
 import PomodoroTimer from "../components/PomodoroTimer";
 import PrioritySelect from "../components/PrioritySelect";
 import SubtaskList from "../components/SubtaskList";
+import TaskEditor from "../components/TaskEditor";
 import { useTasks } from "../tasks/TasksContext";
 
 const cartao = "space-y-3 p-6 bg-white/90 rounded-xl shadow-sm flex flex-col";
@@ -14,6 +16,7 @@ export default function TaskPage() {
     const { id } = useParams();
     const {
         getTask,
+        editTask,
         setPriority,
         setEstimate,
         addSubtask,
@@ -23,6 +26,7 @@ export default function TaskPage() {
         incrementPomodoro,
     } = useTasks();
     const task = getTask(id);
+    const [editando, setEditando] = useState(false);
 
     return (
         <div className="min-h-screen bg-slate-500 p-6">
@@ -41,12 +45,30 @@ export default function TaskPage() {
                 {task ? (
                     <>
                         <div className={cartao}>
-                            <h2 className="text-xl font-bold text-slate-700 break-words">
-                                {task.title}
-                            </h2>
-                            <p className="text-slate-600 whitespace-pre-wrap break-words">
-                                {task.description || <span className="italic text-slate-400">Sem descrição.</span>}
-                            </p>
+                            {editando ? (
+                                <TaskEditor
+                                    task={task}
+                                    onSave={(title, description) => {
+                                        editTask(task.id, title, description);
+                                        setEditando(false);
+                                    }}
+                                    onCancel={() => setEditando(false)}
+                                />
+                            ) : (
+                                <>
+                                    <div className="flex items-start justify-between gap-2">
+                                        <h2 className="text-xl font-bold text-slate-700 break-words min-w-0">
+                                            {task.title}
+                                        </h2>
+                                        <Button aria-label="Editar tarefa" title="Editar tarefa" onClick={() => setEditando(true)}>
+                                            <PencilIcon className="w-4 h-4" />
+                                        </Button>
+                                    </div>
+                                    <p className="text-slate-600 whitespace-pre-wrap break-words">
+                                        {task.description || <span className="italic text-slate-400">Sem descrição.</span>}
+                                    </p>
+                                </>
+                            )}
                             <PrioritySelect
                                 priority={task.priority}
                                 estimate={task.pomodorosEstimated}

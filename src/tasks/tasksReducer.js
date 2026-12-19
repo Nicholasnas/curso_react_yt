@@ -30,6 +30,16 @@ export function tasksReducer(tasks, action) {
     case 'move':
       return arrayMove(tasks, action.from, action.to)
 
+    case 'edit': {
+      const title = action.title.trim()
+      if (title === '') return tasks
+      return atualizar(tasks, action.id, (task) => ({
+        ...task,
+        title,
+        description: action.description.trim(),
+      }))
+    }
+
     case 'setPriority':
       if (!PRIORIDADES.includes(action.priority)) return tasks
       return atualizar(tasks, action.id, (task) => ({ ...task, priority: action.priority }))

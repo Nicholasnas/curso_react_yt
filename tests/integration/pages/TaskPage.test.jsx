@@ -129,4 +129,71 @@ describe('TaskPage', () => {
       expect(screen.getByText('Agora: Pagar')).toBeInTheDocument()
     })
   })
+
+  describe('editar título e descrição', () => {
+    const abrirEdicao = async () => {
+      renderApp('/task/a1')
+      await userEvent.click(screen.getByRole('button', { name: 'Editar tarefa' }))
+    }
+
+    it('abre o formulário já preenchido com o título e a descrição atuais', async () => {
+      await abrirEdicao()
+      expect(screen.getByLabelText('Título')).toHaveValue('Pagar conta de luz')
+      expect(screen.getByLabelText('Descrição')).toHaveValue('Vence dia 20')
+    })
+
+    it('salvar grava no storage e mostra os novos textos, inclusive com várias linhas', async () => {
+      await abrirEdicao()
+      await userEvent.clear(screen.getByLabelText('Título'))
+      await userEvent.type(screen.getByLabelText('Título'), 'Pagar luz e água')
+      await userEvent.clear(screen.getByLabelText('Descrição'))
+      await userEvent.type(screen.getByLabelText('Descrição'), 'Luz dia 20{Enter}Água dia 25')
+      await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+
+      expect(salva()).toMatchObject({ title: 'Pagar luz e água', description: 'Luz dia 20\nÁgua dia 25' })
+      expect(screen.getByRole('heading', { name: 'Pagar luz e água' })).toBeInTheDocument()
+      expect(screen.queryByLabelText('Título')).not.toBeInTheDocument()
+      expect(screen.getByText('Agora: Pagar luz e água')).toBeInTheDocument()
+    })
+
+    it('título vazio mostra o erro, não grava e continua editando', async () => {
+      await abrirEdicao()
+      await userEvent.clear(screen.getByLabelText('Título'))
+      await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+      expect(screen.getByText('Informe o título da tarefa.')).toBeInTheDocument()
+      expect(salva().title).toBe('Pagar conta de luz')
+      expect(screen.getByLabelText('Título')).toBeInTheDocument()
+    })
+
+    it('Cancelar descarta o que foi digitado', async () => {
+      await abrirEdicao()
+      await userEvent.type(screen.getByLabelText('Título'), ' XYZ')
+      await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
+      expect(salva().title).toBe('Pagar conta de luz')
+      expect(screen.getByRole('heading', { name: 'Pagar conta de luz' })).toBeInTheDocument()
+    })
+
+    it('Esc também cancela a edição', async () => {
+      await abrirEdicao()
+      await userEvent.type(screen.getByLabelText('Título'), ' XYZ{Escape}')
+      expect(screen.queryByLabelText('Título')).not.toBeInTheDocument()
+      expect(salva().title).toBe('Pagar conta de luz')
+    })
+
+    it('respeita os limites de tamanho do modelo', async () => {
+      await abrirEdicao()
+      expect(screen.getByLabelText('Título')).toHaveAttribute('maxLength', '200')
+      expect(screen.getByLabelText('Descrição')).toHaveAttribute('maxLength', '2000')
+    })
+
+    it('o novo título aparece no card da lista ao voltar', async () => {
+      await abrirEdicao()
+      await userEvent.clear(screen.getByLabelText('Título'))
+      await userEvent.type(screen.getByLabelText('Título'), 'Conta paga?')
+      await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+      expect(screen.getByText('Conta paga?')).toBeInTheDocument()
+    })
+  })
 })
+
