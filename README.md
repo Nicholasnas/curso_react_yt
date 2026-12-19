@@ -9,6 +9,9 @@ App de lista de tarefas em React 19 + Vite, publicado na Vercel. As tarefas fica
 - Reordena a lista e o roteiro de cada tarefa arrastando pela alça (mouse, toque ou teclado).
 - Na página `/task/:id`: edição de título e descrição, roteiro de passos, prioridade, estimativa de pomodoros e timer
   Pomodoro 25/5/15 que mostra o passo atual.
+- Avisos no fim do foco e da pausa: três bipes, notificação do sistema (a permissão é pedida no
+  primeiro Iniciar), vibração no Android e contagem no título da aba. Com a tela do celular
+  apagada, o navegador congela a página e o aviso só chega quando você volta ao app.
 
 ## Rodando localmente
 
