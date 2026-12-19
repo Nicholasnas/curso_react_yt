@@ -7,6 +7,8 @@ const tres = [
   { id: 'c', title: 'Terceira' },
 ]
 
+const anuncio = (page) => page.locator('[id^="DndLiveRegion"]')
+
 const titulosNaTela = (page) => page.getByRole('listitem').locator('span.truncate').allTextContents()
 const ordemSalva = async (page) => (await tarefasSalvas(page)).map((t) => t.title)
 
@@ -28,8 +30,11 @@ test.describe('reordenar a lista', () => {
     const alca = page.getByRole('button', { name: 'Arrastar: Primeira' })
     await alca.focus()
     await page.keyboard.press('Space')
+    await expect(alca).toHaveAttribute('aria-pressed', 'true')
     await page.keyboard.press('ArrowDown')
+    await expect(anuncio(page)).toContainText('over droppable area b')
     await page.keyboard.press('ArrowDown')
+    await expect(anuncio(page)).toContainText('over droppable area c')
     await page.keyboard.press('Space')
     await expect.poll(() => ordemSalva(page)).toEqual(['Segunda', 'Terceira', 'Primeira'])
   })
@@ -39,7 +44,9 @@ test.describe('reordenar a lista', () => {
     const alca = page.getByRole('button', { name: 'Arrastar: Primeira' })
     await alca.focus()
     await page.keyboard.press('Space')
+    await expect(alca).toHaveAttribute('aria-pressed', 'true')
     await page.keyboard.press('ArrowDown')
+    await expect(anuncio(page)).toContainText('over droppable area b')
     await page.keyboard.press('Escape')
     await page.keyboard.press('Space')
     await page.keyboard.press('Escape')
