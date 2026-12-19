@@ -19,7 +19,7 @@ export default defineConfig({
     timeout: 120_000,
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: /toque\.spec\.js/ },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chromium' }, testIgnore: /toque\.spec\.js/ },
     { name: 'android', use: { ...devices['Pixel 7'] }, testMatch: /toque\.spec\.js/ },
     { name: 'iphone', use: { ...devices['iPhone 14'] }, testMatch: /toque\.spec\.js/ },
   ],
