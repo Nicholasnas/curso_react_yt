@@ -1,0 +1,159 @@
+import { describe, expect, it } from 'vitest'
+import { criarTarefa } from '@/tasks/model'
+import { tasksReducer } from '@/tasks/tasksReducer'
+
+const NOW = '2026-12-18T12:00:00.000Z'
+const DEPOIS = '2026-12-19T08:30:00.000Z'
+
+const congelar = (lista) => Object.freeze(lista.map((t) => Object.freeze({ ...t })))
+
+const a = criarTarefa('A', 'desc A', NOW, 'a')
+const b = criarTarefa('B', '', NOW, 'b')
+
+describe('tasksReducer', () => {
+  it('add acrescenta ao fim uma tarefa com todos os campos do modelo', () => {
+    const estado = tasksReducer(congelar([a]), {
+      type: 'add',
+      title: 'Nova',
+      description: 'texto',
+      now: DEPOIS,
+      id: 'n1',
+    })
+    expect(estado).toHaveLength(2)
+    expect(estado[1]).toEqual(criarTarefa('Nova', 'texto', DEPOIS, 'n1'))
+  })
+
+  it('toggle marca como concluída e grava completedAt com a data atual', () => {
+    const [tarefa] = tasksReducer(congelar([a]), { type: 'toggle', id: 'a', now: DEPOIS })
+    expect(tarefa.iscompleted).toBe(true)
+    expect(tarefa.completedAt).toBe(DEPOIS)
+  })
+
+  it('toggle de uma tarefa concluída desmarca e volta completedAt para null', () => {
+    const concluida = { ...a, iscompleted: true, completedAt: NOW }
+    const [tarefa] = tasksReducer(congelar([concluida]), { type: 'toggle', id: 'a', now: DEPOIS })
+    expect(tarefa.iscompleted).toBe(false)
+    expect(tarefa.completedAt).toBeNull()
+  })
+
+  it('toggle não mexe nas outras tarefas', () => {
+    const estado = tasksReducer(congelar([a, b]), { type: 'toggle', id: 'a', now: DEPOIS })
+    expect(estado[1]).toEqual(b)
+  })
+
+  it('remove tira só a tarefa com o id informado', () => {
+    expect(tasksReducer(congelar([a, b]), { type: 'remove', id: 'a' })).toEqual([b])
+  })
+
+  it('move muda só a posição e mantém todos os campos de todas as tarefas', () => {
+    const c = criarTarefa('C', 'desc C', NOW, 'c')
+    const estado = tasksReducer(congelar([a, b, c]), { type: 'move', from: 2, to: 0 })
+    expect(estado).toEqual([c, a, b])
+  })
+
+  it('ação desconhecida devolve o mesmo estado', () => {
+    const estado = congelar([a])
+    expect(tasksReducer(estado, { type: 'inexistente' })).toBe(estado)
+  })
+
+  describe('detalhes da tarefa', () => {
+    const comPassos = {
+      ...a,
+      subtasks: [
+        { id: 's1', title: 'Um', done: false },
+        { id: 's2', title: 'Dois', done: false },
+        { id: 's3', title: 'Três', done: true },
+      ],
+    }
+
+    it('setPriority grava a prioridade válida', () => {
+      const [t] = tasksReducer(congelar([a]), { type: 'setPriority', id: 'a', priority: 'alta' })
+      expect(t.priority).toBe('alta')
+    })
+
+    it('setPriority ignora prioridade inválida', () => {
+      const [t] = tasksReducer(congelar([a]), { type: 'setPriority', id: 'a', priority: 'urgente' })
+      expect(t.priority).toBe('media')
+    })
+
+    it.each([
+      [5, 5],
+      [0, 1],
+      [99, 20],
+      [3.6, 4],
+    ])('setEstimate com %s grava %s', (value, esperado) => {
+      const [t] = tasksReducer(congelar([a]), { type: 'setEstimate', id: 'a', value })
+      expect(t.pomodorosEstimated).toBe(esperado)
+    })
+
+    it('setEstimate ignora valor que não é número', () => {
+      const [t] = tasksReducer(congelar([a]), { type: 'setEstimate', id: 'a', value: Number.NaN })
+      expect(t.pomodorosEstimated).toBe(1)
+    })
+
+    it('addSubtask acrescenta o passo ao fim com done falso e título sem espaços nas pontas', () => {
+      const [t] = tasksReducer(congelar([comPassos]), { type: 'addSubtask', id: 'a', title: '  Quatro ', subId: 's4' })
+      expect(t.subtasks.at(-1)).toEqual({ id: 's4', title: 'Quatro', done: false })
+      expect(t.subtasks).toHaveLength(4)
+    })
+
+    it('addSubtask ignora título só com espaços', () => {
+      const estado = congelar([comPassos])
+      const [t] = tasksReducer(estado, { type: 'addSubtask', id: 'a', title: '   ', subId: 's4' })
+      expect(t.subtasks).toHaveLength(3)
+    })
+
+    it('toggleSubtask inverte o done só do passo informado', () => {
+      const [t] = tasksReducer(congelar([comPassos]), { type: 'toggleSubtask', id: 'a', subId: 's1' })
+      expect(t.subtasks.map((s) => s.done)).toEqual([true, false, true])
+    })
+
+    it('removeSubtask remove o passo', () => {
+      const [t] = tasksReducer(congelar([comPassos]), { type: 'removeSubtask', id: 'a', subId: 's2' })
+      expect(t.subtasks.map((s) => s.id)).toEqual(['s1', 's3'])
+    })
+
+    it('moveSubtask muda a posição do passo', () => {
+      const [t] = tasksReducer(congelar([comPassos]), { type: 'moveSubtask', id: 'a', from: 2, to: 0 })
+      expect(t.subtasks.map((s) => s.id)).toEqual(['s3', 's1', 's2'])
+    })
+
+    it('incrementPomodoro soma exatamente 1 em pomodorosDone', () => {
+      const [t] = tasksReducer(congelar([{ ...a, pomodorosDone: 2 }]), { type: 'incrementPomodoro', id: 'a' })
+      expect(t.pomodorosDone).toBe(3)
+    })
+
+    it('as ações de detalhe não mexem nas outras tarefas', () => {
+      const estado = tasksReducer(congelar([comPassos, b]), { type: 'incrementPomodoro', id: 'a' })
+      expect(estado[1]).toEqual(b)
+    })
+  })
+
+  describe('edit', () => {
+    const comPassos = { ...a, priority: 'alta', subtasks: [{ id: 's1', title: 'Passo', done: true }], pomodorosDone: 2 }
+
+    it('troca título e descrição, sem espaços nas pontas', () => {
+      const [tarefa] = tasksReducer(congelar([a]), { type: 'edit', id: 'a', title: '  Novo título ', description: ' linha 1\nlinha 2  ' })
+      expect(tarefa.title).toBe('Novo título')
+      expect(tarefa.description).toBe('linha 1\nlinha 2')
+    })
+
+    it('mantém todos os outros campos da tarefa', () => {
+      const [tarefa] = tasksReducer(congelar([comPassos]), { type: 'edit', id: 'a', title: 'X', description: '' })
+      expect(tarefa).toEqual({ ...comPassos, title: 'X', description: '' })
+    })
+
+    it('título vazio ou só com espaços é ignorado e devolve o mesmo estado', () => {
+      const estado = congelar([a, b])
+      expect(tasksReducer(estado, { type: 'edit', id: 'a', title: '   ', description: 'nova' })).toBe(estado)
+    })
+
+    it('só altera a tarefa do id informado', () => {
+      const antes = congelar([a, b])
+      const estado = tasksReducer(antes, { type: 'edit', id: 'b', title: 'B2', description: 'd' })
+      expect(estado[0]).toBe(antes[0])
+      expect(estado[1].title).toBe('B2')
+    })
+  })
+})
+

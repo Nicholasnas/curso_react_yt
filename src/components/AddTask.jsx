@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Input from "./Input";
 import Button from "./Button";
+import { LIMITES } from "../tasks/model";
 
 function AddTask({ onTaskSubmit }) {
   const [title, setTitle] = useState("");
@@ -32,6 +33,7 @@ function AddTask({ onTaskSubmit }) {
         type="text"
         placeholder="Título da tarefa"
         aria-label="Título da tarefa"
+        maxLength={LIMITES.titulo}
         value={title}
         onChange={(event) => {
           setTitle(event.target.value);
@@ -42,6 +44,7 @@ function AddTask({ onTaskSubmit }) {
         type="text"
         placeholder="Descrição da tarefa (opcional)"
         aria-label="Descrição da tarefa"
+        maxLength={LIMITES.descricao}
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />

@@ -1,0 +1,72 @@
+import {
+  DndContext,
+  KeyboardSensor,
+  MouseSensor,
+  TouchSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { GripVerticalIcon } from "lucide-react";
+
+const paraCss = (t) => (t ? `translate3d(${t.x}px, ${t.y}px, 0)` : undefined);
+
+function SortableItem({ id, label, className, children }) {
+  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
+    useSortable({ id });
+
+  return (
+    <li
+      ref={setNodeRef}
+      style={{ transform: paraCss(transform), transition }}
+      className={`flex gap-1 ${isDragging ? "relative z-10 opacity-80" : ""} ${className}`}
+    >
+      <button
+        type="button"
+        ref={setActivatorNodeRef}
+        aria-label={`Arrastar: ${label}`}
+        className="flex touch-none cursor-grab items-center rounded px-1 text-slate-400 hover:bg-slate-200 active:cursor-grabbing"
+        {...attributes}
+        {...listeners}
+      >
+        <GripVerticalIcon className="w-4 h-4" />
+      </button>
+      {children}
+    </li>
+  );
+}
+
+export default function SortableList({ items, getLabel, onMove, renderItem, className = "", itemClassName = "" }) {
+  const sensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  function onDragEnd({ active, over }) {
+    if (!over || active.id === over.id) return;
+    const from = items.findIndex((item) => item.id === active.id);
+    const to = items.findIndex((item) => item.id === over.id);
+    onMove(from, to);
+  }
+
+  return (
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+      <SortableContext items={items.map((item) => item.id)} strategy={verticalListSortingStrategy}>
+        <ul className={className}>
+          {items.map((item, index) => (
+            <SortableItem key={item.id} id={item.id} label={getLabel(item)} className={itemClassName}>
+              {renderItem(item, index)}
+            </SortableItem>
+          ))}
+        </ul>
+      </SortableContext>
+    </DndContext>
+  );
+}
