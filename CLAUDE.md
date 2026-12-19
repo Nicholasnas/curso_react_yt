@@ -36,10 +36,14 @@ Status: atualize esta linha a cada etapa concluída → Etapa atual: 6 (concluí
 - Nada de bibliotecas novas sem me explicar o motivo e pedir permissão (exceto dnd-kit, já aprovada para a etapa 4).
 
 ## Git e deploy
-- A Vercel publica a cada push na `main`. Trabalhe na branch `dia-a-dia`.
+- A Vercel publica a cada push na `main`. Uma branch por entrega, criada a partir da `main`, no formato
+  `tipo/descricao-curta` (ex.: `feat/avisos-pomodoro`, `fix/selo-pendente`, `docs/readme`).
 - Push da branch só quando eu pedir (gera o link de pré-visualização da Vercel para eu testar no celular).
 - Merge na `main` só quando eu pedir explicitamente.
-- Commits pequenos, em português: `feat: etapa N - <resumo>`.
+- Commits pequenos, em português, no padrão Conventional Commits: `tipo(escopo): descrição`, no
+  presente, com acentos, até 72 caracteres. Tipos: feat, fix, docs, style, refactor, perf, test, build,
+  ci, chore. Etapa, tarefa e o porquê vão no corpo da mensagem.
+- PR com título no mesmo padrão e descrição com resumo, o que mudou, como testar e pendências.
 - Nunca commite `.env`, tokens ou senhas.
 
 ## Comandos
