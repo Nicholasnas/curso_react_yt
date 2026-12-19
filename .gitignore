@@ -25,3 +25,8 @@ dist-ssr
 
 # Artefatos locais do fluxo spec-driven
 .specs
+
+# Saídas do Playwright
+test-results/
+playwright-report/
+blob-report/
