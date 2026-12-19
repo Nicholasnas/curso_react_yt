@@ -81,4 +81,38 @@ describe('usePomodoro', () => {
     unmount()
     expect(vi.getTimerCount()).toBe(0)
   })
+
+  describe('onPeriodoConcluido', () => {
+    function renderComPeriodo() {
+      const onPeriodoConcluido = vi.fn()
+      const r = renderHook(() => usePomodoro({ onFocoConcluido: vi.fn(), onPeriodoConcluido }), { wrapper: StrictMode })
+      return { ...r, onPeriodoConcluido }
+    }
+
+    it('no fim do foco é chamado uma vez, com o período terminado e o próximo', () => {
+      const { result, onPeriodoConcluido } = renderComPeriodo()
+      act(() => result.current.iniciar())
+      act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
+      expect(onPeriodoConcluido).toHaveBeenCalledTimes(1)
+      expect(onPeriodoConcluido).toHaveBeenCalledWith('foco', 'pausaCurta')
+    })
+
+    it('no fim da pausa é chamado de novo, agora voltando para o foco', () => {
+      const { result, onPeriodoConcluido } = renderComPeriodo()
+      act(() => result.current.iniciar())
+      act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
+      act(() => result.current.iniciar())
+      act(() => vi.advanceTimersByTime(5 * MIN + 1_000))
+      expect(onPeriodoConcluido).toHaveBeenCalledTimes(2)
+      expect(onPeriodoConcluido).toHaveBeenLastCalledWith('pausaCurta', 'foco')
+    })
+
+    it('não é chamado enquanto o período não acaba', () => {
+      const { result, onPeriodoConcluido } = renderComPeriodo()
+      act(() => result.current.iniciar())
+      act(() => vi.advanceTimersByTime(24 * MIN))
+      expect(onPeriodoConcluido).not.toHaveBeenCalled()
+    })
+  })
 })
+

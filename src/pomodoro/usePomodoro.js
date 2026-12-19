@@ -10,15 +10,17 @@ import {
 
 const TICK_MS = 250
 
-export function usePomodoro({ onFocoConcluido }) {
+export function usePomodoro({ onFocoConcluido, onPeriodoConcluido }) {
   const [estado, setEstado] = useState(estadoInicial)
   const [agora, setAgora] = useState(() => Date.now())
   const estadoRef = useRef(estado)
   const callbackRef = useRef(onFocoConcluido)
+  const periodoRef = useRef(onPeriodoConcluido)
 
   useEffect(() => {
     callbackRef.current = onFocoConcluido
-  }, [onFocoConcluido])
+    periodoRef.current = onPeriodoConcluido
+  }, [onFocoConcluido, onPeriodoConcluido])
 
   const definir = useCallback((novo) => {
     estadoRef.current = novo
@@ -29,10 +31,12 @@ export function usePomodoro({ onFocoConcluido }) {
     if (!estado.rodando) return undefined
     const id = setInterval(() => {
       const instante = Date.now()
-      const { estado: novo, focoConcluido } = avancar(estadoRef.current, instante)
+      const anterior = estadoRef.current
+      const { estado: novo, focoConcluido } = avancar(anterior, instante)
       setAgora(instante)
-      if (novo !== estadoRef.current) definir(novo)
+      if (novo !== anterior) definir(novo)
       if (focoConcluido) callbackRef.current()
+      if (novo.periodo !== anterior.periodo) periodoRef.current?.(anterior.periodo, novo.periodo)
     }, TICK_MS)
     return () => clearInterval(id)
   }, [estado.rodando, definir])
