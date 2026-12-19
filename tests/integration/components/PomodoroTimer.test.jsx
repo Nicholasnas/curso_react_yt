@@ -71,4 +71,63 @@ describe('PomodoroTimer', () => {
     expect(screen.getByRole('button', { name: 'Iniciar' })).toBeInTheDocument()
     expect(onFocoConcluido).toHaveBeenCalledTimes(1)
   })
+
+  describe('avisos', () => {
+    const alertasFalsos = () => ({ prepararNoGesto: vi.fn(), avisar: vi.fn() })
+
+    afterEach(() => {
+      document.title = 'Gerenciador de Tarefas'
+    })
+
+    it('clicar em Iniciar prepara os avisos (permissão e áudio) dentro do clique', () => {
+      const alertas = alertasFalsos()
+      render(<PomodoroTimer task={tarefa} onFocoConcluido={vi.fn()} alertas={alertas} />)
+      expect(alertas.prepararNoGesto).not.toHaveBeenCalled()
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      expect(alertas.prepararNoGesto).toHaveBeenCalledTimes(1)
+    })
+
+    it('no fim do foco avisa uma vez com a mensagem da pausa curta', () => {
+      const alertas = alertasFalsos()
+      render(<PomodoroTimer task={tarefa} onFocoConcluido={vi.fn()} alertas={alertas} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
+      expect(alertas.avisar).toHaveBeenCalledTimes(1)
+      expect(alertas.avisar).toHaveBeenCalledWith({ titulo: 'Foco concluído!', corpo: 'Hora de uma pausa curta de 5 minutos.' })
+    })
+
+    it('no fim da pausa avisa para voltar ao foco', () => {
+      const alertas = alertasFalsos()
+      render(<PomodoroTimer task={tarefa} onFocoConcluido={vi.fn()} alertas={alertas} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      act(() => vi.advanceTimersByTime(5 * MIN + 1_000))
+      expect(alertas.avisar).toHaveBeenLastCalledWith({ titulo: 'Pausa terminada!', corpo: 'Hora de voltar ao foco por 25 minutos.' })
+    })
+
+    it('com o timer rodando, o título da aba mostra o tempo e o período', () => {
+      document.title = 'Gerenciador de Tarefas'
+      render(<PomodoroTimer task={tarefa} onFocoConcluido={vi.fn()} alertas={alertasFalsos()} />)
+      expect(document.title).toBe('Gerenciador de Tarefas')
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      act(() => vi.advanceTimersByTime(1_000))
+      expect(document.title).toBe('24:59 · Foco')
+    })
+
+    it('ao pausar ou sair da página, o título da aba volta ao normal', () => {
+      document.title = 'Gerenciador de Tarefas'
+      const { unmount } = render(<PomodoroTimer task={tarefa} onFocoConcluido={vi.fn()} alertas={alertasFalsos()} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      act(() => vi.advanceTimersByTime(1_000))
+      fireEvent.click(screen.getByRole('button', { name: 'Pausar' }))
+      expect(document.title).toBe('Gerenciador de Tarefas')
+
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      act(() => vi.advanceTimersByTime(1_000))
+      unmount()
+      expect(document.title).toBe('Gerenciador de Tarefas')
+    })
+  })
 })
+

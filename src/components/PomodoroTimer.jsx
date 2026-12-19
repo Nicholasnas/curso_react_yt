@@ -1,6 +1,12 @@
+import { useEffect, useRef } from "react";
 import Button from "./Button";
 import { ROTULOS, formatarMmSs, passoAtual } from "../pomodoro/pomodoro";
 import { usePomodoro } from "../pomodoro/usePomodoro";
+import { criarAlertas } from "../pomodoro/alertas";
+import { mensagemDoAviso, tituloDaAba } from "../pomodoro/avisos";
+
+let alertasDoNavegador = null;
+const alertasPadrao = () => (alertasDoNavegador ??= criarAlertas(window));
 
 const CORES = {
   foco: "bg-rose-100 text-rose-800",
@@ -8,8 +14,41 @@ const CORES = {
   pausaLonga: "bg-sky-100 text-sky-800",
 };
 
-export default function PomodoroTimer({ task, onFocoConcluido }) {
-  const { estado, restanteMs, iniciar, pausar, reiniciar } = usePomodoro({ onFocoConcluido });
+export default function PomodoroTimer({ task, onFocoConcluido, alertas }) {
+  const avisos = alertas ?? alertasPadrao();
+  const { estado, restanteMs, iniciar, pausar, reiniciar } = usePomodoro({
+    onFocoConcluido,
+    onPeriodoConcluido: (terminado, proximo) => avisos.avisar(mensagemDoAviso(terminado, proximo)),
+  });
+  const tituloOriginal = useRef(null);
+  const tituloAtual = estado.rodando ? tituloDaAba(restanteMs, estado.periodo) : null;
+
+  useEffect(() => {
+    if (tituloAtual === null) return undefined;
+    tituloOriginal.current ??= document.title;
+    document.title = tituloAtual;
+  }, [tituloAtual]);
+
+  useEffect(() => {
+    if (estado.rodando) return undefined;
+    if (tituloOriginal.current !== null) {
+      document.title = tituloOriginal.current;
+      tituloOriginal.current = null;
+    }
+    return undefined;
+  }, [estado.rodando]);
+
+  useEffect(
+    () => () => {
+      if (tituloOriginal.current !== null) document.title = tituloOriginal.current;
+    },
+    [],
+  );
+
+  function onIniciar() {
+    avisos.prepararNoGesto();
+    iniciar();
+  }
 
   return (
     <section className="space-y-3 text-center">
@@ -36,7 +75,7 @@ export default function PomodoroTimer({ task, onFocoConcluido }) {
             Pausar
           </Button>
         ) : (
-          <Button className="px-4 bg-slate-600 hover:bg-slate-700" onClick={iniciar}>
+          <Button className="px-4 bg-slate-600 hover:bg-slate-700" onClick={onIniciar}>
             Iniciar
           </Button>
         )}
