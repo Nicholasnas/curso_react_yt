@@ -4,8 +4,10 @@ import {
   estadoInicial,
   iniciar as iniciarPeriodo,
   pausar as pausarPeriodo,
+  pular as pularPeriodo,
   reiniciar as reiniciarPeriodo,
   restante,
+  voltarAoFoco as voltarAoFocoPeriodo,
 } from './pomodoro'
 
 const TICK_MS = 250
@@ -57,5 +59,15 @@ export function usePomodoro({ onFocoConcluido, onPeriodoConcluido }) {
     definir(reiniciarPeriodo(estadoRef.current))
   }, [definir])
 
-  return { estado, restanteMs: restante(estado, agora), iniciar, pausar, reiniciar }
+  const pular = useCallback(() => {
+    const { estado: novo, focoConcluido } = pularPeriodo(estadoRef.current)
+    definir(novo)
+    if (focoConcluido) callbackRef.current()
+  }, [definir])
+
+  const voltarAoFoco = useCallback(() => {
+    definir(voltarAoFocoPeriodo(estadoRef.current))
+  }, [definir])
+
+  return { estado, restanteMs: restante(estado, agora), iniciar, pausar, reiniciar, pular, voltarAoFoco }
 }

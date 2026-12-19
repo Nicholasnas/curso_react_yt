@@ -9,8 +9,7 @@ import {
   pausar,
   proximoPeriodo,
   reiniciar,
-  restante,
-} from '@/pomodoro/pomodoro'
+  restante, pular, voltarAoFoco } from '@/pomodoro/pomodoro'
 
 const MIN = 60_000
 const T0 = 1_000_000
@@ -139,4 +138,39 @@ describe('pomodoro', () => {
     expect(passoAtual({ title: 'Declarar IR', subtasks: [{ id: '1', title: 'x', done: true }] })).toBe('Declarar IR')
     expect(passoAtual({ title: 'Declarar IR', subtasks: [] })).toBe('Declarar IR')
   })
+
+describe('pular', () => {
+  const T = 1_000_000
+  it('no foco, conta o pomodoro e vai para a pausa curta parada com 5 minutos', () => {
+    const rodando = iniciar(estadoInicial(), T)
+    const { estado, focoConcluido } = pular(rodando)
+    expect(focoConcluido).toBe(true)
+    expect(estado).toEqual({ periodo: 'pausaCurta', rodando: false, fimEm: null, restanteMs: DURACOES.pausaCurta, focosConcluidos: 1 })
+  })
+
+  it('pular o 4º foco leva à pausa longa', () => {
+    const { estado } = pular({ ...estadoInicial(), focosConcluidos: 3 })
+    expect(estado.periodo).toBe('pausaLonga')
+    expect(estado.restanteMs).toBe(DURACOES.pausaLonga)
+  })
+
+  it('na pausa, vai para o foco sem contar pomodoro', () => {
+    const pausa = { periodo: 'pausaCurta', rodando: true, fimEm: T, restanteMs: DURACOES.pausaCurta, focosConcluidos: 1 }
+    const { estado, focoConcluido } = pular(pausa)
+    expect(focoConcluido).toBe(false)
+    expect(estado).toEqual({ periodo: 'foco', rodando: false, fimEm: null, restanteMs: DURACOES.foco, focosConcluidos: 1 })
+  })
+})
+
+describe('voltarAoFoco', () => {
+  it('na pausa, volta para um foco novo de 25 minutos, parado, sem mexer na contagem', () => {
+    const pausa = { periodo: 'pausaLonga', rodando: true, fimEm: 5, restanteMs: DURACOES.pausaLonga, focosConcluidos: 4 }
+    expect(voltarAoFoco(pausa)).toEqual({ periodo: 'foco', rodando: false, fimEm: null, restanteMs: DURACOES.foco, focosConcluidos: 4 })
+  })
+
+  it('no foco, não muda nada', () => {
+    const foco = estadoInicial()
+    expect(voltarAoFoco(foco)).toBe(foco)
+  })
+})
 })

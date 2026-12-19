@@ -129,5 +129,46 @@ describe('PomodoroTimer', () => {
       expect(document.title).toBe('Gerenciador de Tarefas')
     })
   })
-})
 
+  describe('pular e voltar ao foco', () => {
+    const alertas = () => ({ prepararNoGesto: vi.fn(), avisar: vi.fn() })
+
+    it('na pausa troca "Pular para a pausa" por "Voltar ao foco"', () => {
+      render(<PomodoroTimer task={tarefa} onFocoConcluido={vi.fn()} alertas={alertas()} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Pular para a pausa' }))
+      expect(screen.getByRole('button', { name: 'Voltar ao foco' })).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Pular para a pausa' })).not.toBeInTheDocument()
+    })
+
+    it('no foco mostra "Pular para a pausa" e não mostra "Voltar ao foco"', () => {
+      render(<PomodoroTimer task={tarefa} onFocoConcluido={vi.fn()} alertas={alertas()} />)
+      expect(screen.getByRole('button', { name: 'Pular para a pausa' })).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Voltar ao foco' })).not.toBeInTheDocument()
+    })
+
+    it('pular no meio do foco conta o pomodoro e mostra a pausa curta em 05:00, sem aviso', () => {
+      const onFocoConcluido = vi.fn()
+      const a = alertas()
+      render(<PomodoroTimer task={tarefa} onFocoConcluido={onFocoConcluido} alertas={a} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      act(() => vi.advanceTimersByTime(12 * MIN))
+      fireEvent.click(screen.getByRole('button', { name: 'Pular para a pausa' }))
+      expect(onFocoConcluido).toHaveBeenCalledTimes(1)
+      expect(screen.getByText('Pausa curta')).toBeInTheDocument()
+      expect(screen.getByRole('timer')).toHaveTextContent('05:00')
+      expect(a.avisar).not.toHaveBeenCalled()
+    })
+
+    it('na pausa, "Voltar ao foco" recomeça 25:00 sem contar outro pomodoro', () => {
+      const onFocoConcluido = vi.fn()
+      render(<PomodoroTimer task={tarefa} onFocoConcluido={onFocoConcluido} alertas={alertas()} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Pular para a pausa' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      act(() => vi.advanceTimersByTime(3 * MIN))
+      fireEvent.click(screen.getByRole('button', { name: 'Voltar ao foco' }))
+      expect(screen.getByText('Foco')).toBeInTheDocument()
+      expect(screen.getByRole('timer')).toHaveTextContent('25:00')
+      expect(onFocoConcluido).toHaveBeenCalledTimes(1)
+    })
+  })
+})

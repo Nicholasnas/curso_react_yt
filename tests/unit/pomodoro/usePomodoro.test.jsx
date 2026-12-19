@@ -114,5 +114,37 @@ describe('usePomodoro', () => {
       expect(onPeriodoConcluido).not.toHaveBeenCalled()
     })
   })
-})
 
+  describe('pular e voltar ao foco', () => {
+    function montar() {
+      const onFocoConcluido = vi.fn()
+      const onPeriodoConcluido = vi.fn()
+      const r = renderHook(() => usePomodoro({ onFocoConcluido, onPeriodoConcluido }), { wrapper: StrictMode })
+      return { ...r, onFocoConcluido, onPeriodoConcluido }
+    }
+
+    it('pular o foco conta o pomodoro uma vez, mesmo no StrictMode, e não dispara o aviso', () => {
+      const { result, onFocoConcluido, onPeriodoConcluido } = montar()
+      act(() => result.current.iniciar())
+      act(() => vi.advanceTimersByTime(10 * MIN))
+      act(() => result.current.pular())
+      expect(onFocoConcluido).toHaveBeenCalledTimes(1)
+      expect(onPeriodoConcluido).not.toHaveBeenCalled()
+      expect(result.current.estado.periodo).toBe('pausaCurta')
+      expect(result.current.restanteMs).toBe(5 * MIN)
+      expect(vi.getTimerCount()).toBe(0)
+    })
+
+    it('voltar ao foco durante a pausa recomeça 25 minutos sem contar pomodoro', () => {
+      const { result, onFocoConcluido } = montar()
+      act(() => result.current.pular())
+      act(() => result.current.iniciar())
+      act(() => vi.advanceTimersByTime(2 * MIN))
+      act(() => result.current.voltarAoFoco())
+      expect(onFocoConcluido).toHaveBeenCalledTimes(1)
+      expect(result.current.estado.periodo).toBe('foco')
+      expect(result.current.estado.rodando).toBe(false)
+      expect(result.current.restanteMs).toBe(25 * MIN)
+    })
+  })
+})

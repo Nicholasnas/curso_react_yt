@@ -16,7 +16,7 @@ const CORES = {
 
 export default function PomodoroTimer({ task, onFocoConcluido, alertas }) {
   const avisos = alertas ?? alertasPadrao();
-  const { estado, restanteMs, iniciar, pausar, reiniciar } = usePomodoro({
+  const { estado, restanteMs, iniciar, pausar, reiniciar, pular, voltarAoFoco } = usePomodoro({
     onFocoConcluido,
     onPeriodoConcluido: (terminado, proximo) => avisos.avisar(mensagemDoAviso(terminado, proximo)),
   });
@@ -82,6 +82,18 @@ export default function PomodoroTimer({ task, onFocoConcluido, alertas }) {
         <Button className="px-4" onClick={reiniciar}>
           Reiniciar
         </Button>
+      </div>
+
+      <div className="flex justify-center">
+        {estado.periodo === "foco" ? (
+          <Button className="px-4 text-sm" onClick={pular}>
+            Pular para a pausa
+          </Button>
+        ) : (
+          <Button className="px-4 text-sm" onClick={voltarAoFoco}>
+            Voltar ao foco
+          </Button>
+        )}
       </div>
     </section>
   );

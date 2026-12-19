@@ -55,6 +55,21 @@ export function avancar(estado, agora) {
   }
 }
 
+function entrarEm(periodo, focosConcluidos) {
+  return { periodo, rodando: false, fimEm: null, restanteMs: DURACOES[periodo], focosConcluidos }
+}
+
+export function pular(estado) {
+  const focoConcluido = estado.periodo === 'foco'
+  const focosConcluidos = estado.focosConcluidos + (focoConcluido ? 1 : 0)
+  return { estado: entrarEm(proximoPeriodo(estado.periodo, focosConcluidos), focosConcluidos), focoConcluido }
+}
+
+export function voltarAoFoco(estado) {
+  if (estado.periodo === 'foco') return estado
+  return entrarEm('foco', estado.focosConcluidos)
+}
+
 export function formatarMmSs(ms) {
   const totalSegundos = Math.ceil(ms / 1000)
   const minutos = String(Math.floor(totalSegundos / 60)).padStart(2, '0')
