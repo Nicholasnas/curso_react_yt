@@ -140,3 +140,33 @@ test.describe('editar tarefa', () => {
     await expect(cartao(page, 'Pagar luz e água')).toContainText('Luz dia 20')
   })
 })
+
+test.describe('Pomodoro: pular e voltar ao foco', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-18T09:00:00') })
+    await comTarefas(page, [{ ...conta, pomodorosEstimated: 3 }])
+    await page.goto('/task/luz')
+  })
+
+  test('terminar o foco antes do tempo conta o pomodoro e vai para a pausa de 5:00', async ({ page }) => {
+    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.clock.runFor(12 * 60_000)
+    await page.getByRole('button', { name: 'Pular para a pausa' }).click()
+
+    await expect(page.getByText('Pausa curta')).toBeVisible()
+    await expect(page.getByRole('timer')).toHaveText('05:00')
+    await expect(page.getByText('1 de 3 pomodoros')).toBeVisible()
+    expect((await salva(page)).pomodorosDone).toBe(1)
+  })
+
+  test('na pausa, "Voltar ao foco" recomeça um foco de 25:00 sem contar outro pomodoro', async ({ page }) => {
+    await page.getByRole('button', { name: 'Pular para a pausa' }).click()
+    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.clock.runFor(2 * 60_000)
+    await page.getByRole('button', { name: 'Voltar ao foco' }).click()
+
+    await expect(page.getByText('Foco', { exact: true })).toBeVisible()
+    await expect(page.getByRole('timer')).toHaveText('25:00')
+    expect((await salva(page)).pomodorosDone).toBe(1)
+  })
+})

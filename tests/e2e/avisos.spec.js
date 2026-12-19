@@ -77,7 +77,7 @@ test.describe('avisos do Pomodoro', () => {
     expect((await avisos(page)).pedidosDePermissao).toBe(0)
   })
 
-  test('com a permissão negada, o som toca mesmo assim e nada quebra', async ({ page, context }) => {
+  test('com a permissão negada, o som toca mesmo assim e nada quebra', async ({ page }) => {
     await page.goto('/task/luz')
     await page.evaluate(() => {
       window.__permissaoForcada = 'denied'
