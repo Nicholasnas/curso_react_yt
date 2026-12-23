@@ -104,7 +104,7 @@ test.describe('Pomodoro', () => {
     await expect(page.getByText('Short break')).toBeVisible()
     await expect(page.getByRole('timer')).toHaveText('05:00')
     await expect(page.getByText('1 of 4 pomodoros')).toBeVisible()
-    expect((await salva(page)).pomodorosDone).toBe(1)
+    await expect.poll(async () => (await salva(page)).pomodorosDone).toBe(1)
 
     await page.reload()
     await expect(page.getByText('1 of 4 pomodoros')).toBeVisible()
@@ -123,7 +123,7 @@ test.describe('Pomodoro', () => {
     }
     await expect(page.getByText('Long break')).toBeVisible()
     await expect(page.getByRole('timer')).toHaveText('15:00')
-    expect((await salva(page)).pomodorosDone).toBe(4)
+    await expect.poll(async () => (await salva(page)).pomodorosDone).toBe(4)
   })
 })
 
@@ -200,7 +200,7 @@ test.describe('Pomodoro: pular e voltar ao foco', () => {
     await expect(page.getByText('Short break')).toBeVisible()
     await expect(page.getByRole('timer')).toHaveText('05:00')
     await expect(page.getByText('1 of 3 pomodoros')).toBeVisible()
-    expect((await salva(page)).pomodorosDone).toBe(1)
+    await expect.poll(async () => (await salva(page)).pomodorosDone).toBe(1)
   })
 
   test('na pausa, "Back to focus" recomeça um foco de 25:00 sem contar outro pomodoro', async ({ page }) => {
@@ -211,6 +211,6 @@ test.describe('Pomodoro: pular e voltar ao foco', () => {
 
     await expect(page.getByText('Ready to focus')).toBeVisible()
     await expect(page.getByRole('timer')).toHaveText('25:00')
-    expect((await salva(page)).pomodorosDone).toBe(1)
+    await expect.poll(async () => (await salva(page)).pomodorosDone).toBe(1)
   })
 })

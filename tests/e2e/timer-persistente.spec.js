@@ -58,7 +58,7 @@ test.describe('timer persistente', () => {
     await voltar(page)
     await page.clock.fastForward(25 * 60_000 + 1_000)
     await expect(painel(page)).toContainText('Short break')
-    expect((await tarefasSalvas(page)).map((t) => t.pomodorosDone)).toEqual([1, 0])
+    await expect.poll(async () => (await tarefasSalvas(page)).map((t) => t.pomodorosDone)).toEqual([1, 0])
     await cartao(page, 'Tarefa A').getByRole('button', { name: /^Done: Tarefa A/ }).click()
     await expect(painel(page)).toBeHidden()
   })
