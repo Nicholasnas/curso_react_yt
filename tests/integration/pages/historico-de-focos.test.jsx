@@ -29,7 +29,7 @@ describe('histórico de focos', () => {
     clicar('Start')
     passar(5 * MIN + 1_000)
     expect(ler('focos')).toEqual([
-      { id: `a:${INICIO + 25 * MIN}`, taskId: 'a', title: 'Tarefa A', em: new Date(INICIO + 25 * MIN).toISOString() },
+      { id: `a:${INICIO + 25 * MIN}`, taskId: 'a', title: 'Tarefa A', em: new Date(INICIO + 25 * MIN).toISOString(), minutos: 25 },
     ])
   })
 

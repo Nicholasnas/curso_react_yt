@@ -3,6 +3,7 @@ import { CheckIcon, SunIcon } from "lucide-react";
 import PontoDePrioridade from "./PontoDePrioridade";
 import { BOTAO_DE_ICONE } from "./folha";
 import { diasPendente } from "../lib/datas";
+import { FOCO_PADRAO } from "../pomodoro/pomodoro";
 import { REPETICOES, seloDePrazo, venceAteHoje } from "../tasks/prazo";
 
 const ROTULO_ANDAMENTO = { rodando: "In progress", pausada: "Paused" };
@@ -18,6 +19,7 @@ function informacoes({ task, agora, hoje, andamento, selo }) {
     selo && { texto: selo },
     dias !== null && { texto: `Pending for ${dias} ${dias === 1 ? "day" : "days"}` },
     task.repeat && { texto: REPETICOES[task.repeat] },
+    task.focusMinutes !== FOCO_PADRAO && { texto: `${task.focusMinutes} min` },
   ].filter(Boolean);
 }
 

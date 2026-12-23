@@ -1,9 +1,17 @@
 const MINUTO = 60_000
 
-export const DURACOES = {
-  foco: 25 * MINUTO,
+export const MINUTOS_DE_FOCO = [5, 10, 20, 25, 30]
+export const FOCO_PADRAO = 25
+
+export const PAUSAS = {
   pausaCurta: 5 * MINUTO,
   pausaLonga: 15 * MINUTO,
+}
+
+export const minutosDeFoco = (valor) => (MINUTOS_DE_FOCO.includes(valor) ? valor : FOCO_PADRAO)
+
+export function duracaoDe({ periodo, minutos }) {
+  return periodo === 'foco' ? minutos * MINUTO : PAUSAS[periodo]
 }
 
 export const ROTULOS = {
@@ -14,8 +22,30 @@ export const ROTULOS = {
 
 const FOCOS_POR_CICLO = 4
 
-export function estadoInicial() {
-  return { periodo: 'foco', rodando: false, fimEm: null, restanteMs: DURACOES.foco, focosConcluidos: 0 }
+function entrarEm(periodo, focosConcluidos, minutos) {
+  return {
+    periodo,
+    rodando: false,
+    fimEm: null,
+    restanteMs: duracaoDe({ periodo, minutos }),
+    focosConcluidos,
+    minutos,
+  }
+}
+
+export function estadoInicial(minutos = FOCO_PADRAO) {
+  return entrarEm('foco', 0, minutos)
+}
+
+export function naoComecou(estado) {
+  return !estado.rodando && estado.restanteMs >= duracaoDe(estado)
+}
+
+// Um foco em andamento mantém a duração com que começou. Fora dele, vale a duração da tarefa.
+export function comMinutos(estado, minutos) {
+  if (estado.minutos === minutos) return estado
+  if (estado.periodo !== 'foco') return { ...estado, minutos }
+  return naoComecou(estado) ? entrarEm('foco', estado.focosConcluidos, minutos) : estado
 }
 
 export function restante(estado, agora) {
@@ -34,7 +64,7 @@ export function pausar(estado, agora) {
 }
 
 export function reiniciar(estado) {
-  return { ...estado, rodando: false, fimEm: null, restanteMs: DURACOES[estado.periodo] }
+  return { ...estado, rodando: false, fimEm: null, restanteMs: duracaoDe(estado) }
 }
 
 export function proximoPeriodo(periodo, focosConcluidos) {
@@ -50,28 +80,21 @@ export function avancar(estado, agora) {
   const focosConcluidos = estado.focosConcluidos + (focoConcluido ? 1 : 0)
   const periodo = proximoPeriodo(estado.periodo, focosConcluidos)
   return {
-    estado: { periodo, rodando: false, fimEm: null, restanteMs: DURACOES[periodo], focosConcluidos },
+    estado: entrarEm(periodo, focosConcluidos, estado.minutos),
     focoConcluido,
   }
-}
-
-function entrarEm(periodo, focosConcluidos) {
-  return { periodo, rodando: false, fimEm: null, restanteMs: DURACOES[periodo], focosConcluidos }
 }
 
 export function pular(estado) {
   const focoConcluido = estado.periodo === 'foco'
   const focosConcluidos = estado.focosConcluidos + (focoConcluido ? 1 : 0)
-  return { estado: entrarEm(proximoPeriodo(estado.periodo, focosConcluidos), focosConcluidos), focoConcluido }
+  const periodo = proximoPeriodo(estado.periodo, focosConcluidos)
+  return { estado: entrarEm(periodo, focosConcluidos, estado.minutos), focoConcluido }
 }
 
 export function voltarAoFoco(estado) {
   if (estado.periodo === 'foco') return estado
-  return entrarEm('foco', estado.focosConcluidos)
-}
-
-export function naoComecou(estado) {
-  return !estado.rodando && estado.restanteMs >= DURACOES[estado.periodo]
+  return entrarEm('foco', estado.focosConcluidos, estado.minutos)
 }
 
 export function rotuloIniciar(estado) {

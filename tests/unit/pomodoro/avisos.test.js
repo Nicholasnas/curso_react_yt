@@ -16,10 +16,10 @@ describe('mensagemDoAviso', () => {
     })
   })
 
-  it('fim de qualquer pausa chama de volta ao foco', () => {
-    const esperado = { titulo: 'Break is over!', corpo: 'Time to focus again for 25 minutes.' }
-    expect(mensagemDoAviso('pausaCurta', 'foco')).toEqual(esperado)
-    expect(mensagemDoAviso('pausaLonga', 'foco')).toEqual(esperado)
+  it('fim de qualquer pausa chama de volta ao foco, com a duração da tarefa', () => {
+    const esperado = { titulo: 'Break is over!', corpo: 'Time to focus again for 10 minutes.' }
+    expect(mensagemDoAviso('pausaCurta', 'foco', 10)).toEqual(esperado)
+    expect(mensagemDoAviso('pausaLonga', 'foco', 10)).toEqual(esperado)
   })
 })
 

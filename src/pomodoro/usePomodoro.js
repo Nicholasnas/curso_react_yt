@@ -11,10 +11,10 @@ export function useTimers() {
   return contexto
 }
 
-export function usePomodoro(id) {
+export function usePomodoro({ id, focusMinutes }) {
   const { timers, iniciar, pausar, reiniciar, pular, voltarAoFoco } = useTimers()
   const agora = useContext(RelogioContext)
-  const estado = timerDe(timers, id)
+  const estado = timerDe(timers, id, focusMinutes)
   return {
     estado,
     restanteMs: restante(estado, agora),

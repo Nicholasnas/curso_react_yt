@@ -1,9 +1,11 @@
+import { minutosDeFoco } from '../pomodoro/pomodoro'
+
 const MESES_GUARDADOS = 12
 
 const ehTexto = (valor) => typeof valor === 'string' && valor !== ''
 
-export function criarFoco({ taskId, title, instante }) {
-  return { id: `${taskId}:${instante}`, taskId, title, em: new Date(instante).toISOString() }
+export function criarFoco({ taskId, title, instante, minutos }) {
+  return { id: `${taskId}:${instante}`, taskId, title, em: new Date(instante).toISOString(), minutos }
 }
 
 export function normalizarFocos(raw) {
@@ -19,7 +21,7 @@ export function normalizarFocos(raw) {
         typeof foco.em === 'string' &&
         !Number.isNaN(Date.parse(foco.em)),
     )
-    .map(({ id, taskId, title, em }) => ({ id, taskId, title, em }))
+    .map(({ id, taskId, title, em, minutos }) => ({ id, taskId, title, em, minutos: minutosDeFoco(minutos) }))
 }
 
 export function juntarFocos(atuais, novos) {

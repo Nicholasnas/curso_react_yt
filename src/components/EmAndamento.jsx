@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { CheckIcon, PauseIcon, PlayIcon } from "lucide-react";
 import Tracos from "./Tracos";
-import { DURACOES, ROTULOS, formatarMmSs, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
+import { ROTULOS, duracaoDe, formatarMmSs, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
 import { usePomodoro } from "../pomodoro/usePomodoro";
 import { useTasks } from "../tasks/TasksContext";
 
@@ -14,7 +14,7 @@ function situacao(estado) {
 }
 
 export default function EmAndamento({ task }) {
-  const { estado, restanteMs, iniciar, pausar } = usePomodoro(task.id);
+  const { estado, restanteMs, iniciar, pausar } = usePomodoro(task);
   const { toggleTask, toggleSubtask } = useTasks();
   const etapa = task.subtasks.findIndex((sub) => !sub.done);
   const emFoco = estado.periodo === "foco";
@@ -53,7 +53,7 @@ export default function EmAndamento({ task }) {
       {etapa === -1 && task.subtasks.length > 0 && <p className="text-sm text-apagado">Steps completed</p>}
 
       <Tracos
-        duracaoMs={DURACOES[estado.periodo]}
+        duracaoMs={duracaoDe(estado)}
         restanteMs={restanteMs}
         tom={emFoco ? "focoNoEscuro" : "descansoNoEscuro"}
         className="my-3 h-5 lg:my-5 lg:h-7"

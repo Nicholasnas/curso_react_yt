@@ -1,25 +1,39 @@
-import { DURACOES, avancar, estadoInicial, iniciar, pausar, pular, reiniciar } from './pomodoro'
+import {
+  PAUSAS,
+  avancar,
+  comMinutos,
+  duracaoDe,
+  estadoInicial,
+  iniciar,
+  minutosDeFoco,
+  pausar,
+  pular,
+  reiniciar,
+} from './pomodoro'
 
 export function timersVazios() {
   return { ativa: null, porTarefa: {} }
 }
 
-export function timerDe(timers, id) {
-  return Object.hasOwn(timers.porTarefa, id) ? timers.porTarefa[id] : estadoInicial()
+export function timerDe(timers, id, minutos) {
+  if (!Object.hasOwn(timers.porTarefa, id)) return estadoInicial(minutos)
+  const estado = timers.porTarefa[id]
+  return minutos === undefined ? estado : comMinutos(estado, minutos)
 }
 
-export function alterarTimer(timers, id, mudar) {
-  return { ...timers, porTarefa: { ...timers.porTarefa, [id]: mudar(timerDe(timers, id)) } }
+export function alterarTimer(timers, id, mudar, minutos) {
+  return { ...timers, porTarefa: { ...timers.porTarefa, [id]: mudar(timerDe(timers, id, minutos)) } }
 }
 
-export function iniciarTimer(timers, id, agora) {
+export function iniciarTimer(timers, id, agora, minutos) {
   const pausados = Object.fromEntries(
     Object.entries(timers.porTarefa).map(([outra, estado]) => [
       outra,
       outra === id ? estado : pausar(estado, agora),
     ]),
   )
-  return { ...alterarTimer({ ...timers, porTarefa: pausados }, id, (estado) => iniciar(estado, agora)), ativa: id }
+  const comPausados = { ...timers, porTarefa: pausados }
+  return { ...alterarTimer(comPausados, id, (estado) => iniciar(estado, agora), minutos), ativa: id }
 }
 
 export function reiniciarTimer(timers, id) {
@@ -39,12 +53,14 @@ export function devolverTimer(timers, id, guardado) {
   }
 }
 
-export function pularTimer(timers, id) {
-  const { estado, focoConcluido } = pular(timerDe(timers, id))
+export function pularTimer(timers, id, minutos) {
+  const anterior = timerDe(timers, id, minutos)
+  const { estado, focoConcluido } = pular(anterior)
   const outraRodando = timers.ativa !== null && timers.ativa !== id && timerDe(timers, timers.ativa).rodando
   return {
     timers: { ...alterarTimer(timers, id, () => estado), ativa: outraRodando ? timers.ativa : id },
     focoConcluido,
+    minutos: anterior.minutos,
   }
 }
 
@@ -56,7 +72,14 @@ export function avancarTimers(timers, agora) {
   if (estado === anterior || !anterior.rodando) return { timers, evento: null }
   return {
     timers: alterarTimer(timers, ativa, () => estado),
-    evento: { id: ativa, terminado: anterior.periodo, proximo: estado.periodo, fimEm: anterior.fimEm, focoConcluido },
+    evento: {
+      id: ativa,
+      terminado: anterior.periodo,
+      proximo: estado.periodo,
+      fimEm: anterior.fimEm,
+      minutos: anterior.minutos,
+      focoConcluido,
+    },
   }
 }
 
@@ -74,18 +97,20 @@ export function manterApenas(timers, ids) {
 const ehObjeto = (valor) => typeof valor === 'object' && valor !== null && !Array.isArray(valor)
 
 function normalizarEstado(raw, agora) {
-  if (!ehObjeto(raw) || !Object.hasOwn(DURACOES, raw.periodo)) return null
+  if (!ehObjeto(raw) || (raw.periodo !== 'foco' && !Object.hasOwn(PAUSAS, raw.periodo))) return null
   if (!Number.isFinite(raw.restanteMs) || raw.restanteMs < 0) return null
   if (!Number.isInteger(raw.focosConcluidos) || raw.focosConcluidos < 0) return null
   const rodando = raw.rodando === true
   if (rodando && !Number.isFinite(raw.fimEm)) return null
-  const duracao = DURACOES[raw.periodo]
+  const minutos = minutosDeFoco(raw.minutos)
+  const duracao = duracaoDe({ periodo: raw.periodo, minutos })
   return {
     periodo: raw.periodo,
     rodando,
     fimEm: rodando ? Math.min(raw.fimEm, agora + duracao) : null,
     restanteMs: Math.min(raw.restanteMs, duracao),
     focosConcluidos: raw.focosConcluidos,
+    minutos,
   }
 }
 

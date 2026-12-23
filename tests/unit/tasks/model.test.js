@@ -45,6 +45,7 @@ describe('normalizar', () => {
       subtasks: [{ id: 's1', title: 'Passo', done: true }],
       pomodorosEstimated: 4,
       pomodorosDone: 2,
+      focusMinutes: 10,
       todaySince: '2026-12-02',
       dueDate: '2026-12-31',
       repeat: 'mensal',
@@ -52,6 +53,10 @@ describe('normalizar', () => {
       nextId: 'outra',
     }
     expect(normalizar(completa, NOW)).toEqual(completa)
+  })
+
+  it.each([undefined, null, 0, 7, '10', 45])('duração do foco %j vira 25 minutos', (focusMinutes) => {
+    expect(normalizar({ ...tarefaAntiga, focusMinutes }, NOW).focusMinutes).toBe(25)
   })
 
   it('mantém campos desconhecidos que a tarefa já tiver', () => {
@@ -149,6 +154,7 @@ describe('criarTarefa', () => {
       subtasks: [],
       pomodorosEstimated: 1,
       pomodorosDone: 0,
+      focusMinutes: 25,
       todaySince: null,
       dueDate: null,
       repeat: null,

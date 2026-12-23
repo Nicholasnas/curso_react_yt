@@ -42,6 +42,7 @@ export function TasksProvider({ storage = window.localStorage, children }) {
       setRepeat: (id, repeat) => dispatch({ type: 'setRepeat', id, repeat }),
       setPriority: (id, priority) => dispatch({ type: 'setPriority', id, priority }),
       setEstimate: (id, value) => dispatch({ type: 'setEstimate', id, value }),
+      setFocusMinutes: (id, minutes) => dispatch({ type: 'setFocusMinutes', id, minutes }),
       addSubtask: (id, title) => dispatch({ type: 'addSubtask', id, title, subId: v4() }),
       toggleSubtask: (id, subId) => dispatch({ type: 'toggleSubtask', id, subId }),
       removeSubtask: (id, subId) => dispatch({ type: 'removeSubtask', id, subId }),

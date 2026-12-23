@@ -6,7 +6,7 @@ import { useTasks } from '../tasks/TasksContext'
 import { criarAlertas } from './alertas'
 import { mensagemDoAviso, tituloDaAba } from './avisos'
 import { RelogioContext, TimersContext } from './contextos'
-import { pausar, restante, voltarAoFoco } from './pomodoro'
+import { FOCO_PADRAO, pausar, restante, voltarAoFoco } from './pomodoro'
 import { carregarTimers, salvarTimers } from './storage'
 import {
   alterarTimer,
@@ -44,9 +44,11 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
     setTimers(novo)
   }, [])
 
+  const minutosDe = useCallback((id) => getTask(id)?.focusMinutes ?? FOCO_PADRAO, [getTask])
+
   const contarFoco = useCallback(
-    (id, instante) => {
-      const foco = criarFoco({ taskId: id, title: getTask(id)?.title ?? '', instante })
+    (id, instante, minutos) => {
+      const foco = criarFoco({ taskId: id, title: getTask(id)?.title ?? '', instante, minutos })
       comTrava(() => {
         if (registrarFoco(storage, foco)) incrementPomodoro(id)
       })
@@ -61,10 +63,10 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
       const { timers: novo, evento } = avancarTimers(timersRef.current, instante)
       if (evento === null) return
       definir(novo)
-      if (evento.focoConcluido) contarFoco(evento.id, evento.fimEm)
-      if (avisar) avisos.avisar(mensagemDoAviso(evento.terminado, evento.proximo))
+      if (evento.focoConcluido) contarFoco(evento.id, evento.fimEm, evento.minutos)
+      if (avisar) avisos.avisar(mensagemDoAviso(evento.terminado, evento.proximo, minutosDe(evento.id)))
     },
-    [avisos, definir, contarFoco],
+    [avisos, definir, contarFoco, minutosDe],
   )
 
   const conferirRef = useRef(conferir)
@@ -134,21 +136,21 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
       timers,
       iniciar: (id) => {
         avisos.prepararNoGesto()
-        noInstante((atual, instante) => iniciarTimer(atual, id, instante))
+        noInstante((atual, instante) => iniciarTimer(atual, id, instante, minutosDe(id)))
       },
       pausar: (id) =>
         noInstante((atual, instante) => alterarTimer(atual, id, (estado) => pausar(estado, instante))),
       reiniciar: (id) => definir(reiniciarTimer(timersRef.current, id)),
       pular: (id) => {
-        const { timers: novo, focoConcluido } = pularTimer(timersRef.current, id)
+        const { timers: novo, focoConcluido, minutos } = pularTimer(timersRef.current, id, minutosDe(id))
         definir(novo)
-        if (focoConcluido) contarFoco(id, Date.now())
+        if (focoConcluido) contarFoco(id, Date.now(), minutos)
       },
       guardar: (id) => guardarTimer(timersRef.current, id, Date.now()),
       devolver: (id, guardado) => definir(devolverTimer(timersRef.current, id, guardado)),
       voltarAoFoco: (id) => definir(alterarTimer(timersRef.current, id, voltarAoFoco)),
     }
-  }, [timers, avisos, definir, contarFoco])
+  }, [timers, avisos, definir, contarFoco, minutosDe])
 
   return (
     <TimersContext.Provider value={value}>

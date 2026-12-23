@@ -20,7 +20,7 @@ function renderPomodoro() {
       </TasksProvider>
     </StrictMode>
   )
-  return { ...renderHook(() => usePomodoro('a'), { wrapper }), alertas }
+  return { ...renderHook(() => usePomodoro({ id: 'a', focusMinutes: 25 }), { wrapper }), alertas }
 }
 
 describe('usePomodoro', () => {
