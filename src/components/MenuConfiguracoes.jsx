@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { InfoIcon, SettingsIcon } from "lucide-react";
+import { BarChart3Icon, InfoIcon, SettingsIcon } from "lucide-react";
 import SeusDados from "./SeusDados";
 import { ITEM_DE_MENU } from "./itemDeMenu";
 
@@ -47,8 +47,12 @@ export default function MenuConfiguracoes() {
           aria-label="Configurações"
           className="absolute left-0 top-full mt-2 w-64 rounded-xl bg-white p-2 shadow-xl ring-1 ring-slate-300"
         >
+          <Link to="/resumo" className={ITEM_DE_MENU}>
+            <BarChart3Icon className="h-4 w-4" aria-hidden="true" />
+            Resumo da semana
+          </Link>
           <SeusDados />
-          <Link to="/sobre" className={`${ITEM_DE_MENU} mt-1`}>
+          <Link to="/sobre" className={ITEM_DE_MENU}>
             <InfoIcon className="h-4 w-4" aria-hidden="true" />
             Sobre o site
           </Link>

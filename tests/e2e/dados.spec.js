@@ -37,6 +37,7 @@ test.describe('dados protegidos', () => {
     expect(await tarefasSalvas(limpo)).toEqual(antes)
     await limpo.keyboard.press('Escape')
     await expect(limpo.getByRole('group', { name: 'Configurações' })).toBeHidden()
+    await limpo.getByText(/^Concluídas/).click()
     await expect(limpo.getByText('<img src=x onerror="window.__xss=1">')).toBeVisible()
     expect(await limpo.evaluate(() => window.__xss)).toBeUndefined()
     await outro.close()
