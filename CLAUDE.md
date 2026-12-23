@@ -10,10 +10,32 @@ Leia o que a tarefa pedir, antes de mudar o código:
 | ------- | --------------- |
 | `docs/produto.md` | Criar ou mudar uma funcionalidade: problema, regras de cada tela e o que ficou de fora |
 | `docs/arquitetura.md` | Mexer no código: mapa das pastas, formato dos dados e armadilhas conhecidas |
+| `docs/boas-praticas.md` | Escrever código, tela ou teste: padrões obrigatórios e lista do que é estar pronto |
 | `docs/decisoes.md` | Propor outro caminho: o que já foi decidido e por quê |
 | `README.md` | Rodar, testar e publicar |
 
 Mudou o comportamento, o formato dos dados ou uma decisão? Atualize o arquivo correspondente no mesmo PR.
+
+## Limites do agente
+**Pode fazer sozinho**, dentro de um plano ou pedido aprovado: criar branch local, editar, testar e commitar.
+
+**Pergunta antes:**
+- push, abrir PR e merge na `main`;
+- instalar biblioteca;
+- apagar ou sobrescrever o que não criou;
+- mudar o escopo, criar função que não foi pedida ou contrariar `docs/decisoes.md`.
+
+Uma autorização vale só para o que foi pedido naquele momento.
+
+**Nunca faz:**
+- `git push --force`, `git reset --hard`, `git clean` ou reescrever o histórico já enviado;
+- alterar a apostila ou qualquer outro repositório;
+- commitar segredo, dado pessoal ou arquivo não rastreado que não é da tarefa (ex.: `MUDANCAS.md`);
+- apagar, pular ou afrouxar teste para passar;
+- dizer que testou o que não testou. Falha e verificação pulada são informadas.
+
+Pedido ambíguo que mude o resultado: pergunte. Se o código e a documentação discordarem, avise e corrija o que
+estiver errado, sem escolher em silêncio.
 
 ## Quem estuda
 - Desenvolvedor back-end Python aprendendo React. Quer aprender fazendo.

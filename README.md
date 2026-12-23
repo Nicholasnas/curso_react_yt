@@ -110,5 +110,6 @@ para conferir localmente.
 | ------- | --------- |
 | [`docs/produto.md`](docs/produto.md) | Problema que o app resolve, regras de cada funcionalidade e o que ficou de fora |
 | [`docs/arquitetura.md`](docs/arquitetura.md) | Mapa do código, formato dos dados e armadilhas conhecidas |
+| [`docs/boas-praticas.md`](docs/boas-praticas.md) | Padrões de código, interface, segurança e testes |
 | [`docs/decisoes.md`](docs/decisoes.md) | Decisões tomadas e seus motivos |
 | [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md) | Regras de trabalho para assistentes de IA |
