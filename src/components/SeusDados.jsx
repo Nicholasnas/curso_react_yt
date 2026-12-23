@@ -90,11 +90,11 @@ export default function SeusDados({ storage = window.localStorage }) {
         <div className="flex flex-wrap gap-2">
           <button type="button" className={acao} onClick={exportar}>
             <DownloadIcon className="h-4 w-4" aria-hidden="true" />
-            Exportar cópia
+            Exportar
           </button>
           <label className={`${acao} focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-slate-600`}>
             <UploadIcon className="h-4 w-4" aria-hidden="true" />
-            Importar cópia
+            Importar
             <input type="file" accept=".json,application/json" className="sr-only" onChange={escolher} />
           </label>
         </div>

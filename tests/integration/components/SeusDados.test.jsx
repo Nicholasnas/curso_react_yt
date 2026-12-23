@@ -17,7 +17,7 @@ const arquivo = (texto = criarCopia({ tasks: doArquivo, focos: [foco], nowIso: N
 async function escolher(file) {
   renderApp('/')
   fireEvent.click(botao('Seus dados'))
-  await userEvent.upload(screen.getByLabelText('Importar cópia'), file)
+  await userEvent.upload(screen.getByLabelText('Importar'), file)
 }
 
 describe('Seus dados', () => {
@@ -30,11 +30,11 @@ describe('Seus dados', () => {
   it('começa recolhido, só com o link na tela', () => {
     renderApp('/')
     expect(botao('Seus dados')).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByRole('button', { name: 'Exportar cópia' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Exportar' })).toBeNull()
     fireEvent.click(botao('Seus dados'))
-    expect(botao('Exportar cópia')).toBeInTheDocument()
+    expect(botao('Exportar')).toBeInTheDocument()
     fireEvent.click(botao('Seus dados'))
-    expect(screen.queryByRole('button', { name: 'Exportar cópia' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Exportar' })).toBeNull()
   })
 
   it('Exportar baixa um arquivo com as tarefas e os focos', async () => {
@@ -45,7 +45,7 @@ describe('Seus dados', () => {
     const clique = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
     renderApp('/')
     fireEvent.click(botao('Seus dados'))
-    fireEvent.click(botao('Exportar cópia'))
+    fireEvent.click(botao('Exportar'))
     expect(clique).toHaveBeenCalledTimes(1)
     expect(clique.mock.contexts[0].download).toMatch(/^tarefas-\d{4}-\d\d-\d\d\.json$/)
     const conteudo = JSON.parse(await blob.text())
