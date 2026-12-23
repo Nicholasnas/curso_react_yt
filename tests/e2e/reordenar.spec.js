@@ -9,7 +9,11 @@ const tres = [
 
 const anuncio = (page) => page.locator('[id^="DndLiveRegion"]')
 
-const titulosNaTela = (page) => page.getByRole('listitem').locator('span.truncate').allTextContents()
+const titulosNaTela = async (page) => {
+  const alcas = page.getByRole('button', { name: /^Arrastar: / })
+  await expect(alcas.first()).toBeVisible()
+  return alcas.evaluateAll((itens) => itens.map((alca) => alca.getAttribute('aria-label').replace('Arrastar: ', '')))
+}
 const ordemSalva = async (page) => (await tarefasSalvas(page)).map((t) => t.title)
 
 test.describe('reordenar a lista', () => {

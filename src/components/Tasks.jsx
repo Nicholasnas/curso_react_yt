@@ -2,8 +2,10 @@ import { useNavigate } from "react-router-dom";
 import SortableList from "./SortableList";
 import TaskCard from "./TaskCard";
 import { useAgora } from "../hooks/useAgora";
+import { diaLocal } from "../lib/datas";
+import { LIMITE_DE_HOJE, estaEmHoje, seloDeHoje } from "../tasks/hoje";
 
-function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove }) {
+function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onToday }) {
   const navigate = useNavigate();
   const agora = useAgora();
 
@@ -20,28 +22,68 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove }) {
   }
 
   const completed = tasks.filter((task) => task.iscompleted).length;
+  const hoje = diaLocal(agora);
+  const deHoje = tasks.filter((task) => estaEmHoje(task, hoje));
+  const outras = tasks.filter((task) => !estaEmHoje(task, hoje));
+  const abertasHoje = deHoje.filter((task) => !task.iscompleted).length;
+  const temOutrasAbertas = outras.some((task) => !task.iscompleted);
 
-  return (
-    <div className="p-4 bg-white/90 rounded-xl shadow-sm">
-      <p className="px-2 pb-3 text-sm text-slate-500">
-        {completed} de {tasks.length} concluída(s)
-      </p>
+  function lista(itens) {
+    const posicao = (indice) => tasks.findIndex((task) => task.id === itens[indice].id);
+    return (
       <SortableList
-        items={tasks}
+        items={itens}
         getLabel={(task) => task.title}
-        onMove={onMove}
+        onMove={(from, to) => onMove(posicao(from), posicao(to))}
         className="space-y-2"
         renderItem={(task) => (
           <TaskCard
             task={task}
             agora={agora}
             andamento={andamentoDe(task.id)}
+            selo={seloDeHoje(task, hoje)}
             onToggle={onTaskClick}
             onSeeDetails={onSeeDetailsClick}
             onDelete={onDeleteTaskClick}
+            onToday={onToday}
           />
         )}
       />
+    );
+  }
+
+  return (
+    <div className="space-y-5 px-2 py-4 sm:p-4 bg-white/90 rounded-xl shadow-sm">
+      <p className="px-2 text-sm text-slate-500">
+        {completed} de {tasks.length} concluída(s)
+      </p>
+
+      {(deHoje.length > 0 || temOutrasAbertas) && (
+        <section aria-labelledby="hoje" className="space-y-2">
+          <h2 id="hoje" className="px-2 font-semibold text-slate-700">
+            Hoje
+          </h2>
+          {abertasHoje > LIMITE_DE_HOJE && (
+            <p className="px-2 text-sm text-amber-800">
+              Dia cheio: {abertasHoje} tarefas. Com até {LIMITE_DE_HOJE} fica mais fácil focar.
+            </p>
+          )}
+          {deHoje.length > 0 ? (
+            lista(deHoje)
+          ) : (
+            <p className="px-2 text-sm text-slate-500">Escolha até {LIMITE_DE_HOJE} tarefas para focar hoje.</p>
+          )}
+        </section>
+      )}
+
+      {outras.length > 0 && (
+        <section aria-labelledby="outras" className="space-y-2">
+          <h2 id="outras" className="px-2 font-semibold text-slate-700">
+            {temOutrasAbertas ? "Depois" : "Concluídas"}
+          </h2>
+          {lista(outras)}
+        </section>
+      )}
     </div>
   );
 }

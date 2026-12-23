@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { PauseIcon, PlayIcon } from "lucide-react";
+import { CheckIcon, PauseIcon, PlayIcon } from "lucide-react";
 import { ROTULOS, formatarMmSs, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
 import { usePomodoro } from "../pomodoro/usePomodoro";
+import { useTasks } from "../tasks/TasksContext";
 
 const TONS = {
   foco: "bg-slate-900 ring-rose-400",
@@ -17,6 +18,7 @@ function situacao(estado) {
 
 export default function EmAndamento({ task }) {
   const { estado, restanteMs, iniciar, pausar } = usePomodoro(task.id);
+  const { toggleTask, toggleSubtask } = useTasks();
   const etapa = task.subtasks.findIndex((sub) => !sub.done);
   const Icone = estado.rodando ? PauseIcon : PlayIcon;
   const linkDaTarefa = (
@@ -53,6 +55,17 @@ export default function EmAndamento({ task }) {
           </div>
         )}
       </div>
+
+      {etapa === -1 && task.subtasks.length > 0 && <p className="text-sm text-slate-300">Etapas concluídas</p>}
+
+      <button
+        type="button"
+        onClick={() => (etapa === -1 ? toggleTask(task.id) : toggleSubtask(task.id, task.subtasks[etapa].id))}
+        className={`flex w-full items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-white ring-1 ring-white/40 transition-colors hover:bg-white/10 ${foco}`}
+      >
+        <CheckIcon className="h-4 w-4" aria-hidden="true" />
+        {etapa === -1 ? "Concluir tarefa" : "Concluir etapa"}
+      </button>
 
       <div className="flex items-center justify-between gap-2 border-t border-white/20 pt-3">
         <p role="timer" className="font-mono text-2xl font-semibold tabular-nums">
