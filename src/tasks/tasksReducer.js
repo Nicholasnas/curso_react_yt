@@ -53,6 +53,9 @@ export function tasksReducer(tasks, action) {
       }))
     }
 
+    case 'setToday':
+      return atualizar(tasks, action.id, (task) => ({ ...task, todaySince: action.day }))
+
     case 'setPriority':
       if (!PRIORIDADES.includes(action.priority)) return tasks
       return atualizar(tasks, action.id, (task) => ({ ...task, priority: action.priority }))

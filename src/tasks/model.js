@@ -1,4 +1,5 @@
 import { v4 } from 'uuid'
+import { ehDiaValido } from '../lib/datas'
 
 export const PRIORIDADES = ['alta', 'media', 'baixa']
 
@@ -50,6 +51,7 @@ export function normalizar(raw, nowIso) {
       : 1,
     pomodorosDone:
       Number.isInteger(raw.pomodorosDone) && raw.pomodorosDone >= 0 ? raw.pomodorosDone : 0,
+    todaySince: ehDiaValido(raw.todaySince) ? raw.todaySince : null,
   }
 }
 

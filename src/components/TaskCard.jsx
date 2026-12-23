@@ -1,13 +1,26 @@
-import { CheckIcon, ChevronRightIcon, TrashIcon } from "lucide-react";
-import Button from "./Button";
+import { CheckIcon, ChevronRightIcon, SunIcon, TrashIcon } from "lucide-react";
 import { diasPendente, formatarCriadaEm } from "../lib/datas";
 
-export default function TaskCard({ task, agora, andamento = null, onToggle, onSeeDetails, onDelete }) {
+const ACAO =
+  "flex w-9 shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-600";
+
+export default function TaskCard({
+  task,
+  agora,
+  andamento = null,
+  selo = null,
+  onToggle,
+  onSeeDetails,
+  onDelete,
+  onToday,
+}) {
   const primeiraLinha = task.description.split("\n")[0];
-  const dias = diasPendente(task, agora);
+  const emHoje = Boolean(task.todaySince);
+  const dias = emHoje ? null : diasPendente(task, agora);
+  const rotuloDeHoje = emHoje ? "Deixar para depois" : "Fazer hoje";
 
   return (
-    <div className="flex flex-1 min-w-0 gap-2">
+    <div className="flex flex-1 min-w-0">
       <button
         type="button"
         onClick={() => onToggle(task.id)}
@@ -37,6 +50,9 @@ export default function TaskCard({ task, agora, andamento = null, onToggle, onSe
               </span>
             )}
             <span>{formatarCriadaEm(task.createdAt)}</span>
+            {selo && (
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">{selo}</span>
+            )}
             {dias !== null && (
               <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
                 Pendente há {dias} dia(s)
@@ -46,18 +62,37 @@ export default function TaskCard({ task, agora, andamento = null, onToggle, onSe
         </span>
       </button>
 
-      <Button aria-label="Ver detalhes" title="Ver detalhes" onClick={() => onSeeDetails(task)}>
-        <ChevronRightIcon className="w-5 h-5" />
-      </Button>
+      {!task.iscompleted && (
+        <button
+          type="button"
+          aria-label={rotuloDeHoje}
+          title={rotuloDeHoje}
+          className={ACAO}
+          onClick={() => onToday(task.id, !emHoje)}
+        >
+          <SunIcon className={`h-5 w-5 ${emHoje ? "fill-amber-400 text-amber-600" : ""}`} aria-hidden="true" />
+        </button>
+      )}
 
-      <Button
+      <button
+        type="button"
+        aria-label="Ver detalhes"
+        title="Ver detalhes"
+        className={ACAO}
+        onClick={() => onSeeDetails(task)}
+      >
+        <ChevronRightIcon className="h-5 w-5" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
         aria-label="Excluir tarefa"
         title="Excluir tarefa"
-        className="hover:bg-red-500"
+        className={`${ACAO} hover:text-red-700`}
         onClick={() => onDelete(task.id)}
       >
-        <TrashIcon className="w-5 h-5" />
-      </Button>
+        <TrashIcon className="h-5 w-5" aria-hidden="true" />
+      </button>
     </div>
   );
 }

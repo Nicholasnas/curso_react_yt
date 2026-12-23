@@ -45,6 +45,7 @@ describe('normalizar', () => {
       subtasks: [{ id: 's1', title: 'Passo', done: true }],
       pomodorosEstimated: 4,
       pomodorosDone: 2,
+      todaySince: '2026-12-02',
     }
     expect(normalizar(completa, NOW)).toEqual(completa)
   })
@@ -144,6 +145,7 @@ describe('criarTarefa', () => {
       subtasks: [],
       pomodorosEstimated: 1,
       pomodorosDone: 0,
+      todaySince: null,
     })
   })
 })

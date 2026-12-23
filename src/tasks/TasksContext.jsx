@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react'
 import { v4 } from 'uuid'
 import { useOutraAba } from '../hooks/useOutraAba'
+import { diaLocal } from '../lib/datas'
 import { normalizarLista } from './model'
 import { loadTasks, saveTasks } from './storage'
 import { tasksReducer } from './tasksReducer'
@@ -36,6 +37,7 @@ export function TasksProvider({ storage = window.localStorage, children }) {
       importTasks: (importadas, modo) => dispatch({ type: 'import', tasks: importadas, modo }),
       moveTask: (from, to) => dispatch({ type: 'move', from, to }),
       editTask: (id, title, description) => dispatch({ type: 'edit', id, title, description }),
+      setToday: (id, emHoje) => dispatch({ type: 'setToday', id, day: emHoje ? diaLocal(Date.now()) : null }),
       setPriority: (id, priority) => dispatch({ type: 'setPriority', id, priority }),
       setEstimate: (id, value) => dispatch({ type: 'setEstimate', id, value }),
       addSubtask: (id, title) => dispatch({ type: 'addSubtask', id, title, subId: v4() }),
