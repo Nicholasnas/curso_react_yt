@@ -12,13 +12,15 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 - O título da tela é o dia de hoje. O formulário pede só o título da tarefa, e a descrição é escrita nos detalhes.
 - A tarefa nova vem com prazo hoje e repetição diária, e os dois podem mudar antes de adicionar. Tarefas que já existiam não mudam.
-- Cada tarefa tem o círculo, o título, uma linha de informações, o sol e a alça. O círculo conclui, e o título abre os detalhes.
-- **Today** mostra as tarefas escolhidas pelo botão de sol e, sem ação da pessoa, as que vencem no dia ou estão atrasadas. As que entraram pelo prazo não têm o botão de sol.
+- Cada tarefa tem o círculo, o título, uma linha de informações, o botão de planejar e a alça. O círculo conclui, e o título abre os detalhes.
+- **Today** mostra as tarefas escolhidas pela pessoa e, sem ação da pessoa, as que vencem no dia ou estão atrasadas.
 - Today mostra o progresso ("2 of 5 done"), contando só as tarefas do dia, e "All done for today" no fim. Não há limite de tarefas.
 - O que ficou aberto continua em Today no dia seguinte, com o selo "From yesterday" ou "From N days ago".
 - **Later** mostra as outras. **Completed (N)** recolhe o que foi concluído em dias anteriores, em grupos por dia: "Yesterday", "Mon, Dec 21" e "Earlier" para as sem data.
 - Uma tarefa concluída continua à vista até o dia virar.
-- Arrastar reordena só dentro da própria seção.
+- Arrastar reordena dentro da seção e leva a tarefa de Today para Later e de volta, na posição em que foi solta. Os botões "Do today" e "Move to Later" fazem o mesmo.
+- Ir para Today não muda o prazo. Ir para Later muda só o de quem vence hoje ou está atrasada, para amanhã, com "Moved to tomorrow" e Undo por 8 segundos.
+- Soltar fora das seções ou apertar Esc não muda nada. Uma tarefa concluída não troca de seção.
 - O selo "Pending for N days" aparece com 24 horas ou mais, e só fora de Today e sem prazo.
 - A linha de informações mostra a prioridade por cor e, quando existem, o andamento, o prazo, os selos e a repetição.
 - A exclusão fica nos detalhes e oferece "Undo" por 8 segundos. A tarefa volta à mesma posição, com o timer pausado.
@@ -46,6 +48,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - O prazo é só a data. A repetição existe apenas com prazo: todo dia, dias úteis, toda semana ou todo mês.
 - Uma tarefa diária não concluída continua sendo uma só, com "Overdue", e não vira cópias. Excluir a tarefa aberta encerra a repetição.
 - Concluir cria uma única próxima tarefa, sempre depois de hoje, com etapas desmarcadas e zero focos.
+- Adiar uma tarefa semanal ou mensal muda só aquela vez. A próxima volta ao dia de sempre, e mudar o prazo nos detalhes redefine esse dia.
 - Uma tarefa mensal do dia 31 usa o último dia dos meses curtos e volta ao dia 31 depois.
 - Reabrir remove a próxima se ninguém mexeu nela. Se alguém mexeu, as duas ficam.
 
