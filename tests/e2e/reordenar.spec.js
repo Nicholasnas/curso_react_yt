@@ -10,9 +10,9 @@ const tres = [
 const anuncio = (page) => page.locator('[id^="DndLiveRegion"]')
 
 const titulosNaTela = async (page) => {
-  const alcas = page.getByRole('button', { name: /^Arrastar: / })
+  const alcas = page.getByRole('button', { name: /^Drag: / })
   await expect(alcas.first()).toBeVisible()
-  return alcas.evaluateAll((itens) => itens.map((alca) => alca.getAttribute('aria-label').replace('Arrastar: ', '')))
+  return alcas.evaluateAll((itens) => itens.map((alca) => alca.getAttribute('aria-label').replace('Drag: ', '')))
 }
 const ordemSalva = async (page) => (await tarefasSalvas(page)).map((t) => t.title)
 
@@ -21,8 +21,8 @@ test.describe('reordenar a lista', () => {
     await comTarefas(page, tres)
     await arrastarComMouse(
       page,
-      page.getByRole('button', { name: 'Arrastar: Terceira' }),
-      page.getByRole('button', { name: 'Arrastar: Primeira' }),
+      page.getByRole('button', { name: 'Drag: Terceira' }),
+      page.getByRole('button', { name: 'Drag: Primeira' }),
     )
     await expect.poll(() => ordemSalva(page)).toEqual(['Terceira', 'Primeira', 'Segunda'])
     await page.reload()
@@ -31,7 +31,7 @@ test.describe('reordenar a lista', () => {
 
   test('mover pelo teclado (Espaço, setas, Espaço) muda a ordem', async ({ page }) => {
     await comTarefas(page, tres)
-    const alca = page.getByRole('button', { name: 'Arrastar: Primeira' })
+    const alca = page.getByRole('button', { name: 'Drag: Primeira' })
     await alca.focus()
     await page.keyboard.press('Space')
     await expect(alca).toHaveAttribute('aria-pressed', 'true')
@@ -45,7 +45,7 @@ test.describe('reordenar a lista', () => {
 
   test('Esc durante o arraste pelo teclado cancela e a ordem não muda', async ({ page }) => {
     await comTarefas(page, tres)
-    const alca = page.getByRole('button', { name: 'Arrastar: Primeira' })
+    const alca = page.getByRole('button', { name: 'Drag: Primeira' })
     await alca.focus()
     await page.keyboard.press('Space')
     await expect(alca).toHaveAttribute('aria-pressed', 'true')
@@ -63,8 +63,8 @@ test.describe('reordenar a lista', () => {
     const antes = await tarefasSalvas(page)
     await arrastarComMouse(
       page,
-      page.getByRole('button', { name: 'Arrastar: Primeira' }),
-      page.getByRole('button', { name: 'Arrastar: Terceira' }),
+      page.getByRole('button', { name: 'Drag: Primeira' }),
+      page.getByRole('button', { name: 'Drag: Terceira' }),
     )
     await expect.poll(() => ordemSalva(page)).toEqual(['Segunda', 'Terceira', 'Primeira'])
     const depois = await tarefasSalvas(page)

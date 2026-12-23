@@ -11,7 +11,7 @@ export default function TaskEditor({ task, onSave, onCancel }) {
   function handleSubmit(event) {
     event.preventDefault();
     if (title.trim() === "") {
-      setError("Informe o título da tarefa.");
+      setError("Enter a task title.");
       return;
     }
     onSave(title, description);
@@ -24,7 +24,7 @@ export default function TaskEditor({ task, onSave, onCancel }) {
   return (
     <form onSubmit={handleSubmit} onKeyDown={handleKeyDown} className="flex flex-col gap-3">
       <label className="flex flex-col gap-1 text-sm font-medium text-slate-600">
-        Título
+        Title
         <Input
           type="text"
           autoFocus
@@ -38,7 +38,7 @@ export default function TaskEditor({ task, onSave, onCancel }) {
       </label>
       {error && <p className="text-sm text-red-600">{error}</p>}
       <label className="flex flex-col gap-1 text-sm font-medium text-slate-600">
-        Descrição
+        Description
         <textarea
           rows={4}
           maxLength={LIMITES.descricao}
@@ -49,10 +49,10 @@ export default function TaskEditor({ task, onSave, onCancel }) {
       </label>
       <div className="flex justify-end gap-2">
         <Button type="button" className="px-4" onClick={onCancel}>
-          Cancelar
+          Cancel
         </Button>
         <Button type="submit" className="px-4 bg-slate-600 hover:bg-slate-700">
-          Salvar
+          Save
         </Button>
       </div>
     </form>

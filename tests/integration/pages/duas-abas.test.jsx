@@ -35,7 +35,7 @@ describe('duas abas', () => {
   it('o timer iniciado em outra aba aparece no painel', () => {
     renderApp('/', { alertas })
     outraAbaGrava('pomodoro', iniciarTimer(timersVazios(), 'A', Date.now()))
-    expect(screen.getByRole('complementary', { name: 'Em andamento' })).toHaveTextContent('Tarefa A')
+    expect(screen.getByRole('complementary', { name: 'In progress' })).toHaveTextContent('Tarefa A')
   })
 
   it.each([['texto quebrado', '{x'], ['objeto no lugar da lista', { a: 1 }], ['chave apagada', null]])(
@@ -84,7 +84,7 @@ describe('falha ao salvar', () => {
     expect(screen.queryByRole('alert')).toBeNull()
     cheio = true
     fireEvent.click(screen.getByText('Tarefa A'))
-    expect(screen.getByRole('alert')).toHaveTextContent('A última mudança não foi salva')
+    expect(screen.getByRole('alert')).toHaveTextContent('Your last change was not saved')
     cheio = false
     fireEvent.click(screen.getByText('Tarefa A'))
     expect(screen.queryByRole('alert')).toBeNull()

@@ -15,8 +15,8 @@ test.describe('reordenar com o dedo (celular)', () => {
   test('segurar a alça e arrastar muda a ordem da lista', async ({ page }) => {
     await arrastarComToque(
       page,
-      page.getByRole('button', { name: 'Arrastar: Terceira' }),
-      page.getByRole('button', { name: 'Arrastar: Primeira' }),
+      page.getByRole('button', { name: 'Drag: Terceira' }),
+      page.getByRole('button', { name: 'Drag: Primeira' }),
     )
     await expect.poll(() => ordemSalva(page)).toEqual(['Terceira', 'Primeira', 'Segunda'])
   })
@@ -24,8 +24,8 @@ test.describe('reordenar com o dedo (celular)', () => {
   test('arrastar sem segurar (rolagem rápida) não reordena', async ({ page }) => {
     await arrastarComToque(
       page,
-      page.getByRole('button', { name: 'Arrastar: Terceira' }),
-      page.getByRole('button', { name: 'Arrastar: Primeira' }),
+      page.getByRole('button', { name: 'Drag: Terceira' }),
+      page.getByRole('button', { name: 'Drag: Primeira' }),
       { segurarMs: 0 },
     )
     await page.waitForTimeout(300)
@@ -36,8 +36,8 @@ test.describe('reordenar com o dedo (celular)', () => {
     await page.goto('/task/a')
     await arrastarComToque(
       page,
-      page.getByRole('button', { name: 'Arrastar: Passo B' }),
-      page.getByRole('button', { name: 'Arrastar: Passo A' }),
+      page.getByRole('button', { name: 'Drag: Passo B' }),
+      page.getByRole('button', { name: 'Drag: Passo A' }),
     )
     await expect
       .poll(async () => (await tarefasSalvas(page))[0].subtasks.map((s) => s.title))

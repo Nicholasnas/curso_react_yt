@@ -11,12 +11,17 @@ const tarefa = (extra = {}) => ({
 })
 
 describe('formatarCriadaEm', () => {
-  it('formata como "Criada em dd/mm, hh:mm" no fuso local, com zero à esquerda', () => {
-    expect(formatarCriadaEm(new Date(CRIADA).toISOString())).toBe('Criada em 05/01, 09:07')
+  it('formata como "Created Jan 5, 9:07 AM" no fuso local, com minutos de dois dígitos', () => {
+    expect(formatarCriadaEm(new Date(CRIADA).toISOString())).toBe('Created Jan 5, 9:07 AM')
   })
 
-  it('usa 24 horas', () => {
-    expect(formatarCriadaEm(new Date(2026, 11, 31, 23, 45).toISOString())).toBe('Criada em 31/12, 23:45')
+  it.each([
+    [0, '12:05 AM'],
+    [11, '11:05 AM'],
+    [12, '12:05 PM'],
+    [23, '11:05 PM'],
+  ])('usa 12 horas: %i h vira %s', (hora, texto) => {
+    expect(formatarCriadaEm(new Date(2026, 11, 31, hora, 5).toISOString())).toBe(`Created Dec 31, ${texto}`)
   })
 })
 

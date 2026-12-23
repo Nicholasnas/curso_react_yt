@@ -13,7 +13,7 @@ const foco = "focus-visible:outline focus-visible:outline-2 focus-visible:outlin
 
 function situacao(estado) {
   if (estado.periodo !== "foco") return ROTULOS[estado.periodo];
-  return estado.rodando ? "Foque agora" : "Foco pausado";
+  return estado.rodando ? "Focus now" : "Focus paused";
 }
 
 export default function EmAndamento({ task }) {
@@ -29,7 +29,7 @@ export default function EmAndamento({ task }) {
 
   return (
     <aside
-      aria-label="Em andamento"
+      aria-label="In progress"
       className={`fixed inset-x-3 bottom-3 z-20 space-y-3 rounded-xl p-4 text-white shadow-xl ring-2 lg:sticky lg:inset-auto lg:top-6 lg:w-full lg:max-w-80 lg:space-y-4 lg:p-5 ${
         estado.periodo === "foco" ? TONS.foco : TONS.descanso
       }`}
@@ -50,13 +50,13 @@ export default function EmAndamento({ task }) {
           <div className="flex items-baseline justify-between gap-3 text-sm text-slate-300 lg:block lg:space-y-1">
             <p className="truncate">{linkDaTarefa}</p>
             <p className="shrink-0">
-              Etapa {etapa + 1} de {task.subtasks.length}
+              Step {etapa + 1} of {task.subtasks.length}
             </p>
           </div>
         )}
       </div>
 
-      {etapa === -1 && task.subtasks.length > 0 && <p className="text-sm text-slate-300">Etapas concluídas</p>}
+      {etapa === -1 && task.subtasks.length > 0 && <p className="text-sm text-slate-300">Steps completed</p>}
 
       <button
         type="button"
@@ -64,7 +64,7 @@ export default function EmAndamento({ task }) {
         className={`flex w-full items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-white ring-1 ring-white/40 transition-colors hover:bg-white/10 ${foco}`}
       >
         <CheckIcon className="h-4 w-4" aria-hidden="true" />
-        {etapa === -1 ? "Concluir tarefa" : "Concluir etapa"}
+        {etapa === -1 ? "Complete task" : "Complete step"}
       </button>
 
       <div className="flex items-center justify-between gap-2 border-t border-white/20 pt-3">
@@ -77,7 +77,7 @@ export default function EmAndamento({ task }) {
           className={`flex items-center gap-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-200 ${foco}`}
         >
           <Icone className="h-4 w-4" aria-hidden="true" />
-          {estado.rodando ? "Pausar" : rotuloIniciar(estado)}
+          {estado.rodando ? "Pause" : rotuloIniciar(estado)}
         </button>
       </div>
     </aside>

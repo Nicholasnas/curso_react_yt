@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { cartao, comTarefas, tarefasSalvas } from './helpers'
 
-const iniciar = (page) => page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-const voltar = (page) => page.getByRole('button', { name: 'Voltar', exact: true }).click()
-const painel = (page) => page.getByRole('complementary', { name: 'Em andamento' })
+const iniciar = (page) => page.getByRole('button', { name: 'Start', exact: true }).click()
+const voltar = (page) => page.getByRole('button', { name: 'Back', exact: true }).click()
+const painel = (page) => page.getByRole('complementary', { name: 'In progress' })
 
 test.describe('timer persistente', () => {
   test.beforeEach(async ({ page }) => {
@@ -24,19 +24,19 @@ test.describe('timer persistente', () => {
     await expect(painel(page).getByRole('timer')).toHaveText('24:00')
     await page.clock.runFor(60_000)
     await expect(painel(page).getByRole('timer')).toHaveText('23:00')
-    await expect(cartao(page, 'Tarefa A')).toContainText('Em andamento')
+    await expect(cartao(page, 'Tarefa A')).toContainText('In progress')
 
     await painel(page).getByRole('link', { name: 'Tarefa A' }).click()
     await expect(page.getByRole('timer')).toHaveText('23:00')
-    await expect(page.getByRole('button', { name: 'Pausar' })).toBeVisible()
-    await expect(page.getByRole('checkbox', { name: 'Etapa feita: Rascunho' })).toBeChecked()
+    await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
+    await expect(page.getByRole('checkbox', { name: 'Step done: Rascunho' })).toBeChecked()
   })
 
   test('recarregar mantém o timer rodando', async ({ page }) => {
     await iniciar(page)
     await page.clock.runFor(60_000)
     await page.reload()
-    await expect(page.getByRole('button', { name: 'Pausar' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
     await expect(page.getByRole('timer')).toHaveText(/^2[34]:/)
   })
 
@@ -44,20 +44,20 @@ test.describe('timer persistente', () => {
     await iniciar(page)
     await page.clock.runFor(60_000)
     await voltar(page)
-    await cartao(page, 'Tarefa B').getByRole('button', { name: 'Ver detalhes' }).click()
+    await cartao(page, 'Tarefa B').getByRole('button', { name: 'View details' }).click()
     await iniciar(page)
     await voltar(page)
     await expect(painel(page).getByRole('link', { name: 'Tarefa B' })).toBeVisible()
-    await cartao(page, 'Tarefa A').getByRole('button', { name: 'Ver detalhes' }).click()
+    await cartao(page, 'Tarefa A').getByRole('button', { name: 'View details' }).click()
     await expect(page.getByRole('timer')).toHaveText('24:00')
-    await expect(page.getByRole('button', { name: 'Continuar' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
   })
 
   test('o foco que termina na lista conta uma vez, e concluir a tarefa tira o painel', async ({ page }) => {
     await iniciar(page)
     await voltar(page)
     await page.clock.fastForward(25 * 60_000 + 1_000)
-    await expect(painel(page)).toContainText('Pausa curta')
+    await expect(painel(page)).toContainText('Short break')
     expect((await tarefasSalvas(page)).map((t) => t.pomodorosDone)).toEqual([1, 0])
     await cartao(page, 'Tarefa A').getByRole('button', { name: /^Tarefa A/ }).click()
     await expect(painel(page)).toBeHidden()

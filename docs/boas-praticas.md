@@ -28,6 +28,8 @@ Como escrever código neste projeto. Os limites do que um assistente de IA pode 
 
 ## Interface e acessibilidade
 
+- Todo texto que aparece na tela, em aviso ou para leitor de tela é em inglês, com singular e plural corretos. Os valores salvos (`alta`, `semanal`) continuam em português.
+- Datas na tela usam `mesEDia()`, como "Dec 23".
 - Funciona em tela de 375 px e no computador, sem rolagem lateral.
 - Todo botão só com ícone tem `aria-label`, e o ícone tem `aria-hidden="true"`.
 - Tudo o que se faz com o mouse também se faz com o teclado, com o foco visível.

@@ -1,8 +1,8 @@
 {
-  "name": "Gerenciador de Tarefas",
-  "short_name": "Tarefas",
-  "description": "Escolha onde focar agora e trabalhe em uma tarefa por vez.",
-  "lang": "pt-BR",
+  "name": "Task Manager",
+  "short_name": "Tasks",
+  "description": "Choose where to focus now and work on one task at a time.",
+  "lang": "en",
   "id": "/",
   "start_url": "/",
   "scope": "/",

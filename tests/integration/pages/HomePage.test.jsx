@@ -34,9 +34,9 @@ describe('HomePage com o modelo novo', () => {
 
   it('cria a tarefa com o modelo completo', async () => {
     renderApp()
-    await userEvent.type(screen.getByLabelText('Título da tarefa'), 'Estudar React')
-    await userEvent.type(screen.getByLabelText('Descrição da tarefa'), 'Capítulo 21')
-    await userEvent.click(screen.getByRole('button', { name: 'Adicionar' }))
+    await userEvent.type(screen.getByLabelText('Task title'), 'Estudar React')
+    await userEvent.type(screen.getByLabelText('Task description'), 'Capítulo 21')
+    await userEvent.click(screen.getByRole('button', { name: 'Add' }))
     const [salva] = lerSalvas()
     expect(salva).toMatchObject({
       title: 'Estudar React',
@@ -54,30 +54,30 @@ describe('HomePage com o modelo novo', () => {
 
   it('grava completedAt ao concluir a tarefa', async () => {
     renderApp()
-    await userEvent.type(screen.getByLabelText('Título da tarefa'), 'Concluir')
-    await userEvent.click(screen.getByRole('button', { name: 'Adicionar' }))
+    await userEvent.type(screen.getByLabelText('Task title'), 'Concluir')
+    await userEvent.click(screen.getByRole('button', { name: 'Add' }))
     await userEvent.click(screen.getByText('Concluir'))
     expect(Number.isNaN(Date.parse(lerSalvas()[0].completedAt))).toBe(false)
   })
 
   it('recusa título só com espaços e mostra a mensagem do PRD', async () => {
     renderApp()
-    await userEvent.type(screen.getByLabelText('Título da tarefa'), '   ')
-    await userEvent.click(screen.getByRole('button', { name: 'Adicionar' }))
-    expect(screen.getByText('Informe o título da tarefa.')).toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('Task title'), '   ')
+    await userEvent.click(screen.getByRole('button', { name: 'Add' }))
+    expect(screen.getByText('Enter a task title.')).toBeInTheDocument()
     expect(lerSalvas()).toEqual([])
   })
 
   it('limita o título a 200 caracteres e a descrição a 2000', () => {
     renderApp()
-    expect(screen.getByLabelText('Título da tarefa')).toHaveAttribute('maxlength', '200')
-    expect(screen.getByLabelText('Descrição da tarefa')).toHaveAttribute('maxlength', '2000')
+    expect(screen.getByLabelText('Task title')).toHaveAttribute('maxlength', '200')
+    expect(screen.getByLabelText('Task description')).toHaveAttribute('maxlength', '2000')
   })
 
   it('guarda o valor ilegível em tasks_backup e mostra a lista vazia', () => {
     localStorage.setItem('tasks', 'isso não é json')
     renderApp()
     expect(localStorage.getItem('tasks_backup')).toBe('isso não é json')
-    expect(screen.getByText('Nenhuma tarefa ainda. Adicione a primeira acima!')).toBeInTheDocument()
+    expect(screen.getByText('No tasks yet. Add your first one above!')).toBeInTheDocument()
   })
 })

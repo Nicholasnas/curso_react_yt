@@ -14,9 +14,9 @@ describe('TaskPage', () => {
     localStorage.setItem('tasks', JSON.stringify([tarefa]))
   })
 
-  it('"Ver detalhes" leva a /task/<id> sem título nem descrição na URL', async () => {
+  it('"View details" leva a /task/<id> sem título nem descrição na URL', async () => {
     const { router } = renderApp('/')
-    await userEvent.click(screen.getByRole('button', { name: 'Ver detalhes' }))
+    await userEvent.click(screen.getByRole('button', { name: 'View details' }))
     expect(router.state.location.pathname).toBe('/task/a1')
     expect(router.state.location.search).toBe('')
     expect(router.state.location.pathname).not.toContain('Pagar')
@@ -28,39 +28,39 @@ describe('TaskPage', () => {
     expect(screen.getByText('Vence dia 20')).toBeInTheDocument()
   })
 
-  it('id inexistente mostra "Tarefa não encontrada" e o botão volta para a lista', async () => {
+  it('id inexistente mostra "Task not found" e o botão volta para a lista', async () => {
     const { router } = renderApp('/task/nao-existe')
-    expect(screen.getByText('Tarefa não encontrada')).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Voltar para a lista' }))
+    expect(screen.getByText('Task not found')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Back to the list' }))
     expect(router.state.location.pathname).toBe('/')
   })
 
   it('adicionar um passo grava no storage', async () => {
     renderApp('/task/a1')
-    await userEvent.type(screen.getByLabelText('Nova etapa'), 'Pegar o boleto')
-    await userEvent.click(screen.getByRole('button', { name: 'Adicionar etapa' }))
+    await userEvent.type(screen.getByLabelText('New step'), 'Pegar o boleto')
+    await userEvent.click(screen.getByRole('button', { name: 'Add step' }))
     expect(salva().subtasks.map((s) => s.title)).toEqual(['Pegar o boleto'])
-    expect(screen.getByText('Agora: Pegar o boleto')).toBeInTheDocument()
+    expect(screen.getByText('Now: Pegar o boleto')).toBeInTheDocument()
   })
 
   it('marcar o passo grava no storage e o "Agora" volta para o título', async () => {
     renderApp('/task/a1')
-    await userEvent.type(screen.getByLabelText('Nova etapa'), 'Pegar o boleto')
-    await userEvent.click(screen.getByRole('button', { name: 'Adicionar etapa' }))
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Etapa feita: Pegar o boleto' }))
+    await userEvent.type(screen.getByLabelText('New step'), 'Pegar o boleto')
+    await userEvent.click(screen.getByRole('button', { name: 'Add step' }))
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Step done: Pegar o boleto' }))
     expect(salva().subtasks[0].done).toBe(true)
-    expect(screen.getByText('Agora: Pagar conta de luz')).toBeInTheDocument()
+    expect(screen.getByText('Now: Pagar conta de luz')).toBeInTheDocument()
   })
 
   it('mudar a prioridade grava no storage', async () => {
     renderApp('/task/a1')
-    await userEvent.click(screen.getByRole('radio', { name: 'Alta' }))
+    await userEvent.click(screen.getByRole('radio', { name: 'High' }))
     expect(salva().priority).toBe('alta')
   })
 
   it('aumentar a estimativa grava no storage', () => {
     renderApp('/task/a1')
-    fireEvent.click(screen.getByRole('button', { name: 'Aumentar pomodoros estimados' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Increase estimated pomodoros' }))
     expect(salva().pomodorosEstimated).toBe(2)
   })
 
@@ -76,15 +76,15 @@ describe('TaskPage', () => {
 
     it('25 minutos de foco somam 1 em pomodorosDone no storage', () => {
       renderApp('/task/a1')
-      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Start' }))
       act(() => vi.advanceTimersByTime(25 * 60_000 + 1_000))
       expect(salva().pomodorosDone).toBe(1)
-      expect(screen.getByText('1 de 1 pomodoros')).toBeInTheDocument()
+      expect(screen.getByText('1 of 1 pomodoros')).toBeInTheDocument()
     })
 
     it('sair da página com o timer rodando não deixa timer pendente', () => {
       const { unmount } = renderApp('/task/a1')
-      fireEvent.click(screen.getByRole('button', { name: 'Iniciar' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Start' }))
       expect(vi.getTimerCount()).toBeGreaterThan(0)
       unmount()
       expect(vi.getTimerCount()).toBe(0)
@@ -117,81 +117,81 @@ describe('TaskPage', () => {
 
     it('excluir um passo remove só ele do storage e da tela', async () => {
       renderApp('/task/a1')
-      await userEvent.click(screen.getByRole('button', { name: 'Excluir etapa: Abrir o app do banco' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Delete step: Abrir o app do banco' }))
       expect(passosSalvos()).toEqual(['Pegar o boleto', 'Pagar'])
       expect(screen.queryByText('Abrir o app do banco')).not.toBeInTheDocument()
     })
 
     it('mover o último passo para o topo grava a nova ordem', async () => {
       renderApp('/task/a1')
-      await moverPeloTeclado(screen.getByRole('button', { name: 'Arrastar: Pagar' }), -2)
+      await moverPeloTeclado(screen.getByRole('button', { name: 'Drag: Pagar' }), -2)
       expect(passosSalvos()).toEqual(['Pagar', 'Pegar o boleto', 'Abrir o app do banco'])
-      expect(screen.getByText('Agora: Pagar')).toBeInTheDocument()
+      expect(screen.getByText('Now: Pagar')).toBeInTheDocument()
     })
   })
 
   describe('editar título e descrição', () => {
     const abrirEdicao = async () => {
       renderApp('/task/a1')
-      await userEvent.click(screen.getByRole('button', { name: 'Editar tarefa' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Edit task' }))
     }
 
     it('abre o formulário já preenchido com o título e a descrição atuais', async () => {
       await abrirEdicao()
-      expect(screen.getByLabelText('Título')).toHaveValue('Pagar conta de luz')
-      expect(screen.getByLabelText('Descrição')).toHaveValue('Vence dia 20')
+      expect(screen.getByLabelText('Title')).toHaveValue('Pagar conta de luz')
+      expect(screen.getByLabelText('Description')).toHaveValue('Vence dia 20')
     })
 
     it('salvar grava no storage e mostra os novos textos, inclusive com várias linhas', async () => {
       await abrirEdicao()
-      await userEvent.clear(screen.getByLabelText('Título'))
-      await userEvent.type(screen.getByLabelText('Título'), 'Pagar luz e água')
-      await userEvent.clear(screen.getByLabelText('Descrição'))
-      await userEvent.type(screen.getByLabelText('Descrição'), 'Luz dia 20{Enter}Água dia 25')
-      await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+      await userEvent.clear(screen.getByLabelText('Title'))
+      await userEvent.type(screen.getByLabelText('Title'), 'Pagar luz e água')
+      await userEvent.clear(screen.getByLabelText('Description'))
+      await userEvent.type(screen.getByLabelText('Description'), 'Luz dia 20{Enter}Água dia 25')
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }))
 
       expect(salva()).toMatchObject({ title: 'Pagar luz e água', description: 'Luz dia 20\nÁgua dia 25' })
       expect(screen.getByRole('heading', { name: 'Pagar luz e água' })).toBeInTheDocument()
-      expect(screen.queryByLabelText('Título')).not.toBeInTheDocument()
-      expect(screen.getByText('Agora: Pagar luz e água')).toBeInTheDocument()
+      expect(screen.queryByLabelText('Title')).not.toBeInTheDocument()
+      expect(screen.getByText('Now: Pagar luz e água')).toBeInTheDocument()
     })
 
     it('título vazio mostra o erro, não grava e continua editando', async () => {
       await abrirEdicao()
-      await userEvent.clear(screen.getByLabelText('Título'))
-      await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
-      expect(screen.getByText('Informe o título da tarefa.')).toBeInTheDocument()
+      await userEvent.clear(screen.getByLabelText('Title'))
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+      expect(screen.getByText('Enter a task title.')).toBeInTheDocument()
       expect(salva().title).toBe('Pagar conta de luz')
-      expect(screen.getByLabelText('Título')).toBeInTheDocument()
+      expect(screen.getByLabelText('Title')).toBeInTheDocument()
     })
 
     it('Cancelar descarta o que foi digitado', async () => {
       await abrirEdicao()
-      await userEvent.type(screen.getByLabelText('Título'), ' XYZ')
-      await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
+      await userEvent.type(screen.getByLabelText('Title'), ' XYZ')
+      await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
       expect(salva().title).toBe('Pagar conta de luz')
       expect(screen.getByRole('heading', { name: 'Pagar conta de luz' })).toBeInTheDocument()
     })
 
     it('Esc também cancela a edição', async () => {
       await abrirEdicao()
-      await userEvent.type(screen.getByLabelText('Título'), ' XYZ{Escape}')
-      expect(screen.queryByLabelText('Título')).not.toBeInTheDocument()
+      await userEvent.type(screen.getByLabelText('Title'), ' XYZ{Escape}')
+      expect(screen.queryByLabelText('Title')).not.toBeInTheDocument()
       expect(salva().title).toBe('Pagar conta de luz')
     })
 
     it('respeita os limites de tamanho do modelo', async () => {
       await abrirEdicao()
-      expect(screen.getByLabelText('Título')).toHaveAttribute('maxLength', '200')
-      expect(screen.getByLabelText('Descrição')).toHaveAttribute('maxLength', '2000')
+      expect(screen.getByLabelText('Title')).toHaveAttribute('maxLength', '200')
+      expect(screen.getByLabelText('Description')).toHaveAttribute('maxLength', '2000')
     })
 
     it('o novo título aparece no card da lista ao voltar', async () => {
       await abrirEdicao()
-      await userEvent.clear(screen.getByLabelText('Título'))
-      await userEvent.type(screen.getByLabelText('Título'), 'Conta paga?')
-      await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
-      await userEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+      await userEvent.clear(screen.getByLabelText('Title'))
+      await userEvent.type(screen.getByLabelText('Title'), 'Conta paga?')
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Back' }))
       expect(screen.getByText('Conta paga?')).toBeInTheDocument()
     })
   })

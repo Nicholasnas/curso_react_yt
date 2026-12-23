@@ -37,11 +37,11 @@ function navegadorFalso({ permissao = 'default', comAudio = true, comNotificacao
   return { janela, osciladores, contextos, notificacoes, NotificationFalsa }
 }
 
-const MENSAGEM = { titulo: 'Foco concluído!', corpo: 'Hora de uma pausa curta de 5 minutos.' }
+const MENSAGEM = { titulo: 'Focus complete!', corpo: 'Time for a short break: 5 minutes.' }
 
 const ESPERADA = {
-  titulo: 'Foco concluído!',
-  body: 'Hora de uma pausa curta de 5 minutos.',
+  titulo: 'Focus complete!',
+  body: 'Time for a short break: 5 minutes.',
   tag: 'pomodoro',
   renotify: true,
   icon: '/icone-192.png',

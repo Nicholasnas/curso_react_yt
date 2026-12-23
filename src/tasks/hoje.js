@@ -16,5 +16,5 @@ export function seloDeHoje(task, hoje) {
   if (!task.todaySince || task.iscompleted || venceAteHoje(task, hoje)) return null
   const dias = diasEntre(task.todaySince, hoje)
   if (dias <= 0) return null
-  return dias === 1 ? 'De ontem' : `Há ${dias} dias`
+  return dias === 1 ? 'From yesterday' : `From ${dias} days ago`
 }

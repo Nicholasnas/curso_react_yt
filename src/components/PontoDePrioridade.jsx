@@ -1,7 +1,7 @@
 const PONTOS = {
-  alta: { cor: "bg-rose-500", texto: "Prioridade alta" },
-  media: { cor: "bg-amber-400", texto: "Prioridade média" },
-  baixa: { cor: "bg-sky-400", texto: "Prioridade baixa" },
+  alta: { cor: "bg-rose-500", texto: "High priority" },
+  media: { cor: "bg-amber-400", texto: "Medium priority" },
+  baixa: { cor: "bg-sky-400", texto: "Low priority" },
 };
 
 export default function PontoDePrioridade({ priority }) {

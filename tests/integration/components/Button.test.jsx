@@ -4,8 +4,8 @@ import Button from '@/components/Button'
 
 describe('Button', () => {
   it('usa type="button" quando nenhum type é informado', () => {
-    render(<Button>Salvar</Button>)
-    expect(screen.getByRole('button', { name: 'Salvar' })).toHaveAttribute('type', 'button')
+    render(<Button>Save</Button>)
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('type', 'button')
   })
 
   it('junta o className recebido às classes padrão', () => {

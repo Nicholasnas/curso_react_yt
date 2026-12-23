@@ -30,15 +30,15 @@ const pronto = (page) => page.waitForFunction(() => navigator.serviceWorker.cont
 test('depois da primeira visita, abre sem internet com as tarefas salvas, até direto nos detalhes', async ({ page, context }) => {
   await page.goto('/')
   await pronto(page)
-  await page.getByLabel('Título da tarefa').fill('Sem sinal')
-  await page.getByRole('button', { name: 'Adicionar' }).click()
+  await page.getByLabel('Task title').fill('Sem sinal')
+  await page.getByRole('button', { name: 'Add' }).click()
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByText('Sem sinal')).toBeVisible()
   const [{ id }] = await tarefasSalvas(page)
   await page.goto(`/task/${id}`)
   await expect(page.getByRole('heading', { name: 'Sem sinal' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Iniciar', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 })
 
 test('o navegador considera o app instalável', async ({ page, context }) => {
@@ -55,18 +55,18 @@ test('versão nova: avisa, espera a pessoa e só então troca, sem perder tarefa
   try {
     await page.goto(site.url)
     await pronto(page)
-    await expect(page.getByText('Há uma versão nova do app.')).toHaveCount(0)
-    await page.getByLabel('Título da tarefa').fill('Fica aqui')
-    await page.getByRole('button', { name: 'Adicionar' }).click()
+    await expect(page.getByText('A new version of the app is available.')).toHaveCount(0)
+    await page.getByLabel('Task title').fill('Fica aqui')
+    await page.getByRole('button', { name: 'Add' }).click()
 
     site.publicar('v2')
     await page.reload()
-    await expect(page.getByText('Há uma versão nova do app.')).toBeVisible()
-    await expect(page).toHaveTitle('Gerenciador de Tarefas')
+    await expect(page.getByText('A new version of the app is available.')).toBeVisible()
+    await expect(page).toHaveTitle('Task Manager')
 
-    await page.getByRole('button', { name: 'Atualizar' }).click()
-    await expect(page).toHaveTitle('Gerenciador de Tarefasv2')
-    await expect(page.getByText('Há uma versão nova do app.')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Update' }).click()
+    await expect(page).toHaveTitle('Task Managerv2')
+    await expect(page.getByText('A new version of the app is available.')).toHaveCount(0)
     await expect(page.getByText('Fica aqui')).toBeVisible()
     expect(await page.evaluate(() => caches.keys())).toHaveLength(1)
   } finally {

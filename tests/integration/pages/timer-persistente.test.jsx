@@ -24,18 +24,18 @@ describe('timer persistente', () => {
 
   it('sair para a lista e voltar mantém o timer rodando e desconta o tempo fora', async () => {
     const { router } = renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     passar(MIN)
     await irPara(router, '/')
     passar(2 * MIN)
     await irPara(router, '/task/a')
     expect(tempo()).toBe('22:00')
-    expect(screen.getByRole('button', { name: 'Pausar' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument()
   })
 
   it('recarregar com o timer rodando continua pelo relógio', () => {
     const { unmount } = renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     passar(MIN)
     unmount()
     vi.setSystemTime(Date.now() + 4 * MIN)
@@ -47,19 +47,19 @@ describe('timer persistente', () => {
 
   it('recarregar com o timer pausado mostra o mesmo tempo', () => {
     const { unmount } = renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     passar(3 * MIN)
-    clicar('Pausar')
+    clicar('Pause')
     unmount()
     vi.setSystemTime(Date.now() + 60 * MIN)
     renderApp('/task/a', { alertas })
     expect(tempo()).toBe('22:00')
-    expect(screen.getByRole('button', { name: 'Continuar' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Resume' })).toBeInTheDocument()
   })
 
   it('o foco que termina com a lista aberta conta 1 pomodoro e avisa uma vez', async () => {
     const { router } = renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     await irPara(router, '/')
     passar(25 * MIN + 1_000)
     expect(tarefas().map((t) => t.pomodorosDone)).toEqual([1, 0])
@@ -68,36 +68,36 @@ describe('timer persistente', () => {
 
   it('reabrir horas depois do fim do foco conta 1 pomodoro só, sem aviso, e a pausa espera', () => {
     const { unmount } = renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     unmount()
     vi.setSystemTime(Date.now() + 8 * 60 * MIN)
     renderApp('/task/a', { alertas })
     expect(tarefas()[0].pomodorosDone).toBe(1)
-    expect(screen.getByText('Pausa curta')).toBeInTheDocument()
+    expect(screen.getByText('Short break')).toBeInTheDocument()
     expect(tempo()).toBe('05:00')
     expect(alertas.avisar).not.toHaveBeenCalled()
   })
 
   it('iniciar B pausa A onde ela estava', async () => {
     const { router } = renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     passar(10 * MIN)
     await irPara(router, '/task/b')
     expect(tempo()).toBe('25:00')
-    clicar('Iniciar')
+    clicar('Start')
     passar(5 * MIN)
     expect(tempo()).toBe('20:00')
     await irPara(router, '/task/a')
     expect(tempo()).toBe('15:00')
-    expect(screen.getByRole('button', { name: 'Continuar' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Resume' })).toBeInTheDocument()
   })
 
   it.each([
     ['concluir', () => fireEvent.click(screen.getByRole('button', { name: /^Tarefa A/ }))],
-    ['excluir', () => fireEvent.click(screen.getAllByRole('button', { name: 'Excluir tarefa' })[0])],
+    ['excluir', () => fireEvent.click(screen.getAllByRole('button', { name: 'Delete task' })[0])],
   ])('%s a tarefa encerra o timer dela', async (_, acao) => {
     const { router } = renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     await irPara(router, '/')
     acao()
     passar(26 * MIN)

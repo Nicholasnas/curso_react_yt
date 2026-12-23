@@ -8,12 +8,12 @@ export default function EstimateStepper({ estimate, done, onChange }) {
   const extras = done - estimate;
 
   return (
-    <div role="group" aria-label="Pomodoros estimados" className="min-w-0">
-      <p className="mb-1 text-sm font-medium text-slate-600">Pomodoros estimados</p>
+    <div role="group" aria-label="Estimated pomodoros" className="min-w-0">
+      <p className="mb-1 text-sm font-medium text-slate-600">Estimated pomodoros</p>
       <div className="flex items-center justify-between rounded-lg bg-slate-200 p-1">
         <button
           type="button"
-          aria-label="Diminuir pomodoros estimados"
+          aria-label="Decrease estimated pomodoros"
           className={botao}
           disabled={estimate <= LIMITES.pomodorosMin}
           onClick={() => onChange(estimate - 1)}
@@ -23,7 +23,7 @@ export default function EstimateStepper({ estimate, done, onChange }) {
         <output className="font-semibold tabular-nums text-slate-700">{estimate}</output>
         <button
           type="button"
-          aria-label="Aumentar pomodoros estimados"
+          aria-label="Increase estimated pomodoros"
           className={botao}
           disabled={estimate >= LIMITES.pomodorosMax}
           onClick={() => onChange(estimate + 1)}
@@ -32,7 +32,7 @@ export default function EstimateStepper({ estimate, done, onChange }) {
         </button>
       </div>
       <div className="mt-2 flex items-center gap-1.5">
-        <div role="img" aria-label={`${done} de ${estimate} focos concluídos`} className="flex flex-wrap gap-1.5">
+        <div role="img" aria-label={`${done} of ${estimate} focus sessions completed`} className="flex flex-wrap gap-1.5">
           {Array.from({ length: estimate }, (_, posicao) => (
             <span
               key={posicao}

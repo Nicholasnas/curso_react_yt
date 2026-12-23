@@ -63,7 +63,8 @@ estiver errado, sem escolher em silêncio.
 ## Produto e visual
 - Minimalista, simples e funcional, sem poluição visual. Só entra função que vai ser usada e que ajuda a
   direcionar o foco.
-- Textos do app em português do Brasil, curtos, dizendo o que a pessoa pode fazer.
+- Textos do app em inglês simples e curtos, dizendo o que a pessoa pode fazer (decisão 16). Conversa, documentação,
+  commits e nomes no código continuam em português.
 
 ## Regras
 - Nunca perder as tarefas salvas: toda mudança de formato passa por `normalizar()`.

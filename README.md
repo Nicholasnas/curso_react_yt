@@ -2,45 +2,45 @@
 
 App de tarefas que ajuda a decidir onde focar agora e a trabalhar em uma coisa por vez, com pausas. Feito em
 React 19 + Vite e publicado na Vercel. Não tem servidor: as tarefas ficam no navegador e nunca saem do
-aparelho.
+aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 
 ## O que ele faz
 
 **Escolher o foco**
 
-- Separa a lista em "Hoje" e "Depois". O sol de cada tarefa a coloca em Hoje, e o app avisa quando o dia
-  passa de 3 tarefas. O que ficou aberto continua lá no dia seguinte, com o selo "De ontem".
-- Aceita prazo por data. O que vence no dia ou está atrasado entra em Hoje sozinho.
-- Mostra a prioridade com um ponto colorido e o selo "Pendente" nas tarefas abertas há 24h ou mais.
+- Separa a lista em "Today" e "Later". O sol de cada tarefa a coloca em Today, e o app avisa quando o dia
+  passa de 3 tarefas. O que ficou aberto continua lá no dia seguinte, com o selo "From yesterday".
+- Aceita prazo por data. O que vence no dia ou está atrasado entra em Today sozinho.
+- Mostra a prioridade com um ponto colorido e o selo "Pending" nas tarefas abertas há 24h ou mais.
 - Reordena tarefas e etapas arrastando pela alça, com mouse, toque ou teclado.
 
 **Trabalhar em uma tarefa**
 
 - Em `/task/:id` ficam título, descrição, etapas, prioridade, estimativa, prazo, repetição e o Pomodoro
   25/5/15.
-- O painel "Em andamento" destaca a etapa atual na lista e permite concluí-la ali mesmo.
+- O painel "In progress" destaca a etapa atual na lista e permite concluí-la ali mesmo.
 - O timer continua ao trocar de tela e ao recarregar. Só uma tarefa roda por vez, e um foco que termina com
   o app fechado é contado ao reabrir.
 - No fim do foco e da pausa, toca três bipes, envia uma notificação do sistema e vibra no Android. A permissão
-  é pedida no primeiro Iniciar, e tocar na notificação traz o app para a frente. Com a tela do celular
+  é pedida no primeiro Start, e tocar na notificação traz o app para a frente. Com a tela do celular
   apagada, o navegador congela a página, e o aviso só chega quando você volta ao app.
 
 **Manter a rotina**
 
 - Repete tarefas todo dia, em dias úteis, toda semana ou todo mês: concluir uma cria a próxima.
-- Recolhe em "Concluídas" o que foi feito em dias anteriores.
+- Recolhe em "Completed" o que foi feito em dias anteriores.
 - O resumo da semana (`/resumo`) mostra os focos por dia e compara o estimado com o feito.
 
 **Proteger os dados**
 
-- "Desfazer" fica disponível por 8 segundos depois de excluir.
+- "Undo" fica disponível por 8 segundos depois de excluir.
 - O menu da engrenagem exporta uma cópia em JSON e a importa, juntando com a lista ou substituindo tudo.
 - Abas abertas ao mesmo tempo mostram sempre a mesma lista.
 
 **Usar no celular**
 
 - Pode ser instalado na tela de início e abre sem internet depois da primeira visita. Quando há versão nova,
-  avisa e só troca se a pessoa tocar em "Atualizar".
+  avisa e só troca se a pessoa tocar em "Update".
 
 As regras completas de cada função estão em [`docs/produto.md`](docs/produto.md).
 

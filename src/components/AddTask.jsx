@@ -14,7 +14,7 @@ function AddTask({ onTaskSubmit }) {
 
     // Só o título é obrigatório; a descrição é opcional
     if (title.trim() === "") {
-      setError("Informe o título da tarefa.");
+      setError("Enter a task title.");
       return;
     }
 
@@ -31,8 +31,8 @@ function AddTask({ onTaskSubmit }) {
     >
       <Input
         type="text"
-        placeholder="Título da tarefa"
-        aria-label="Título da tarefa"
+        placeholder="Task title"
+        aria-label="Task title"
         maxLength={LIMITES.titulo}
         value={title}
         onChange={(event) => {
@@ -42,15 +42,15 @@ function AddTask({ onTaskSubmit }) {
       />
       <Input
         type="text"
-        placeholder="Descrição da tarefa (opcional)"
-        aria-label="Descrição da tarefa"
+        placeholder="Task description (optional)"
+        aria-label="Task description"
         maxLength={LIMITES.descricao}
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />
       {error && <p className="text-sm text-red-600">{error}</p>}
       <Button type="submit" className="px-4 font-medium bg-slate-600 hover:bg-slate-700">
-        Adicionar
+        Add
       </Button>
     </form>
   );

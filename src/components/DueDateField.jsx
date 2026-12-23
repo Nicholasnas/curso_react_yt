@@ -9,7 +9,7 @@ export default function DueDateField({ dueDate, repeat, onDueChange, onRepeatCha
       <div>
         <div className="mb-1 flex items-center justify-between text-sm">
           <label htmlFor="prazo" className="font-medium text-slate-600">
-            Prazo
+            Due date
           </label>
           {dueDate && (
             <button
@@ -17,7 +17,7 @@ export default function DueDateField({ dueDate, repeat, onDueChange, onRepeatCha
               className="rounded text-slate-500 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-600"
               onClick={() => onDueChange(null)}
             >
-              Tirar prazo
+              Remove due date
             </button>
           )}
         </div>
@@ -34,7 +34,7 @@ export default function DueDateField({ dueDate, repeat, onDueChange, onRepeatCha
       {dueDate && (
         <div>
           <label htmlFor="repetir" className="mb-1 block text-sm font-medium text-slate-600">
-            Repetir
+            Repeat
           </label>
           <select
             id="repetir"
@@ -42,7 +42,7 @@ export default function DueDateField({ dueDate, repeat, onDueChange, onRepeatCha
             onChange={(evento) => onRepeatChange(evento.target.value || null)}
             className={campo}
           >
-            <option value="">Não repetir</option>
+            <option value="">Don't repeat</option>
             {Object.entries(REPETICOES).map(([valor, rotulo]) => (
               <option key={valor} value={valor}>
                 {rotulo}

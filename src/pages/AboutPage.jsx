@@ -1,22 +1,22 @@
 import PageHeader from "../components/PageHeader";
 
 const PASSOS = [
-  ["Escreva a tarefa", "Um título curto basta. A descrição é opcional."],
-  ["Escolha até 3 para hoje", "Toque no sol da tarefa. O que vence no dia entra sozinho, e o que ficar aberto continua lá amanhã."],
-  ["Divida em etapas", "Nos detalhes, liste os passos. O site destaca sempre o próximo."],
-  ["Inicie o foco", "São 25 minutos em uma tarefa só. O tempo continua mesmo se você trocar de tela."],
-  ["Descanse", "No fim do foco vem uma pausa de 5 minutos, e de 15 a cada 4 focos."],
-  ["Conclua", "Marque as etapas e a tarefa ali mesmo, no painel. Terminou antes? Pule para a pausa, e o foco conta."],
+  ["Write the task", "A short title is enough. The description is optional."],
+  ["Choose up to 3 for today", "Tap the sun on a task. Tasks due today go there on their own, and anything left open is still there tomorrow."],
+  ["Break it into steps", "List the steps in the task details. The app always highlights the next one."],
+  ["Start the focus timer", "You get 25 minutes for a single task. The timer keeps running even if you leave the page."],
+  ["Take a break", "After each focus session you get a 5-minute break, and a 15-minute break after every 4 sessions."],
+  ["Finish it", "Complete the steps and the task right in the panel. Done early? Skip to the break, and the session still counts."],
 ];
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-slate-500 p-6">
       <div className="mx-auto w-full max-w-[500px]">
-        <PageHeader>Sobre o site</PageHeader>
+        <PageHeader>About</PageHeader>
         <div className="space-y-4 rounded-xl bg-white/90 p-6 shadow-sm">
           <p className="text-slate-700">
-            Este site ajuda você a decidir onde colocar sua atenção agora e a trabalhar em uma coisa por vez, com pausas.
+            This app helps you decide where to put your attention now and work on one thing at a time, with breaks.
           </p>
           <ol className="space-y-3">
             {PASSOS.map(([titulo, texto], indice) => (
@@ -35,12 +35,12 @@ export default function AboutPage() {
             ))}
           </ol>
           <p className="border-t border-slate-200 pt-4 text-sm text-slate-600">
-            Suas tarefas ficam só neste navegador. Na engrenagem, exporte uma cópia para guardá-las ou levá-las a outro
-            aparelho.
+            Your tasks are stored only in this browser. Open the settings and export a backup to keep them safe or move
+            them to another device.
           </p>
           <p className="text-sm text-slate-600">
-            Para usar como aplicativo, abra o menu do navegador e escolha Instalar ou Adicionar à tela de início. Depois
-            da primeira visita, ele abre até sem internet.
+            To use it like an app, open the browser menu and choose Install or Add to Home screen. After your first
+            visit, it even opens offline.
           </p>
         </div>
       </div>

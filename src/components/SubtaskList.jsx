@@ -14,7 +14,7 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
   function handleSubmit(event) {
     event.preventDefault();
     if (titulo.trim() === "") {
-      setErro("Informe a etapa.");
+      setErro("Enter a step.");
       return;
     }
     onAdd(titulo.trim());
@@ -25,10 +25,10 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-slate-700">Etapas</h3>
+        <h3 className="font-semibold text-slate-700">Steps</h3>
         {subtasks.length > 0 && (
           <span className="text-sm text-slate-500">
-            {feitas} de {subtasks.length}
+            {feitas} of {subtasks.length}
           </span>
         )}
       </div>
@@ -36,7 +36,7 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
       {subtasks.length > 0 ? (
         <div
           role="progressbar"
-          aria-label="Etapas concluídas"
+          aria-label="Steps completed"
           aria-valuemin={0}
           aria-valuenow={feitas}
           aria-valuemax={subtasks.length}
@@ -48,7 +48,7 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
           />
         </div>
       ) : (
-        <p className="text-sm text-slate-500">Divida a tarefa em etapas para acompanhar o progresso.</p>
+        <p className="text-sm text-slate-500">Break the task into steps to track your progress.</p>
       )}
 
       <SortableList
@@ -67,7 +67,7 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
             <input
               type="checkbox"
               className="h-4 w-4 shrink-0 accent-green-600"
-              aria-label={`Etapa feita: ${sub.title}`}
+              aria-label={`Step done: ${sub.title}`}
               checked={sub.done}
               onChange={() => onToggle(sub.id)}
             />
@@ -76,7 +76,7 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
             </span>
             <button
               type="button"
-              aria-label={`Excluir etapa: ${sub.title}`}
+              aria-label={`Delete step: ${sub.title}`}
               className="rounded p-1 text-slate-400 hover:bg-red-100 hover:text-red-600"
               onClick={() => onRemove(sub.id)}
             >
@@ -89,8 +89,8 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
       <form onSubmit={handleSubmit} className="flex gap-2">
         <Input
           type="text"
-          placeholder="Nova etapa"
-          aria-label="Nova etapa"
+          placeholder="New step"
+          aria-label="New step"
           maxLength={LIMITES.subtarefa}
           value={titulo}
           onChange={(event) => {
@@ -99,7 +99,7 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
           }}
         />
         <Button type="submit" className="shrink-0 px-3 bg-slate-600 hover:bg-slate-700">
-          Adicionar etapa
+          Add step
         </Button>
       </form>
       {erro && <p className="text-sm text-red-600">{erro}</p>}

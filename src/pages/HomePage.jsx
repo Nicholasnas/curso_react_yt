@@ -27,7 +27,7 @@ function HomePage(){
     >
       <MenuConfiguracoes />
       <div className="space-y-4 lg:col-start-2">
-        <Title>Gerenciador de Tarefas</Title>
+        <Title>Task Manager</Title>
         <AddTask onTaskSubmit={addTask} />
         <Tasks tasks={tasks}
           andamentoDe={andamentoDe}

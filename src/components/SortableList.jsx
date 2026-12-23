@@ -30,7 +30,7 @@ function SortableItem({ id, label, className, children }) {
       <button
         type="button"
         ref={setActivatorNodeRef}
-        aria-label={`Arrastar: ${label}`}
+        aria-label={`Drag: ${label}`}
         className="flex touch-none cursor-grab items-center rounded px-1 text-slate-400 hover:bg-slate-200 active:cursor-grabbing"
         {...attributes}
         {...listeners}

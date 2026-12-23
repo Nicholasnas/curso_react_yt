@@ -1,10 +1,10 @@
-import { diaDe, msDoDia } from '../lib/datas'
+import { diaDe, mesEDia, msDoDia } from '../lib/datas'
 
 export const REPETICOES = {
-  diaria: 'Todo dia',
-  uteis: 'Dias úteis',
-  semanal: 'Toda semana',
-  mensal: 'Todo mês',
+  diaria: 'Every day',
+  uteis: 'Weekdays',
+  semanal: 'Every week',
+  mensal: 'Every month',
 }
 
 const UM_DIA_MS = 24 * 60 * 60 * 1000
@@ -17,11 +17,10 @@ export function venceAteHoje(task, hoje) {
 
 export function seloDePrazo(task, hoje) {
   if (!task.dueDate || task.iscompleted) return null
-  if (task.dueDate < hoje) return { texto: 'Atrasada', urgente: true }
-  if (task.dueDate === hoje) return { texto: 'Vence hoje', urgente: true }
-  const [ano, mes, dia] = task.dueDate.split('-')
-  const mesmoAno = hoje.startsWith(ano)
-  return { texto: `Vence em ${dia}/${mes}${mesmoAno ? '' : `/${ano}`}`, urgente: false }
+  if (task.dueDate < hoje) return { texto: 'Overdue', urgente: true }
+  if (task.dueDate === hoje) return { texto: 'Due today', urgente: true }
+  const ano = task.dueDate.slice(0, 4)
+  return { texto: `Due ${mesEDia(task.dueDate)}${hoje.startsWith(ano) ? '' : `, ${ano}`}`, urgente: false }
 }
 
 const somarDias = (dia, dias) => diaDe(msDoDia(dia) + dias * UM_DIA_MS)

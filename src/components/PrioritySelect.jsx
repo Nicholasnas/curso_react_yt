@@ -1,13 +1,13 @@
 const OPCOES = [
-  { valor: "baixa", rotulo: "Baixa", cor: "peer-checked:bg-sky-600", ponto: "bg-sky-500" },
-  { valor: "media", rotulo: "Média", cor: "peer-checked:bg-amber-700", ponto: "bg-amber-500" },
-  { valor: "alta", rotulo: "Alta", cor: "peer-checked:bg-rose-600", ponto: "bg-rose-500" },
+  { valor: "baixa", rotulo: "Low", cor: "peer-checked:bg-sky-600", ponto: "bg-sky-500" },
+  { valor: "media", rotulo: "Medium", cor: "peer-checked:bg-amber-700", ponto: "bg-amber-500" },
+  { valor: "alta", rotulo: "High", cor: "peer-checked:bg-rose-600", ponto: "bg-rose-500" },
 ];
 
 export default function PrioritySelect({ priority, onChange }) {
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-1 text-sm font-medium text-slate-600">Prioridade</legend>
+      <legend className="mb-1 text-sm font-medium text-slate-600">Priority</legend>
       <div className="flex rounded-lg bg-slate-200 p-1">
         {OPCOES.map(({ valor, rotulo, cor, ponto }) => (
           <label key={valor} className="relative flex-1 cursor-pointer">

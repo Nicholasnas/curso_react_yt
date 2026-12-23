@@ -2,13 +2,17 @@ const UM_DIA_MS = 24 * 60 * 60 * 1000
 
 const doisDigitos = (n) => String(n).padStart(2, '0')
 
+const MESES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export function mesEDia(dia) {
+  return `${MESES[Number(dia.slice(5, 7)) - 1]} ${Number(dia.slice(8, 10))}`
+}
+
 export function formatarCriadaEm(iso) {
   const data = new Date(iso)
-  const dia = doisDigitos(data.getDate())
-  const mes = doisDigitos(data.getMonth() + 1)
-  const hora = doisDigitos(data.getHours())
-  const minuto = doisDigitos(data.getMinutes())
-  return `Criada em ${dia}/${mes}, ${hora}:${minuto}`
+  const horas = data.getHours()
+  const hora = `${horas % 12 || 12}:${doisDigitos(data.getMinutes())} ${horas < 12 ? 'AM' : 'PM'}`
+  return `Created ${mesEDia(diaLocal(data.getTime()))}, ${hora}`
 }
 
 export function diaLocal(ms) {

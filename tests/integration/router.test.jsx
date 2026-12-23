@@ -10,7 +10,7 @@ describe('rotas', () => {
   it('a rota / mostra o formulário e as tarefas vindas do provider', () => {
     localStorage.setItem('tasks', JSON.stringify([{ id: 'a', title: 'Vinda do provider' }]))
     renderApp('/')
-    expect(screen.getByLabelText('Título da tarefa')).toBeInTheDocument()
+    expect(screen.getByLabelText('Task title')).toBeInTheDocument()
     expect(screen.getByText('Vinda do provider')).toBeInTheDocument()
   })
 })
