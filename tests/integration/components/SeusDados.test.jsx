@@ -15,7 +15,8 @@ const arquivo = (texto = criarCopia({ tasks: doArquivo, focos: [foco], nowIso: N
   new File([texto], 'tarefas.json', { type: 'application/json' })
 
 async function escolher(file) {
-  renderApp('/configuracoes')
+  renderApp('/')
+  fireEvent.click(botao('Configurações'))
   await userEvent.upload(screen.getByLabelText('Importar'), file)
 }
 
@@ -32,7 +33,8 @@ describe('Seus dados', () => {
     URL.createObjectURL = vi.fn((b) => ((blob = b), 'blob:x'))
     URL.revokeObjectURL = vi.fn()
     const clique = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
-    renderApp('/configuracoes')
+    renderApp('/')
+    fireEvent.click(botao('Configurações'))
       fireEvent.click(botao('Exportar'))
     expect(clique).toHaveBeenCalledTimes(1)
     expect(clique.mock.contexts[0].download).toMatch(/^tarefas-\d{4}-\d\d-\d\d\.json$/)

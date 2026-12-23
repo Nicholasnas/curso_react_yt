@@ -1,8 +1,7 @@
-import { Link } from "react-router-dom";
-import { SettingsIcon } from "lucide-react";
 import Tasks from "../components/Tasks.jsx";
 import AddTask from "../components/AddTask.jsx";
 import EmAndamento from "../components/EmAndamento.jsx";
+import MenuConfiguracoes from "../components/MenuConfiguracoes.jsx";
 import Title from "../components/Title.jsx";
 import { timerDe } from "../pomodoro/timers.js";
 import { useTimers } from "../pomodoro/usePomodoro.js";
@@ -26,14 +25,7 @@ function HomePage(){
         emAndamento ? "pb-48" : ""
       }`}
     >
-      <Link
-        to="/configuracoes"
-        aria-label="Configurações"
-        title="Configurações"
-        className="absolute left-4 top-6 rounded-md p-1 text-slate-100 transition-colors hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-      >
-        <SettingsIcon aria-hidden="true" />
-      </Link>
+      <MenuConfiguracoes />
       <div className="space-y-4 lg:col-start-2">
         <Title>Gerenciador de Tarefas</Title>
         <AddTask onTaskSubmit={addTask} />

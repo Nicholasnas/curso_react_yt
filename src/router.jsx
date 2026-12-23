@@ -1,5 +1,5 @@
+import AboutPage from './pages/AboutPage'
 import HomePage from './pages/HomePage'
-import SettingsPage from './pages/SettingsPage'
 import TaskPage from './pages/TaskPage'
 
 export const routes = [
@@ -12,7 +12,7 @@ export const routes = [
     element: <TaskPage />,
   },
   {
-    path: '/configuracoes',
-    element: <SettingsPage />,
+    path: '/sobre',
+    element: <AboutPage />,
   },
 ]

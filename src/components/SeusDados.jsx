@@ -4,10 +4,8 @@ import Button from "./Button";
 import { LIMITE_BYTES, criarCopia, lerCopia, nomeDoArquivo } from "../backup/backup";
 import { acrescentarFocos, carregarFocos } from "../focos/storage";
 import { guardarBackup } from "../tasks/storage";
+import { ITEM_DE_MENU } from "./itemDeMenu";
 import { useTasks } from "../tasks/TasksContext";
-
-const acao =
-  "flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md bg-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600";
 
 function baixar(texto, nome) {
   const url = URL.createObjectURL(new Blob([texto], { type: "application/json" }));
@@ -33,7 +31,7 @@ export default function SeusDados({ storage = window.localStorage }) {
   function exportar() {
     const agora = new Date();
     baixar(criarCopia({ tasks, focos: carregarFocos(storage), nowIso: agora.toISOString() }), nomeDoArquivo(agora));
-    limpar("Cópia exportada. Guarde o arquivo em um lugar seguro.");
+    limpar("Cópia baixada.");
   }
 
   async function escolher(event) {
@@ -65,25 +63,18 @@ export default function SeusDados({ storage = window.localStorage }) {
   const novas = copia?.tasks.filter((task) => !getTask(task.id)).length;
 
   return (
-    <section aria-labelledby="seus-dados" className="space-y-3 rounded-xl bg-white/90 p-6 shadow-sm">
-      <h2 id="seus-dados" className="font-semibold text-slate-700">
-        Seus dados
-      </h2>
-      <p className="text-sm text-slate-600">
-        As tarefas ficam só neste navegador. Exporte uma cópia para guardá-las ou levá-las a outro aparelho.
-      </p>
-
-      <div className="flex flex-wrap gap-2">
-        <button type="button" className={acao} onClick={exportar}>
-          <DownloadIcon className="h-4 w-4" aria-hidden="true" />
-          Exportar
-        </button>
-        <label className={`${acao} focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-slate-600`}>
-          <UploadIcon className="h-4 w-4" aria-hidden="true" />
-          Importar
-          <input type="file" accept=".json,application/json" className="sr-only" onChange={escolher} />
-        </label>
-      </div>
+    <>
+      <button type="button" className={ITEM_DE_MENU} onClick={exportar}>
+        <DownloadIcon className="h-4 w-4" aria-hidden="true" />
+        Exportar
+      </button>
+      <label
+        className={`${ITEM_DE_MENU} focus-within:outline focus-within:outline-2 focus-within:outline-slate-600`}
+      >
+        <UploadIcon className="h-4 w-4" aria-hidden="true" />
+        Importar
+        <input type="file" accept=".json,application/json" className="sr-only" onChange={escolher} />
+      </label>
 
       {copia && (
         <div className="space-y-3 rounded-md bg-slate-100 p-3 text-sm text-slate-700">
@@ -118,9 +109,9 @@ export default function SeusDados({ storage = window.localStorage }) {
         </div>
       )}
 
-      <p aria-live="polite" className="text-sm text-slate-700 empty:hidden">
+      <p aria-live="polite" className="px-3 py-2 text-sm text-slate-600 empty:hidden">
         {mensagem}
       </p>
-    </section>
+    </>
   );
 }
