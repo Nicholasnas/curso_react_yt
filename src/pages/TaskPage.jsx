@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
-import { PencilIcon } from "lucide-react"
+import { PencilIcon, TrashIcon } from "lucide-react"
 import PageHeader from "../components/PageHeader";
 import Button from "../components/Button";
 import PomodoroTimer from "../components/PomodoroTimer";
@@ -9,15 +9,16 @@ import EstimateStepper from "../components/EstimateStepper";
 import PrioritySelect from "../components/PrioritySelect";
 import SubtaskList from "../components/SubtaskList";
 import TaskEditor from "../components/TaskEditor";
+import { FOLHA } from "../components/folha";
+import { formatarCriadaEm } from "../lib/datas";
+import { useExcluirTarefa } from "../tasks/desfazerContexto";
 import { useTasks } from "../tasks/TasksContext";
 
-const cartao = "space-y-3 p-6 bg-white/90 rounded-xl shadow-sm flex flex-col";
+const cartao = `${FOLHA} p-4 sm:p-5`;
 
-export default function TaskPage() {
+function Detalhes({ task }) {
     const navigate = useNavigate();
-    const { id } = useParams();
     const {
-        getTask,
         editTask,
         setPriority,
         setEstimate,
@@ -28,81 +29,114 @@ export default function TaskPage() {
         removeSubtask,
         moveSubtask,
     } = useTasks();
-    const task = getTask(id);
+    const excluirTarefa = useExcluirTarefa();
     const [editando, setEditando] = useState(false);
 
+    function excluir() {
+        navigate('/');
+        excluirTarefa(task.id);
+    }
+
     return (
-        <div className="min-h-screen bg-slate-500 p-6">
-            <div className="w-full max-w-[500px] mx-auto space-y-4">
-                <PageHeader>Task Details</PageHeader>
+        <>
+            <PageHeader
+                acao={
+                    !editando && (
+                        <Button
+                            variante="discreto"
+                            className="-mr-2 px-0 hover:bg-apagado"
+                            aria-label="Edit task"
+                            title="Edit task"
+                            onClick={() => setEditando(true)}
+                        >
+                            <PencilIcon className="h-5 w-5" aria-hidden="true" />
+                        </Button>
+                    )
+                }
+            >
+                {task.title}
+            </PageHeader>
 
+            {editando ? (
+                <div className={cartao}>
+                    <TaskEditor
+                        task={task}
+                        onSave={(title, description) => {
+                            editTask(task.id, title, description);
+                            setEditando(false);
+                        }}
+                        onCancel={() => setEditando(false)}
+                    />
+                </div>
+            ) : (
+                task.description && (
+                    <p className="whitespace-pre-wrap break-words px-1 text-tinta-fraca">{task.description}</p>
+                )
+            )}
+
+            <div className={cartao}>
+                <PomodoroTimer task={task} />
+            </div>
+
+            <div className={cartao}>
+                <SubtaskList
+                    subtasks={task.subtasks}
+                    onAdd={(title) => addSubtask(task.id, title)}
+                    onToggle={(subId) => toggleSubtask(task.id, subId)}
+                    onRemove={(subId) => removeSubtask(task.id, subId)}
+                    onMove={(from, to) => moveSubtask(task.id, from, to)}
+                />
+            </div>
+
+            <div className={`${cartao} space-y-4`}>
+                <DueDateField
+                    dueDate={task.dueDate}
+                    repeat={task.repeat}
+                    onDueChange={(day) => setDue(task.id, day)}
+                    onRepeatChange={(repeat) => setRepeat(task.id, repeat)}
+                />
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <PrioritySelect
+                        priority={task.priority}
+                        onChange={(priority) => setPriority(task.id, priority)}
+                    />
+                    <EstimateStepper
+                        estimate={task.pomodorosEstimated}
+                        done={task.pomodorosDone}
+                        onChange={(value) => setEstimate(task.id, value)}
+                    />
+                </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 px-1">
+                <p className="text-sm text-tinta-fraca">{formatarCriadaEm(task.createdAt)}</p>
+                <Button variante="perigo" className="-mr-3" onClick={excluir}>
+                    <TrashIcon className="h-5 w-5" aria-hidden="true" />
+                    Delete task
+                </Button>
+            </div>
+        </>
+    );
+}
+
+export default function TaskPage() {
+    const navigate = useNavigate();
+    const { id } = useParams();
+    const { getTask } = useTasks();
+    const task = getTask(id);
+
+    return (
+        <div className="min-h-screen px-4 py-5 sm:px-6">
+            <div className="mx-auto w-full max-w-[500px] space-y-4">
                 {task ? (
-                    <>
-                        <div className={cartao}>
-                            {editando ? (
-                                <TaskEditor
-                                    task={task}
-                                    onSave={(title, description) => {
-                                        editTask(task.id, title, description);
-                                        setEditando(false);
-                                    }}
-                                    onCancel={() => setEditando(false)}
-                                />
-                            ) : (
-                                <>
-                                    <div className="flex items-start justify-between gap-2">
-                                        <h2 className="text-xl font-bold text-slate-700 break-words min-w-0">
-                                            {task.title}
-                                        </h2>
-                                        <Button aria-label="Edit task" title="Edit task" onClick={() => setEditando(true)}>
-                                            <PencilIcon className="w-4 h-4" />
-                                        </Button>
-                                    </div>
-                                    <p className="text-slate-600 whitespace-pre-wrap break-words">
-                                        {task.description || <span className="italic text-slate-400">No description.</span>}
-                                    </p>
-                                </>
-                            )}
-                            <div className="grid gap-4 sm:grid-cols-2">
-                                <PrioritySelect
-                                    priority={task.priority}
-                                    onChange={(priority) => setPriority(task.id, priority)}
-                                />
-                                <EstimateStepper
-                                    estimate={task.pomodorosEstimated}
-                                    done={task.pomodorosDone}
-                                    onChange={(value) => setEstimate(task.id, value)}
-                                />
-                            </div>
-                            <DueDateField
-                                dueDate={task.dueDate}
-                                repeat={task.repeat}
-                                onDueChange={(day) => setDue(task.id, day)}
-                                onRepeatChange={(repeat) => setRepeat(task.id, repeat)}
-                            />
-                        </div>
-
-                        <div className={cartao}>
-                            <PomodoroTimer task={task} />
-                        </div>
-
-                        <div className={cartao}>
-                            <SubtaskList
-                                subtasks={task.subtasks}
-                                onAdd={(title) => addSubtask(task.id, title)}
-                                onToggle={(subId) => toggleSubtask(task.id, subId)}
-                                onRemove={(subId) => removeSubtask(task.id, subId)}
-                                onMove={(from, to) => moveSubtask(task.id, from, to)}
-                            />
-                        </div>
-                    </>
+                    <Detalhes key={task.id} task={task} />
                 ) : (
-                    <div className={`${cartao} items-center text-center`}>
-                        <h2 className="text-xl font-bold text-slate-700">Task not found</h2>
-                        <Button className="px-4 bg-slate-600 hover:bg-slate-700" onClick={() => navigate('/')}>
+                    <>
+                        <PageHeader>Task not found</PageHeader>
+                        <Button variante="principal" className="w-full" onClick={() => navigate('/')}>
                             Back to the list
                         </Button>
-                    </div>
+                    </>
                 )}
             </div>
         </div>

@@ -28,7 +28,7 @@ test('UC-02: concluir as etapas e a tarefa pelo painel, sem sair da lista', asyn
   await comTarefas(page, [
     { id: 'a', title: 'Relatório', subtasks: [{ id: '1', title: 'Rascunho' }, { id: '2', title: 'Revisão' }] },
   ])
-  await page.getByRole('button', { name: 'View details' }).click()
+  await page.getByRole('listitem').getByRole('link').click()
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.getByRole('button', { name: 'Back', exact: true }).click()
 

@@ -1,7 +1,7 @@
 const PONTOS = {
-  alta: { cor: "bg-rose-500", texto: "High priority" },
-  media: { cor: "bg-amber-400", texto: "Medium priority" },
-  baixa: { cor: "bg-sky-400", texto: "Low priority" },
+  alta: { cor: "bg-tomate", texto: "High priority" },
+  media: { cor: "bg-amber-500", texto: "Medium priority" },
+  baixa: { cor: "bg-sky-500", texto: "Low priority" },
 };
 
 export default function PontoDePrioridade({ priority }) {
@@ -10,7 +10,7 @@ export default function PontoDePrioridade({ priority }) {
     <span
       data-prioridade={priority}
       title={texto}
-      className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ring-2 ring-white ${cor}`}
+      className={`mr-1.5 inline-block h-2 w-2 shrink-0 rounded-full ${cor}`}
     >
       <span className="sr-only">{texto}</span>
     </span>

@@ -64,10 +64,10 @@ describe('histórico de focos', () => {
   })
 
   it('excluir a tarefa mantém os focos registrados', async () => {
-    const { router } = renderApp('/task/a', { alertas })
+    renderApp('/task/a', { alertas })
     clicar('Skip to break')
-    await act(() => router.navigate('/'))
-    clicar('Delete task')
+    await act(async () => clicar('Delete task'))
+    expect(ler('tasks')).toEqual([])
     expect(ler('focos')).toHaveLength(1)
   })
 })

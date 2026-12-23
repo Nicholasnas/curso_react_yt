@@ -67,19 +67,19 @@ export default function SeusDados({ storage = window.localStorage }) {
   return (
     <>
       <button type="button" className={ITEM_DE_MENU} onClick={exportar}>
-        <DownloadIcon className="h-4 w-4" aria-hidden="true" />
+        <DownloadIcon className="h-5 w-5" aria-hidden="true" />
         Export
       </button>
       <label
-        className={`${ITEM_DE_MENU} focus-within:outline focus-within:outline-2 focus-within:outline-slate-600`}
+        className={`${ITEM_DE_MENU} focus-within:outline focus-within:outline-2 focus-within:outline-tinta`}
       >
-        <UploadIcon className="h-4 w-4" aria-hidden="true" />
+        <UploadIcon className="h-5 w-5" aria-hidden="true" />
         Import
         <input type="file" accept=".json,application/json" className="sr-only" onChange={escolher} />
       </label>
 
       {copia && (
-        <div className="space-y-3 rounded-md bg-slate-100 p-3 text-sm text-slate-700">
+        <div className="space-y-3 rounded-xl bg-fundo p-3 text-sm">
           {confirmando ? (
             <p>
               This replaces your current list ({contar(tasks)}) with the backup ({contar(copia.tasks)}). Are you sure?
@@ -91,27 +91,27 @@ export default function SeusDados({ storage = window.localStorage }) {
           )}
           <div className="flex flex-wrap gap-2">
             {confirmando ? (
-              <Button className="bg-red-700 px-3 hover:bg-red-800" onClick={() => importar("substituir")}>
+              <Button variante="foco" onClick={() => importar("substituir")}>
                 Yes, replace all
               </Button>
             ) : (
               <>
-                <Button className="bg-slate-600 px-3 hover:bg-slate-700" onClick={() => importar("juntar")}>
+                <Button variante="principal" onClick={() => importar("juntar")}>
                   Merge
                 </Button>
-                <Button className="px-3" onClick={() => setConfirmando(true)}>
+                <Button className="bg-white" onClick={() => setConfirmando(true)}>
                   Replace
                 </Button>
               </>
             )}
-            <Button className="px-3" onClick={() => limpar()}>
+            <Button variante="discreto" onClick={() => limpar()}>
               Cancel
             </Button>
           </div>
         </div>
       )}
 
-      <p aria-live="polite" className="px-3 py-2 text-sm text-slate-600 empty:hidden">
+      <p aria-live="polite" className="px-3 py-2 text-sm text-tinta-fraca empty:hidden">
         {mensagem}
       </p>
     </>

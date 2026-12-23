@@ -28,9 +28,9 @@ describe('PomodoroTimer', () => {
     vi.useRealTimers()
   })
 
-  it('mostra "Focus", "25:00" e "Now: <primeiro passo não feito>"', () => {
+  it('mostra "Ready to focus", "25:00" e "Now: <primeiro passo não feito>"', () => {
     renderComTimer(PomodoroTimer, tarefa)
-    expect(screen.getByText('Focus')).toBeInTheDocument()
+    expect(screen.getByText('Ready to focus')).toBeInTheDocument()
     expect(screen.getByRole('timer')).toHaveTextContent('25:00')
     expect(screen.getByText('Now: Montar gráfico')).toBeInTheDocument()
   })
@@ -45,6 +45,36 @@ describe('PomodoroTimer', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     act(() => vi.advanceTimersByTime(MIN))
     expect(screen.getByRole('timer')).toHaveTextContent('24:00')
+  })
+
+  it('os botões acompanham a situação: Start, Pause e Restart, Resume e Restart', () => {
+    renderComTimer(PomodoroTimer, tarefa)
+    const botoes = () =>
+      screen.getAllByRole('button').map((botao) => botao.textContent).filter((nome) => nome !== 'Skip to break')
+    expect(botoes()).toEqual(['Start'])
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(botoes()).toEqual(['Pause', 'Restart'])
+    expect(screen.getByText('Focusing')).toBeInTheDocument()
+    act(() => vi.advanceTimersByTime(MIN))
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }))
+    expect(botoes()).toEqual(['Resume', 'Restart'])
+    expect(screen.getByText('Focus paused')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Restart' }))
+    expect(botoes()).toEqual(['Start'])
+    expect(pomodorosSalvos()).toBe(1)
+  })
+
+  it('mostra um traço por minuto, e cada minuto que passa apaga um', () => {
+    const { container } = renderComTimer(PomodoroTimer, tarefa)
+    const tracos = (situacao) => container.querySelectorAll(`[data-traco="${situacao}"]`).length
+    expect([tracos('passado'), tracos('restante')]).toEqual([0, 25])
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    act(() => vi.advanceTimersByTime(MIN - 1_000))
+    expect([tracos('passado'), tracos('restante')]).toEqual([0, 25])
+    act(() => vi.advanceTimersByTime(1_000))
+    expect([tracos('passado'), tracos('restante')]).toEqual([1, 24])
+    act(() => vi.advanceTimersByTime(6 * MIN))
+    expect([tracos('passado'), tracos('restante')]).toEqual([7, 18])
   })
 
   it('Pausar congela o tempo', () => {
@@ -64,11 +94,11 @@ describe('PomodoroTimer', () => {
     expect(screen.getByRole('timer')).toHaveTextContent('25:00')
   })
 
-  it('ao fim do foco mostra "Short break 05:00" pausada e avisa o foco concluído', () => {
+  it('ao fim do foco mostra a pausa curta em 05:00, parada, e avisa o foco concluído', () => {
     renderComTimer(PomodoroTimer, tarefa)
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
-    expect(screen.getByText('Short break')).toBeInTheDocument()
+    expect(screen.getByText('Ready for a short break')).toBeInTheDocument()
     expect(screen.getByRole('timer')).toHaveTextContent('05:00')
     expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument()
     expect(pomodorosSalvos()).toBe(2)
@@ -155,7 +185,7 @@ describe('PomodoroTimer', () => {
       act(() => vi.advanceTimersByTime(12 * MIN))
       fireEvent.click(screen.getByRole('button', { name: 'Skip to break' }))
       expect(pomodorosSalvos()).toBe(2)
-      expect(screen.getByText('Short break')).toBeInTheDocument()
+      expect(screen.getByText('Ready for a short break')).toBeInTheDocument()
       expect(screen.getByRole('timer')).toHaveTextContent('05:00')
       expect(a.avisar).not.toHaveBeenCalled()
     })
@@ -166,7 +196,7 @@ describe('PomodoroTimer', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Start' }))
       act(() => vi.advanceTimersByTime(3 * MIN))
       fireEvent.click(screen.getByRole('button', { name: 'Back to focus' }))
-      expect(screen.getByText('Focus')).toBeInTheDocument()
+      expect(screen.getByText('Ready to focus')).toBeInTheDocument()
       expect(screen.getByRole('timer')).toHaveTextContent('25:00')
       expect(pomodorosSalvos()).toBe(2)
     })
@@ -174,7 +204,7 @@ describe('PomodoroTimer', () => {
 
   it('tarefa concluída tem os botões desativados e explica o motivo', () => {
     renderComTimer(PomodoroTimer, { ...tarefa, iscompleted: true })
-    for (const nome of ['Start', 'Restart', 'Skip to break']) {
+    for (const nome of ['Start', 'Skip to break']) {
       expect(screen.getByRole('button', { name: nome })).toBeDisabled()
     }
     expect(screen.getByText('Task completed. Reopen it in the list to use the timer.')).toBeInTheDocument()

@@ -8,7 +8,7 @@ const botao = (dentro, name) => dentro.getByRole('button', { name, exact: true }
 const MANHA = new Date(2026, 11, 23, 9, 0)
 
 async function iniciarFoco(page, titulo) {
-  await cartao(page, titulo).getByRole('button', { name: 'View details' }).click()
+  await cartao(page, titulo).getByRole('link').click()
   await botao(page, 'Start').click()
   await botao(page, 'Back').click()
 }
@@ -99,7 +99,7 @@ test('exportar, limpar o navegador e importar devolve a mesma lista, com Hoje, p
 test('tirar o prazo tira o selo e devolve a tarefa para Depois', async ({ page }) => {
   await page.clock.install({ time: MANHA })
   await comTarefas(page, [{ id: 'a', title: 'Pagar conta', dueDate: '2026-12-22', repeat: 'mensal' }])
-  await cartao(page, 'Pagar conta').getByRole('button', { name: 'View details' }).click()
+  await cartao(page, 'Pagar conta').getByRole('link').click()
   await botao(page, 'Remove due date').click()
   await botao(page, 'Back').click()
   await expect(secao(page, 'Later').getByText('Pagar conta')).toBeVisible()

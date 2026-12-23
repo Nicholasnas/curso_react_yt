@@ -1,0 +1,124 @@
+import { expect, test } from '@playwright/test'
+import { cartao, comTarefas } from './helpers'
+
+const TAREFAS = [
+  { id: 'a', title: 'Study React for the interview and write down every question that comes up', priority: 'alta', dueDate: '2026-12-21', repeat: 'uteis', subtasks: [{ id: '1', title: 'Read', done: true }, { id: '2', title: 'Practice' }] },
+  { id: 'b', title: 'x'.repeat(200), todaySince: '2026-12-20', description: 'y'.repeat(300) },
+  { id: 'c', title: 'Read', iscompleted: true, completedAt: '2026-12-23T11:00:00.000Z' },
+  { id: 'd', title: 'Buy bread', createdAt: '2026-12-20T12:00:00.000Z' },
+  { id: 'e', title: 'Walk', iscompleted: true, completedAt: '2026-12-21T12:00:00.000Z' },
+]
+
+const medir = (page) =>
+  page.evaluate(() => {
+    const cor = (texto) => {
+      const [r, g, b, a = 1] = texto.match(/[\d.]+/g).map(Number)
+      return { r, g, b, a }
+    }
+    const misturar = (cima, baixo) => ({
+      r: cima.r * cima.a + baixo.r * (1 - cima.a),
+      g: cima.g * cima.a + baixo.g * (1 - cima.a),
+      b: cima.b * cima.a + baixo.b * (1 - cima.a),
+      a: 1,
+    })
+    const fundoDe = (el) => {
+      if (el === null) return { r: 255, g: 255, b: 255, a: 1 }
+      const fundo = cor(getComputedStyle(el).backgroundColor)
+      return fundo.a === 1 ? fundo : misturar(fundo, fundoDe(el.parentElement))
+    }
+    const luz = ({ r, g, b }) => {
+      const [x, y, z] = [r, g, b].map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+      return 0.2126 * x + 0.7152 * y + 0.0722 * z
+    }
+    const visivel = (el) => el.checkVisibility() && el.getBoundingClientRect().width > 1
+    const desativado = (el) => el.closest(':disabled') !== null
+
+    const textos = [...document.querySelectorAll('body *')].filter(
+      (el) => visivel(el) && !desativado(el) && [...el.childNodes].some((no) => no.nodeType === 3 && no.data.trim() !== ''),
+    )
+    const poucoContraste = textos.flatMap((el) => {
+      const fundo = fundoDe(el)
+      const [clara, escura] = [luz(misturar(cor(getComputedStyle(el).color), fundo)), luz(fundo)].sort((x, y) => y - x)
+      const razao = (clara + 0.05) / (escura + 0.05)
+      return razao < 4.5 ? [`${el.textContent.trim().slice(0, 30)}: ${razao.toFixed(2)}`] : []
+    })
+    const botoesPequenos = [...document.querySelectorAll('button')].filter(visivel).flatMap((el) => {
+      const { width, height } = el.getBoundingClientRect()
+      return width < 40 || height < 40 ? [`${el.ariaLabel ?? el.textContent}: ${width}x${height}`] : []
+    })
+    return {
+      textos: textos.length,
+      sobraNaLargura: document.documentElement.scrollWidth - window.innerWidth,
+      poucoContraste,
+      botoesPequenos,
+    }
+  })
+
+async function conferir(page) {
+  const { textos, ...problemas } = await medir(page)
+  expect(textos).toBeGreaterThan(1)
+  expect(problemas).toEqual({ sobraNaLargura: 0, poucoContraste: [], botoesPequenos: [] })
+}
+
+for (const largura of [320, 375, 1024, 1280]) {
+  test(`em ${largura} px, nada transborda, os textos têm contraste e os botões têm 40 px`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 800 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.clock.install({ time: new Date(2026, 11, 23, 9, 0) })
+    await comTarefas(page, TAREFAS)
+    await page.getByText(/^Completed/).click()
+    await conferir(page)
+    await page.getByRole('button', { name: 'Settings' }).click()
+    await conferir(page)
+
+    for (const rota of ['/task/a', '/task/b', '/task/nope', '/resumo', '/sobre']) {
+      await page.goto(rota)
+      await conferir(page)
+    }
+    await page.goto('/task/a')
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
+    await conferir(page)
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
+    await conferir(page)
+    await page.goto('/task/a')
+    await page.getByRole('button', { name: 'Skip to break' }).click()
+    await conferir(page)
+    await page.getByRole('button', { name: 'Edit task' }).click()
+    await conferir(page)
+    await page.goto('/')
+    await conferir(page)
+  })
+}
+
+test('iniciar um foco não desloca a lista no computador', async ({ page }) => {
+  await comTarefas(page, TAREFAS)
+  const posicao = () => page.getByRole('region', { name: 'Today' }).evaluate((el) => el.getBoundingClientRect().left)
+  const antes = await posicao()
+  await page.goto('/task/a')
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await page.getByRole('button', { name: 'Back', exact: true }).click()
+  await expect(page.getByRole('complementary', { name: 'In progress' })).toBeVisible()
+  expect(await posicao()).toBe(antes)
+})
+
+test('os traços do foco só têm transição para quem não pediu menos movimento', async ({ page }) => {
+  await comTarefas(page, [{ id: 'a', title: 'A' }])
+  await page.goto('/task/a')
+  const duracao = () => page.locator('[data-traco]').first().evaluate((el) => getComputedStyle(el).transitionDuration)
+  expect(await duracao()).not.toBe('0s')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect(await duracao()).toBe('0s')
+})
+
+test('pelo teclado: Tab chega ao círculo e ao título, e Enter abre os detalhes', async ({ page }) => {
+  await comTarefas(page, [{ id: 'a', title: 'Read' }])
+  await page.getByRole('button', { name: 'Add', exact: true }).focus()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Done: Read' })).toBeFocused()
+  await page.keyboard.press('Space')
+  await expect(page.getByRole('button', { name: 'Done: Read' })).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('Tab')
+  await expect(cartao(page, 'Read').getByRole('link')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/task\/a$/)
+})

@@ -1,6 +1,6 @@
-import { screen } from '@testing-library/react'
+import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from '../../helpers/renderApp'
 
 const lerSalvas = () => JSON.parse(localStorage.getItem('tasks'))
@@ -8,6 +8,16 @@ const lerSalvas = () => JSON.parse(localStorage.getItem('tasks'))
 describe('HomePage com o modelo novo', () => {
   beforeEach(() => {
     localStorage.clear()
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('o título da tela é o dia de hoje e muda à meia-noite', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 11, 23, 23, 59, 30))
+    renderApp()
+    expect(screen.getByRole('heading', { level: 1, name: 'Wed, Dec 23' })).toBeInTheDocument()
+    act(() => vi.advanceTimersByTime(60_000))
+    expect(screen.getByRole('heading', { level: 1, name: 'Thu, Dec 24' })).toBeInTheDocument()
   })
 
   it('mostra a tarefa antiga e regrava com os campos novos', () => {
@@ -35,12 +45,11 @@ describe('HomePage com o modelo novo', () => {
   it('cria a tarefa com o modelo completo', async () => {
     renderApp()
     await userEvent.type(screen.getByLabelText('Task title'), 'Estudar React')
-    await userEvent.type(screen.getByLabelText('Task description'), 'Capítulo 21')
     await userEvent.click(screen.getByRole('button', { name: 'Add' }))
     const [salva] = lerSalvas()
     expect(salva).toMatchObject({
       title: 'Estudar React',
-      description: 'Capítulo 21',
+      description: '',
       iscompleted: false,
       completedAt: null,
       priority: 'media',
@@ -56,7 +65,7 @@ describe('HomePage com o modelo novo', () => {
     renderApp()
     await userEvent.type(screen.getByLabelText('Task title'), 'Concluir')
     await userEvent.click(screen.getByRole('button', { name: 'Add' }))
-    await userEvent.click(screen.getByText('Concluir'))
+    await userEvent.click(screen.getByRole('button', { name: 'Done: Concluir' }))
     expect(Number.isNaN(Date.parse(lerSalvas()[0].completedAt))).toBe(false)
   })
 
@@ -68,10 +77,9 @@ describe('HomePage com o modelo novo', () => {
     expect(lerSalvas()).toEqual([])
   })
 
-  it('limita o título a 200 caracteres e a descrição a 2000', () => {
+  it('limita o título a 200 caracteres', () => {
     renderApp()
     expect(screen.getByLabelText('Task title')).toHaveAttribute('maxlength', '200')
-    expect(screen.getByLabelText('Task description')).toHaveAttribute('maxlength', '2000')
   })
 
   it('guarda o valor ilegível em tasks_backup e mostra a lista vazia', () => {

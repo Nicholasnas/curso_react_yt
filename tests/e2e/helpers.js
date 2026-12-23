@@ -8,6 +8,11 @@ export const tarefasSalvas = (page) => page.evaluate(() => JSON.parse(localStora
 
 export const cartao = (page, titulo) => page.getByRole('listitem').filter({ hasText: titulo })
 
+export async function excluir(page, titulo) {
+  await cartao(page, titulo).getByRole('link').click()
+  await page.getByRole('button', { name: 'Delete task' }).click()
+}
+
 export async function arrastarComMouse(page, alca, destino) {
   await destino.scrollIntoViewIfNeeded()
   await alca.scrollIntoViewIfNeeded()

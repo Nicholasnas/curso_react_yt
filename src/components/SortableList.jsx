@@ -14,6 +14,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { GripVerticalIcon } from "lucide-react";
+import { BOTAO_DE_ICONE } from "./folha";
 
 const paraCss = (t) => (t ? `translate3d(${t.x}px, ${t.y}px, 0)` : undefined);
 
@@ -25,19 +26,19 @@ function SortableItem({ id, label, className, children }) {
     <li
       ref={setNodeRef}
       style={{ transform: paraCss(transform), transition }}
-      className={`flex gap-1 ${isDragging ? "relative z-10 opacity-80" : ""} ${className}`}
+      className={`flex items-center ${isDragging ? "relative z-10 rounded-xl bg-white shadow-lg" : ""} ${className}`}
     >
+      {children}
       <button
         type="button"
         ref={setActivatorNodeRef}
         aria-label={`Drag: ${label}`}
-        className="flex touch-none cursor-grab items-center rounded px-1 text-slate-400 hover:bg-slate-200 active:cursor-grabbing"
+        className={`${BOTAO_DE_ICONE} touch-none cursor-grab active:cursor-grabbing`}
         {...attributes}
         {...listeners}
       >
-        <GripVerticalIcon className="w-4 h-4" />
+        <GripVerticalIcon className="h-5 w-5" aria-hidden="true" />
       </button>
-      {children}
     </li>
   );
 }

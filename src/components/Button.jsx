@@ -1,11 +1,19 @@
+const VARIANTES = {
+  foco: "bg-tomate text-white hover:bg-tomate-escuro",
+  principal: "bg-tinta text-white hover:bg-tinta-suave",
+  secundario: "bg-fundo text-tinta hover:bg-apagado",
+  discreto: "text-tinta-fraca hover:bg-fundo hover:text-tinta",
+  perigo: "text-tomate-escuro hover:bg-tomate-fundo",
+};
+
 // Tira o className de dentro das props para juntar com as classes padrão,
 // em vez de uma sobrescrever a outra. O children vai junto no {...props}.
-export default function Button({ className = '', type = 'button', ...props }) {
+export default function Button({ className = '', variante = 'secundario', type = 'button', ...props }) {
     return (
         <button
             type={type}
             {...props}
-            className={`bg-slate-400 text-white p-2 rounded-md transition-colors hover:bg-slate-500 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600 ${className}`}
+            className={`inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-xl px-4 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tinta ${VARIANTES[variante]} ${className}`}
         />
     )
 }

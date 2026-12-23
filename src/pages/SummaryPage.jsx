@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import PageHeader from "../components/PageHeader";
+import { BOTAO_DE_ICONE, FOLHA } from "../components/folha";
 import { diasDaSemana, focosPorDia, tarefasDaSemana, tempoDeFoco } from "../focos/resumo";
 import { carregarFocos } from "../focos/storage";
 import { useAgora } from "../hooks/useAgora";
@@ -8,9 +9,9 @@ import { diaLocal, mesEDia } from "../lib/datas";
 import { useTasks } from "../tasks/TasksContext";
 
 const NOMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const cartao = "space-y-4 rounded-xl bg-white/90 p-6 shadow-sm";
+const cartao = `${FOLHA} space-y-4 p-4 sm:p-5`;
 const seta =
-  "rounded-md p-1 text-slate-600 transition-colors hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-600";
+  `${BOTAO_DE_ICONE} disabled:opacity-30 disabled:hover:bg-transparent`;
 
 export default function SummaryPage({ storage = window.localStorage }) {
   const { tasks } = useTasks();
@@ -24,7 +25,7 @@ export default function SummaryPage({ storage = window.localStorage }) {
   const concluidas = tarefasDaSemana(tasks, dias);
 
   return (
-    <div className="min-h-screen bg-slate-500 px-4 py-6 sm:px-6">
+    <div className="min-h-screen px-4 py-5 sm:px-6">
       <div className="mx-auto w-full max-w-[500px] space-y-4">
         <PageHeader>Weekly summary</PageHeader>
 
@@ -38,7 +39,7 @@ export default function SummaryPage({ storage = window.localStorage }) {
             >
               <ChevronLeftIcon aria-hidden="true" />
             </button>
-            <h2 aria-live="polite" className="font-semibold text-slate-700">
+            <h2 aria-live="polite" className="font-semibold">
               {mesEDia(dias[0])} to {mesEDia(dias[6])}
             </h2>
             <button
@@ -53,10 +54,10 @@ export default function SummaryPage({ storage = window.localStorage }) {
           </div>
 
           {total === 0 ? (
-            <p className="text-center text-slate-600">No focus sessions this week.</p>
+            <p className="text-center text-tinta-fraca">No focus sessions this week.</p>
           ) : (
             <>
-              <p className="text-center text-xl font-bold text-slate-700">
+              <p className="text-xl font-semibold">
                 {total} {total === 1 ? "focus session" : "focus sessions"}, {tempoDeFoco(total)}
               </p>
               <ul aria-label="Focus sessions per day" className="space-y-2">
@@ -64,13 +65,13 @@ export default function SummaryPage({ storage = window.localStorage }) {
                   <li
                     key={dia}
                     className={`flex items-center gap-3 text-sm ${
-                      dia === hoje ? "font-semibold text-slate-900" : "text-slate-600"
+                      dia === hoje ? "font-semibold" : "text-tinta-fraca"
                     }`}
                   >
                     <span className="w-8">{NOMES[indice]}</span>
                     <span aria-hidden="true" className="h-3 flex-1">
                       <span
-                        className="block h-3 rounded-r bg-rose-500"
+                        className="block h-3 rounded-r bg-tomate"
                         style={{ width: `${(contagem[indice] / maior) * 100}%` }}
                       />
                     </span>
@@ -84,12 +85,12 @@ export default function SummaryPage({ storage = window.localStorage }) {
 
         {concluidas.length > 0 && (
           <div className={cartao}>
-            <h2 className="font-semibold text-slate-700">Completed tasks</h2>
+            <h2 className="font-semibold">Completed tasks</h2>
             <ul aria-label="Completed tasks" className="space-y-3">
               {concluidas.map(({ id, title, estimados, feitos }) => (
                 <li key={id} className="flex items-baseline justify-between gap-4 text-sm">
-                  <span className="min-w-0 break-words text-slate-700">{title}</span>
-                  <span className={`shrink-0 ${feitos > estimados ? "font-semibold text-rose-700" : "text-slate-600"}`}>
+                  <span className="min-w-0 break-words">{title}</span>
+                  <span className={`shrink-0 ${feitos > estimados ? "font-semibold text-tomate-escuro" : "text-tinta-fraca"}`}>
                     Estimated {estimados}, did {feitos}
                   </span>
                 </li>

@@ -25,7 +25,7 @@ describe('duas abas', () => {
   it('a tarefa criada em outra aba aparece, e a próxima gravação não a apaga', () => {
     renderApp('/', { alertas })
     outraAbaGrava('tasks', [tarefa('A'), tarefa('B')])
-    fireEvent.click(screen.getByText('Tarefa B'))
+    fireEvent.click(screen.getByRole('button', { name: 'Done: Tarefa B' }))
     expect(JSON.parse(localStorage.getItem('tasks')).map((t) => [t.id, t.iscompleted])).toEqual([
       ['A', false],
       ['B', true],
@@ -83,10 +83,10 @@ describe('falha ao salvar', () => {
     renderApp('/', { alertas, storage })
     expect(screen.queryByRole('alert')).toBeNull()
     cheio = true
-    fireEvent.click(screen.getByText('Tarefa A'))
+    fireEvent.click(screen.getByRole('button', { name: 'Done: Tarefa A' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Your last change was not saved')
     cheio = false
-    fireEvent.click(screen.getByText('Tarefa A'))
+    fireEvent.click(screen.getByRole('button', { name: 'Done: Tarefa A' }))
     expect(screen.queryByRole('alert')).toBeNull()
     vi.restoreAllMocks()
   })

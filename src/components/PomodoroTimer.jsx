@@ -1,65 +1,70 @@
 import Button from "./Button";
-import { ROTULOS, formatarMmSs, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
+import Tracos from "./Tracos";
+import { DURACOES, formatarMmSs, naoComecou, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
 import { usePomodoro } from "../pomodoro/usePomodoro";
 
-const CORES = {
-  foco: "bg-rose-100 text-rose-800",
-  pausaCurta: "bg-emerald-100 text-emerald-800",
-  pausaLonga: "bg-sky-100 text-sky-800",
+const SITUACOES = {
+  foco: { parado: "Ready to focus", rodando: "Focusing", pausado: "Focus paused" },
+  pausaCurta: { parado: "Ready for a short break", rodando: "Short break", pausado: "Short break paused" },
+  pausaLonga: { parado: "Ready for a long break", rodando: "Long break", pausado: "Long break paused" },
 };
 
 export default function PomodoroTimer({ task }) {
   const { estado, restanteMs, iniciar, pausar, reiniciar, pular, voltarAoFoco } = usePomodoro(task.id);
   const concluida = task.iscompleted;
+  const emFoco = estado.periodo === "foco";
+  const parado = naoComecou(estado);
+  const situacao = SITUACOES[estado.periodo][estado.rodando ? "rodando" : parado ? "parado" : "pausado"];
 
   return (
-    <section className="space-y-3 text-center">
-      <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-slate-700">Pomodoro</h3>
-        <span className="text-sm text-slate-500">
-          {task.pomodorosDone} of {task.pomodorosEstimated} pomodoros
-        </span>
-      </div>
-
-      <span className={`inline-block rounded-full px-3 py-1 text-sm font-medium ${CORES[estado.periodo]}`}>
-        {ROTULOS[estado.periodo]}
-      </span>
-
-      <p role="timer" className="font-mono text-5xl font-bold tabular-nums text-slate-700">
+    <section aria-label="Focus timer">
+      <p role="timer" className="text-6xl font-semibold leading-none tabular-nums tracking-tight">
         {formatarMmSs(restanteMs)}
       </p>
+      <div className="mb-5 mt-2 flex items-baseline justify-between gap-3 text-sm text-tinta-fraca">
+        <p>{situacao}</p>
+        <p className="shrink-0">
+          {task.pomodorosDone} of {task.pomodorosEstimated} pomodoros
+        </p>
+      </div>
 
-      <p className="break-words text-slate-600">Now: {passoAtual(task)}</p>
+      <Tracos duracaoMs={DURACOES[estado.periodo]} restanteMs={restanteMs} tom={emFoco ? "foco" : "descanso"} />
 
-      <div className="flex justify-center gap-2">
+      <p className="mt-4 break-words">Now: {passoAtual(task)}</p>
+
+      <div className="mt-4 flex gap-2">
         {estado.rodando ? (
-          <Button className="px-4 bg-slate-600 hover:bg-slate-700" onClick={pausar}>
+          <Button variante="principal" className="min-h-12 flex-1" onClick={pausar}>
             Pause
           </Button>
         ) : (
-          <Button className="px-4 bg-slate-600 hover:bg-slate-700" disabled={concluida} onClick={iniciar}>
+          <Button
+            variante={emFoco ? "foco" : "principal"}
+            className="min-h-12 flex-1"
+            disabled={concluida}
+            onClick={iniciar}
+          >
             {rotuloIniciar(estado)}
           </Button>
         )}
-        <Button className="px-4" disabled={concluida} onClick={reiniciar}>
-          Restart
-        </Button>
-      </div>
-
-      <div className="flex justify-center">
-        {estado.periodo === "foco" ? (
-          <Button className="px-4 text-sm" disabled={concluida} onClick={pular}>
-            Skip to break
-          </Button>
-        ) : (
-          <Button className="px-4 text-sm" disabled={concluida} onClick={voltarAoFoco}>
-            Back to focus
+        {!parado && (
+          <Button className="min-h-12 flex-1" disabled={concluida} onClick={reiniciar}>
+            Restart
           </Button>
         )}
       </div>
 
+      <Button
+        variante="discreto"
+        className="mt-1 w-full text-sm"
+        disabled={concluida}
+        onClick={emFoco ? pular : voltarAoFoco}
+      >
+        {emFoco ? "Skip to break" : "Back to focus"}
+      </Button>
+
       {concluida && (
-        <p className="text-sm text-slate-500">Task completed. Reopen it in the list to use the timer.</p>
+        <p className="mt-2 text-sm text-tinta-fraca">Task completed. Reopen it in the list to use the timer.</p>
       )}
     </section>
   );
