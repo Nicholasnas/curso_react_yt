@@ -28,6 +28,8 @@ Quem abre uma lista de tarefas precisa decidir sozinho por onde começar. O app 
 - Pomodoro de 25 minutos, com pausa de 5 e de 15 a cada 4 focos. Pular o foco conta um pomodoro.
 - Só uma tarefa roda por vez. Iniciar outra pausa a anterior.
 - Se o foco terminar com o app fechado, ele conta ao reabrir, sem som.
+- No fim de cada período há três bipes, notificação do sistema e vibração no Android. Negar a permissão só tira a notificação.
+- Com a tela do celular apagada, o aviso chega quando a pessoa volta ao app.
 
 ### Prazo e repetição
 

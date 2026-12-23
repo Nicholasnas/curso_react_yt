@@ -21,9 +21,9 @@ aparelho.
 - O painel "Em andamento" destaca a etapa atual na lista e permite concluí-la ali mesmo.
 - O timer continua ao trocar de tela e ao recarregar. Só uma tarefa roda por vez, e um foco que termina com
   o app fechado é contado ao reabrir.
-- No fim do foco e da pausa, toca três bipes e mostra a contagem no título da aba. No computador também envia
-  notificação, com a permissão pedida no primeiro Iniciar. No Android, vibra. Com a tela do celular apagada,
-  o navegador congela a página, e o aviso só chega quando você volta ao app.
+- No fim do foco e da pausa, toca três bipes, envia uma notificação do sistema e vibra no Android. A permissão
+  é pedida no primeiro Iniciar, e tocar na notificação traz o app para a frente. Com a tela do celular
+  apagada, o navegador congela a página, e o aviso só chega quando você volta ao app.
 
 **Manter a rotina**
 

@@ -40,11 +40,26 @@ export function criarAlertas(janela) {
   function notificar({ titulo, corpo }) {
     const Notificacao = janela.Notification
     if (typeof Notificacao !== 'function' || Notificacao.permission !== 'granted') return
-    try {
-      new Notificacao(titulo, { body: corpo, tag: 'pomodoro' })
-    } catch {
+    const opcoes = { body: corpo, tag: 'pomodoro', renotify: true, icon: '/icone-192.png' }
+
+    function comum() {
+      try {
+        new Notificacao(titulo, opcoes)
+      } catch {
+        return
+      }
+    }
+
+    // O Chrome do Android só aceita notificação criada pelo service worker
+    const container = janela.navigator?.serviceWorker
+    if (!container) {
+      comum()
       return
     }
+    container
+      .getRegistration()
+      .then((registro) => (registro?.active ? registro.showNotification(titulo, opcoes) : comum()))
+      .catch(comum)
   }
 
   function vibrar() {
