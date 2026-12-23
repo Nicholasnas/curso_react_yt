@@ -83,7 +83,7 @@ for (const largura of [320, 375, 1024, 1280]) {
     await page.goto('/task/a')
     await page.getByRole('button', { name: 'Skip to break' }).click()
     await conferir(page)
-    await page.getByRole('button', { name: 'Edit task' }).click()
+    await page.getByRole('button', { name: 'Edit title' }).click()
     await conferir(page)
     await page.goto('/')
     await conferir(page)

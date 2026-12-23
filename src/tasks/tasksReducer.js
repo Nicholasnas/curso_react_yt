@@ -50,15 +50,14 @@ export function tasksReducer(tasks, action) {
     case 'sync':
       return action.tasks
 
-    case 'edit': {
+    case 'setTitle': {
       const title = action.title.trim()
       if (title === '') return tasks
-      return atualizar(tasks, action.id, (task) => ({
-        ...task,
-        title,
-        description: action.description.trim(),
-      }))
+      return atualizar(tasks, action.id, (task) => ({ ...task, title }))
     }
+
+    case 'setDescription':
+      return atualizar(tasks, action.id, (task) => ({ ...task, description: action.description.trim() }))
 
     case 'plan':
       return planejar(tasks, action)

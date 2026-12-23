@@ -53,6 +53,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 
 - **Dias e horas:** "que dia é hoje" vem de `diaLocal()`, no fuso do aparelho. Fatiar um texto ISO dá o dia em UTC e erra à noite no Brasil. Contas entre dias usam `msDoDia()` e `diaDe()`.
 - **Posição ao arrastar:** cada seção mostra só parte da lista, e outra aba pode mudá-la no meio do arraste. Por isso `planTask` recebe os ids das vizinhas, nunca índices.
+- **Altura da descrição:** em `DescricaoDaTarefa.jsx`, uma cópia invisível do texto fica atrás do campo e define a altura. As duas precisam das mesmas classes de texto (`TEXTO`), senão a altura sai errada.
 - **Arraste entre seções:** a tarefa só muda de lista ao soltar. Movê-la antes disso remonta o card e desalinha o arraste do dnd-kit. O cálculo do destino fica em `src/components/arraste.js`.
 - **Foco contado uma vez:** o id do foco é `taskId:instante`, e `navigator.locks` protege a gravação. Sem isso, duas abas contam o mesmo foco.
 - **Duração do foco:** a tarefa guarda `focusMinutes`, e cada timer guarda os `minutos` com que começou. Por isso mudar a tarefa em outra aba não altera um foco em andamento.

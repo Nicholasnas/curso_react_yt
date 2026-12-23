@@ -3,9 +3,8 @@ import Button from "./Button";
 import Input from "./Input";
 import { LIMITES } from "../tasks/model";
 
-export default function TaskEditor({ task, onSave, onCancel }) {
-  const [title, setTitle] = useState(task.title);
-  const [description, setDescription] = useState(task.description);
+export default function TitleEditor({ title: atual, onSave, onCancel }) {
+  const [title, setTitle] = useState(atual);
   const [error, setError] = useState("");
 
   function handleSubmit(event) {
@@ -14,7 +13,7 @@ export default function TaskEditor({ task, onSave, onCancel }) {
       setError("Enter a task title.");
       return;
     }
-    onSave(title, description);
+    onSave(title);
   }
 
   function handleKeyDown(event) {
@@ -37,16 +36,6 @@ export default function TaskEditor({ task, onSave, onCancel }) {
         />
       </label>
       {error && <p className="text-sm text-tomate-escuro">{error}</p>}
-      <label className="flex flex-col gap-1 text-sm font-medium text-tinta-fraca">
-        Description
-        <textarea
-          rows={4}
-          maxLength={LIMITES.descricao}
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
-          className="w-full rounded-xl border border-borda bg-white px-3 py-2 text-base font-normal text-tinta outline-none focus:border-tinta focus:ring-2 focus:ring-apagado"
-        />
-      </label>
       <div className="flex justify-end gap-2">
         <Button onClick={onCancel}>
           Cancel

@@ -66,10 +66,9 @@ test.describe('segurança', () => {
 
     await page.getByRole('listitem').getByRole('link').click()
     await expect(page.getByRole('heading', { name: ataque })).toBeVisible()
-    await page.getByRole('button', { name: 'Edit task' }).click()
     await page.getByLabel('Description').fill(ataque)
-    await page.getByRole('button', { name: 'Save' }).click()
-    await expect(page.getByText(ataque)).toHaveCount(3)
+    await page.reload()
+    await expect(page.getByLabel('Description')).toHaveValue(ataque)
     expect(await page.evaluate(() => window.__xss)).toBeUndefined()
     expect(await page.locator('img[src="x"]').count()).toBe(0)
   })
