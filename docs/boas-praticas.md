@@ -30,9 +30,11 @@ Como escrever código neste projeto. Os limites do que um assistente de IA pode 
 
 - Todo texto que aparece na tela, em aviso ou para leitor de tela é em inglês, com singular e plural corretos. Os valores salvos (`alta`, `semanal`) continuam em português.
 - Datas na tela usam `mesEDia()`, como "Dec 23".
-- Funciona em tela de 375 px e no computador, sem rolagem lateral.
+- Funciona de 320 px de largura até o computador, sem rolagem lateral.
 - Todo botão só com ícone tem `aria-label`, e o ícone tem `aria-hidden="true"`.
 - Tudo o que se faz com o mouse também se faz com o teclado, com o foco visível.
+- Cores vêm dos nomes de `tailwind.config.js`: `tinta` nos textos, `tomate` para foco e atraso, `folha` para concluído. Texto tem contraste de 4,5 para 1, e botão tem pelo menos 40 px. O teste `visual.spec.js` confere os dois.
+- Animação usa `motion-safe:`.
 - Cor nunca é a única informação: o ponto de prioridade também tem texto.
 - Elemento novo na tela principal precisa ajudar a escolher ou manter o foco. Ação ocasional vai para o menu da engrenagem.
 

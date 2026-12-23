@@ -10,6 +10,8 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 ### Lista (`/`)
 
+- O título da tela é o dia de hoje. O formulário pede só o título da tarefa, e a descrição é escrita nos detalhes.
+- Cada tarefa tem o círculo, o título, uma linha de informações, o sol e a alça. O círculo conclui, e o título abre os detalhes.
 - **Today** mostra as tarefas escolhidas pelo botão de sol e, sem ação da pessoa, as que vencem no dia ou estão atrasadas. As que entraram pelo prazo não têm o botão de sol.
 - Com mais de 3 tarefas abertas em Today aparece um aviso. Nada é bloqueado.
 - O que ficou aberto continua em Today no dia seguinte, com o selo "From yesterday" ou "From N days ago".
@@ -17,16 +19,19 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - Uma tarefa concluída continua à vista até o dia virar.
 - Arrastar reordena só dentro da própria seção.
 - O selo "Pending for N days" aparece com 24 horas ou mais, e só fora de Today e sem prazo.
-- Excluir oferece "Undo" por 8 segundos. A tarefa volta à mesma posição, com o timer pausado.
+- A linha de informações mostra a prioridade por cor e, quando existem, o andamento, o prazo, os selos e a repetição.
+- A exclusão fica nos detalhes e oferece "Undo" por 8 segundos. A tarefa volta à mesma posição, com o timer pausado.
 
 ### In progress (painel)
 
 - Destaca a etapa atual da tarefa que está com o timer, ao lado da lista no computador e embaixo no celular.
+- O timer aparece também como traços, um para cada minuto. Eles se apagam conforme o tempo passa.
 - "Complete step" mantém o timer. Depois da última etapa, o botão vira "Complete task", e nada é concluído sozinho.
 
 ### Detalhes (`/task/:id`)
 
-- Título, descrição, etapas reordenáveis, prioridade, estimativa de 1 a 20 pomodoros, prazo e repetição.
+- Título, descrição, etapas reordenáveis, prioridade, estimativa de 1 a 20 pomodoros, prazo, repetição, data de criação e exclusão.
+- O timer mostra Start antes de começar, Pause e Restart enquanto roda, e Resume e Restart na pausa. Restart não conta pomodoro.
 - Pomodoro de 25 minutos, com pausa de 5 e de 15 a cada 4 focos. Pular o foco conta um pomodoro.
 - Só uma tarefa roda por vez. Iniciar outra pausa a anterior.
 - Se o foco terminar com o app fechado, ele conta ao reabrir, sem som.
