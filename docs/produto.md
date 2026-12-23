@@ -54,7 +54,7 @@ Quem abre uma lista de tarefas precisa decidir sozinho por onde começar. O app 
 
 | Item | Motivo |
 | ---- | ------ |
-| Login e sincronização | Etapa 7, com especificação própria |
+| Login e sincronização | Adiado (decisão 15). Exportar e importar leva as tarefas de um aparelho a outro |
 | Aviso com o app fechado | Exige servidor e Web Push |
 | Prazo com hora | Sem aviso com o app fechado, a hora prometeria mais do que entrega |
 | Etiquetas e projetos | Organizam mais, sem ajudar a escolher o que fazer agora |
