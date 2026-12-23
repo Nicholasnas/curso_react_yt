@@ -23,7 +23,6 @@ export default function TaskPage() {
         toggleSubtask,
         removeSubtask,
         moveSubtask,
-        incrementPomodoro,
     } = useTasks();
     const task = getTask(id);
     const [editando, setEditando] = useState(false);
@@ -78,7 +77,7 @@ export default function TaskPage() {
                         </div>
 
                         <div className={cartao}>
-                            <PomodoroTimer task={task} onFocoConcluido={() => incrementPomodoro(task.id)} />
+                            <PomodoroTimer task={task} />
                         </div>
 
                         <div className={cartao}>

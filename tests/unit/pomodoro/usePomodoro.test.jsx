@@ -1,13 +1,26 @@
 import { StrictMode } from 'react'
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { usePomodoro } from '@/pomodoro/usePomodoro'
+import { PomodoroProvider } from '@/pomodoro/PomodoroProvider'
+import { usePomodoro, useTimers } from '@/pomodoro/usePomodoro'
+import { TasksProvider } from '@/tasks/TasksContext'
 
 const MIN = 60_000
 
-function renderPomodoro(onFocoConcluido = vi.fn()) {
-  const resultado = renderHook(() => usePomodoro({ onFocoConcluido }), { wrapper: StrictMode })
-  return { ...resultado, onFocoConcluido }
+const feitos = () => JSON.parse(localStorage.getItem('tasks'))[0].pomodorosDone
+
+function renderPomodoro() {
+  localStorage.clear()
+  localStorage.setItem('tasks', JSON.stringify([{ id: 'a', title: 'A' }]))
+  const alertas = { prepararNoGesto: vi.fn(), avisar: vi.fn() }
+  const wrapper = ({ children }) => (
+    <StrictMode>
+      <TasksProvider>
+        <PomodoroProvider alertas={alertas}>{children}</PomodoroProvider>
+      </TasksProvider>
+    </StrictMode>
+  )
+  return { ...renderHook(() => usePomodoro('a'), { wrapper }), alertas }
 }
 
 describe('usePomodoro', () => {
@@ -35,23 +48,23 @@ describe('usePomodoro', () => {
     expect(result.current.restanteMs).toBe(24 * MIN)
   })
 
-  it('25 minutos de foco chamam onFocoConcluido exatamente uma vez, mesmo no StrictMode', () => {
-    const { result, onFocoConcluido } = renderPomodoro()
+  it('25 minutos de foco contam exatamente um pomodoro, mesmo no StrictMode', () => {
+    const { result } = renderPomodoro()
     act(() => result.current.iniciar())
     act(() => vi.advanceTimersByTime(25 * MIN + 5_000))
-    expect(onFocoConcluido).toHaveBeenCalledTimes(1)
+    expect(feitos()).toBe(1)
     expect(result.current.estado.periodo).toBe('pausaCurta')
     expect(result.current.estado.rodando).toBe(false)
     expect(result.current.restanteMs).toBe(5 * MIN)
   })
 
-  it('o fim de uma pausa não chama onFocoConcluido', () => {
-    const { result, onFocoConcluido } = renderPomodoro()
+  it('o fim de uma pausa não conta pomodoro', () => {
+    const { result } = renderPomodoro()
     act(() => result.current.iniciar())
     act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
     act(() => result.current.iniciar())
     act(() => vi.advanceTimersByTime(5 * MIN + 1_000))
-    expect(onFocoConcluido).toHaveBeenCalledTimes(1)
+    expect(feitos()).toBe(1)
     expect(result.current.estado.periodo).toBe('foco')
   })
 
@@ -82,66 +95,44 @@ describe('usePomodoro', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 
-  describe('onPeriodoConcluido', () => {
-    function renderComPeriodo() {
-      const onPeriodoConcluido = vi.fn()
-      const r = renderHook(() => usePomodoro({ onFocoConcluido: vi.fn(), onPeriodoConcluido }), { wrapper: StrictMode })
-      return { ...r, onPeriodoConcluido }
-    }
+  it('avisa uma vez no fim de cada período e nunca antes', () => {
+    const { result, alertas } = renderPomodoro()
+    act(() => result.current.iniciar())
+    act(() => vi.advanceTimersByTime(24 * MIN))
+    expect(alertas.avisar).not.toHaveBeenCalled()
+    act(() => vi.advanceTimersByTime(MIN + 1_000))
+    expect(alertas.avisar).toHaveBeenCalledTimes(1)
+    act(() => result.current.iniciar())
+    act(() => vi.advanceTimersByTime(5 * MIN + 1_000))
+    expect(alertas.avisar).toHaveBeenCalledTimes(2)
+  })
 
-    it('no fim do foco é chamado uma vez, com o período terminado e o próximo', () => {
-      const { result, onPeriodoConcluido } = renderComPeriodo()
-      act(() => result.current.iniciar())
-      act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
-      expect(onPeriodoConcluido).toHaveBeenCalledTimes(1)
-      expect(onPeriodoConcluido).toHaveBeenCalledWith('foco', 'pausaCurta')
-    })
-
-    it('no fim da pausa é chamado de novo, agora voltando para o foco', () => {
-      const { result, onPeriodoConcluido } = renderComPeriodo()
-      act(() => result.current.iniciar())
-      act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
-      act(() => result.current.iniciar())
-      act(() => vi.advanceTimersByTime(5 * MIN + 1_000))
-      expect(onPeriodoConcluido).toHaveBeenCalledTimes(2)
-      expect(onPeriodoConcluido).toHaveBeenLastCalledWith('pausaCurta', 'foco')
-    })
-
-    it('não é chamado enquanto o período não acaba', () => {
-      const { result, onPeriodoConcluido } = renderComPeriodo()
-      act(() => result.current.iniciar())
-      act(() => vi.advanceTimersByTime(24 * MIN))
-      expect(onPeriodoConcluido).not.toHaveBeenCalled()
-    })
+  it('fora do provider explica o que falta', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(() => renderHook(() => useTimers())).toThrow('useTimers precisa estar dentro de <PomodoroProvider>')
+    vi.restoreAllMocks()
   })
 
   describe('pular e voltar ao foco', () => {
-    function montar() {
-      const onFocoConcluido = vi.fn()
-      const onPeriodoConcluido = vi.fn()
-      const r = renderHook(() => usePomodoro({ onFocoConcluido, onPeriodoConcluido }), { wrapper: StrictMode })
-      return { ...r, onFocoConcluido, onPeriodoConcluido }
-    }
-
     it('pular o foco conta o pomodoro uma vez, mesmo no StrictMode, e não dispara o aviso', () => {
-      const { result, onFocoConcluido, onPeriodoConcluido } = montar()
+      const { result, alertas } = renderPomodoro()
       act(() => result.current.iniciar())
       act(() => vi.advanceTimersByTime(10 * MIN))
       act(() => result.current.pular())
-      expect(onFocoConcluido).toHaveBeenCalledTimes(1)
-      expect(onPeriodoConcluido).not.toHaveBeenCalled()
+      expect(feitos()).toBe(1)
+      expect(alertas.avisar).not.toHaveBeenCalled()
       expect(result.current.estado.periodo).toBe('pausaCurta')
       expect(result.current.restanteMs).toBe(5 * MIN)
       expect(vi.getTimerCount()).toBe(0)
     })
 
     it('voltar ao foco durante a pausa recomeça 25 minutos sem contar pomodoro', () => {
-      const { result, onFocoConcluido } = montar()
+      const { result } = renderPomodoro()
       act(() => result.current.pular())
       act(() => result.current.iniciar())
       act(() => vi.advanceTimersByTime(2 * MIN))
       act(() => result.current.voltarAoFoco())
-      expect(onFocoConcluido).toHaveBeenCalledTimes(1)
+      expect(feitos()).toBe(1)
       expect(result.current.estado.periodo).toBe('foco')
       expect(result.current.estado.rodando).toBe(false)
       expect(result.current.restanteMs).toBe(25 * MIN)

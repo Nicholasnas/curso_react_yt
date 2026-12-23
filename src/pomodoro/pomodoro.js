@@ -70,6 +70,10 @@ export function voltarAoFoco(estado) {
   return entrarEm('foco', estado.focosConcluidos)
 }
 
+export function rotuloIniciar(estado) {
+  return estado.restanteMs < DURACOES[estado.periodo] ? 'Continuar' : 'Iniciar'
+}
+
 export function formatarMmSs(ms) {
   const totalSegundos = Math.ceil(ms / 1000)
   const minutos = String(Math.floor(totalSegundos / 60)).padStart(2, '0')

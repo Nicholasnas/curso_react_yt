@@ -5,7 +5,7 @@ export default function Button({ className = '', type = 'button', ...props }) {
         <button
             type={type}
             {...props}
-            className={`bg-slate-400 text-white p-2 rounded-md transition-colors hover:bg-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600 ${className}`}
+            className={`bg-slate-400 text-white p-2 rounded-md transition-colors hover:bg-slate-500 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600 ${className}`}
         />
     )
 }

@@ -1,12 +1,6 @@
-import { useEffect, useRef } from "react";
 import Button from "./Button";
-import { ROTULOS, formatarMmSs, passoAtual } from "../pomodoro/pomodoro";
+import { ROTULOS, formatarMmSs, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
 import { usePomodoro } from "../pomodoro/usePomodoro";
-import { criarAlertas } from "../pomodoro/alertas";
-import { mensagemDoAviso, tituloDaAba } from "../pomodoro/avisos";
-
-let alertasDoNavegador = null;
-const alertasPadrao = () => (alertasDoNavegador ??= criarAlertas(window));
 
 const CORES = {
   foco: "bg-rose-100 text-rose-800",
@@ -14,41 +8,9 @@ const CORES = {
   pausaLonga: "bg-sky-100 text-sky-800",
 };
 
-export default function PomodoroTimer({ task, onFocoConcluido, alertas }) {
-  const avisos = alertas ?? alertasPadrao();
-  const { estado, restanteMs, iniciar, pausar, reiniciar, pular, voltarAoFoco } = usePomodoro({
-    onFocoConcluido,
-    onPeriodoConcluido: (terminado, proximo) => avisos.avisar(mensagemDoAviso(terminado, proximo)),
-  });
-  const tituloOriginal = useRef(null);
-  const tituloAtual = estado.rodando ? tituloDaAba(restanteMs, estado.periodo) : null;
-
-  useEffect(() => {
-    if (tituloAtual === null) return undefined;
-    tituloOriginal.current ??= document.title;
-    document.title = tituloAtual;
-  }, [tituloAtual]);
-
-  useEffect(() => {
-    if (estado.rodando) return undefined;
-    if (tituloOriginal.current !== null) {
-      document.title = tituloOriginal.current;
-      tituloOriginal.current = null;
-    }
-    return undefined;
-  }, [estado.rodando]);
-
-  useEffect(
-    () => () => {
-      if (tituloOriginal.current !== null) document.title = tituloOriginal.current;
-    },
-    [],
-  );
-
-  function onIniciar() {
-    avisos.prepararNoGesto();
-    iniciar();
-  }
+export default function PomodoroTimer({ task }) {
+  const { estado, restanteMs, iniciar, pausar, reiniciar, pular, voltarAoFoco } = usePomodoro(task.id);
+  const concluida = task.iscompleted;
 
   return (
     <section className="space-y-3 text-center">
@@ -75,26 +37,30 @@ export default function PomodoroTimer({ task, onFocoConcluido, alertas }) {
             Pausar
           </Button>
         ) : (
-          <Button className="px-4 bg-slate-600 hover:bg-slate-700" onClick={onIniciar}>
-            Iniciar
+          <Button className="px-4 bg-slate-600 hover:bg-slate-700" disabled={concluida} onClick={iniciar}>
+            {rotuloIniciar(estado)}
           </Button>
         )}
-        <Button className="px-4" onClick={reiniciar}>
+        <Button className="px-4" disabled={concluida} onClick={reiniciar}>
           Reiniciar
         </Button>
       </div>
 
       <div className="flex justify-center">
         {estado.periodo === "foco" ? (
-          <Button className="px-4 text-sm" onClick={pular}>
+          <Button className="px-4 text-sm" disabled={concluida} onClick={pular}>
             Pular para a pausa
           </Button>
         ) : (
-          <Button className="px-4 text-sm" onClick={voltarAoFoco}>
+          <Button className="px-4 text-sm" disabled={concluida} onClick={voltarAoFoco}>
             Voltar ao foco
           </Button>
         )}
       </div>
+
+      {concluida && (
+        <p className="text-sm text-slate-500">Tarefa concluída. Reabra na lista para usar o timer.</p>
+      )}
     </section>
   );
 }
