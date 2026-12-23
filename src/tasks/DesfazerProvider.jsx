@@ -1,41 +1,59 @@
 import { useEffect, useState } from 'react'
+import { diaLocal } from '../lib/datas'
 import { useTimers } from '../pomodoro/usePomodoro'
 import { DesfazerContext } from './desfazerContexto'
+import { naSecao } from './planejar'
 import { useTasks } from './TasksContext'
 
 const TEMPO_PARA_DESFAZER_MS = 8_000
 
 export function DesfazerProvider({ children }) {
-  const { tasks, removeTask, restoreTask } = useTasks()
+  const { tasks, removeTask, restoreTask, planTask, unplanTask } = useTasks()
   const { guardar, devolver } = useTimers()
-  const [excluida, setExcluida] = useState(null)
+  const [aviso, setAviso] = useState(null)
 
   useEffect(() => {
-    if (excluida === null) return undefined
-    const id = setTimeout(() => setExcluida(null), TEMPO_PARA_DESFAZER_MS)
+    if (aviso === null) return undefined
+    const id = setTimeout(() => setAviso(null), TEMPO_PARA_DESFAZER_MS)
     return () => clearTimeout(id)
-  }, [excluida])
+  }, [aviso])
 
   function excluir(id) {
     const index = tasks.findIndex((task) => task.id === id)
     if (index === -1) return
-    setExcluida({ task: tasks[index], index, timer: guardar(id) })
+    const task = tasks[index]
+    const timer = guardar(id)
+    setAviso({
+      texto: 'Task deleted',
+      desfazer: () => {
+        restoreTask(task, index)
+        devolver(id, timer)
+      },
+    })
     removeTask(id)
   }
 
+  function planejar(id, secao, vizinhos) {
+    const index = tasks.findIndex((task) => task.id === id)
+    if (index === -1) return
+    const task = tasks[index]
+    const adiada = naSecao(task, secao, diaLocal(Date.now())).dueDate !== task.dueDate
+    if (adiada) setAviso({ texto: 'Moved to tomorrow', desfazer: () => unplanTask(task, index) })
+    planTask(id, secao, vizinhos)
+  }
+
   function desfazer() {
-    restoreTask(excluida.task, excluida.index)
-    devolver(excluida.task.id, excluida.timer)
-    setExcluida(null)
+    aviso.desfazer()
+    setAviso(null)
   }
 
   return (
-    <DesfazerContext.Provider value={excluir}>
+    <DesfazerContext.Provider value={{ excluir, planejar }}>
       {children}
       <div role="status" className="pointer-events-none fixed inset-x-3 top-3 z-30 flex justify-center">
-        {excluida && (
+        {aviso && (
           <div className="pointer-events-auto flex items-center gap-4 rounded-2xl bg-tinta py-2 pl-4 pr-2 text-sm text-white shadow-xl">
-            <span>Task deleted</span>
+            <span>{aviso.texto}</span>
             <button
               type="button"
               onClick={desfazer}

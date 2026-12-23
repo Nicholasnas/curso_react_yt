@@ -9,7 +9,17 @@ export const REPETICOES = {
 
 const UM_DIA_MS = 24 * 60 * 60 * 1000
 
-export const diaDoMes = (dia) => Number(dia.slice(8, 10))
+const diaDoMes = (dia) => Number(dia.slice(8, 10))
+
+const diaDaSemana = (dia) => new Date(msDoDia(dia)).getUTCDay()
+
+// O dia em que a rotina acontece. Adiar muda só o prazo, e a próxima volta a este dia
+export function diaDaRotina(repeat, dueDate) {
+  return {
+    repeatDay: repeat === 'mensal' ? diaDoMes(dueDate) : null,
+    repeatWeekday: repeat === 'semanal' ? diaDaSemana(dueDate) : null,
+  }
+}
 
 export function venceAteHoje(task, hoje) {
   return Boolean(task.dueDate) && task.dueDate <= hoje
@@ -29,8 +39,8 @@ const somarDias = (dia, dias) => diaDe(msDoDia(dia) + dias * UM_DIA_MS)
 
 function proximoDiaUtil(dia) {
   const seguinte = somarDias(dia, 1)
-  const diaDaSemana = new Date(msDoDia(seguinte)).getUTCDay()
-  return diaDaSemana === 0 || diaDaSemana === 6 ? proximoDiaUtil(seguinte) : seguinte
+  const noFimDeSemana = [0, 6].includes(diaDaSemana(seguinte))
+  return noFimDeSemana ? proximoDiaUtil(seguinte) : seguinte
 }
 
 function proximoMes(referencia, diaDesejado) {
@@ -42,7 +52,7 @@ function proximoMes(referencia, diaDesejado) {
   return noMes(0) > referencia ? noMes(0) : noMes(1)
 }
 
-export function proximaData({ dueDate, repeat, repeatDay }, hoje) {
+export function proximaData({ dueDate, repeat, repeatDay, repeatWeekday }, hoje) {
   const referencia = dueDate > hoje ? dueDate : hoje
   switch (repeat) {
     case 'diaria':
@@ -50,8 +60,8 @@ export function proximaData({ dueDate, repeat, repeatDay }, hoje) {
     case 'uteis':
       return proximoDiaUtil(referencia)
     case 'semanal': {
-      const semanas = Math.floor((msDoDia(referencia) - msDoDia(dueDate)) / (7 * UM_DIA_MS)) + 1
-      return somarDias(dueDate, semanas * 7)
+      const faltam = (repeatWeekday ?? diaDaSemana(dueDate)) - diaDaSemana(referencia)
+      return somarDias(referencia, faltam > 0 ? faltam : faltam + 7)
     }
     case 'mensal':
       return proximoMes(referencia, repeatDay ?? diaDoMes(dueDate))

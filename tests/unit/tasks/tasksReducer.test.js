@@ -68,9 +68,9 @@ describe('tasksReducer', () => {
     expect(tasksReducer(congelar([a, b]), { type: 'remove', id: 'a' })).toEqual([b])
   })
 
-  it('move muda só a posição e mantém todos os campos de todas as tarefas', () => {
+  it('plan na mesma seção muda só a posição e mantém todos os campos de todas as tarefas', () => {
     const c = criarTarefa('C', 'desc C', NOW, 'c')
-    const estado = tasksReducer(congelar([a, b, c]), { type: 'move', from: 2, to: 0 })
+    const estado = tasksReducer(congelar([a, b, c]), { type: 'plan', id: 'c', secao: 'depois', antesDe: 'a', hoje: '2026-12-23' })
     expect(estado).toEqual([c, a, b])
   })
 

@@ -50,6 +50,7 @@ describe('normalizar', () => {
       dueDate: '2026-12-31',
       repeat: 'mensal',
       repeatDay: 31,
+      repeatWeekday: null,
       nextId: 'outra',
     }
     expect(normalizar(completa, NOW)).toEqual(completa)
@@ -159,6 +160,7 @@ describe('criarTarefa', () => {
       dueDate: null,
       repeat: null,
       repeatDay: null,
+      repeatWeekday: null,
       nextId: null,
     })
   })

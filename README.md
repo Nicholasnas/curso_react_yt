@@ -8,12 +8,12 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 
 **Escolher o foco**
 
-- Separa a lista em "Today" e "Later". O sol de cada tarefa a coloca em Today, que mostra quanto do dia
+- Separa a lista em "Today" e "Later". Arraste entre as duas ou use o botão da tarefa. Today mostra quanto do dia
   já foi feito. O que ficou aberto continua lá no dia seguinte, com o selo "From yesterday".
 - Aceita prazo por data. O que vence no dia ou está atrasado entra em Today sozinho.
 - Conclui pelo círculo e abre os detalhes pelo título, onde também fica a exclusão.
 - Mostra a prioridade com um ponto colorido e o selo "Pending" nas tarefas abertas há 24h ou mais.
-- Reordena tarefas e etapas arrastando pela alça, com mouse, toque ou teclado.
+- Planeja o dia e reordena tarefas e etapas arrastando pela alça, com mouse, toque ou teclado.
 
 **Trabalhar em uma tarefa**
 

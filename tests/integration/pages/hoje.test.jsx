@@ -22,7 +22,7 @@ describe('seção Hoje', () => {
 
   it('sem escolha, convida a escolher e mostra tudo em Depois', () => {
     renderApp('/')
-    expect(secao('Today')).toHaveTextContent('Tap the sun on a task to do it today.')
+    expect(secao('Today')).toHaveTextContent('Drag a task here, or tap its sun, to do it today.')
     expect(titulos('Later')).toEqual(['A', 'B', 'C'])
   })
 

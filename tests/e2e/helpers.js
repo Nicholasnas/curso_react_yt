@@ -26,6 +26,20 @@ export async function arrastarComMouse(page, alca, destino) {
   await page.mouse.up()
 }
 
+export async function pegar(page, titulo) {
+  const alca = page.getByRole('button', { name: `Drag: ${titulo}` })
+  await alca.scrollIntoViewIfNeeded()
+  const { x, y, width, height } = await alca.boundingBox()
+  await page.mouse.move(x + width / 2, y + height / 2)
+  await page.mouse.down()
+  await page.mouse.move(x + width / 2, y + height / 2 + 8, { steps: 4 })
+}
+
+export async function levarAte(page, destino, fracao = 0.5) {
+  const { x, y, width, height } = await destino.boundingBox()
+  await page.mouse.move(x + width / 2, y + height * fracao, { steps: 15 })
+}
+
 export async function arrastarComToque(page, alca, destino, { segurarMs = 350 } = {}) {
   await destino.scrollIntoViewIfNeeded()
   await alca.scrollIntoViewIfNeeded()

@@ -21,6 +21,13 @@ test.describe('reordenar com o dedo (celular)', () => {
     await expect.poll(() => ordemSalva(page)).toEqual(['Terceira', 'Primeira', 'Segunda'])
   })
 
+  test('UC-11: segurar e arrastar leva a tarefa de Later para Today', async ({ page }) => {
+    const hoje = new Date().toLocaleDateString('en-CA')
+    await arrastarComToque(page, page.getByRole('button', { name: 'Drag: Segunda' }), page.getByText('Drag a task here'))
+    await expect(page.getByRole('region', { name: 'Today' }).getByRole('listitem')).toHaveText([/Segunda/])
+    expect((await tarefasSalvas(page)).map((t) => t.todaySince)).toEqual([null, hoje, null])
+  })
+
   test('arrastar sem segurar (rolagem rápida) não reordena', async ({ page }) => {
     await arrastarComToque(
       page,

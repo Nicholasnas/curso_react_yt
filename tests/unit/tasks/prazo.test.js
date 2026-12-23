@@ -19,6 +19,15 @@ describe('campos de prazo em normalizar', () => {
     expect(normalizar({ id: 'v', dueDate: HOJE, repeat: 'constructor' }, NOW)).toMatchObject({ dueDate: HOJE, repeat: null })
   })
 
+  it('repetição semanal sem dia da semana válido usa o do prazo, e a tarefa antiga também', () => {
+    const semanal = { id: 'v', dueDate: HOJE, repeat: 'semanal' }
+    for (const repeatWeekday of [undefined, 7, -1, '1']) {
+      expect(normalizar({ ...semanal, repeatWeekday }, NOW).repeatWeekday).toBe(3)
+    }
+    expect(normalizar({ ...semanal, repeatWeekday: 1 }, NOW).repeatWeekday).toBe(1)
+    expect(normalizar({ ...semanal, repeat: 'diaria', repeatWeekday: 1 }, NOW).repeatWeekday).toBeNull()
+  })
+
   it('repetição mensal sem dia válido usa o dia do prazo', () => {
     expect(normalizar({ id: 'v', dueDate: HOJE, repeat: 'mensal', repeatDay: 99 }, NOW).repeatDay).toBe(23)
     expect(normalizar({ id: 'v', dueDate: '2026-02-28', repeat: 'mensal', repeatDay: 31 }, NOW).repeatDay).toBe(31)

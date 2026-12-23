@@ -6,7 +6,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 
 | Pasta | Responsabilidade |
 | ----- | ---------------- |
-| `src/tasks/` | Tarefas: `model.js` (formato e `normalizar()`), `tasksReducer.js` (todas as mudanças), `TasksContext.jsx` (`useTasks`), `hoje.js`, `prazo.js`, `repeticao.js`, `storage.js`, `DesfazerProvider.jsx` |
+| `src/tasks/` | Tarefas: `model.js` (formato e `normalizar()`), `tasksReducer.js` (todas as mudanças), `TasksContext.jsx` (`useTasks`), `hoje.js`, `planejar.js` (mover entre Today e Later), `prazo.js`, `repeticao.js`, `storage.js`, `DesfazerProvider.jsx` (excluir e adiar, com Undo) |
 | `src/pomodoro/` | Timer: `pomodoro.js` (um timer), `timers.js` (um por tarefa), `PomodoroProvider.jsx`, `alertas.js` (som, notificação, vibração), `avisos.js` (textos) |
 | `src/focos/` | Histórico de focos e contas do resumo da semana |
 | `src/backup/` | Montar e ler o arquivo de cópia |
@@ -46,12 +46,14 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `dueDate` | dia `AAAA-MM-DD`, ou nulo | nulo |
 | `repeat` | `diaria`, `uteis`, `semanal`, `mensal` ou nulo | nulo |
 | `repeatDay` | dia do mês, só na repetição mensal | dia do prazo |
+| `repeatWeekday` | dia da semana, de 0 (domingo) a 6, só na semanal | dia do prazo |
 | `nextId` | id da próxima tarefa criada pela repetição | nulo |
 
 ## Armadilhas conhecidas
 
 - **Dias e horas:** "que dia é hoje" vem de `diaLocal()`, no fuso do aparelho. Fatiar um texto ISO dá o dia em UTC e erra à noite no Brasil. Contas entre dias usam `msDoDia()` e `diaDe()`.
-- **Índices ao arrastar:** cada seção da lista recebe só parte das tarefas. `Tasks.jsx` converte a posição na seção para a posição na lista inteira antes de chamar `moveTask`.
+- **Posição ao arrastar:** cada seção mostra só parte da lista, e outra aba pode mudá-la no meio do arraste. Por isso `planTask` recebe os ids das vizinhas, nunca índices.
+- **Arraste entre seções:** a tarefa só muda de lista ao soltar. Movê-la antes disso remonta o card e desalinha o arraste do dnd-kit. O cálculo do destino fica em `src/components/arraste.js`.
 - **Foco contado uma vez:** o id do foco é `taskId:instante`, e `navigator.locks` protege a gravação. Sem isso, duas abas contam o mesmo foco.
 - **Duração do foco:** a tarefa guarda `focusMinutes`, e cada timer guarda os `minutos` com que começou. Por isso mudar a tarefa em outra aba não altera um foco em andamento.
 - **Reabrir uma repetição:** `repeticao.js` recria a próxima tarefa e compara com a salva. Campo novo na tarefa precisa entrar também em `criarProxima()`, se não puder ser herdado.

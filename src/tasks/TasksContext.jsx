@@ -35,9 +35,10 @@ export function TasksProvider({ storage = window.localStorage, children }) {
       removeTask: (id) => dispatch({ type: 'remove', id }),
       restoreTask: (task, index) => dispatch({ type: 'restore', task, index }),
       importTasks: (importadas, modo) => dispatch({ type: 'import', tasks: importadas, modo }),
-      moveTask: (from, to) => dispatch({ type: 'move', from, to }),
       editTask: (id, title, description) => dispatch({ type: 'edit', id, title, description }),
-      setToday: (id, emHoje) => dispatch({ type: 'setToday', id, day: emHoje ? diaLocal(Date.now()) : null }),
+      planTask: (id, secao, { antesDe, depoisDe } = {}) =>
+        dispatch({ type: 'plan', id, secao, antesDe, depoisDe, hoje: diaLocal(Date.now()) }),
+      unplanTask: ({ id, todaySince, dueDate }, index) => dispatch({ type: 'unplan', id, todaySince, dueDate, index }),
       setDue: (id, day) => dispatch({ type: 'setDue', id, day }),
       setRepeat: (id, repeat) => dispatch({ type: 'setRepeat', id, repeat }),
       setPriority: (id, priority) => dispatch({ type: 'setPriority', id, priority }),

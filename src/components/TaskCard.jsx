@@ -1,12 +1,18 @@
 import { Link } from "react-router-dom";
-import { CheckIcon, SunIcon } from "lucide-react";
+import { CheckIcon, ClockIcon, SunIcon } from "lucide-react";
 import PontoDePrioridade from "./PontoDePrioridade";
 import { BOTAO_DE_ICONE } from "./folha";
 import { diasPendente } from "../lib/datas";
 import { FOCO_PADRAO } from "../pomodoro/pomodoro";
-import { REPETICOES, seloDePrazo, venceAteHoje } from "../tasks/prazo";
+import { estaEmHoje } from "../tasks/hoje";
+import { REPETICOES, seloDePrazo } from "../tasks/prazo";
 
 const ROTULO_ANDAMENTO = { rodando: "In progress", pausada: "Paused" };
+
+const IR_PARA = {
+  hoje: { secao: "hoje", rotulo: "Do today", Icone: SunIcon },
+  depois: { secao: "depois", rotulo: "Move to Later", Icone: ClockIcon },
+};
 
 const comMinuscula = (texto) => texto[0].toLowerCase() + texto.slice(1);
 
@@ -23,9 +29,8 @@ function informacoes({ task, agora, hoje, andamento, selo }) {
   ].filter(Boolean);
 }
 
-export default function TaskCard({ task, agora, hoje, andamento = null, selo = null, onToggle, onToday }) {
-  const emHoje = Boolean(task.todaySince);
-  const rotuloDeHoje = emHoje ? "Move to Later" : "Do today";
+export default function TaskCard({ task, agora, hoje, andamento = null, selo = null, onToggle, onPlan }) {
+  const mudanca = estaEmHoje(task, hoje) ? IR_PARA.depois : IR_PARA.hoje;
   const infos = informacoes({ task, agora, hoje, andamento, selo });
 
   return (
@@ -68,15 +73,15 @@ export default function TaskCard({ task, agora, hoje, andamento = null, selo = n
         </span>
       </Link>
 
-      {!task.iscompleted && !venceAteHoje(task, hoje) && (
+      {!task.iscompleted && (
         <button
           type="button"
-          aria-label={rotuloDeHoje}
-          title={rotuloDeHoje}
+          aria-label={mudanca.rotulo}
+          title={mudanca.rotulo}
           className={BOTAO_DE_ICONE}
-          onClick={() => onToday(task.id, !emHoje)}
+          onClick={() => onPlan(task.id, mudanca.secao)}
         >
-          <SunIcon className={`h-5 w-5 ${emHoje ? "fill-amber-400 text-amber-700" : ""}`} aria-hidden="true" />
+          <mudanca.Icone className="h-5 w-5" aria-hidden="true" />
         </button>
       )}
     </div>
