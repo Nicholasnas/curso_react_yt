@@ -4,9 +4,10 @@ import { vi } from 'vitest'
 const ALTURA = 40
 
 function posicaoNaLista(elemento) {
-  const li = elemento.closest('li')
-  if (!li || !li.parentElement) return 0
-  return Array.from(li.parentElement.children).indexOf(li)
+  const emArraste = document.querySelector('li button[aria-pressed="true"][aria-label^="Drag"]')
+  const copia = elemento.closest('[inert]') ?? elemento.querySelector(':scope > [inert]')
+  const linha = (copia ? emArraste : elemento)?.closest('li, section')
+  return linha ? Array.from(document.querySelectorAll('li, section')).indexOf(linha) : 0
 }
 
 export function simularLayoutDeLista() {

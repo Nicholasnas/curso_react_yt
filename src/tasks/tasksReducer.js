@@ -2,7 +2,8 @@ import { arrayMove } from '../lib/arrayMove'
 import { ehDiaValido } from '../lib/datas'
 import { MINUTOS_DE_FOCO } from '../pomodoro/pomodoro'
 import { LIMITES, PRIORIDADES, criarSubtarefa, criarTarefa, ehRepeticao } from './model'
-import { diaDoMes } from './prazo'
+import { desfazerPlano, planejar } from './planejar'
+import { diaDaRotina } from './prazo'
 import { concluir, reabrir } from './repeticao'
 
 function atualizar(tasks, id, mudar) {
@@ -49,9 +50,6 @@ export function tasksReducer(tasks, action) {
     case 'sync':
       return action.tasks
 
-    case 'move':
-      return arrayMove(tasks, action.from, action.to)
-
     case 'edit': {
       const title = action.title.trim()
       if (title === '') return tasks
@@ -62,18 +60,21 @@ export function tasksReducer(tasks, action) {
       }))
     }
 
-    case 'setToday':
-      return atualizar(tasks, action.id, (task) => ({ ...task, todaySince: action.day }))
+    case 'plan':
+      return planejar(tasks, action)
+
+    case 'unplan':
+      return desfazerPlano(tasks, action)
 
     case 'setDue':
       if (action.day === null) {
-        return atualizar(tasks, action.id, (task) => ({ ...task, dueDate: null, repeat: null, repeatDay: null }))
+        return atualizar(tasks, action.id, (task) => ({ ...task, dueDate: null, repeat: null, ...diaDaRotina(null, null) }))
       }
       if (!ehDiaValido(action.day)) return tasks
       return atualizar(tasks, action.id, (task) => ({
         ...task,
         dueDate: action.day,
-        repeatDay: task.repeat === 'mensal' ? diaDoMes(action.day) : null,
+        ...diaDaRotina(task.repeat, action.day),
       }))
 
     case 'setRepeat':
@@ -81,7 +82,7 @@ export function tasksReducer(tasks, action) {
       return atualizar(tasks, action.id, (task) =>
         task.dueDate === null
           ? task
-          : { ...task, repeat: action.repeat, repeatDay: action.repeat === 'mensal' ? diaDoMes(task.dueDate) : null },
+          : { ...task, repeat: action.repeat, ...diaDaRotina(action.repeat, task.dueDate) },
       )
 
     case 'setPriority':

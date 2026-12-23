@@ -33,11 +33,11 @@ describe('campo todaySince', () => {
     expect(normalizar({ id: 'v', title: 'A', todaySince: '2026-12-23' }, NOW).todaySince).toBe('2026-12-23')
   })
 
-  it('a ação setToday põe e tira só a tarefa pedida', () => {
+  it('planejar põe em Hoje e tira de lá só a tarefa pedida, sem mudar a posição', () => {
     const lista = [tarefa(), tarefa({ id: 'b' })]
-    const posta = tasksReducer(lista, { type: 'setToday', id: 'b', day: '2026-12-23' })
+    const posta = tasksReducer(lista, { type: 'plan', id: 'b', secao: 'hoje', hoje: '2026-12-23' })
     expect(posta.map((t) => t.todaySince)).toEqual([null, '2026-12-23'])
-    expect(tasksReducer(posta, { type: 'setToday', id: 'b', day: null })).toEqual(lista)
+    expect(tasksReducer(posta, { type: 'plan', id: 'b', secao: 'depois', hoje: '2026-12-23' })).toEqual(lista)
   })
 })
 

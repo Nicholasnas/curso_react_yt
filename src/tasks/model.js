@@ -1,7 +1,7 @@
 import { v4 } from 'uuid'
 import { ehDiaValido } from '../lib/datas'
 import { minutosDeFoco } from '../pomodoro/pomodoro'
-import { REPETICOES, diaDoMes } from './prazo'
+import { REPETICOES, diaDaRotina } from './prazo'
 
 export const PRIORIDADES = ['alta', 'media', 'baixa']
 
@@ -35,14 +35,18 @@ function normalizarSubtarefas(subtasks) {
     }))
 }
 
+const ehInteiroEntre = (valor, min, max) => Number.isInteger(valor) && valor >= min && valor <= max
+
 function normalizarPrazo(raw) {
   const dueDate = ehDiaValido(raw.dueDate) ? raw.dueDate : null
   const repeat = dueDate !== null && ehRepeticao(raw.repeat) ? raw.repeat : null
-  const diaValido = Number.isInteger(raw.repeatDay) && raw.repeatDay >= 1 && raw.repeatDay <= 31
+  const doPrazo = diaDaRotina(repeat, dueDate)
   return {
     dueDate,
     repeat,
-    repeatDay: repeat === 'mensal' ? (diaValido ? raw.repeatDay : diaDoMes(dueDate)) : null,
+    repeatDay: repeat === 'mensal' && ehInteiroEntre(raw.repeatDay, 1, 31) ? raw.repeatDay : doPrazo.repeatDay,
+    repeatWeekday:
+      repeat === 'semanal' && ehInteiroEntre(raw.repeatWeekday, 0, 6) ? raw.repeatWeekday : doPrazo.repeatWeekday,
   }
 }
 

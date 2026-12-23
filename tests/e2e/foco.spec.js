@@ -7,7 +7,7 @@ const NOITE = new Date(2026, 11, 23, 23, 58)
 test('UC-01: escolher o dia, sem limite de tarefas, e reencontrar tudo no dia seguinte', async ({ page }) => {
   await page.clock.install({ time: NOITE })
   await comTarefas(page, ['A1', 'B2', 'C3', 'D4', 'E5'].map((title) => ({ id: title, title, priority: 'alta' })))
-  await expect(secao(page, 'Today')).toContainText('Tap the sun on a task to do it today.')
+  await expect(secao(page, 'Today')).toContainText('Drag a task here, or tap its sun, to do it today.')
 
   for (const titulo of ['A1', 'B2', 'C3']) await cartao(page, titulo).getByRole('button', { name: 'Do today' }).click()
   await cartao(page, 'D4').getByRole('button', { name: 'Do today' }).click()

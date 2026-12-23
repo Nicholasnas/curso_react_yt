@@ -26,7 +26,7 @@ describe('prazo', () => {
     expect(salvas()[0]).toMatchObject({ dueDate: null, repeat: null })
   })
 
-  it('o que vence hoje ou venceu entra em Hoje sozinho, sem botão de sol nem selo "Pending"', () => {
+  it('o que vence hoje ou venceu entra em Hoje sozinho, pode ser adiado e não tem o selo "Pending"', () => {
     const createdAt = new Date(2026, 11, 1).toISOString()
     salvar([
       { id: 'a', title: 'A', dueDate: '2026-12-20', createdAt },
@@ -38,7 +38,8 @@ describe('prazo', () => {
     expect(secao('Today').getByText('Due today')).toBeInTheDocument()
     expect(secao('Later').getByText('Due Dec 24')).toBeInTheDocument()
     expect(screen.queryByText(/Pending/)).toBeNull()
-    expect(card('A').queryByRole('button', { name: /Do today|Move to Later/ })).toBeNull()
+    expect(card('A').getByRole('button', { name: 'Move to Later' })).toBeInTheDocument()
+    expect(card('A').queryByRole('button', { name: 'Do today' })).toBeNull()
     expect(card('C').getByRole('button', { name: 'Do today' })).toBeInTheDocument()
   })
 

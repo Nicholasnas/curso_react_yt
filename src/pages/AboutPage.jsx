@@ -2,7 +2,7 @@ import PageHeader from "../components/PageHeader";
 
 const PASSOS = [
   ["Write the task", "A short title is enough. You can add a description later, in the task details."],
-  ["Plan your day", "New tasks are due today and repeat every day, unless you change that. Tap the sun to bring a task from Later. Anything left open is still there tomorrow."],
+  ["Plan your day", "New tasks are due today and repeat every day, unless you change that. Drag tasks between Today and Later, or use the button on each one. Anything left open is still there tomorrow."],
   ["Break it into steps", "List the steps in the task details. The app always highlights the next one."],
   ["Start the focus timer", "Choose 5 to 30 minutes for a single task. The timer keeps running even if you leave the page."],
   ["Take a break", "After each focus session you get a 5-minute break, and a 15-minute break after every 4 sessions."],

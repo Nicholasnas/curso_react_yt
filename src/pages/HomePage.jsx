@@ -7,10 +7,12 @@ import { useAgora } from "../hooks/useAgora.js";
 import { diaDaSemanaEData, diaLocal } from "../lib/datas.js";
 import { timerDe } from "../pomodoro/timers.js";
 import { useTimers } from "../pomodoro/usePomodoro.js";
+import { useAcoesComDesfazer } from "../tasks/desfazerContexto.js";
 import { useTasks } from "../tasks/TasksContext.jsx";
 
 function HomePage(){
-  const { tasks, getTask, addTask, toggleTask, moveTask, setToday } = useTasks();
+  const { tasks, getTask, addTask, toggleTask } = useTasks();
+  const { planejar } = useAcoesComDesfazer();
   const { timers } = useTimers();
   const hoje = diaLocal(useAgora());
   const emAndamento = timers.ativa === null ? undefined : getTask(timers.ativa);
@@ -35,8 +37,7 @@ function HomePage(){
         <Tasks tasks={tasks}
           andamentoDe={andamentoDe}
           onTaskClick={toggleTask}
-          onMove={moveTask}
-          onToday={setToday}
+          onPlan={planejar}
           />
       </div>
       {emAndamento && <EmAndamento task={emAndamento} />}

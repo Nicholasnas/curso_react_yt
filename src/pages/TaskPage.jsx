@@ -11,7 +11,7 @@ import SubtaskList from "../components/SubtaskList";
 import TaskEditor from "../components/TaskEditor";
 import { FOLHA } from "../components/folha";
 import { formatarCriadaEm } from "../lib/datas";
-import { useExcluirTarefa } from "../tasks/desfazerContexto";
+import { useAcoesComDesfazer } from "../tasks/desfazerContexto";
 import { useTasks } from "../tasks/TasksContext";
 
 const cartao = `${FOLHA} p-4 sm:p-5`;
@@ -30,7 +30,7 @@ function Detalhes({ task }) {
         removeSubtask,
         moveSubtask,
     } = useTasks();
-    const excluirTarefa = useExcluirTarefa();
+    const { excluir: excluirTarefa } = useAcoesComDesfazer();
     const [editando, setEditando] = useState(false);
 
     function excluir() {
