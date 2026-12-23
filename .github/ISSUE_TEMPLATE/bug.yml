@@ -1,0 +1,19 @@
+name: Erro
+description: Algo não funcionou como deveria
+title: "Erro: "
+body:
+  - type: markdown
+    attributes:
+      value: Esta página é pública. Não escreva senha, contato nem outro dado pessoal.
+  - type: textarea
+    id: passos
+    attributes:
+      label: O que aconteceu?
+      description: Liste os passos e diga o que você esperava ver.
+    validations:
+      required: true
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e navegador
+      placeholder: "Ex.: Android, Chrome"

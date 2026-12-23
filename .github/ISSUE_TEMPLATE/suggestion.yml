@@ -1,0 +1,20 @@
+name: Sugestão
+description: Proponha uma melhoria ou uma função nova
+title: "Sugestão: "
+body:
+  - type: markdown
+    attributes:
+      value: Esta página é pública. Não escreva senha, contato nem outro dado pessoal.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual é o problema?
+      description: Conte o que você tentou fazer e o que atrapalhou.
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: O que você sugere?
+    validations:
+      required: true

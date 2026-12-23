@@ -110,6 +110,23 @@ test('os traços do foco só têm transição para quem não pediu menos movimen
   expect(await duracao()).toBe('0s')
 })
 
+test('quem pede menos movimento não vê nenhuma transição nem animação', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await comTarefas(page, TAREFAS)
+  const animados = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('body *')].filter((el) => {
+        const { transitionDuration, animationName } = getComputedStyle(el)
+        return animationName !== 'none' || transitionDuration.split(',').some((valor) => parseFloat(valor) > 0)
+      }).length,
+    )
+  for (const rota of ['/', '/task/a', '/resumo', '/sobre']) {
+    await page.goto(rota)
+    await expect(page.getByRole('heading').first()).toBeVisible()
+    expect(await animados(), rota).toBe(0)
+  }
+})
+
 test('pelo teclado: Tab chega ao círculo e ao título, e Enter abre os detalhes', async ({ page }) => {
   await comTarefas(page, [{ id: 'a', title: 'Read' }])
   await page.getByLabel('Repeat').focus()

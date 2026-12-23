@@ -1,0 +1,24 @@
+# Especificações
+
+O que foi aprovado antes de cada entrega. Cada arquivo é um registro da época e começa pela tabela "O que mudou depois". Para saber como o app funciona hoje, leia [`docs/product.md`](../product.md).
+
+| Nº | Especificação | Requisitos | Situação |
+| -- | ------------- | ---------- | -------- |
+| 1 | [Melhorias do app de tarefas](01-task-basics.md) | 13 | Entregue |
+| 2 | [Timer persistente e detalhes da tarefa](02-persistent-timer.md) | 5 | Entregue |
+| 3 | [Direcionar o foco](03-daily-focus.md) | 11 | Entregue |
+| 4 | [Rotina diária em inglês](04-daily-routine.md) | 10 | Entregue |
+
+## Como ler
+
+- **Critérios de aceite** usam palavras fixas: QUANDO algo acontece, ENQUANTO um estado dura, SE algo dá errado ou NO CASO EM QUE uma condição existe, o sistema DEVE fazer o que está escrito.
+- **"Confirmado?"** com `s` foi respondido pela pessoa. Com `n`, foi uma escolha do assistente, aceita junto com o texto inteiro e sem confirmação individual.
+- **P1, P2 e P3** são a prioridade, e **AC** é o número do critério de aceite.
+
+## Especificação nova
+
+1. Crie `NN-short-name.md`, com o próximo número, nome em inglês e texto em português.
+2. Inclua problema, objetivos, fora do escopo, premissas, histórias com critérios de aceite, casos de borda e rastreio dos requisitos.
+3. Não escreva nome, contato nem detalhe da vida de ninguém: o repositório é público.
+4. Comece o código só depois da aprovação.
+5. Quando uma decisão mudar algo já entregue, acrescente uma linha em "O que mudou depois", sem reescrever o texto antigo.

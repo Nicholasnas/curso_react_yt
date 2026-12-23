@@ -1,6 +1,6 @@
 const OPCOES = [
-  { valor: "baixa", rotulo: "Low", cor: "peer-checked:bg-sky-700", ponto: "bg-sky-500" },
-  { valor: "media", rotulo: "Medium", cor: "peer-checked:bg-amber-700", ponto: "bg-amber-500" },
+  { valor: "baixa", rotulo: "Low", cor: "peer-checked:bg-ceu-escuro", ponto: "bg-ceu" },
+  { valor: "media", rotulo: "Medium", cor: "peer-checked:bg-ambar-escuro", ponto: "bg-ambar" },
   { valor: "alta", rotulo: "High", cor: "peer-checked:bg-tomate", ponto: "bg-tomate" },
 ];
 
