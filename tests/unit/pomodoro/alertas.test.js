@@ -39,6 +39,19 @@ function navegadorFalso({ permissao = 'default', comAudio = true, comNotificacao
 
 const MENSAGEM = { titulo: 'Foco concluído!', corpo: 'Hora de uma pausa curta de 5 minutos.' }
 
+const ESPERADA = {
+  titulo: 'Foco concluído!',
+  body: 'Hora de uma pausa curta de 5 minutos.',
+  tag: 'pomodoro',
+  renotify: true,
+  icon: '/icone-192.png',
+}
+
+function comServiceWorker(n, registro) {
+  n.janela.navigator.serviceWorker = { getRegistration: vi.fn(async () => registro) }
+  return n
+}
+
 describe('criarAlertas', () => {
   describe('prepararNoGesto (chamado no clique em Iniciar)', () => {
     it('pede permissão de notificação só quando ainda não foi decidida', () => {
@@ -67,7 +80,33 @@ describe('criarAlertas', () => {
     it('com permissão concedida, mostra a notificação do sistema com o texto do aviso', () => {
       const n = navegadorFalso({ permissao: 'granted' })
       criarAlertas(n.janela).avisar(MENSAGEM)
-      expect(n.notificacoes).toEqual([{ titulo: 'Foco concluído!', body: 'Hora de uma pausa curta de 5 minutos.', tag: 'pomodoro' }])
+      expect(n.notificacoes).toEqual([ESPERADA])
+    })
+
+    it('com o app instalado, quem mostra a notificação é o service worker, uma vez só', async () => {
+      const showNotification = vi.fn(async () => {})
+      const n = comServiceWorker(navegadorFalso({ permissao: 'granted' }), { active: {}, showNotification })
+      criarAlertas(n.janela).avisar(MENSAGEM)
+      const { titulo, ...opcoes } = ESPERADA
+      await vi.waitFor(() => expect(showNotification).toHaveBeenCalledWith(titulo, opcoes))
+      expect(showNotification).toHaveBeenCalledTimes(1)
+      expect(n.notificacoes).toEqual([])
+    })
+
+    it.each([
+      ['ainda não existe', undefined],
+      ['ainda não está ativo', { active: null, showNotification: vi.fn() }],
+      ['falha', { active: {}, showNotification: vi.fn(async () => Promise.reject(new Error('falhou'))) }],
+    ])('se o service worker %s, usa a notificação comum', async (_, registro) => {
+      const n = comServiceWorker(navegadorFalso({ permissao: 'granted' }), registro)
+      criarAlertas(n.janela).avisar(MENSAGEM)
+      await vi.waitFor(() => expect(n.notificacoes).toEqual([ESPERADA]))
+    })
+
+    it('sem permissão, nem procura o service worker', () => {
+      const n = comServiceWorker(navegadorFalso({ permissao: 'denied' }), undefined)
+      criarAlertas(n.janela).avisar(MENSAGEM)
+      expect(n.janela.navigator.serviceWorker.getRegistration).not.toHaveBeenCalled()
     })
 
     it('com permissão negada ou pendente, não cria notificação', () => {

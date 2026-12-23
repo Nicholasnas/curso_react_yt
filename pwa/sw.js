@@ -20,6 +20,15 @@ self.addEventListener('message', (evento) => {
   if (evento.data === 'atualizar') self.skipWaiting()
 })
 
+self.addEventListener('notificationclick', (evento) => {
+  evento.notification.close()
+  const abrir = async () => {
+    const [janela] = await self.clients.matchAll({ type: 'window' })
+    await (janela ? janela.focus() : self.clients.openWindow('/'))
+  }
+  evento.waitUntil(abrir())
+})
+
 self.addEventListener('fetch', (evento) => {
   const { request } = evento
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return

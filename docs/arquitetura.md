@@ -55,7 +55,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 - **Reabrir uma repetição:** `repeticao.js` recria a próxima tarefa e compara com a salva. Campo novo na tarefa precisa entrar também em `criarProxima()`, se não puder ser herdado.
 - **CSP:** scripts e estilos só da própria origem, sem código inline. O `npm run preview` envia os mesmos cabeçalhos da Vercel, e o servidor de desenvolvimento não.
 - **Service worker:** existe só no build. Apagar o `sw.js` não remove o app de quem já o instalou: é preciso publicar um `sw.js` que limpe o cache e se desregistre.
-- **Notificação no Android:** `alertas.js` usa `new Notification()`, que o Chrome do Android recusa. Lá ficam o som e a vibração. O caminho seria `showNotification()` do service worker.
+- **Notificação no Android:** o Chrome de lá recusa `new Notification()`. Por isso `alertas.js` pede a notificação ao service worker e usa a forma comum só quando ele não existe, como no `npm run dev`. O toque nela é tratado em `pwa/sw.js`.
 
 ## Testes
 
