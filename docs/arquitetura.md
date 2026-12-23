@@ -24,7 +24,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `tasks` | Lista de tarefas, na ordem da tela |
 | `tasks_backup` | Texto original de `tasks` quando estava corrompido, ou a lista anterior a um "Replace" |
 | `pomodoro` | `{ ativa, porTarefa }`: a tarefa do painel e o timer de cada uma |
-| `focos` | Um registro por foco contado: `{ id, taskId, title, em }`, por 12 meses |
+| `focos` | Um registro por foco contado: `{ id, taskId, title, em, minutos }`, por 12 meses. Sem `minutos`, vale 25 |
 
 ### Tarefa
 
@@ -41,6 +41,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `subtasks` | lista de `{ id, title, done }` | vazia |
 | `pomodorosEstimated` | inteiro de 1 a 20 | 1 |
 | `pomodorosDone` | inteiro a partir de 0 | 0 |
+| `focusMinutes` | duração do foco: 5, 10, 20, 25 ou 30 | 25 |
 | `todaySince` | dia `AAAA-MM-DD` em que entrou em Today, ou nulo | nulo |
 | `dueDate` | dia `AAAA-MM-DD`, ou nulo | nulo |
 | `repeat` | `diaria`, `uteis`, `semanal`, `mensal` ou nulo | nulo |
@@ -52,6 +53,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 - **Dias e horas:** "que dia é hoje" vem de `diaLocal()`, no fuso do aparelho. Fatiar um texto ISO dá o dia em UTC e erra à noite no Brasil. Contas entre dias usam `msDoDia()` e `diaDe()`.
 - **Índices ao arrastar:** cada seção da lista recebe só parte das tarefas. `Tasks.jsx` converte a posição na seção para a posição na lista inteira antes de chamar `moveTask`.
 - **Foco contado uma vez:** o id do foco é `taskId:instante`, e `navigator.locks` protege a gravação. Sem isso, duas abas contam o mesmo foco.
+- **Duração do foco:** a tarefa guarda `focusMinutes`, e cada timer guarda os `minutos` com que começou. Por isso mudar a tarefa em outra aba não altera um foco em andamento.
 - **Reabrir uma repetição:** `repeticao.js` recria a próxima tarefa e compara com a salva. Campo novo na tarefa precisa entrar também em `criarProxima()`, se não puder ser herdado.
 - **CSP:** scripts e estilos só da própria origem, sem código inline. O `npm run preview` envia os mesmos cabeçalhos da Vercel, e o servidor de desenvolvimento não.
 - **Service worker:** existe só no build. Apagar o `sw.js` não remove o app de quem já o instalou: é preciso publicar um `sw.js` que limpe o cache e se desregistre.

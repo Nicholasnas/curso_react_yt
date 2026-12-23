@@ -33,7 +33,9 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 - Título, descrição, etapas reordenáveis, prioridade, estimativa de 1 a 20 pomodoros, prazo, repetição, data de criação e exclusão.
 - O timer mostra Start antes de começar, Pause e Restart enquanto roda, e Resume e Restart na pausa. Restart não conta pomodoro.
-- Pomodoro de 25 minutos, com pausa de 5 e de 15 a cada 4 focos. Pular o foco conta um pomodoro.
+- O foco dura 5, 10, 20, 25 ou 30 minutos, à escolha em cada tarefa. O padrão é 25, e a próxima ocorrência herda a escolha.
+- As opções somem com o foco rodando ou pausado, e Restart as traz de volta.
+- A pausa é de 5 minutos, e de 15 a cada 4 focos. Qualquer duração conta 1 pomodoro, e pular o foco também.
 - Só uma tarefa roda por vez. Iniciar outra pausa a anterior.
 - Se o foco terminar com o app fechado, ele conta ao reabrir, sem som.
 - No fim de cada período há três bipes, notificação do sistema e vibração no Android. Negar a permissão só tira a notificação.
@@ -49,7 +51,8 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 ### Menu da engrenagem
 
-- **Weekly summary** (`/resumo`): focos por dia, de segunda a domingo, e estimado contra feito das concluídas.
+- **Weekly summary** (`/resumo`): tempo de foco e tarefas concluídas na semana, minutos por dia e tudo o que foi feito.
+  Tarefas de mesmo título ficam em uma linha ("5 times", "50 min"). As que só tiveram foco aparecem como "Not completed", e as excluídas, como "Deleted".
 - **Export** baixa uma cópia em JSON. **Import** mostra uma prévia e oferece Merge ou Replace.
 - Merge nunca altera uma tarefa que já existe. Replace pede confirmação e guarda a lista anterior.
 - **About** (`/sobre`): como usar.

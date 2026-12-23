@@ -1,15 +1,13 @@
-import { DURACOES, ROTULOS, formatarMmSs } from './pomodoro'
+import { PAUSAS, ROTULOS, formatarMmSs } from './pomodoro'
 
-const minutos = (periodo) => DURACOES[periodo] / 60_000
-
-export function mensagemDoAviso(terminado, proximo) {
+export function mensagemDoAviso(terminado, proximo, minutos) {
   if (terminado === 'foco') {
     return {
       titulo: 'Focus complete!',
-      corpo: `Time for a ${ROTULOS[proximo].toLowerCase()}: ${minutos(proximo)} minutes.`,
+      corpo: `Time for a ${ROTULOS[proximo].toLowerCase()}: ${PAUSAS[proximo] / 60_000} minutes.`,
     }
   }
-  return { titulo: 'Break is over!', corpo: `Time to focus again for ${minutos('foco')} minutes.` }
+  return { titulo: 'Break is over!', corpo: `Time to focus again for ${minutos} minutes.` }
 }
 
 export function tituloDaAba(restanteMs, periodo) {

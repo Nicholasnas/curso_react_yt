@@ -17,8 +17,8 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 
 **Trabalhar em uma tarefa**
 
-- Em `/task/:id` ficam título, descrição, etapas, prioridade, estimativa, prazo, repetição e o Pomodoro
-  25/5/15.
+- Em `/task/:id` ficam título, descrição, etapas, prioridade, estimativa, prazo, repetição e o Pomodoro,
+  com focos de 5 a 30 minutos.
 - O painel "In progress" destaca a etapa atual na lista e permite concluí-la ali mesmo.
 - O timer continua ao trocar de tela e ao recarregar. Só uma tarefa roda por vez, e um foco que termina com
   o app fechado é contado ao reabrir.
@@ -31,7 +31,7 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 - A tarefa nova já vem com prazo hoje e repetição diária.
 - Repete tarefas todo dia, em dias úteis, toda semana ou todo mês: concluir uma cria a próxima.
 - Recolhe em "Completed" o que foi feito em dias anteriores, separado por dia.
-- O resumo da semana (`/resumo`) mostra os focos por dia e compara o estimado com o feito.
+- O resumo da semana (`/resumo`) mostra o tempo de foco, o que foi concluído e os minutos por dia.
 
 **Proteger os dados**
 

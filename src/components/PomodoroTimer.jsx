@@ -1,6 +1,7 @@
 import Button from "./Button";
+import DuracaoDoFoco from "./DuracaoDoFoco";
 import Tracos from "./Tracos";
-import { DURACOES, formatarMmSs, naoComecou, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
+import { duracaoDe, formatarMmSs, naoComecou, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
 import { usePomodoro } from "../pomodoro/usePomodoro";
 
 const SITUACOES = {
@@ -9,8 +10,8 @@ const SITUACOES = {
   pausaLonga: { parado: "Ready for a long break", rodando: "Long break", pausado: "Long break paused" },
 };
 
-export default function PomodoroTimer({ task }) {
-  const { estado, restanteMs, iniciar, pausar, reiniciar, pular, voltarAoFoco } = usePomodoro(task.id);
+export default function PomodoroTimer({ task, onMinutesChange }) {
+  const { estado, restanteMs, iniciar, pausar, reiniciar, pular, voltarAoFoco } = usePomodoro(task);
   const concluida = task.iscompleted;
   const emFoco = estado.periodo === "foco";
   const parado = naoComecou(estado);
@@ -28,7 +29,9 @@ export default function PomodoroTimer({ task }) {
         </p>
       </div>
 
-      <Tracos duracaoMs={DURACOES[estado.periodo]} restanteMs={restanteMs} tom={emFoco ? "foco" : "descanso"} />
+      <Tracos duracaoMs={duracaoDe(estado)} restanteMs={restanteMs} tom={emFoco ? "foco" : "descanso"} />
+
+      {emFoco && parado && !concluida && <DuracaoDoFoco minutos={task.focusMinutes} onChange={onMinutesChange} />}
 
       <p className="mt-4 break-words">Now: {passoAtual(task)}</p>
 

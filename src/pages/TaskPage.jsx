@@ -22,6 +22,7 @@ function Detalhes({ task }) {
         editTask,
         setPriority,
         setEstimate,
+        setFocusMinutes,
         setDue,
         setRepeat,
         addSubtask,
@@ -75,7 +76,7 @@ function Detalhes({ task }) {
             )}
 
             <div className={cartao}>
-                <PomodoroTimer task={task} />
+                <PomodoroTimer task={task} onMinutesChange={(minutes) => setFocusMinutes(task.id, minutes)} />
             </div>
 
             <div className={cartao}>

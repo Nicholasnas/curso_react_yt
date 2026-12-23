@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
-  DURACOES,
+  MINUTOS_DE_FOCO,
+  PAUSAS,
   avancar,
+  comMinutos,
+  duracaoDe,
   estadoInicial,
   formatarMmSs,
   iniciar,
@@ -20,8 +23,11 @@ function concluirPeriodo(estado, agora) {
 }
 
 describe('pomodoro', () => {
-  it('usa foco de 25, pausa curta de 5 e pausa longa de 15 minutos', () => {
-    expect(DURACOES).toEqual({ foco: 25 * MIN, pausaCurta: 5 * MIN, pausaLonga: 15 * MIN })
+  it('oferece focos de 5 a 30 minutos, com pausas fixas de 5 e 15', () => {
+    expect(MINUTOS_DE_FOCO).toEqual([5, 10, 20, 25, 30])
+    expect(PAUSAS).toEqual({ pausaCurta: 5 * MIN, pausaLonga: 15 * MIN })
+    expect(duracaoDe({ periodo: 'foco', minutos: 10 })).toBe(10 * MIN)
+    expect(duracaoDe({ periodo: 'pausaCurta', minutos: 10 })).toBe(5 * MIN)
   })
 
   it('começa em foco, pausado, com 25 minutos e nenhum foco concluído', () => {
@@ -31,6 +37,7 @@ describe('pomodoro', () => {
       fimEm: null,
       restanteMs: 25 * MIN,
       focosConcluidos: 0,
+      minutos: 25,
     })
   })
 
@@ -77,6 +84,7 @@ describe('pomodoro', () => {
       fimEm: null,
       restanteMs: 5 * MIN,
       focosConcluidos: 1,
+      minutos: 25,
     })
   })
 
@@ -145,27 +153,27 @@ describe('pular', () => {
     const rodando = iniciar(estadoInicial(), T)
     const { estado, focoConcluido } = pular(rodando)
     expect(focoConcluido).toBe(true)
-    expect(estado).toEqual({ periodo: 'pausaCurta', rodando: false, fimEm: null, restanteMs: DURACOES.pausaCurta, focosConcluidos: 1 })
+    expect(estado).toEqual({ periodo: 'pausaCurta', rodando: false, fimEm: null, restanteMs: PAUSAS.pausaCurta, focosConcluidos: 1, minutos: 25 })
   })
 
   it('pular o 4º foco leva à pausa longa', () => {
     const { estado } = pular({ ...estadoInicial(), focosConcluidos: 3 })
     expect(estado.periodo).toBe('pausaLonga')
-    expect(estado.restanteMs).toBe(DURACOES.pausaLonga)
+    expect(estado.restanteMs).toBe(PAUSAS.pausaLonga)
   })
 
   it('na pausa, vai para o foco sem contar pomodoro', () => {
-    const pausa = { periodo: 'pausaCurta', rodando: true, fimEm: T, restanteMs: DURACOES.pausaCurta, focosConcluidos: 1 }
+    const pausa = { periodo: 'pausaCurta', rodando: true, fimEm: T, restanteMs: PAUSAS.pausaCurta, focosConcluidos: 1, minutos: 10 }
     const { estado, focoConcluido } = pular(pausa)
     expect(focoConcluido).toBe(false)
-    expect(estado).toEqual({ periodo: 'foco', rodando: false, fimEm: null, restanteMs: DURACOES.foco, focosConcluidos: 1 })
+    expect(estado).toEqual({ periodo: 'foco', rodando: false, fimEm: null, restanteMs: 10 * MIN, focosConcluidos: 1, minutos: 10 })
   })
 })
 
 describe('voltarAoFoco', () => {
-  it('na pausa, volta para um foco novo de 25 minutos, parado, sem mexer na contagem', () => {
-    const pausa = { periodo: 'pausaLonga', rodando: true, fimEm: 5, restanteMs: DURACOES.pausaLonga, focosConcluidos: 4 }
-    expect(voltarAoFoco(pausa)).toEqual({ periodo: 'foco', rodando: false, fimEm: null, restanteMs: DURACOES.foco, focosConcluidos: 4 })
+  it('na pausa, volta para um foco novo com a duração da tarefa, parado, sem mexer na contagem', () => {
+    const pausa = { periodo: 'pausaLonga', rodando: true, fimEm: 5, restanteMs: PAUSAS.pausaLonga, focosConcluidos: 4, minutos: 10 }
+    expect(voltarAoFoco(pausa)).toEqual({ periodo: 'foco', rodando: false, fimEm: null, restanteMs: 10 * MIN, focosConcluidos: 4, minutos: 10 })
   })
 
   it('no foco, não muda nada', () => {
@@ -173,4 +181,26 @@ describe('voltarAoFoco', () => {
     expect(voltarAoFoco(foco)).toBe(foco)
   })
 })
+})
+
+describe('comMinutos', () => {
+  const T = 1_000_000
+
+  it('antes de começar, a duração nova vale na hora', () => {
+    expect(comMinutos(estadoInicial(), 10)).toEqual(estadoInicial(10))
+  })
+
+  it('foco rodando ou pausado no meio mantém a duração com que começou', () => {
+    const rodando = iniciar(estadoInicial(), T)
+    const pausado = pausar(rodando, T + MIN)
+    expect(comMinutos(rodando, 10)).toBe(rodando)
+    expect(comMinutos(pausado, 10)).toBe(pausado)
+  })
+
+  it('na pausa, a duração nova vale para o próximo foco', () => {
+    const pausa = pular(estadoInicial()).estado
+    const mudada = comMinutos(pausa, 10)
+    expect(mudada.restanteMs).toBe(5 * MIN)
+    expect(voltarAoFoco(mudada).restanteMs).toBe(10 * MIN)
+  })
 })

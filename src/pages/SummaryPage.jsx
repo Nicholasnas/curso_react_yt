@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import { BOTAO_DE_ICONE, FOLHA } from "../components/folha";
-import { diasDaSemana, focosPorDia, tarefasDaSemana, tempoDeFoco } from "../focos/resumo";
+import { diasDaSemana, formatarMinutos, linhasDaSemana, minutosPorDia } from "../focos/resumo";
 import { carregarFocos } from "../focos/storage";
 import { useAgora } from "../hooks/useAgora";
 import { diaLocal, mesEDia } from "../lib/datas";
@@ -13,16 +13,26 @@ const cartao = `${FOLHA} space-y-4 p-4 sm:p-5`;
 const seta =
   `${BOTAO_DE_ICONE} disabled:opacity-30 disabled:hover:bg-transparent`;
 
+const passou = ({ excluida, estimados, feitos }) => !excluida && feitos > estimados;
+
+function situacao({ excluida, vezes }) {
+  if (excluida) return "Deleted";
+  if (vezes === 0) return "Not completed";
+  return vezes === 1 ? "Completed" : `${vezes} times`;
+}
+
 export default function SummaryPage({ storage = window.localStorage }) {
   const { tasks } = useTasks();
   const hoje = diaLocal(useAgora());
   const [deslocamento, setDeslocamento] = useState(0);
 
   const dias = diasDaSemana(hoje, deslocamento);
-  const contagem = focosPorDia(carregarFocos(storage), dias);
-  const total = contagem.reduce((soma, n) => soma + n, 0);
-  const maior = Math.max(...contagem);
-  const concluidas = tarefasDaSemana(tasks, dias);
+  const focos = carregarFocos(storage);
+  const minutos = minutosPorDia(focos, dias);
+  const total = minutos.reduce((soma, n) => soma + n, 0);
+  const maior = Math.max(...minutos, 1);
+  const linhas = linhasDaSemana(tasks, focos, dias);
+  const concluidas = linhas.reduce((soma, { vezes }) => soma + vezes, 0);
 
   return (
     <div className="min-h-screen px-4 py-5 sm:px-6">
@@ -53,14 +63,21 @@ export default function SummaryPage({ storage = window.localStorage }) {
             </button>
           </div>
 
-          {total === 0 ? (
-            <p className="text-center text-tinta-fraca">No focus sessions this week.</p>
+          {linhas.length === 0 ? (
+            <p className="text-tinta-fraca">Nothing recorded this week.</p>
           ) : (
             <>
-              <p className="text-xl font-semibold">
-                {total} {total === 1 ? "focus session" : "focus sessions"}, {tempoDeFoco(total)}
-              </p>
-              <ul aria-label="Focus sessions per day" className="space-y-2">
+              <dl className="flex gap-8">
+                <div className="flex flex-col-reverse">
+                  <dt className="text-sm text-tinta-fraca">Focus time</dt>
+                  <dd className="text-2xl font-semibold">{formatarMinutos(total)}</dd>
+                </div>
+                <div className="flex flex-col-reverse">
+                  <dt className="text-sm text-tinta-fraca">{concluidas === 1 ? "Task completed" : "Tasks completed"}</dt>
+                  <dd className="text-2xl font-semibold">{concluidas}</dd>
+                </div>
+              </dl>
+              <ul aria-label="Focus time per day" className="space-y-2">
                 {dias.map((dia, indice) => (
                   <li
                     key={dia}
@@ -72,10 +89,10 @@ export default function SummaryPage({ storage = window.localStorage }) {
                     <span aria-hidden="true" className="h-3 flex-1">
                       <span
                         className="block h-3 rounded-r bg-tomate"
-                        style={{ width: `${(contagem[indice] / maior) * 100}%` }}
+                        style={{ width: `${(minutos[indice] / maior) * 100}%` }}
                       />
                     </span>
-                    <span className="w-6 text-right tabular-nums">{contagem[indice]}</span>
+                    <span className="w-20 text-right tabular-nums">{formatarMinutos(minutos[indice])}</span>
                   </li>
                 ))}
               </ul>
@@ -83,16 +100,22 @@ export default function SummaryPage({ storage = window.localStorage }) {
           )}
         </div>
 
-        {concluidas.length > 0 && (
+        {linhas.length > 0 && (
           <div className={cartao}>
-            <h2 className="font-semibold">Completed tasks</h2>
-            <ul aria-label="Completed tasks" className="space-y-3">
-              {concluidas.map(({ id, title, estimados, feitos }) => (
-                <li key={id} className="flex items-baseline justify-between gap-4 text-sm">
-                  <span className="min-w-0 break-words">{title}</span>
-                  <span className={`shrink-0 ${feitos > estimados ? "font-semibold text-tomate-escuro" : "text-tinta-fraca"}`}>
-                    Estimated {estimados}, did {feitos}
-                  </span>
+            <h2 className="font-semibold">What you did</h2>
+            <ul aria-label="What you did" className="space-y-3">
+              {linhas.map((linha) => (
+                <li key={linha.title} className="flex items-baseline justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="break-words font-medium">{linha.title}</p>
+                    <p className="text-sm text-tinta-fraca">
+                      {situacao(linha)}, {linha.excluida ? "" : `estimated ${linha.estimados}, `}
+                      <span className={`whitespace-nowrap ${passou(linha) ? "font-semibold text-tomate-escuro" : ""}`}>did {linha.feitos}</span>
+                    </p>
+                  </div>
+                  {linha.minutos > 0 && (
+                    <span className="shrink-0 font-medium tabular-nums">{formatarMinutos(linha.minutos)}</span>
+                  )}
                 </li>
               ))}
             </ul>

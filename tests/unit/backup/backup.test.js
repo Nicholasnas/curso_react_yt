@@ -5,7 +5,7 @@ import { criarTarefa } from '@/tasks/model'
 
 const NOW = '2026-12-23T12:00:00.000Z'
 const tasks = [{ ...criarTarefa('Um', 'desc', NOW, 'a'), priority: 'alta', pomodorosDone: 3 }, criarTarefa('Dois', '', NOW, 'b')]
-const focos = [criarFoco({ taskId: 'a', title: 'Um', instante: Date.parse(NOW) })]
+const focos = [criarFoco({ minutos: 10, taskId: 'a', title: 'Um', instante: Date.parse(NOW) })]
 const copia = () => criarCopia({ tasks, focos, nowIso: NOW })
 
 describe('cópia das tarefas', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DURACOES, estadoInicial } from '@/pomodoro/pomodoro'
+import { estadoInicial } from '@/pomodoro/pomodoro'
 import {
   alterarTimer,
   avancarTimers,
@@ -40,11 +40,24 @@ describe('timerDe', () => {
   })
 })
 
+describe('duração por tarefa', () => {
+  it('o foco usa os minutos da tarefa e conta com eles, mesmo que a tarefa mude no meio', () => {
+    const timers = iniciarTimer(timersVazios(), 'a', AGORA, 10)
+    expect(timerDe(timers, 'a', 30)).toMatchObject({ rodando: true, fimEm: AGORA + 10 * MIN })
+    expect(avancarTimers(timers, AGORA + 9 * MIN).evento).toBeNull()
+    expect(avancarTimers(timers, AGORA + 10 * MIN).evento).toMatchObject({ focoConcluido: true, minutos: 10 })
+  })
+
+  it('pular informa os minutos do foco pulado', () => {
+    expect(pularTimer(timersVazios(), 'a', 10)).toMatchObject({ focoConcluido: true, minutos: 10 })
+  })
+})
+
 describe('reiniciarTimer', () => {
   it('zera o tempo e tira a tarefa de "em andamento"', () => {
     const timers = reiniciarTimer(iniciarTimer(timersVazios(), 'a', AGORA), 'a')
     expect(timers.ativa).toBeNull()
-    expect(timerDe(timers, 'a')).toMatchObject({ rodando: false, restanteMs: DURACOES.foco })
+    expect(timerDe(timers, 'a')).toMatchObject({ rodando: false, restanteMs: 25 * MIN })
   })
 
   it('reiniciar A não mexe em B, que está ativa', () => {
@@ -81,7 +94,7 @@ describe('avancarTimers', () => {
   it('no fim do foco, mesmo horas depois, gera um único evento e deixa a pausa esperando', () => {
     const timers = iniciarTimer(timersVazios(), 'a', AGORA)
     const r = avancarTimers(timers, AGORA + 8 * 60 * MIN)
-    expect(r.evento).toEqual({ id: 'a', terminado: 'foco', proximo: 'pausaCurta', fimEm: AGORA + 25 * MIN, focoConcluido: true })
+    expect(r.evento).toEqual({ id: 'a', terminado: 'foco', proximo: 'pausaCurta', fimEm: AGORA + 25 * MIN, minutos: 25, focoConcluido: true })
     expect(timerDe(r.timers, 'a')).toMatchObject({ periodo: 'pausaCurta', rodando: false, restanteMs: 5 * MIN })
     expect(avancarTimers(r.timers, AGORA + 9 * 60 * MIN).evento).toBeNull()
   })
@@ -134,6 +147,19 @@ describe('normalizarTimers', () => {
   it('relógio do aparelho atrasado não deixa o período maior que a duração dele', () => {
     const timers = iniciarTimer(timersVazios(), 'a', AGORA + 60 * MIN)
     expect(timerDe(ida(timers), 'a').fimEm).toBe(AGORA + 25 * MIN)
+  })
+
+  it('timer salvo antes da duração por tarefa vale 25 minutos, e valor fora das opções também', () => {
+    const { minutos, ...antigo } = { ...estadoInicial(), restanteMs: 20 * MIN }
+    expect(minutos).toBe(25)
+    for (const a of [antigo, { ...antigo, minutos: 7 }]) {
+      expect(timerDe(ida({ ativa: null, porTarefa: { a } }), 'a')).toEqual({ ...antigo, minutos: 25 })
+    }
+  })
+
+  it('um foco de 10 minutos é limitado a 10', () => {
+    const r = ida({ ativa: null, porTarefa: { a: { ...estadoInicial(10), restanteMs: 25 * MIN } } })
+    expect(timerDe(r, 'a').restanteMs).toBe(10 * MIN)
   })
 
   it('restante acima da duração é limitado', () => {

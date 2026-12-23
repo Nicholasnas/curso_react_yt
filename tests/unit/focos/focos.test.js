@@ -3,11 +3,11 @@ import { criarFoco, descartarAntigos, juntarFocos, normalizarFocos } from '@/foc
 import { carregarFocos, limparFocosAntigos, registrarFoco } from '@/focos/storage'
 
 const AGORA = Date.parse('2026-12-23T12:00:00.000Z')
-const foco = (taskId = 'a', instante = AGORA) => criarFoco({ taskId, title: 'Tarefa', instante })
+const foco = (taskId = 'a', instante = AGORA) => criarFoco({ taskId, title: 'Tarefa', instante, minutos: 10 })
 
 describe('focos', () => {
   it('o id depende só da tarefa e do horário', () => {
-    expect(foco()).toEqual({ id: `a:${AGORA}`, taskId: 'a', title: 'Tarefa', em: '2026-12-23T12:00:00.000Z' })
+    expect(foco()).toEqual({ id: `a:${AGORA}`, taskId: 'a', title: 'Tarefa', em: '2026-12-23T12:00:00.000Z', minutos: 10 })
   })
 
   it('juntar não repete ids e devolve a mesma lista se nada mudou', () => {
@@ -20,6 +20,10 @@ describe('focos', () => {
     const bom = foco()
     expect(normalizarFocos([bom, null, 3, { ...bom, em: 'ontem' }, { ...bom, id: '' }, { ...bom, taskId: 7 }])).toEqual([bom])
     expect(normalizarFocos({})).toEqual([])
+  })
+
+  it.each([undefined, null, 0, 7, '10', 600])('minutos %j, ausente ou fora das opções, valem 25', (minutos) => {
+    expect(normalizarFocos([{ ...foco(), minutos }])).toEqual([{ ...foco(), minutos: 25 }])
   })
 
   it('registro com 12 meses sai, e o de um dia a menos fica', () => {

@@ -1,5 +1,6 @@
 import { arrayMove } from '../lib/arrayMove'
 import { ehDiaValido } from '../lib/datas'
+import { MINUTOS_DE_FOCO } from '../pomodoro/pomodoro'
 import { LIMITES, PRIORIDADES, criarSubtarefa, criarTarefa, ehRepeticao } from './model'
 import { diaDoMes } from './prazo'
 import { concluir, reabrir } from './repeticao'
@@ -93,6 +94,10 @@ export function tasksReducer(tasks, action) {
         ...task,
         pomodorosEstimated: limitarEstimativa(action.value),
       }))
+
+    case 'setFocusMinutes':
+      if (!MINUTOS_DE_FOCO.includes(action.minutes)) return tasks
+      return atualizar(tasks, action.id, (task) => ({ ...task, focusMinutes: action.minutes }))
 
     case 'addSubtask': {
       const title = action.title.trim()

@@ -8,7 +8,7 @@ import { renderApp } from '../../helpers/renderApp'
 const NOW = '2026-12-23T12:00:00.000Z'
 const ler = (chave) => JSON.parse(localStorage.getItem(chave))
 const titulos = () => ler('tasks').map((t) => t.title)
-const foco = criarFoco({ taskId: 'b', title: 'Nova', instante: Date.parse(NOW) })
+const foco = criarFoco({ minutos: 10, taskId: 'b', title: 'Nova', instante: Date.parse(NOW) })
 const botao = (name) => screen.getByRole('button', { name })
 const doArquivo = [{ id: 'a', title: 'Do arquivo' }, { id: 'b', title: 'Nova' }]
 const arquivo = (texto = criarCopia({ tasks: doArquivo, focos: [foco], nowIso: NOW })) =>

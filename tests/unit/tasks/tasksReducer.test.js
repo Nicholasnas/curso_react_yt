@@ -30,6 +30,15 @@ describe('tasksReducer', () => {
     expect(nova).toMatchObject({ dueDate: '2027-01-08', repeat: 'mensal', repeatDay: 8, todaySince: null })
   })
 
+  it('setFocusMinutes grava só as opções oferecidas, e a próxima ocorrência herda', () => {
+    const lista = congelar([{ ...a, dueDate: '2026-12-23', repeat: 'diaria' }])
+    const mudada = tasksReducer(lista, { type: 'setFocusMinutes', id: a.id, minutes: 10 })
+    expect(mudada[0].focusMinutes).toBe(10)
+    expect(tasksReducer(lista, { type: 'setFocusMinutes', id: a.id, minutes: 7 })).toBe(lista)
+    const [, proxima] = tasksReducer(congelar(mudada), { type: 'toggle', id: a.id, now: DEPOIS, nextId: 'n' })
+    expect(proxima).toMatchObject({ id: 'n', focusMinutes: 10, pomodorosDone: 0 })
+  })
+
   it('add sem prazo descarta a repetição', () => {
     const [, nova] = tasksReducer(congelar([a]), {
       type: 'add', title: 'X', description: '', now: DEPOIS, id: 'n1', dueDate: null, repeat: 'diaria',
