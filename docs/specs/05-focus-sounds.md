@@ -1,7 +1,7 @@
 # Sons de foco e avisos da sessão
 
-**Situação:** rascunho
-**Aprovação:** pendente
+**Situação:** parte 1 em andamento, e as outras em rascunho
+**Aprovação:** a pessoa pediu para começar pelos sons em 23/12/2026. As escolhas marcadas com `n` são conferidas no uso
 
 ## Problema
 
@@ -140,10 +140,10 @@ Cada parte é publicada e usada antes de a próxima começar.
 Um protótipo descartável rodou no Chromium de computador, dentro das regras de segurança do site publicado:
 
 - Os três ruídos ficaram prontos em até 0,1 segundo, com o perfil esperado: a energia cai cerca de 3 dB por oitava no Pink e 6 dB no Brown.
-- O som tocou por um elemento de áudio da página, sem biblioteca e sem afrouxar a regra de segurança. Pela [documentação do Chrome](https://developer.chrome.com/blog/media-notifications), é esse caminho que permite o controle de mídia do Android.
+- O som tocou sem biblioteca e sem afrouxar a regra de segurança.
 - O Chrome [não freia abas que tocam som audível](https://developer.chrome.com/blog/background_tabs), o que favorece a pontualidade do timer com o ruído ligado.
 
-Falta testar com a tela apagada em aparelhos de verdade. No iPhone há [relatos de som interrompido](https://bugs.webkit.org/show_bug.cgi?id=198277) em app instalado, por isso o texto só promete o Android. A parte 1 começa por esse teste.
+Falta testar com a tela apagada em aparelhos de verdade. No iPhone há [relatos de som interrompido](https://bugs.webkit.org/show_bug.cgi?id=198277) em app instalado, por isso o texto só promete o Android. Se o som parar com a tela apagada, o plano B é servir o ruído como arquivo do próprio site: o Chrome só mostra o [controle de mídia do Android](https://developer.chrome.com/blog/media-notifications) para áudio tocado por arquivo.
 
 ## Rastreio dos requisitos
 

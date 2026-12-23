@@ -4,7 +4,7 @@ Os princípios que não mudam de uma entrega para outra. Toda especificação, d
 
 ## Princípios
 
-1. **Foco antes de tudo.** O app responde em que colocar a energia agora. Uma função só entra se vai ser usada e ajuda a escolher ou a manter o foco.
+1. **Foco antes de tudo.** O app ajuda a escolher em que colocar a energia, a manter o foco e a lembrar do que foi estudado. Uma função só entra se vai ser usada e serve a um desses três momentos.
 2. **Nenhuma tarefa se perde.** Tarefas antigas abrem em qualquer versão nova. Excluir uma tarefa pode ser desfeito, e substituir a lista pede confirmação.
 3. **Os dados são da pessoa.** Eles ficam no aparelho dela. O app não envia, não mede uso e não carrega nada de outros sites.
 4. **A pessoa decide.** O app não conclui nem apaga tarefa por conta própria, e só troca de versão com o aceite dela. A `main` só recebe um merge pedido por ela.
@@ -24,6 +24,7 @@ Quando dois discordarem, vale o que está mais acima:
 | 3 | [`docs/product.md`](product.md) | Como o app se comporta hoje |
 | 4 | [`docs/architecture.md`](architecture.md) e [`docs/guidelines.md`](guidelines.md) | Como o código é organizado e escrito |
 | 5 | [`docs/specs/`](specs/README.md) | O que foi aprovado em cada entrega, como registro da época |
+| 6 | [`docs/roadmap.md`](roadmap.md) | Para onde o app vai e em que ordem |
 
 O [`CLAUDE.md`](../CLAUDE.md) diz como um assistente de IA trabalha aqui e segue esta mesma ordem. Se o código e os documentos discordarem, a diferença é avisada e corrigida, nunca escolhida em silêncio.
 

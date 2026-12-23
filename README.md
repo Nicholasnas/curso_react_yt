@@ -45,7 +45,7 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 - Pode ser instalado na tela de início e abre sem internet depois da primeira visita. Quando há versão nova,
   avisa e só troca se a pessoa tocar em "Update".
 
-As regras completas de cada função estão em [`docs/product.md`](docs/product.md).
+As regras completas de cada função estão em [`docs/product.md`](docs/product.md), e o que vem a seguir, em [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Rodando localmente
 

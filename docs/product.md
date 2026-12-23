@@ -1,8 +1,14 @@
 # Produto
 
+## Objetivo
+
+Ser uma ferramenta de apoio aos estudos e às tarefas do dia a dia.
+
 ## Problema
 
 Quem abre uma lista de tarefas precisa decidir sozinho por onde começar. O app responde em poucos segundos: **em que eu devo colocar minha energia agora?**
+
+Depois da escolha, muita coisa disputa a atenção. Por isso o app também cuida do foco e, nas próximas entregas, da revisão do que foi estudado. Esta página descreve só o que já está no ar, e o que vem está em [`roadmap.md`](roadmap.md).
 
 ## Funcionalidades e regras
 
