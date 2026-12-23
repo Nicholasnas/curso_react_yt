@@ -22,15 +22,19 @@ Uma entrega por vez, cada uma com branch e PR próprios. A próxima começa depo
 | -- | ------- | ------------- | -------- |
 | 1 | Ruídos com volume no foco | [5, parte 1](specs/05-focus-sounds.md) | Em andamento |
 | 2 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | Na fila |
-| 3 | Importar cartões | [7, parte 1](specs/07-review-cards.md) | Aguarda aprovação |
-| 4 | Sessão de revisão | [7, parte 2](specs/07-review-cards.md) | Aguarda aprovação |
-| 5 | Progresso por tema | [7, parte 3](specs/07-review-cards.md) | Aguarda aprovação |
-| 6 | Cartões do dia em Today | [7, parte 4](specs/07-review-cards.md) | Aguarda aprovação |
-| 7 | Mensagens no foco e na pausa | [6, parte 1](specs/06-study-support.md) | Aguarda aprovação |
-| 8 | Tarefa de estudo e convite para lembrar | [6, parte 2](specs/06-study-support.md) | Aguarda aprovação |
-| 9 | Revisão espaçada de tarefas sem cartões | [6, parte 3](specs/06-study-support.md) | Aguarda aprovação |
-| 10 | Chuva e mar | [5, parte 3](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
-| 11 | Música instrumental | [5, parte 4](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
+| 3 | Proteção do repositório | [8, parte 1](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 4 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 5 | Entrar na conta | [8, parte 3](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 6 | Sincronizar tarefas e focos | [8, parte 4](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 7 | Importar cartões | [7, parte 1](specs/07-review-cards.md) | Aguarda aprovação |
+| 8 | Sessão de revisão | [7, parte 2](specs/07-review-cards.md) | Aguarda aprovação |
+| 9 | Progresso por tema | [7, parte 3](specs/07-review-cards.md) | Aguarda aprovação |
+| 10 | Cartões do dia em Today | [7, parte 4](specs/07-review-cards.md) | Aguarda aprovação |
+| 11 | Mensagens no foco e na pausa | [6, parte 1](specs/06-study-support.md) | Aguarda aprovação |
+| 12 | Tarefa de estudo e convite para lembrar | [6, parte 2](specs/06-study-support.md) | Aguarda aprovação |
+| 13 | Revisão espaçada de tarefas sem cartões | [6, parte 3](specs/06-study-support.md) | Aguarda aprovação |
+| 14 | Chuva e mar | [5, parte 3](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
+| 15 | Música instrumental | [5, parte 4](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
 
 ## O que decide se uma ideia entra
 

@@ -11,6 +11,7 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 | 5 | [Sons de foco e avisos da sessão](05-focus-sounds.md) | 5 | Parte 1 em andamento |
 | 6 | [Apoio ao estudo](06-study-support.md) | 3 | Rascunho |
 | 7 | [Cartões de revisão](07-review-cards.md) | 4 | Rascunho |
+| 8 | [Conta e sincronização](08-account-and-sync.md) | 5 | Rascunho |
 
 ## Como ler
 

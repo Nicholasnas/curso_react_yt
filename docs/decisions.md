@@ -18,7 +18,7 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 12 | Service worker próprio, sem biblioteca | São poucas linhas, e o projeto evita dependências | A manutenção é nossa |
 | 13 | Versão nova só com o aceite da pessoa | Ninguém perde o que está digitando | Alguém pode ficar um tempo na versão anterior |
 | 14 | Merge só com pedido explícito | Todo push na `main` vai para produção | A entrega espera a revisão |
-| 15 | Login e servidor adiados, sem data | O app tem uma pessoa só, e exportar e importar atende à troca de aparelho | A cópia entre aparelhos continua manual |
+| 15 | Substituída pela 29. Login e servidor adiados, sem data | O app tem uma pessoa só, e exportar e importar atende à troca de aparelho | A cópia entre aparelhos continua manual |
 | 16 | App em inglês, sem troca de idioma, com datas como "Dec 23" | A pessoa quer aprender inglês pelo uso diário, e o mês por extenso não se confunde com o dia | Quem não lê inglês depende da tradução do navegador |
 | 17 | Visual claro, com fonte do aparelho e traços de minuto no foco | Aparência mais atual e leve, sem baixar fonte nem biblioteca | Não há modo escuro |
 | 18 | O círculo conclui, o título abre os detalhes, e a exclusão fica só nos detalhes | Menos ícones por tarefa, e ninguém conclui ou exclui sem querer | Excluir pede um toque a mais |
@@ -32,5 +32,6 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 26 | O app passa a cobrir três momentos: escolher, focar e aprender | O uso real inclui estudo, e a revisão acontecia fora do app | O escopo cresce, e cada ideia precisa passar pelas perguntas de `docs/roadmap.md` |
 | 27 | Revisão em 1, 3, 7, 15, 30 e 60 dias, igual para cartões e tarefas | É a sequência já usada, e uma regra só evita dois comportamentos | Não se adapta à data de uma prova |
 | 28 | Ruído gerado no aparelho, sem arquivo nem biblioteca | Funciona sem internet, não pesa no download e não exige licença | Só serve para ruído. Chuva e música vão precisar de arquivo |
+| 29 | Servidor em Python com FastAPI, começando pela [especificação 8](specs/08-account-and-sync.md) | Os cartões precisam seguir a pessoa entre aparelhos, e ela já trabalha com Python. Go foi avaliado: o ganho aparece com muitos acessos ao mesmo tempo | Mais uma parte para manter, e menos velocidade bruta que em Go |
 
 As decisões 1 a 3 são de 18/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.
