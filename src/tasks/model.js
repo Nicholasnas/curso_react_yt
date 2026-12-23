@@ -76,8 +76,8 @@ export function normalizarLista(raw, nowIso) {
   return raw.map((item) => normalizar(item, nowIso)).filter((item) => item !== null)
 }
 
-export function criarTarefa(title, description, nowIso, id = v4()) {
-  return normalizar({ id, title, description, iscompleted: false, createdAt: nowIso }, nowIso)
+export function criarTarefa(title, description, nowIso, id = v4(), prazo = {}) {
+  return normalizar({ ...prazo, id, title, description, iscompleted: false, createdAt: nowIso }, nowIso)
 }
 
 export function criarSubtarefa(title, id = v4()) {

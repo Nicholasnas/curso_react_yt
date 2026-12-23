@@ -29,8 +29,8 @@ export function TasksProvider({ storage = window.localStorage, children }) {
       tasks,
       naoSalvo,
       getTask: (id) => tasks.find((task) => task.id === id),
-      addTask: (title, description) =>
-        dispatch({ type: 'add', title, description, now: agoraIso(), id: v4() }),
+      addTask: (title, { description = '', dueDate = null, repeat = null } = {}) =>
+        dispatch({ type: 'add', title, description, dueDate, repeat, now: agoraIso(), id: v4() }),
       toggleTask: (id) => dispatch({ type: 'toggle', id, now: agoraIso(), nextId: v4() }),
       removeTask: (id) => dispatch({ type: 'remove', id }),
       restoreTask: (task, index) => dispatch({ type: 'restore', task, index }),

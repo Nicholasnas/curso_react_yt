@@ -103,5 +103,6 @@ test('tirar o prazo tira o selo e devolve a tarefa para Depois', async ({ page }
   await botao(page, 'Remove due date').click()
   await botao(page, 'Back').click()
   await expect(secao(page, 'Later').getByText('Pagar conta')).toBeVisible()
-  await expect(page.getByText(/Overdue|Due |Repeats/)).toHaveCount(0)
+  await expect(page.getByRole('listitem')).toHaveCount(1)
+  await expect(page.getByRole('listitem').getByText(/overdue|due |every month/i)).toHaveCount(0)
 })

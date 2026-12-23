@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { diaLocal, diasEntre } from '@/lib/datas'
-import { estaEmHoje, seloDeHoje } from '@/tasks/hoje'
+import { concluidasPorDia, estaEmHoje, progressoDeHoje, seloDeHoje } from '@/tasks/hoje'
 import { criarTarefa, normalizar } from '@/tasks/model'
 import { tasksReducer } from '@/tasks/tasksReducer'
 
@@ -69,5 +69,39 @@ describe('seloDeHoje', () => {
 
   it('concluída não tem selo', () => {
     expect(seloDeHoje(tarefa({ todaySince: '2026-12-20', iscompleted: true }), '2026-12-23')).toBeNull()
+  })
+})
+
+describe('progresso de hoje', () => {
+  const lista = (feitas, total) => Array.from({ length: total }, (_, i) => tarefa({ iscompleted: i < feitas }))
+
+  it.each([
+    [0, 1, '0 of 1 done'],
+    [2, 5, '2 of 5 done'],
+    [5, 5, 'All done for today'],
+  ])('%i de %i vira "%s"', (feitas, total, texto) => {
+    expect(progressoDeHoje(lista(feitas, total))).toBe(texto)
+  })
+})
+
+describe('concluídas por dia', () => {
+  const feita = (id, ...data) => tarefa({ id, iscompleted: true, completedAt: data.length ? new Date(...data).toISOString() : null })
+
+  it('agrupa do dia mais recente ao mais antigo, com as sem data no fim', () => {
+    const grupos = concluidasPorDia(
+      [feita('sem'), feita('seg', 2026, 11, 21, 9), feita('ontem1', 2026, 11, 22, 0, 5), feita('ontem2', 2026, 11, 22, 23, 50), feita('ano', 2025, 11, 31, 9)],
+      '2026-12-23',
+    )
+    expect(grupos.map(({ rotulo, itens }) => [rotulo, itens.map(({ id }) => id)])).toEqual([
+      ['Yesterday', ['ontem2', 'ontem1']],
+      ['Mon, Dec 21', ['seg']],
+      ['Wed, Dec 31, 2025', ['ano']],
+      ['Earlier', ['sem']],
+    ])
+  })
+
+  it('não altera a lista recebida', () => {
+    const lista = Object.freeze([feita('a', 2026, 11, 20), feita('b', 2026, 11, 21)])
+    expect(() => concluidasPorDia(lista, '2026-12-23')).not.toThrow()
   })
 })

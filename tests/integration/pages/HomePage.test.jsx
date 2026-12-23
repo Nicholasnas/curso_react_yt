@@ -26,7 +26,7 @@ describe('HomePage com o modelo novo', () => {
       JSON.stringify([{ id: 'v1', title: 'Tarefa antiga', description: 'd', iscompleted: true }]),
     )
     renderApp()
-    expect(screen.getByText('Tarefa antiga')).toBeInTheDocument()
+    expect(screen.getByText('Completed (1)')).toBeInTheDocument()
     const [salva] = lerSalvas()
     expect(salva).toMatchObject({
       id: 'v1',

@@ -61,16 +61,25 @@ describe('prazo', () => {
     expect(screen.getAllByText('Regar')).toHaveLength(1)
   })
 
-  it('concluídas de dias anteriores ficam recolhidas; a de hoje continua à vista', () => {
+  it('concluídas de dias anteriores só montam os cards ao abrir, em grupos por dia', async () => {
     salvar([
-      { id: 'v', title: 'Velha', iscompleted: true, completedAt: new Date(2026, 11, 20).toISOString() },
+      { id: 'v', title: 'Velha', iscompleted: true, completedAt: new Date(2026, 11, 20, 9).toISOString() },
+      { id: 'o', title: 'De ontem', iscompleted: true, completedAt: new Date(2026, 11, 22, 9).toISOString() },
       { id: 'l', title: 'Sem data', iscompleted: true },
       { id: 'h', title: 'De agora', iscompleted: true, completedAt: new Date(2026, 11, 23, 8).toISOString() },
     ])
     renderApp('/')
-    const recolhidas = screen.getByText('Completed (2)').closest('details')
-    expect(recolhidas).not.toHaveAttribute('open')
-    expect(within(recolhidas).getByText('Velha')).toBeInTheDocument()
-    expect(within(recolhidas).queryByText('De agora')).toBeNull()
+    expect(screen.getByText('De agora')).toBeInTheDocument()
+    expect(screen.queryByText('De ontem')).toBeNull()
+    const recolhidas = screen.getByText('Completed (3)').closest('details')
+    await act(async () => {
+      recolhidas.open = true
+      await vi.advanceTimersByTimeAsync(10)
+    })
+    expect(secao('Yesterday').getByText('De ontem')).toBeInTheDocument()
+    expect(secao('Sun, Dec 20').getByText('Velha')).toBeInTheDocument()
+    expect(secao('Earlier').getByText('Sem data')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Done: De ontem' }))
+    expect(salvas()[1].iscompleted).toBe(false)
   })
 })

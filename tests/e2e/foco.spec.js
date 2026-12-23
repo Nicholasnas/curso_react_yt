@@ -4,15 +4,14 @@ import { cartao, comTarefas, tarefasSalvas } from './helpers'
 const secao = (page, name) => page.getByRole('region', { name })
 const NOITE = new Date(2026, 11, 23, 23, 58)
 
-test('UC-01: escolher o dia, com aviso na 4ª tarefa, e reencontrar tudo no dia seguinte', async ({ page }) => {
+test('UC-01: escolher o dia, sem limite de tarefas, e reencontrar tudo no dia seguinte', async ({ page }) => {
   await page.clock.install({ time: NOITE })
   await comTarefas(page, ['A1', 'B2', 'C3', 'D4', 'E5'].map((title) => ({ id: title, title, priority: 'alta' })))
-  await expect(secao(page, 'Today')).toContainText('Choose up to 3 tasks to focus on today.')
+  await expect(secao(page, 'Today')).toContainText('Tap the sun on a task to do it today.')
 
   for (const titulo of ['A1', 'B2', 'C3']) await cartao(page, titulo).getByRole('button', { name: 'Do today' }).click()
-  await expect(page.getByText(/Busy day/)).toHaveCount(0)
   await cartao(page, 'D4').getByRole('button', { name: 'Do today' }).click()
-  await expect(page.getByText('Busy day: 4 tasks. It is easier to focus with up to 3.')).toBeVisible()
+  await expect(secao(page, 'Today')).toContainText('0 of 4 done')
   await cartao(page, 'D4').getByRole('button', { name: 'Move to Later' }).click()
   await expect(secao(page, 'Later').getByRole('listitem')).toHaveCount(2)
 

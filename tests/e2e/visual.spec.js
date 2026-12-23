@@ -112,7 +112,7 @@ test('os traços do foco só têm transição para quem não pediu menos movimen
 
 test('pelo teclado: Tab chega ao círculo e ao título, e Enter abre os detalhes', async ({ page }) => {
   await comTarefas(page, [{ id: 'a', title: 'Read' }])
-  await page.getByRole('button', { name: 'Add', exact: true }).focus()
+  await page.getByLabel('Repeat').focus()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('button', { name: 'Done: Read' })).toBeFocused()
   await page.keyboard.press('Space')

@@ -18,7 +18,13 @@ const limitarEstimativa = (valor) =>
 export function tasksReducer(tasks, action) {
   switch (action.type) {
     case 'add':
-      return [...tasks, criarTarefa(action.title, action.description, action.now, action.id)]
+      return [
+        ...tasks,
+        criarTarefa(action.title, action.description, action.now, action.id, {
+          dueDate: action.dueDate,
+          repeat: action.repeat,
+        }),
+      ]
 
     case 'toggle': {
       const task = tasks.find(({ id }) => id === action.id)
