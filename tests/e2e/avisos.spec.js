@@ -92,6 +92,7 @@ test.describe('avisos do Pomodoro', () => {
 
   test('o título da aba mostra a contagem enquanto roda e volta ao normal ao pausar', async ({ page }) => {
     await page.goto('/task/luz')
+    await page.clock.pauseAt(new Date('2026-12-18T09:30:00'))
     const original = await page.title()
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
     await page.clock.runFor(60_000)
