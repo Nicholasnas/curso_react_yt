@@ -38,6 +38,10 @@ export default function AboutPage() {
             Suas tarefas ficam só neste navegador. Na engrenagem, exporte uma cópia para guardá-las ou levá-las a outro
             aparelho.
           </p>
+          <p className="text-sm text-slate-600">
+            Para usar como aplicativo, abra o menu do navegador e escolha Instalar ou Adicionar à tela de início. Depois
+            da primeira visita, ele abre até sem internet.
+          </p>
         </div>
       </div>
     </div>

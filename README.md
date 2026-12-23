@@ -25,6 +25,8 @@ aparelho.
   focos por dia e compara o estimado com o feito. Exportar baixa uma cópia em
   JSON. Importar junta a cópia com a lista atual ou substitui tudo (a lista anterior fica em
   `tasks_backup`). "Sobre o site" abre `/sobre`, que ensina a usar.
+- Pode ser instalado na tela de início e abre sem internet depois da primeira visita. Quando há versão nova,
+  avisa e só troca se a pessoa tocar em "Atualizar" (o `sw.js` é gerado no build por `pwa/plugin.js`).
 - Abas abertas ao mesmo tempo mostram sempre a mesma lista.
 - A data de cada foco fica guardada por 12 meses na chave `focos`.
 - Na lista, o painel "Em andamento" destaca a etapa em que focar agora, com a tarefa e o
