@@ -1,14 +1,19 @@
 # Gerenciador de Tarefas
 
 App de lista de tarefas em React 19 + Vite, publicado na Vercel. As tarefas ficam salvas no
-`localStorage` do navegador, na chave `tasks`, e nunca saem do aparelho.
+`localStorage` do navegador, na chave `tasks` (o timer fica na chave `pomodoro`), e nunca saem do
+aparelho.
 
 ## O que ele faz
 
 - Cria, conclui e exclui tarefas, com selo "Pendente" para as abertas há 24h ou mais.
-- Reordena a lista e o roteiro de cada tarefa arrastando pela alça (mouse, toque ou teclado).
-- Na página `/task/:id`: edição de título e descrição, roteiro de passos, prioridade, estimativa de pomodoros e timer
-  Pomodoro 25/5/15 que mostra o passo atual.
+- Reordena a lista e as etapas de cada tarefa arrastando pela alça (mouse, toque ou teclado).
+- Na página `/task/:id`: edição de título e descrição, etapas com barra de progresso, prioridade,
+  estimativa de pomodoros e timer Pomodoro 25/5/15 que mostra a etapa atual.
+- O timer continua ao trocar de tela e ao recarregar a página. Só uma tarefa roda por vez: iniciar
+  outra pausa a anterior onde ela estava. Se o foco terminar com o app fechado, ele conta um
+  pomodoro ao reabrir, sem som.
+- Na lista, o painel "Em andamento" destaca a etapa em que focar agora, com a tarefa e o tempo.
 - Avisos no fim do foco e da pausa: três bipes, notificação do sistema (a permissão é pedida no
   primeiro Iniciar), vibração no Android e contagem no título da aba. Com a tela do celular
   apagada, o navegador congela a página e o aviso só chega quando você volta ao app.
@@ -46,7 +51,7 @@ npm run test:e2e
 
 Abrem um navegador de verdade contra o build de produção (`npm run build && npm run preview`, com os
 mesmos cabeçalhos de segurança da Vercel) e usam o app como uma pessoa: criar, concluir, excluir,
-arrastar com mouse, teclado e toque, editar, roteiro, Pomodoro (com relógio simulado, os 25 minutos
+arrastar com mouse, teclado e toque, editar, etapas, Pomodoro (com relógio simulado, os 25 minutos
 passam em segundos), rotas diretas, CSP e XSS. Ficam em `tests/e2e/` e rodam em três perfis:
 `desktop` (Chrome), `android` (Pixel 7) e `iphone` (Safari/WebKit, toque).
 
