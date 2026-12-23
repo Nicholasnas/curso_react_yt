@@ -1,6 +1,6 @@
 # Especificações
 
-O que foi aprovado antes de cada entrega. Cada arquivo é um registro da época e começa pela tabela "O que mudou depois". Para saber como o app funciona hoje, leia [`docs/product.md`](../product.md).
+O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovação. Cada arquivo entregue é um registro da época e começa pela tabela "O que mudou depois". Para saber como o app funciona hoje, leia [`docs/product.md`](../product.md).
 
 | Nº | Especificação | Requisitos | Situação |
 | -- | ------------- | ---------- | -------- |
@@ -8,6 +8,8 @@ O que foi aprovado antes de cada entrega. Cada arquivo é um registro da época 
 | 2 | [Timer persistente e detalhes da tarefa](02-persistent-timer.md) | 5 | Entregue |
 | 3 | [Direcionar o foco](03-daily-focus.md) | 11 | Entregue |
 | 4 | [Rotina diária em inglês](04-daily-routine.md) | 10 | Entregue |
+| 5 | [Sons de foco e avisos da sessão](05-focus-sounds.md) | 5 | Rascunho |
+| 6 | [Apoio ao estudo](06-study-support.md) | 3 | Rascunho |
 
 ## Como ler
 
