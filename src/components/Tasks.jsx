@@ -3,7 +3,7 @@ import SortableList from "./SortableList";
 import TaskCard from "./TaskCard";
 import { useAgora } from "../hooks/useAgora";
 import { diaLocal } from "../lib/datas";
-import { LIMITE_DE_HOJE, estaEmHoje, seloDeHoje } from "../tasks/hoje";
+import { LIMITE_DE_HOJE, concluidaAntesDe, estaEmHoje, seloDeHoje } from "../tasks/hoje";
 
 function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onToday }) {
   const navigate = useNavigate();
@@ -24,7 +24,8 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
   const completed = tasks.filter((task) => task.iscompleted).length;
   const hoje = diaLocal(agora);
   const deHoje = tasks.filter((task) => estaEmHoje(task, hoje));
-  const outras = tasks.filter((task) => !estaEmHoje(task, hoje));
+  const antigas = tasks.filter((task) => concluidaAntesDe(task, hoje));
+  const outras = tasks.filter((task) => !estaEmHoje(task, hoje) && !concluidaAntesDe(task, hoje));
   const abertasHoje = deHoje.filter((task) => !task.iscompleted).length;
   const temOutrasAbertas = outras.some((task) => !task.iscompleted);
 
@@ -40,6 +41,7 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
           <TaskCard
             task={task}
             agora={agora}
+            hoje={hoje}
             andamento={andamentoDe(task.id)}
             selo={seloDeHoje(task, hoje)}
             onToggle={onTaskClick}
@@ -79,10 +81,19 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
       {outras.length > 0 && (
         <section aria-labelledby="outras" className="space-y-2">
           <h2 id="outras" className="px-2 font-semibold text-slate-700">
-            {temOutrasAbertas ? "Depois" : "Concluídas"}
+            {temOutrasAbertas ? "Depois" : "Feitas hoje"}
           </h2>
           {lista(outras)}
         </section>
+      )}
+
+      {antigas.length > 0 && (
+        <details className="space-y-2">
+          <summary className="cursor-pointer px-2 text-sm font-medium text-slate-600">
+            Concluídas ({antigas.length})
+          </summary>
+          {lista(antigas)}
+        </details>
       )}
     </div>
   );

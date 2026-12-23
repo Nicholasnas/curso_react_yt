@@ -4,6 +4,7 @@ import { PencilIcon } from "lucide-react"
 import PageHeader from "../components/PageHeader";
 import Button from "../components/Button";
 import PomodoroTimer from "../components/PomodoroTimer";
+import DueDateField from "../components/DueDateField";
 import EstimateStepper from "../components/EstimateStepper";
 import PrioritySelect from "../components/PrioritySelect";
 import SubtaskList from "../components/SubtaskList";
@@ -20,6 +21,8 @@ export default function TaskPage() {
         editTask,
         setPriority,
         setEstimate,
+        setDue,
+        setRepeat,
         addSubtask,
         toggleSubtask,
         removeSubtask,
@@ -71,6 +74,12 @@ export default function TaskPage() {
                                     onChange={(value) => setEstimate(task.id, value)}
                                 />
                             </div>
+                            <DueDateField
+                                dueDate={task.dueDate}
+                                repeat={task.repeat}
+                                onDueChange={(day) => setDue(task.id, day)}
+                                onRepeatChange={(repeat) => setRepeat(task.id, repeat)}
+                            />
                         </div>
 
                         <div className={cartao}>

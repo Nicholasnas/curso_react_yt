@@ -109,6 +109,7 @@ test.describe('selo "Pendente"', () => {
 
     await page.clock.fastForward(60_000)
     await expect(cartao(page, 'Quase um dia')).toContainText('Pendente há 1 dia(s)')
+    await page.getByText('Concluídas (1)').click()
     await expect(cartao(page, 'Já concluída')).not.toContainText('Pendente')
   })
 

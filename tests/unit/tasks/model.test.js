@@ -46,6 +46,10 @@ describe('normalizar', () => {
       pomodorosEstimated: 4,
       pomodorosDone: 2,
       todaySince: '2026-12-02',
+      dueDate: '2026-12-31',
+      repeat: 'mensal',
+      repeatDay: 31,
+      nextId: 'outra',
     }
     expect(normalizar(completa, NOW)).toEqual(completa)
   })
@@ -146,6 +150,10 @@ describe('criarTarefa', () => {
       pomodorosEstimated: 1,
       pomodorosDone: 0,
       todaySince: null,
+      dueDate: null,
+      repeat: null,
+      repeatDay: null,
+      nextId: null,
     })
   })
 })

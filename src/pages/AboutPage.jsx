@@ -2,7 +2,7 @@ import PageHeader from "../components/PageHeader";
 
 const PASSOS = [
   ["Escreva a tarefa", "Um título curto basta. A descrição é opcional."],
-  ["Escolha até 3 para hoje", "Toque no sol da tarefa. O que ficar em aberto continua lá amanhã."],
+  ["Escolha até 3 para hoje", "Toque no sol da tarefa. O que vence no dia entra sozinho, e o que ficar aberto continua lá amanhã."],
   ["Divida em etapas", "Nos detalhes, liste os passos. O site destaca sempre o próximo."],
   ["Inicie o foco", "São 25 minutos em uma tarefa só. O tempo continua mesmo se você trocar de tela."],
   ["Descanse", "No fim do foco vem uma pausa de 5 minutos, e de 15 a cada 4 focos."],
