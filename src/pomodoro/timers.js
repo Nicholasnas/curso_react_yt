@@ -26,6 +26,19 @@ export function reiniciarTimer(timers, id) {
   return { ...alterarTimer(timers, id, reiniciar), ativa: timers.ativa === id ? null : timers.ativa }
 }
 
+export function guardarTimer(timers, id, agora) {
+  if (!Object.hasOwn(timers.porTarefa, id)) return null
+  return { estado: pausar(timerDe(timers, id), agora), ativa: timers.ativa === id }
+}
+
+export function devolverTimer(timers, id, guardado) {
+  if (guardado === null) return timers
+  return {
+    ...alterarTimer(timers, id, () => guardado.estado),
+    ativa: timers.ativa ?? (guardado.ativa ? id : null),
+  }
+}
+
 export function pularTimer(timers, id) {
   const { estado, focoConcluido } = pular(timerDe(timers, id))
   const outraRodando = timers.ativa !== null && timers.ativa !== id && timerDe(timers, timers.ativa).rodando

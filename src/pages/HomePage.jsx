@@ -4,11 +4,13 @@ import EmAndamento from "../components/EmAndamento.jsx";
 import Title from "../components/Title.jsx";
 import { timerDe } from "../pomodoro/timers.js";
 import { useTimers } from "../pomodoro/usePomodoro.js";
+import { useExcluirTarefa } from "../tasks/desfazerContexto.js";
 import { useTasks } from "../tasks/TasksContext.jsx";
 
 function HomePage(){
-  const { tasks, getTask, addTask, toggleTask, removeTask, moveTask } = useTasks();
+  const { tasks, getTask, addTask, toggleTask, moveTask } = useTasks();
   const { timers } = useTimers();
+  const excluirTarefa = useExcluirTarefa();
   const emAndamento = timers.ativa === null ? undefined : getTask(timers.ativa);
 
   function andamentoDe(id) {
@@ -28,7 +30,7 @@ function HomePage(){
         <Tasks tasks={tasks}
           andamentoDe={andamentoDe}
           onTaskClick={toggleTask}
-          onDeleteTaskClick={removeTask}
+          onDeleteTaskClick={excluirTarefa}
           onMove={moveTask}
           />
       </div>

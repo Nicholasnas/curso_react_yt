@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { criarFoco } from '../focos/focos'
 import { limparFocosAntigos, registrarFoco } from '../focos/storage'
+import { useOutraAba } from '../hooks/useOutraAba'
 import { useTasks } from '../tasks/TasksContext'
 import { criarAlertas } from './alertas'
 import { mensagemDoAviso, tituloDaAba } from './avisos'
@@ -10,8 +11,11 @@ import { carregarTimers, salvarTimers } from './storage'
 import {
   alterarTimer,
   avancarTimers,
+  devolverTimer,
+  guardarTimer,
   iniciarTimer,
   manterApenas,
+  normalizarTimers,
   pularTimer,
   reiniciarTimer,
   timerDe,
@@ -95,6 +99,12 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
     salvarTimers(storage, timers)
   }, [storage, timers])
 
+  useOutraAba(storage, 'pomodoro', (valor) => {
+    const instante = Date.now()
+    setAgora(instante)
+    definir(normalizarTimers(valor, instante))
+  })
+
   const titulo = rodando ? tituloDaAba(restante(estadoAtivo, agora), estadoAtivo.periodo) : null
 
   useEffect(() => {
@@ -134,6 +144,8 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
         definir(novo)
         if (focoConcluido) contarFoco(id, Date.now())
       },
+      guardar: (id) => guardarTimer(timersRef.current, id, Date.now()),
+      devolver: (id, guardado) => definir(devolverTimer(timersRef.current, id, guardado)),
       voltarAoFoco: (id) => definir(alterarTimer(timersRef.current, id, voltarAoFoco)),
     }
   }, [timers, avisos, definir, contarFoco])

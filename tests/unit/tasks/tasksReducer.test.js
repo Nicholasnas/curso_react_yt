@@ -157,3 +157,17 @@ describe('tasksReducer', () => {
   })
 })
 
+
+describe('restore', () => {
+  const lista = [{ id: 'a' }, { id: 'c' }]
+
+  it('recoloca a tarefa na posição original sem alterar a lista recebida', () => {
+    const r = tasksReducer(Object.freeze(lista), { type: 'restore', task: { id: 'b' }, index: 1 })
+    expect(r.map((t) => t.id)).toEqual(['a', 'b', 'c'])
+  })
+
+  it('posição além do fim coloca por último, e id já presente não duplica', () => {
+    expect(tasksReducer(lista, { type: 'restore', task: { id: 'b' }, index: 9 }).map((t) => t.id)).toEqual(['a', 'c', 'b'])
+    expect(tasksReducer(lista, { type: 'restore', task: { id: 'a' }, index: 0 })).toBe(lista)
+  })
+})
