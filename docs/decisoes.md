@@ -18,5 +18,6 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 12 | Service worker próprio, sem biblioteca | São poucas linhas, e o projeto evita dependências | A manutenção é nossa |
 | 13 | Versão nova só com o aceite da pessoa | Ninguém perde o que está digitando | Alguém pode ficar um tempo na versão anterior |
 | 14 | Merge só com pedido explícito | Todo push na `main` vai para produção | A entrega espera a revisão |
+| 15 | Login e servidor adiados, sem data | O app tem uma pessoa só, e exportar e importar atende à troca de aparelho | A cópia entre aparelhos continua manual |
 
 As decisões 1 a 3 são de 18/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.

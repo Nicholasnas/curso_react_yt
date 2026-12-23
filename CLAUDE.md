@@ -57,7 +57,7 @@ estiver errado, sem escolher em silêncio.
 - Etapas 1 a 6 (modelo de dados, Context, card, reordenar, detalhes e fallback de SPA): concluídas.
 - PRD "Direcionar o foco", entregas 1 a 5 (dados protegidos, Hoje, prazos, resumo da semana e app
   instalável): concluídas em 23/12/2026.
-- Próxima: etapa 7, login com backend. Precisa de especificação própria, aprovada antes do código.
+- Etapa 7, login com backend: adiada, sem data (decisão 15). Só começa a pedido, com especificação aprovada antes do código.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.
 
 ## Produto e visual
