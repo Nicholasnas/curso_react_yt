@@ -1,5 +1,6 @@
 import { v4 } from 'uuid'
 import { ehDiaValido } from '../lib/datas'
+import { REPETICOES, diaDoMes } from './prazo'
 
 export const PRIORIDADES = ['alta', 'media', 'baixa']
 
@@ -17,6 +18,8 @@ const ehTextoNaoVazio = (valor) => typeof valor === 'string' && valor !== ''
 
 const ehDataValida = (valor) => typeof valor === 'string' && !Number.isNaN(Date.parse(valor))
 
+export const ehRepeticao = (valor) => typeof valor === 'string' && Object.hasOwn(REPETICOES, valor)
+
 const limitar = (valor, min, max) => Math.min(max, Math.max(min, valor))
 
 function normalizarSubtarefas(subtasks) {
@@ -29,6 +32,17 @@ function normalizarSubtarefas(subtasks) {
       title: sub.title,
       done: Boolean(sub.done),
     }))
+}
+
+function normalizarPrazo(raw) {
+  const dueDate = ehDiaValido(raw.dueDate) ? raw.dueDate : null
+  const repeat = dueDate !== null && ehRepeticao(raw.repeat) ? raw.repeat : null
+  const diaValido = Number.isInteger(raw.repeatDay) && raw.repeatDay >= 1 && raw.repeatDay <= 31
+  return {
+    dueDate,
+    repeat,
+    repeatDay: repeat === 'mensal' ? (diaValido ? raw.repeatDay : diaDoMes(dueDate)) : null,
+  }
 }
 
 export function normalizar(raw, nowIso) {
@@ -52,6 +66,8 @@ export function normalizar(raw, nowIso) {
     pomodorosDone:
       Number.isInteger(raw.pomodorosDone) && raw.pomodorosDone >= 0 ? raw.pomodorosDone : 0,
     todaySince: ehDiaValido(raw.todaySince) ? raw.todaySince : null,
+    ...normalizarPrazo(raw),
+    nextId: ehTextoNaoVazio(raw.nextId) ? raw.nextId : null,
   }
 }
 

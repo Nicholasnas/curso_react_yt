@@ -1,6 +1,7 @@
-import { CheckIcon, ChevronRightIcon, SunIcon, TrashIcon } from "lucide-react";
+import { CheckIcon, ChevronRightIcon, RepeatIcon, SunIcon, TrashIcon } from "lucide-react";
 import PontoDePrioridade from "./PontoDePrioridade";
 import { diasPendente, formatarCriadaEm } from "../lib/datas";
+import { REPETICOES, seloDePrazo, venceAteHoje } from "../tasks/prazo";
 
 const ACAO =
   "flex w-8 sm:w-9 shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-600";
@@ -8,6 +9,7 @@ const ACAO =
 export default function TaskCard({
   task,
   agora,
+  hoje,
   andamento = null,
   selo = null,
   onToggle,
@@ -17,7 +19,8 @@ export default function TaskCard({
 }) {
   const primeiraLinha = task.description.split("\n")[0];
   const emHoje = Boolean(task.todaySince);
-  const dias = emHoje ? null : diasPendente(task, agora);
+  const dias = emHoje || task.dueDate ? null : diasPendente(task, agora);
+  const prazo = seloDePrazo(task, hoje);
   const rotuloDeHoje = emHoje ? "Deixar para depois" : "Fazer hoje";
 
   return (
@@ -52,6 +55,21 @@ export default function TaskCard({
               </span>
             )}
             <span>{formatarCriadaEm(task.createdAt)}</span>
+            {prazo && (
+              <span
+                className={`rounded-full px-2 py-0.5 font-medium ${
+                  prazo.urgente ? "bg-rose-100 text-rose-800" : "bg-slate-100 text-slate-700"
+                }`}
+              >
+                {prazo.texto}
+              </span>
+            )}
+            {task.repeat && (
+              <span title={`Repete: ${REPETICOES[task.repeat].toLowerCase()}`}>
+                <RepeatIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only">Repete: {REPETICOES[task.repeat].toLowerCase()}</span>
+              </span>
+            )}
             {selo && (
               <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">{selo}</span>
             )}
@@ -64,7 +82,7 @@ export default function TaskCard({
         </span>
       </button>
 
-      {!task.iscompleted && (
+      {!task.iscompleted && !venceAteHoje(task, hoje) && (
         <button
           type="button"
           aria-label={rotuloDeHoje}

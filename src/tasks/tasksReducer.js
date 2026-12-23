@@ -1,5 +1,8 @@
 import { arrayMove } from '../lib/arrayMove'
-import { LIMITES, PRIORIDADES, criarSubtarefa, criarTarefa } from './model'
+import { ehDiaValido } from '../lib/datas'
+import { LIMITES, PRIORIDADES, criarSubtarefa, criarTarefa, ehRepeticao } from './model'
+import { diaDoMes } from './prazo'
+import { concluir, reabrir } from './repeticao'
 
 function atualizar(tasks, id, mudar) {
   return tasks.map((task) => (task.id === id ? mudar(task) : task))
@@ -17,12 +20,11 @@ export function tasksReducer(tasks, action) {
     case 'add':
       return [...tasks, criarTarefa(action.title, action.description, action.now, action.id)]
 
-    case 'toggle':
-      return atualizar(tasks, action.id, (task) => ({
-        ...task,
-        iscompleted: !task.iscompleted,
-        completedAt: task.iscompleted ? null : action.now,
-      }))
+    case 'toggle': {
+      const task = tasks.find(({ id }) => id === action.id)
+      if (task === undefined) return tasks
+      return task.iscompleted ? reabrir(tasks, task) : concluir(tasks, task, action.now, action.nextId)
+    }
 
     case 'remove':
       return tasks.filter((task) => task.id !== action.id)
@@ -55,6 +57,25 @@ export function tasksReducer(tasks, action) {
 
     case 'setToday':
       return atualizar(tasks, action.id, (task) => ({ ...task, todaySince: action.day }))
+
+    case 'setDue':
+      if (action.day === null) {
+        return atualizar(tasks, action.id, (task) => ({ ...task, dueDate: null, repeat: null, repeatDay: null }))
+      }
+      if (!ehDiaValido(action.day)) return tasks
+      return atualizar(tasks, action.id, (task) => ({
+        ...task,
+        dueDate: action.day,
+        repeatDay: task.repeat === 'mensal' ? diaDoMes(action.day) : null,
+      }))
+
+    case 'setRepeat':
+      if (action.repeat !== null && !ehRepeticao(action.repeat)) return tasks
+      return atualizar(tasks, action.id, (task) =>
+        task.dueDate === null
+          ? task
+          : { ...task, repeat: action.repeat, repeatDay: action.repeat === 'mensal' ? diaDoMes(task.dueDate) : null },
+      )
 
     case 'setPriority':
       if (!PRIORIDADES.includes(action.priority)) return tasks

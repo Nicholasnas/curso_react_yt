@@ -16,16 +16,18 @@ export function diaLocal(ms) {
   return `${data.getFullYear()}-${doisDigitos(data.getMonth() + 1)}-${doisDigitos(data.getDate())}`
 }
 
-const diaEmMs = (dia) => Date.parse(`${dia}T00:00:00Z`)
+export const msDoDia = (dia) => Date.parse(`${dia}T00:00:00Z`)
+
+export const diaDe = (ms) => new Date(ms).toISOString().slice(0, 10)
 
 export function ehDiaValido(valor) {
   if (typeof valor !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false
-  const ms = diaEmMs(valor)
+  const ms = msDoDia(valor)
   return !Number.isNaN(ms) && new Date(ms).toISOString().startsWith(valor)
 }
 
 export function diasEntre(de, ate) {
-  return Math.round((diaEmMs(ate) - diaEmMs(de)) / UM_DIA_MS)
+  return Math.round((msDoDia(ate) - msDoDia(de)) / UM_DIA_MS)
 }
 
 export function diasPendente(task, nowMs) {

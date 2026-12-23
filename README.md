@@ -9,6 +9,10 @@ aparelho.
 - Cria, conclui e exclui tarefas, com selo "Pendente" para as abertas há 24h ou mais.
 - Separa a lista em "Hoje" e "Depois". O sol de cada tarefa a coloca em Hoje, e o app avisa quando o dia
   passa de 3 tarefas. O que ficou aberto continua em Hoje, com o selo "De ontem".
+- Aceita prazo por data. O que vence no dia ou está atrasado entra em Hoje sozinho.
+- Repete tarefas todo dia, em dias úteis, toda semana ou todo mês: concluir uma cria a próxima, e reabrir
+  desfaz se a próxima ainda não foi mexida.
+- Recolhe em "Concluídas" o que foi feito em dias anteriores.
 - Mostra a prioridade de cada tarefa com um ponto colorido.
 - Reordena a lista e as etapas de cada tarefa arrastando pela alça (mouse, toque ou teclado).
 - Na página `/task/:id`: edição de título e descrição, etapas com barra de progresso, prioridade,
