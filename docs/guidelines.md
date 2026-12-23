@@ -1,6 +1,6 @@
 # Boas práticas
 
-Como escrever código neste projeto. Os limites do que um assistente de IA pode fazer estão no [`CLAUDE.md`](../CLAUDE.md), e o mapa do código, em [`arquitetura.md`](arquitetura.md).
+Como escrever código neste projeto. Os limites do que um assistente de IA pode fazer estão no [`CLAUDE.md`](../CLAUDE.md), e o mapa do código, em [`architecture.md`](architecture.md).
 
 ## Onde colocar cada coisa
 
@@ -33,8 +33,8 @@ Como escrever código neste projeto. Os limites do que um assistente de IA pode 
 - Funciona de 320 px de largura até o computador, sem rolagem lateral.
 - Todo botão só com ícone tem `aria-label`, e o ícone tem `aria-hidden="true"`.
 - Tudo o que se faz com o mouse também se faz com o teclado, com o foco visível.
-- Cores vêm dos nomes de `tailwind.config.js`: `tinta` nos textos, `tomate` para foco e atraso, `folha` para concluído. Texto tem contraste de 4,5 para 1, e botão tem pelo menos 40 px. O teste `visual.spec.js` confere os dois.
-- Animação usa `motion-safe:`.
+- Cores vêm dos nomes de `tailwind.config.js`: `tinta` nos textos, `tomate` para foco e atraso, `folha` para concluído, `ambar` e `ceu` para prioridade média e baixa. Texto tem contraste de 4,5 para 1, e botão tem pelo menos 40 px. O teste `visual.spec.js` confere os dois.
+- Quem pede menos movimento no aparelho não vê animação nem transição. Uma regra única no `src/index.css` cuida disso, e o teste `visual.spec.js` confere.
 - Cor nunca é a única informação: o ponto de prioridade também tem texto.
 - Elemento novo na tela principal precisa ajudar a escolher ou manter o foco. Ação ocasional vai para o menu da engrenagem.
 

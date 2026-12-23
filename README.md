@@ -12,7 +12,8 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
   já foi feito. O que ficou aberto continua lá no dia seguinte, com o selo "From yesterday".
 - Aceita prazo por data. O que vence no dia ou está atrasado entra em Today sozinho.
 - Conclui pelo círculo e abre os detalhes pelo título, onde também fica a exclusão.
-- Mostra a prioridade com um ponto colorido e o selo "Pending" nas tarefas abertas há 24h ou mais.
+- Mostra a prioridade com um ponto colorido e o selo "Pending" nas tarefas abertas há 24h ou mais, fora de Today
+  e sem prazo.
 - Planeja o dia e reordena tarefas e etapas arrastando pela alça, com mouse, toque ou teclado.
 
 **Trabalhar em uma tarefa**
@@ -44,7 +45,7 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 - Pode ser instalado na tela de início e abre sem internet depois da primeira visita. Quando há versão nova,
   avisa e só troca se a pessoa tocar em "Update".
 
-As regras completas de cada função estão em [`docs/produto.md`](docs/produto.md).
+As regras completas de cada função estão em [`docs/product.md`](docs/product.md).
 
 ## Rodando localmente
 
@@ -79,7 +80,7 @@ npm run test:e2e
 
 Abrem um navegador de verdade contra o build de produção (`npm run build && npm run preview`, com os
 mesmos cabeçalhos de segurança da Vercel) e usam o app como uma pessoa: criar, concluir, excluir,
-arrastar com mouse, teclado e toque, editar, etapas, Hoje, prazos, resumo, cópia, uso sem internet, Pomodoro
+arrastar com mouse, teclado e toque, editar, etapas, Today, prazos, resumo, cópia, uso sem internet, Pomodoro
 (com relógio simulado, os 25 minutos passam em segundos), rotas diretas, CSP e XSS. Ficam em `tests/e2e/` e rodam em três perfis:
 `desktop` (Chrome), `android` (Pixel 7) e `iphone` (Safari/WebKit, toque).
 
@@ -106,12 +107,19 @@ para ninguém ficar preso em uma versão antiga; e envia cabeçalhos de seguran�
 `X-Frame-Options`, `Permissions-Policy`). O `npm run preview` envia os mesmos cabeçalhos, para dar
 para conferir localmente.
 
+## Sugestões e erros
+
+Abra uma [issue](https://github.com/Nicholasnas/curso_react_yt/issues/new/choose) e escolha "Sugestão" ou "Erro". A página é pública,
+então não inclua dados pessoais.
+
 ## Documentação
 
 | Arquivo | O que tem |
 | ------- | --------- |
-| [`docs/produto.md`](docs/produto.md) | Problema que o app resolve, regras de cada funcionalidade e o que ficou de fora |
-| [`docs/arquitetura.md`](docs/arquitetura.md) | Mapa do código, formato dos dados e armadilhas conhecidas |
-| [`docs/boas-praticas.md`](docs/boas-praticas.md) | Padrões de código, interface, segurança e testes |
-| [`docs/decisoes.md`](docs/decisoes.md) | Decisões tomadas e seus motivos |
+| [`docs/constitution.md`](docs/constitution.md) | Princípios do projeto e qual documento vale quando dois discordam |
+| [`docs/product.md`](docs/product.md) | Problema que o app resolve, regras de cada funcionalidade e o que ficou de fora |
+| [`docs/architecture.md`](docs/architecture.md) | Mapa do código, formato dos dados e armadilhas conhecidas |
+| [`docs/guidelines.md`](docs/guidelines.md) | Padrões de código, interface, segurança e testes |
+| [`docs/decisions.md`](docs/decisions.md) | Decisões tomadas e seus motivos |
+| [`docs/specs/`](docs/specs/README.md) | O que foi aprovado antes de cada entrega |
 | [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md) | Regras de trabalho para assistentes de IA |

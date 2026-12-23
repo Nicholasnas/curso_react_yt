@@ -8,10 +8,12 @@ Leia o que a tarefa pedir, antes de mudar o código:
 
 | Arquivo | Leia quando for |
 | ------- | --------------- |
-| `docs/produto.md` | Criar ou mudar uma funcionalidade: problema, regras de cada tela e o que ficou de fora |
-| `docs/arquitetura.md` | Mexer no código: mapa das pastas, formato dos dados e armadilhas conhecidas |
-| `docs/boas-praticas.md` | Escrever código, tela ou teste: padrões obrigatórios e lista do que é estar pronto |
-| `docs/decisoes.md` | Propor outro caminho: o que já foi decidido e por quê |
+| `docs/constitution.md` | Começar qualquer tarefa: princípios e qual documento vale quando dois discordam |
+| `docs/product.md` | Criar ou mudar uma funcionalidade: problema, regras de cada tela e o que ficou de fora |
+| `docs/architecture.md` | Mexer no código: mapa das pastas, formato dos dados e armadilhas conhecidas |
+| `docs/guidelines.md` | Escrever código, tela ou teste: padrões obrigatórios e lista do que é estar pronto |
+| `docs/decisions.md` | Propor outro caminho: o que já foi decidido e por quê |
+| `docs/specs/` | Propor função nova (o texto vem antes do código) ou entender o que foi aprovado |
 | `README.md` | Rodar, testar e publicar |
 
 Mudou o comportamento, o formato dos dados ou uma decisão? Atualize o arquivo correspondente no mesmo PR.
@@ -23,7 +25,7 @@ Mudou o comportamento, o formato dos dados ou uma decisão? Atualize o arquivo c
 - push, abrir PR e merge na `main`;
 - instalar biblioteca;
 - apagar ou sobrescrever o que não criou;
-- mudar o escopo, criar função que não foi pedida ou contrariar `docs/decisoes.md`.
+- mudar o escopo, criar função que não foi pedida ou contrariar `docs/decisions.md`.
 
 Uma autorização vale só para o que foi pedido naquele momento.
 
@@ -66,12 +68,12 @@ estiver errado, sem escolher em silêncio.
 - Minimalista, simples e funcional, sem poluição visual. Só entra função que vai ser usada e que ajuda a
   direcionar o foco.
 - Textos do app em inglês simples e curtos, dizendo o que a pessoa pode fazer (decisão 16). Conversa, documentação,
-  commits e nomes no código continuam em português.
+  commits e nomes no código continuam em português. Só os arquivos de `docs/` têm nome em inglês (decisão 25).
 
 ## Regras
 - Nunca perder as tarefas salvas: toda mudança de formato passa por `normalizar()`.
 - Campo novo na tarefa: valor padrão em `normalizar()`, teste com tarefa no formato antigo e linha na tabela
-  de `docs/arquitetura.md`.
+  de `docs/architecture.md`.
 - Estado sempre imutável (spread, map, filter; copiar antes de sort/splice).
 - Ids nas keys (`key={task.id}`), nunca o índice.
 - Testes ficam fora de `src/`, na pasta `tests/`: `tests/unit/` (regras puras e hooks), `tests/integration/` (componentes, páginas e rotas), `tests/helpers/` (utilitários de teste), `tests/e2e/` (Playwright, navegador de verdade contra o build). Imports do código usam o alias `@/` (ex.: `@/components/Button`).
@@ -84,6 +86,7 @@ estiver errado, sem escolher em silêncio.
   `tipo/descricao-curta` (ex.: `feat/avisos-pomodoro`, `fix/selo-pendente`, `docs/readme`).
 - Push da branch só quando eu pedir (gera o link de pré-visualização da Vercel para eu testar no celular).
 - Merge na `main` só quando eu pedir explicitamente.
+- O GitHub apaga a branch no merge. Não reaproveite uma branch já mesclada: crie outra a partir da `main`.
 - Commits pequenos, em português, no padrão Conventional Commits: `tipo(escopo): descrição`, no
   presente, com acentos, até 72 caracteres. Tipos: feat, fix, docs, style, refactor, perf, test, build,
   ci, chore. Etapa, tarefa e o porquê vão no corpo da mensagem.
