@@ -3,7 +3,7 @@ import SortableList from "./SortableList";
 import TaskCard from "./TaskCard";
 import { useAgora } from "../hooks/useAgora";
 
-function Tasks({ tasks, onTaskClick, onDeleteTaskClick, onMove }) {
+function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove }) {
   const navigate = useNavigate();
   const agora = useAgora();
 
@@ -35,6 +35,7 @@ function Tasks({ tasks, onTaskClick, onDeleteTaskClick, onMove }) {
           <TaskCard
             task={task}
             agora={agora}
+            andamento={andamentoDe(task.id)}
             onToggle={onTaskClick}
             onSeeDetails={onSeeDetailsClick}
             onDelete={onDeleteTaskClick}

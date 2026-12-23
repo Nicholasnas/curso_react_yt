@@ -16,16 +16,16 @@ test.describe('página de detalhes', () => {
     await expect(page).toHaveURL('/')
   })
 
-  test('prioridade e estimativa de pomodoros são gravadas, com a estimativa limitada a 1..20', async ({ page }) => {
+  test('prioridade e estimativa mudam com um clique e continuam depois de recarregar', async ({ page }) => {
     await comTarefas(page, [conta])
     await page.goto('/task/luz')
-    await page.getByLabel('Prioridade').selectOption('alta')
-    await page.getByLabel('Pomodoros estimados').fill('30')
+    await page.getByText('Alta', { exact: true }).click()
+    await page.getByRole('button', { name: 'Aumentar pomodoros estimados' }).click()
     await expect.poll(async () => (await salva(page)).priority).toBe('alta')
-    await expect.poll(async () => (await salva(page)).pomodorosEstimated).toBe(20)
+    await expect.poll(async () => (await salva(page)).pomodorosEstimated).toBe(2)
 
     await page.reload()
-    await expect(page.getByLabel('Prioridade')).toHaveValue('alta')
+    await expect(page.getByRole('radio', { name: 'Alta' })).toBeChecked()
   })
 
   test('roteiro: adicionar, marcar e excluir passos, com o "Agora" seguindo o primeiro passo aberto', async ({ page }) => {
@@ -33,19 +33,19 @@ test.describe('página de detalhes', () => {
     await page.goto('/task/luz')
     await expect(page.getByText('Agora: Pagar conta de luz')).toBeVisible()
 
-    await page.getByRole('button', { name: 'Adicionar passo' }).click()
-    await expect(page.getByText('Informe o passo.')).toBeVisible()
+    await page.getByRole('button', { name: 'Adicionar etapa' }).click()
+    await expect(page.getByText('Informe a etapa.')).toBeVisible()
 
     for (const passo of ['Pegar o boleto', 'Abrir o app', 'Pagar']) {
-      await page.getByLabel('Novo passo').fill(passo)
-      await page.getByLabel('Novo passo').press('Enter')
+      await page.getByLabel('Nova etapa').fill(passo)
+      await page.getByLabel('Nova etapa').press('Enter')
     }
     await expect(page.getByText('Agora: Pegar o boleto')).toBeVisible()
 
-    await page.getByRole('checkbox', { name: 'Passo feito: Pegar o boleto' }).check()
+    await page.getByRole('checkbox', { name: 'Etapa feita: Pegar o boleto' }).check()
     await expect(page.getByText('Agora: Abrir o app')).toBeVisible()
 
-    await page.getByRole('button', { name: 'Excluir passo: Abrir o app' }).click()
+    await page.getByRole('button', { name: 'Excluir etapa: Abrir o app' }).click()
     await expect(page.getByText('Agora: Pagar', { exact: true })).toBeVisible()
 
     await page.reload()
@@ -74,6 +74,7 @@ test.describe('Pomodoro', () => {
     await page.clock.install({ time: new Date('2026-12-18T09:00:00') })
     await comTarefas(page, [{ ...conta, pomodorosEstimated: 4 }])
     await page.goto('/task/luz')
+    await page.clock.pauseAt(new Date('2026-12-18T09:30:00'))
   })
 
   test('começa em Foco 25:00 parado, e Iniciar faz o tempo correr', async ({ page }) => {
@@ -97,7 +98,8 @@ test.describe('Pomodoro', () => {
 
   test('25 minutos de foco somam 1 pomodoro (uma vez só) e passam para a pausa curta de 5:00', async ({ page }) => {
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(25 * 60_000 + 1_000)
+    await page.clock.fastForward(24 * 60_000)
+    await page.clock.runFor(61_000)
     await expect(page.getByText('Pausa curta')).toBeVisible()
     await expect(page.getByRole('timer')).toHaveText('05:00')
     await expect(page.getByText('1 de 4 pomodoros')).toBeVisible()
@@ -110,11 +112,11 @@ test.describe('Pomodoro', () => {
   test('depois do 4º foco vem a pausa longa de 15:00', async ({ page }) => {
     for (let i = 0; i < 4; i += 1) {
       await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-      await page.clock.runFor(25 * 60_000 + 1_000)
+      await page.clock.fastForward(25 * 60_000 + 1_000)
       if (i < 3) {
         await expect(page.getByText('Pausa curta')).toBeVisible()
         await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-        await page.clock.runFor(5 * 60_000 + 1_000)
+        await page.clock.fastForward(5 * 60_000 + 1_000)
         await expect(page.getByText('Foco', { exact: true })).toBeVisible()
       }
     }
@@ -150,7 +152,7 @@ test.describe('Pomodoro: pular e voltar ao foco', () => {
 
   test('terminar o foco antes do tempo conta o pomodoro e vai para a pausa de 5:00', async ({ page }) => {
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(12 * 60_000)
+    await page.clock.fastForward(12 * 60_000)
     await page.getByRole('button', { name: 'Pular para a pausa' }).click()
 
     await expect(page.getByText('Pausa curta')).toBeVisible()
@@ -162,7 +164,7 @@ test.describe('Pomodoro: pular e voltar ao foco', () => {
   test('na pausa, "Voltar ao foco" recomeça um foco de 25:00 sem contar outro pomodoro', async ({ page }) => {
     await page.getByRole('button', { name: 'Pular para a pausa' }).click()
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(2 * 60_000)
+    await page.clock.fastForward(2 * 60_000)
     await page.getByRole('button', { name: 'Voltar ao foco' }).click()
 
     await expect(page.getByText('Foco', { exact: true })).toBeVisible()

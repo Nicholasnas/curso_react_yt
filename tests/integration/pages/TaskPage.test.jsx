@@ -37,31 +37,31 @@ describe('TaskPage', () => {
 
   it('adicionar um passo grava no storage', async () => {
     renderApp('/task/a1')
-    await userEvent.type(screen.getByLabelText('Novo passo'), 'Pegar o boleto')
-    await userEvent.click(screen.getByRole('button', { name: 'Adicionar passo' }))
+    await userEvent.type(screen.getByLabelText('Nova etapa'), 'Pegar o boleto')
+    await userEvent.click(screen.getByRole('button', { name: 'Adicionar etapa' }))
     expect(salva().subtasks.map((s) => s.title)).toEqual(['Pegar o boleto'])
     expect(screen.getByText('Agora: Pegar o boleto')).toBeInTheDocument()
   })
 
   it('marcar o passo grava no storage e o "Agora" volta para o título', async () => {
     renderApp('/task/a1')
-    await userEvent.type(screen.getByLabelText('Novo passo'), 'Pegar o boleto')
-    await userEvent.click(screen.getByRole('button', { name: 'Adicionar passo' }))
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Passo feito: Pegar o boleto' }))
+    await userEvent.type(screen.getByLabelText('Nova etapa'), 'Pegar o boleto')
+    await userEvent.click(screen.getByRole('button', { name: 'Adicionar etapa' }))
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Etapa feita: Pegar o boleto' }))
     expect(salva().subtasks[0].done).toBe(true)
     expect(screen.getByText('Agora: Pagar conta de luz')).toBeInTheDocument()
   })
 
   it('mudar a prioridade grava no storage', async () => {
     renderApp('/task/a1')
-    await userEvent.selectOptions(screen.getByLabelText('Prioridade'), 'alta')
+    await userEvent.click(screen.getByRole('radio', { name: 'Alta' }))
     expect(salva().priority).toBe('alta')
   })
 
-  it('a estimativa fora do intervalo é limitada e gravada', () => {
+  it('aumentar a estimativa grava no storage', () => {
     renderApp('/task/a1')
-    fireEvent.change(screen.getByLabelText('Pomodoros estimados'), { target: { value: '30' } })
-    expect(salva().pomodorosEstimated).toBe(20)
+    fireEvent.click(screen.getByRole('button', { name: 'Aumentar pomodoros estimados' }))
+    expect(salva().pomodorosEstimated).toBe(2)
   })
 
   describe('com relógio simulado', () => {
@@ -117,7 +117,7 @@ describe('TaskPage', () => {
 
     it('excluir um passo remove só ele do storage e da tela', async () => {
       renderApp('/task/a1')
-      await userEvent.click(screen.getByRole('button', { name: 'Excluir passo: Abrir o app do banco' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Excluir etapa: Abrir o app do banco' }))
       expect(passosSalvos()).toEqual(['Pegar o boleto', 'Pagar'])
       expect(screen.queryByText('Abrir o app do banco')).not.toBeInTheDocument()
     })

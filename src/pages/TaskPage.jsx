@@ -4,6 +4,7 @@ import { ChevronLeftIcon, PencilIcon } from "lucide-react"
 import Title from "../components/Title";
 import Button from "../components/Button";
 import PomodoroTimer from "../components/PomodoroTimer";
+import EstimateStepper from "../components/EstimateStepper";
 import PrioritySelect from "../components/PrioritySelect";
 import SubtaskList from "../components/SubtaskList";
 import TaskEditor from "../components/TaskEditor";
@@ -23,7 +24,6 @@ export default function TaskPage() {
         toggleSubtask,
         removeSubtask,
         moveSubtask,
-        incrementPomodoro,
     } = useTasks();
     const task = getTask(id);
     const [editando, setEditando] = useState(false);
@@ -69,16 +69,21 @@ export default function TaskPage() {
                                     </p>
                                 </>
                             )}
-                            <PrioritySelect
-                                priority={task.priority}
-                                estimate={task.pomodorosEstimated}
-                                onPriorityChange={(priority) => setPriority(task.id, priority)}
-                                onEstimateChange={(value) => setEstimate(task.id, value)}
-                            />
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <PrioritySelect
+                                    priority={task.priority}
+                                    onChange={(priority) => setPriority(task.id, priority)}
+                                />
+                                <EstimateStepper
+                                    estimate={task.pomodorosEstimated}
+                                    done={task.pomodorosDone}
+                                    onChange={(value) => setEstimate(task.id, value)}
+                                />
+                            </div>
                         </div>
 
                         <div className={cartao}>
-                            <PomodoroTimer task={task} onFocoConcluido={() => incrementPomodoro(task.id)} />
+                            <PomodoroTimer task={task} />
                         </div>
 
                         <div className={cartao}>

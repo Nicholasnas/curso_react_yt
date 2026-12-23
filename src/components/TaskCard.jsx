@@ -2,7 +2,7 @@ import { CheckIcon, ChevronRightIcon, TrashIcon } from "lucide-react";
 import Button from "./Button";
 import { diasPendente, formatarCriadaEm } from "../lib/datas";
 
-export default function TaskCard({ task, agora, onToggle, onSeeDetails, onDelete }) {
+export default function TaskCard({ task, agora, andamento = null, onToggle, onSeeDetails, onDelete }) {
   const primeiraLinha = task.description.split("\n")[0];
   const dias = diasPendente(task, agora);
 
@@ -16,7 +16,7 @@ export default function TaskCard({ task, agora, onToggle, onSeeDetails, onDelete
           task.iscompleted
             ? "bg-slate-200 text-slate-400"
             : "bg-slate-400 text-white hover:bg-slate-500"
-        }`}
+        } ${andamento ? "ring-2 ring-rose-400" : ""}`}
       >
         <span
           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 ${
@@ -31,6 +31,11 @@ export default function TaskCard({ task, agora, onToggle, onSeeDetails, onDelete
           </span>
           {primeiraLinha && <span className="line-clamp-1 text-sm opacity-90">{primeiraLinha}</span>}
           <span className="flex flex-wrap items-center gap-2 text-xs opacity-80">
+            {andamento && (
+              <span className="rounded-full bg-rose-100 px-2 py-0.5 font-medium text-rose-800">
+                {andamento === "rodando" ? "Em andamento" : "Pausada"}
+              </span>
+            )}
             <span>{formatarCriadaEm(task.createdAt)}</span>
             {dias !== null && (
               <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
