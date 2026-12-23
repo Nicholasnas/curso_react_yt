@@ -97,7 +97,8 @@ test.describe('Pomodoro', () => {
 
   test('25 minutos de foco somam 1 pomodoro (uma vez só) e passam para a pausa curta de 5:00', async ({ page }) => {
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(25 * 60_000 + 1_000)
+    await page.clock.fastForward(24 * 60_000)
+    await page.clock.runFor(61_000)
     await expect(page.getByText('Pausa curta')).toBeVisible()
     await expect(page.getByRole('timer')).toHaveText('05:00')
     await expect(page.getByText('1 de 4 pomodoros')).toBeVisible()
@@ -110,11 +111,11 @@ test.describe('Pomodoro', () => {
   test('depois do 4º foco vem a pausa longa de 15:00', async ({ page }) => {
     for (let i = 0; i < 4; i += 1) {
       await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-      await page.clock.runFor(25 * 60_000 + 1_000)
+      await page.clock.fastForward(25 * 60_000 + 1_000)
       if (i < 3) {
         await expect(page.getByText('Pausa curta')).toBeVisible()
         await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-        await page.clock.runFor(5 * 60_000 + 1_000)
+        await page.clock.fastForward(5 * 60_000 + 1_000)
         await expect(page.getByText('Foco', { exact: true })).toBeVisible()
       }
     }
@@ -150,7 +151,7 @@ test.describe('Pomodoro: pular e voltar ao foco', () => {
 
   test('terminar o foco antes do tempo conta o pomodoro e vai para a pausa de 5:00', async ({ page }) => {
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(12 * 60_000)
+    await page.clock.fastForward(12 * 60_000)
     await page.getByRole('button', { name: 'Pular para a pausa' }).click()
 
     await expect(page.getByText('Pausa curta')).toBeVisible()
@@ -162,7 +163,7 @@ test.describe('Pomodoro: pular e voltar ao foco', () => {
   test('na pausa, "Voltar ao foco" recomeça um foco de 25:00 sem contar outro pomodoro', async ({ page }) => {
     await page.getByRole('button', { name: 'Pular para a pausa' }).click()
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(2 * 60_000)
+    await page.clock.fastForward(2 * 60_000)
     await page.getByRole('button', { name: 'Voltar ao foco' }).click()
 
     await expect(page.getByText('Foco', { exact: true })).toBeVisible()

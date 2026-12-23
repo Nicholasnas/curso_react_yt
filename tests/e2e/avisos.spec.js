@@ -41,7 +41,7 @@ test.describe('avisos do Pomodoro', () => {
     await context.grantPermissions(['notifications'])
     await page.goto('/task/luz')
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(25 * 60_000 + 1_000)
+    await page.clock.fastForward(25 * 60_000 + 1_000)
 
     await expect(page.getByText('Pausa curta')).toBeVisible()
     const registro = await avisos(page)
@@ -53,9 +53,9 @@ test.describe('avisos do Pomodoro', () => {
     await context.grantPermissions(['notifications'])
     await page.goto('/task/luz')
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(25 * 60_000 + 1_000)
+    await page.clock.fastForward(25 * 60_000 + 1_000)
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(5 * 60_000 + 1_000)
+    await page.clock.fastForward(5 * 60_000 + 1_000)
 
     const { notificacoes } = await avisos(page)
     expect(notificacoes.at(-1)).toEqual({ titulo: 'Pausa terminada!', corpo: 'Hora de voltar ao foco por 25 minutos.' })
@@ -73,7 +73,7 @@ test.describe('avisos do Pomodoro', () => {
     await page.goto('/task/luz')
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
     await page.getByRole('button', { name: 'Pausar' }).click()
-    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.getByRole('button', { name: /^(Iniciar|Continuar)$/ }).click()
     expect((await avisos(page)).pedidosDePermissao).toBe(0)
   })
 
@@ -83,7 +83,7 @@ test.describe('avisos do Pomodoro', () => {
       window.__permissaoForcada = 'denied'
     })
     await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.clock.runFor(25 * 60_000 + 1_000)
+    await page.clock.fastForward(25 * 60_000 + 1_000)
     await expect(page.getByText('Pausa curta')).toBeVisible()
     const registro = await avisos(page)
     expect(registro.notificacoes).toEqual([])
