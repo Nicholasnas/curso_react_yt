@@ -171,3 +171,18 @@ describe('restore', () => {
     expect(tasksReducer(lista, { type: 'restore', task: { id: 'a' }, index: 0 })).toBe(lista)
   })
 })
+
+describe('import', () => {
+  const atuais = [{ id: 'a', title: 'Minha' }]
+  const doArquivo = [{ id: 'a', title: 'Do arquivo' }, { id: 'b', title: 'Nova' }]
+
+  it('juntar acrescenta só as novas e não toca na que já existe', () => {
+    const r = tasksReducer(atuais, { type: 'import', modo: 'juntar', tasks: doArquivo })
+    expect(r).toEqual([{ id: 'a', title: 'Minha' }, { id: 'b', title: 'Nova' }])
+    expect(r[0]).toBe(atuais[0])
+  })
+
+  it('substituir troca a lista inteira', () => {
+    expect(tasksReducer(atuais, { type: 'import', modo: 'substituir', tasks: doArquivo })).toEqual(doArquivo)
+  })
+})

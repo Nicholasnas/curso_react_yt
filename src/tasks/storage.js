@@ -22,12 +22,20 @@ export function loadTasks(storage, nowIso) {
   return []
 }
 
-export function saveTasks(storage, tasks) {
+function gravar(storage, chave, tasks) {
   try {
-    storage.setItem(CHAVE, JSON.stringify(tasks))
+    storage.setItem(chave, JSON.stringify(tasks))
     return true
   } catch (erro) {
     console.error('Não foi possível salvar as tarefas.', erro)
     return false
   }
+}
+
+export function saveTasks(storage, tasks) {
+  return gravar(storage, CHAVE, tasks)
+}
+
+export function guardarBackup(storage, tasks) {
+  return gravar(storage, CHAVE_BACKUP, tasks)
 }

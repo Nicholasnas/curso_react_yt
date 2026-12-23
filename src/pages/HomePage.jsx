@@ -1,6 +1,7 @@
 import Tasks from "../components/Tasks.jsx";
 import AddTask from "../components/AddTask.jsx";
 import EmAndamento from "../components/EmAndamento.jsx";
+import SeusDados from "../components/SeusDados.jsx";
 import Title from "../components/Title.jsx";
 import { timerDe } from "../pomodoro/timers.js";
 import { useTimers } from "../pomodoro/usePomodoro.js";
@@ -33,6 +34,7 @@ function HomePage(){
           onDeleteTaskClick={excluirTarefa}
           onMove={moveTask}
           />
+        <SeusDados />
       </div>
       {emAndamento && <EmAndamento task={emAndamento} />}
     </div>
