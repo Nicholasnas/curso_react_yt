@@ -1,0 +1,60 @@
+# Produto
+
+## Problema
+
+Quem abre uma lista de tarefas precisa decidir sozinho por onde começar. O app responde em poucos segundos: **em que eu devo colocar minha energia agora?**
+
+## Funcionalidades e regras
+
+### Lista (`/`)
+
+- **Hoje** mostra as tarefas escolhidas pelo botão de sol e, sem ação da pessoa, as que vencem no dia ou estão atrasadas. As que entraram pelo prazo não têm o botão de sol.
+- Com mais de 3 tarefas abertas em Hoje aparece um aviso. Nada é bloqueado.
+- O que ficou aberto continua em Hoje no dia seguinte, com o selo "De ontem" ou "Há N dias".
+- **Depois** mostra as outras. **Concluídas (N)** recolhe o que foi concluído em dias anteriores.
+- Uma tarefa concluída continua à vista até o dia virar.
+- Arrastar reordena só dentro da própria seção.
+- O selo "Pendente há N dia(s)" aparece com 24 horas ou mais, e só fora de Hoje e sem prazo.
+- Excluir oferece "Desfazer" por 8 segundos. A tarefa volta à mesma posição, com o timer pausado.
+
+### Em andamento (painel)
+
+- Destaca a etapa atual da tarefa que está com o timer, ao lado da lista no computador e embaixo no celular.
+- "Concluir etapa" mantém o timer. Depois da última etapa, o botão vira "Concluir tarefa", e nada é concluído sozinho.
+
+### Detalhes (`/task/:id`)
+
+- Título, descrição, etapas reordenáveis, prioridade, estimativa de 1 a 20 pomodoros, prazo e repetição.
+- Pomodoro de 25 minutos, com pausa de 5 e de 15 a cada 4 focos. Pular o foco conta um pomodoro.
+- Só uma tarefa roda por vez. Iniciar outra pausa a anterior.
+- Se o foco terminar com o app fechado, ele conta ao reabrir, sem som.
+
+### Prazo e repetição
+
+- O prazo é só a data. A repetição existe apenas com prazo: todo dia, dias úteis, toda semana ou todo mês.
+- Concluir cria uma única próxima tarefa, sempre depois de hoje, com etapas desmarcadas e zero focos.
+- Uma tarefa mensal do dia 31 usa o último dia dos meses curtos e volta ao dia 31 depois.
+- Reabrir remove a próxima se ninguém mexeu nela. Se alguém mexeu, as duas ficam.
+
+### Menu da engrenagem
+
+- **Resumo da semana** (`/resumo`): focos por dia, de segunda a domingo, e estimado contra feito das concluídas.
+- **Exportar** baixa uma cópia em JSON. **Importar** mostra uma prévia e oferece Juntar ou Substituir.
+- Juntar nunca altera uma tarefa que já existe. Substituir pede confirmação e guarda a lista anterior.
+- **Sobre o site** (`/sobre`): como usar.
+
+### App instalado
+
+- Pode ser instalado e abre sem internet depois da primeira visita.
+- A versão nova só entra quando a pessoa toca em "Atualizar".
+
+## Fora do escopo
+
+| Item | Motivo |
+| ---- | ------ |
+| Login e sincronização | Etapa 7, com especificação própria |
+| Aviso com o app fechado | Exige servidor e Web Push |
+| Prazo com hora | Sem aviso com o app fechado, a hora prometeria mais do que entrega |
+| Etiquetas e projetos | Organizam mais, sem ajudar a escolher o que fazer agora |
+| Filtros na lista | Hoje já separa o que importa |
+| Ordenar por prioridade sozinho | Desfaria a ordem arrastada à mão |

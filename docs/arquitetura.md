@@ -1,0 +1,66 @@
+# Arquitetura
+
+App de uma página, sem servidor. As regras ficam em funções puras, e os componentes só mostram e disparam ações.
+
+## Mapa do código
+
+| Pasta | Responsabilidade |
+| ----- | ---------------- |
+| `src/tasks/` | Tarefas: `model.js` (formato e `normalizar()`), `tasksReducer.js` (todas as mudanças), `TasksContext.jsx` (`useTasks`), `hoje.js`, `prazo.js`, `repeticao.js`, `storage.js`, `DesfazerProvider.jsx` |
+| `src/pomodoro/` | Timer: `pomodoro.js` (um timer), `timers.js` (um por tarefa), `PomodoroProvider.jsx`, `alertas.js` (som, notificação, vibração), `avisos.js` (textos) |
+| `src/focos/` | Histórico de focos e contas do resumo da semana |
+| `src/backup/` | Montar e ler o arquivo de cópia |
+| `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
+| `src/lib/` | Datas e `arrayMove` |
+| `src/hooks/` | `useAgora` (relógio da tela) e `useOutraAba` (evento `storage`) |
+| `src/components/`, `src/pages/` | Interface. As rotas estão em `src/router.jsx` |
+
+Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroProvider` → `DesfazerProvider`. Os testes usam a mesma montagem por `tests/helpers/renderApp.jsx`.
+
+## Dados no localStorage
+
+| Chave | Conteúdo |
+| ----- | -------- |
+| `tasks` | Lista de tarefas, na ordem da tela |
+| `tasks_backup` | Texto original de `tasks` quando estava corrompido, ou a lista anterior a um "Substituir" |
+| `pomodoro` | `{ ativa, porTarefa }`: a tarefa do painel e o timer de cada uma |
+| `focos` | Um registro por foco contado: `{ id, taskId, title, em }`, por 12 meses |
+
+### Tarefa
+
+`normalizar()` roda em toda leitura (abertura, outra aba e importação) e preenche o que faltar.
+
+| Campo | Valor | Padrão |
+| ----- | ----- | ------ |
+| `id` | texto | UUID novo |
+| `title`, `description` | texto | vazio |
+| `iscompleted` | verdadeiro ou falso | falso |
+| `createdAt` | data e hora ISO | agora |
+| `completedAt` | data e hora ISO, ou nulo | nulo |
+| `priority` | `alta`, `media` ou `baixa` | `media` |
+| `subtasks` | lista de `{ id, title, done }` | vazia |
+| `pomodorosEstimated` | inteiro de 1 a 20 | 1 |
+| `pomodorosDone` | inteiro a partir de 0 | 0 |
+| `todaySince` | dia `AAAA-MM-DD` em que entrou em Hoje, ou nulo | nulo |
+| `dueDate` | dia `AAAA-MM-DD`, ou nulo | nulo |
+| `repeat` | `diaria`, `uteis`, `semanal`, `mensal` ou nulo | nulo |
+| `repeatDay` | dia do mês, só na repetição mensal | dia do prazo |
+| `nextId` | id da próxima tarefa criada pela repetição | nulo |
+
+## Armadilhas conhecidas
+
+- **Dias e horas:** "que dia é hoje" vem de `diaLocal()`, no fuso do aparelho. Fatiar um texto ISO dá o dia em UTC e erra à noite no Brasil. Contas entre dias usam `msDoDia()` e `diaDe()`.
+- **Índices ao arrastar:** cada seção da lista recebe só parte das tarefas. `Tasks.jsx` converte a posição na seção para a posição na lista inteira antes de chamar `moveTask`.
+- **Foco contado uma vez:** o id do foco é `taskId:instante`, e `navigator.locks` protege a gravação. Sem isso, duas abas contam o mesmo foco.
+- **Reabrir uma repetição:** `repeticao.js` recria a próxima tarefa e compara com a salva. Campo novo na tarefa precisa entrar também em `criarProxima()`, se não puder ser herdado.
+- **CSP:** scripts e estilos só da própria origem, sem código inline. O `npm run preview` envia os mesmos cabeçalhos da Vercel, e o servidor de desenvolvimento não.
+- **Service worker:** existe só no build. Apagar o `sw.js` não remove o app de quem já o instalou: é preciso publicar um `sw.js` que limpe o cache e se desregistre.
+- **Notificação no Android:** `alertas.js` usa `new Notification()`, que o Chrome do Android recusa. Lá ficam o som e a vibração. O caminho seria `showNotification()` do service worker.
+
+## Testes
+
+- Regra pura vai em `tests/unit/`, tela em `tests/integration/` e caso de uso em `tests/e2e/`.
+- Busque elementos pelo papel e nome acessível. Classe de estilo muda com o visual e quebra o teste.
+- Datas usam relógio simulado: `vi.setSystemTime` no Vitest e `page.clock` no Playwright. Para pular minutos, prefira `fastForward`.
+- Rode `npm test` e `npm run test:e2e` um depois do outro. Juntos, sobrecarregam a máquina e estouram o tempo.
+- O perfil `iphone` do Playwright precisa de pacotes do sistema. Sem eles, use `--project=desktop --project=android` e registre que o Safari não foi testado.
