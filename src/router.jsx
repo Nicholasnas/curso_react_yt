@@ -1,5 +1,6 @@
 import AboutPage from './pages/AboutPage'
 import HomePage from './pages/HomePage'
+import SummaryPage from './pages/SummaryPage'
 import TaskPage from './pages/TaskPage'
 
 export const routes = [
@@ -10,6 +11,10 @@ export const routes = [
   {
     path: '/task/:id',
     element: <TaskPage />,
+  },
+  {
+    path: '/resumo',
+    element: <SummaryPage />,
   },
   {
     path: '/sobre',

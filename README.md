@@ -21,7 +21,8 @@ aparelho.
   outra pausa a anterior onde ela estava. Se o foco terminar com o app fechado, ele conta um
   pomodoro ao reabrir, sem som.
 - Excluiu sem querer? "Desfazer" fica disponível por 8 segundos.
-- A engrenagem, no canto superior esquerdo, abre um menu com três itens. Exportar baixa uma cópia em
+- A engrenagem, no canto superior esquerdo, abre um menu. "Resumo da semana" (`/resumo`) mostra os
+  focos por dia e compara o estimado com o feito. Exportar baixa uma cópia em
   JSON. Importar junta a cópia com a lista atual ou substitui tudo (a lista anterior fica em
   `tasks_backup`). "Sobre o site" abre `/sobre`, que ensina a usar.
 - Abas abertas ao mesmo tempo mostram sempre a mesma lista.
