@@ -21,7 +21,7 @@ function HomePage(){
 
   return (
     <div
-      className={`relative grid min-h-screen grid-cols-[minmax(0,500px)] content-start items-start justify-center gap-4 bg-slate-500 p-6 lg:grid-cols-[1fr_500px_1fr] lg:pb-6 ${
+      className={`relative grid min-h-screen grid-cols-[minmax(0,500px)] content-start items-start justify-center gap-4 bg-slate-500 px-4 py-6 sm:px-6 lg:grid-cols-[1fr_500px_1fr] lg:pb-6 ${
         emAndamento ? "pb-60" : ""
       }`}
     >

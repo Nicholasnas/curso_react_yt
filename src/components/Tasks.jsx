@@ -53,7 +53,7 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
   }
 
   return (
-    <div className="space-y-5 p-4 bg-white/90 rounded-xl shadow-sm">
+    <div className="space-y-5 px-2 py-4 sm:p-4 bg-white/90 rounded-xl shadow-sm">
       <p className="px-2 text-sm text-slate-500">
         {completed} de {tasks.length} concluída(s)
       </p>

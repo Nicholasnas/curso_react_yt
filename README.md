@@ -7,6 +7,9 @@ aparelho.
 ## O que ele faz
 
 - Cria, conclui e exclui tarefas, com selo "Pendente" para as abertas há 24h ou mais.
+- Separa a lista em "Hoje" e "Depois". O sol de cada tarefa a coloca em Hoje, e o app avisa quando o dia
+  passa de 3 tarefas. O que ficou aberto continua em Hoje, com o selo "De ontem".
+- Mostra a prioridade de cada tarefa com um ponto colorido.
 - Reordena a lista e as etapas de cada tarefa arrastando pela alça (mouse, toque ou teclado).
 - Na página `/task/:id`: edição de título e descrição, etapas com barra de progresso, prioridade,
   estimativa de pomodoros e timer Pomodoro 25/5/15 que mostra a etapa atual.
@@ -19,7 +22,8 @@ aparelho.
   `tasks_backup`). "Sobre o site" abre `/sobre`, que ensina a usar.
 - Abas abertas ao mesmo tempo mostram sempre a mesma lista.
 - A data de cada foco fica guardada por 12 meses na chave `focos`.
-- Na lista, o painel "Em andamento" destaca a etapa em que focar agora, com a tarefa e o tempo.
+- Na lista, o painel "Em andamento" destaca a etapa em que focar agora, com a tarefa e o
+  tempo, e permite concluir a etapa ou a tarefa ali mesmo.
 - Avisos no fim do foco e da pausa: três bipes, notificação do sistema (a permissão é pedida no
   primeiro Iniciar), vibração no Android e contagem no título da aba. Com a tela do celular
   apagada, o navegador congela a página e o aviso só chega quando você volta ao app.

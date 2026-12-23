@@ -17,11 +17,12 @@ const tarefa = (extra = {}) => ({
   subtasks: [],
   pomodorosEstimated: 1,
   pomodorosDone: 0,
+  todaySince: null,
   ...extra,
 })
 
 function renderCard(task, agora = CRIADA + HORA, handlers = {}) {
-  const props = { onToggle: vi.fn(), onSeeDetails: vi.fn(), onDelete: vi.fn(), ...handlers }
+  const props = { onToggle: vi.fn(), onSeeDetails: vi.fn(), onDelete: vi.fn(), onToday: vi.fn(), ...handlers }
   const resultado = render(<TaskCard task={task} agora={agora} {...props} />)
   return { ...resultado, ...props }
 }
@@ -83,5 +84,15 @@ describe('TaskCard', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Excluir tarefa' }))
     expect(onSeeDetails).toHaveBeenCalledWith(task)
     expect(onDelete).toHaveBeenCalledWith('t1')
+  })
+
+  it.each([
+    ['alta', 'Prioridade alta'],
+    ['media', 'Prioridade média'],
+    ['baixa', 'Prioridade baixa'],
+  ])('mostra a prioridade %s com cor própria e texto para leitor de tela', (priority, texto) => {
+    const { container } = renderCard(tarefa({ priority }))
+    expect(container.querySelector(`[data-prioridade="${priority}"]`)).toHaveAttribute('title', texto)
+    expect(screen.getByRole('button', { name: new RegExp(`^Revisar contrato.*${texto}`) })).toBeInTheDocument()
   })
 })

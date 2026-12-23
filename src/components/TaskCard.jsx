@@ -1,8 +1,9 @@
 import { CheckIcon, ChevronRightIcon, SunIcon, TrashIcon } from "lucide-react";
+import PontoDePrioridade from "./PontoDePrioridade";
 import { diasPendente, formatarCriadaEm } from "../lib/datas";
 
 const ACAO =
-  "flex w-9 shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-600";
+  "flex w-8 sm:w-9 shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-600";
 
 export default function TaskCard({
   task,
@@ -39,11 +40,12 @@ export default function TaskCard({
           {task.iscompleted && <CheckIcon className="w-4 h-4 text-white" />}
         </span>
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className={`truncate font-medium ${task.iscompleted ? "line-through" : ""}`}>
+          <span className={`line-clamp-2 break-words font-medium ${task.iscompleted ? "line-through" : ""}`}>
             {task.title}
           </span>
           {primeiraLinha && <span className="line-clamp-1 text-sm opacity-90">{primeiraLinha}</span>}
           <span className="flex flex-wrap items-center gap-2 text-xs opacity-80">
+            <PontoDePrioridade priority={task.priority} />
             {andamento && (
               <span className="rounded-full bg-rose-100 px-2 py-0.5 font-medium text-rose-800">
                 {andamento === "rodando" ? "Em andamento" : "Pausada"}
