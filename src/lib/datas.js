@@ -14,6 +14,11 @@ export function diaDaSemanaEData(dia) {
   return `${DIAS_DA_SEMANA[new Date(msDoDia(dia)).getUTCDay()]}, ${mesEDia(dia)}`
 }
 
+export function anoSeDiferente(dia, hoje) {
+  const ano = dia.slice(0, 4)
+  return hoje.startsWith(ano) ? '' : `, ${ano}`
+}
+
 export function formatarCriadaEm(iso) {
   const data = new Date(iso)
   const horas = data.getHours()

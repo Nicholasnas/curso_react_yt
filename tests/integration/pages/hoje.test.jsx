@@ -20,9 +20,9 @@ describe('seção Hoje', () => {
   })
   afterEach(() => vi.useRealTimers())
 
-  it('sem escolha, convida a escolher até 3 e mostra tudo em Depois', () => {
+  it('sem escolha, convida a escolher e mostra tudo em Depois', () => {
     renderApp('/')
-    expect(secao('Today')).toHaveTextContent('Choose up to 3 tasks to focus on today.')
+    expect(secao('Today')).toHaveTextContent('Tap the sun on a task to do it today.')
     expect(titulos('Later')).toEqual(['A', 'B', 'C'])
   })
 
@@ -42,15 +42,22 @@ describe('seção Hoje', () => {
     expect(secao('Today').compareDocumentPosition(secao('Later'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 
-  it('avisa a partir da 4ª tarefa aberta, sem impedir; concluir uma tira o aviso', () => {
-    salvar(['A', 'B', 'C', 'D'].map((x) => t(x, { todaySince: x === 'D' ? null : '2026-12-23' })))
+  it('mostra o progresso só das tarefas de Hoje, sem limite nem contagem geral', () => {
+    salvar(['A', 'B', 'C', 'D', 'E'].map((x) => t(x, { todaySince: x === 'E' ? null : '2026-12-23' })))
     renderApp('/')
-    expect(screen.queryByText(/Busy day/)).toBeNull()
-    acao('D', 'Do today')
-    expect(titulos('Today')).toEqual(['A', 'B', 'C', 'D'])
-    expect(screen.getByText('Busy day: 4 tasks. It is easier to focus with up to 3.')).toBeInTheDocument()
+    expect(secao('Today')).toHaveTextContent('0 of 4 done')
     fireEvent.click(screen.getByRole('button', { name: 'Done: A' }))
-    expect(screen.queryByText(/Busy day/)).toBeNull()
+    expect(secao('Today')).toHaveTextContent('1 of 4 done')
+    acao('E', 'Do today')
+    expect(secao('Today')).toHaveTextContent('1 of 5 done')
+    expect(screen.queryByText(/Busy day|completed$/)).toBeNull()
+  })
+
+  it('com tudo de Hoje concluído, mostra "All done for today"', () => {
+    salvar([t('A', { todaySince: '2026-12-23' }), t('B')])
+    renderApp('/')
+    fireEvent.click(screen.getByRole('button', { name: 'Done: A' }))
+    expect(secao('Today')).toHaveTextContent('All done for today')
   })
 
   it('quando o dia vira com o app aberto, a tarefa continua em Hoje com "From yesterday"', () => {
@@ -77,7 +84,7 @@ describe('seção Hoje', () => {
   })
 
   it('tarefa concluída não oferece "Do today"', () => {
-    salvar([t('A', { iscompleted: true }), t('B')])
+    salvar([t('A', { iscompleted: true, completedAt: new Date(2026, 11, 23, 8).toISOString() }), t('B')])
     renderApp('/')
     expect(within(card('A')).queryByRole('button', { name: 'Do today' })).toBeNull()
   })

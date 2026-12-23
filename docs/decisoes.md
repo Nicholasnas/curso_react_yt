@@ -10,7 +10,7 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 4 | Timer acima das rotas, guardado por horário de término | Ele continua ao trocar de tela e ao recarregar | O estado do timer precisa ser validado na leitura |
 | 5 | Tarefas, timer e focos em chaves separadas | Uma chave corrompida não derruba as outras | Duas gravações em um foco concluído |
 | 6 | O que não foi concluído continua em Hoje, com selo | Nada some sem a pessoa decidir | Hoje pode acumular |
-| 7 | Limite de 3 tarefas em Hoje só como aviso | Protege o foco e respeita dias atípicos | A pessoa pode ignorar |
+| 7 | Substituída pela 19. Limite de 3 tarefas em Hoje só como aviso | Protege o foco e respeita dias atípicos | A pessoa pode ignorar |
 | 8 | Importar oferece Juntar ou Substituir | Juntar é seguro, e Substituir serve para trocar de aparelho | Uma escolha a mais |
 | 9 | Exportar e importar em um menu, e o Sobre em página | Ações rápidas não justificam trocar de tela | Nenhuma perda relevante |
 | 10 | Sem filtros na lista | Hoje já separa o que importa, e a tela fica limpa | Listas longas dependem da ordem feita à mão |
@@ -22,5 +22,8 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 16 | App em inglês, sem troca de idioma, com datas como "Dec 23" | A pessoa quer aprender inglês pelo uso diário, e o mês por extenso não se confunde com o dia | Quem não lê inglês depende da tradução do navegador |
 | 17 | Visual claro, com fonte do aparelho e traços de minuto no foco | Aparência mais atual e leve, sem baixar fonte nem biblioteca | Não há modo escuro |
 | 18 | O círculo conclui, o título abre os detalhes, e a exclusão fica só nos detalhes | Menos ícones por tarefa, e ninguém conclui ou exclui sem querer | Excluir pede um toque a mais |
+| 19 | Progresso do dia no lugar do limite de 3 | Uma rotina diária passa de 3 tarefas, e o aviso apareceria sempre | O app não avisa sobre dias cheios |
+| 20 | Tarefa nova vence hoje e se repete todo dia | É o caso mais comum no uso diário | Uma tarefa avulsa exige escolher "Don't repeat" |
+| 21 | Concluídas antigas agrupadas por dia, montadas só ao abrir | A pessoa revisa o dia anterior, e a lista cresce todo dia | Não dá para reordenar as concluídas antigas |
 
 As decisões 1 a 3 são de 18/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.

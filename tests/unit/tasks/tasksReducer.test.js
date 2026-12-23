@@ -23,6 +23,20 @@ describe('tasksReducer', () => {
     expect(estado[1]).toEqual(criarTarefa('Nova', 'texto', DEPOIS, 'n1'))
   })
 
+  it('add grava o prazo e a repetição escolhidos, com o dia do mês na mensal', () => {
+    const [, nova] = tasksReducer(congelar([a]), {
+      type: 'add', title: 'Contas', description: '', now: DEPOIS, id: 'n1', dueDate: '2027-01-08', repeat: 'mensal',
+    })
+    expect(nova).toMatchObject({ dueDate: '2027-01-08', repeat: 'mensal', repeatDay: 8, todaySince: null })
+  })
+
+  it('add sem prazo descarta a repetição', () => {
+    const [, nova] = tasksReducer(congelar([a]), {
+      type: 'add', title: 'X', description: '', now: DEPOIS, id: 'n1', dueDate: null, repeat: 'diaria',
+    })
+    expect(nova).toMatchObject({ dueDate: null, repeat: null })
+  })
+
   it('toggle marca como concluída e grava completedAt com a data atual', () => {
     const [tarefa] = tasksReducer(congelar([a]), { type: 'toggle', id: 'a', now: DEPOIS })
     expect(tarefa.iscompleted).toBe(true)

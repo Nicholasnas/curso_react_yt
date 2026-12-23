@@ -31,23 +31,24 @@ test.describe('lista de tarefas', () => {
   })
 
   test('concluir e reabrir atualiza o contador e grava completedAt', async ({ page }) => {
+    const hoje = new Date().toLocaleDateString('en-CA')
     await comTarefas(page, [
-      { id: 'a', title: 'Lavar louça', description: '' },
-      { id: 'b', title: 'Estudar React', description: '' },
+      { id: 'a', title: 'Lavar louça', todaySince: hoje },
+      { id: 'b', title: 'Estudar React', todaySince: hoje },
     ])
-    await expect(page.getByText('0 of 2 completed')).toBeVisible()
+    await expect(page.getByText('0 of 2 done')).toBeVisible()
 
     const alternar = cartao(page, 'Lavar louça').getByRole('button', { name: /^Done: Lavar louça/ })
     await expect(alternar).toHaveAttribute('aria-pressed', 'false')
     await alternar.click()
     await expect(alternar).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByText('1 of 2 completed')).toBeVisible()
+    await expect(page.getByText('1 of 2 done')).toBeVisible()
     let [lavar] = await tarefasSalvas(page)
     expect(lavar.iscompleted).toBe(true)
     expect(Number.isNaN(Date.parse(lavar.completedAt))).toBe(false)
 
     await alternar.click()
-    await expect(page.getByText('0 of 2 completed')).toBeVisible()
+    await expect(page.getByText('0 of 2 done')).toBeVisible()
     ;[lavar] = await tarefasSalvas(page)
     expect(lavar.completedAt).toBeNull()
   })

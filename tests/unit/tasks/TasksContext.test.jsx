@@ -36,7 +36,7 @@ describe('useTasks', () => {
   it('addTask cria a tarefa e grava no storage', () => {
     const storage = criarStorageFalso()
     const { result } = renderUseTasks(storage)
-    act(() => result.current.addTask('Nova', 'desc'))
+    act(() => result.current.addTask('Nova', { description: 'desc' }))
     expect(result.current.tasks[0].title).toBe('Nova')
     const salvas = JSON.parse(storage.dados.get('tasks'))
     expect(salvas[0]).toMatchObject({ title: 'Nova', description: 'desc', iscompleted: false })

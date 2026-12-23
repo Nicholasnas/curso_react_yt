@@ -47,6 +47,7 @@ test.describe('segurança', () => {
     })
     await comTarefas(page, [{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }])
     await page.getByLabel('Task title').fill('C')
+    await page.getByLabel('Due date').fill('')
     await page.getByRole('button', { name: 'Add' }).click()
     await arrastarComMouse(page, page.getByRole('button', { name: 'Drag: C' }), page.getByRole('button', { name: 'Drag: A' }))
     await cartao(page, 'B').getByRole('link').click()

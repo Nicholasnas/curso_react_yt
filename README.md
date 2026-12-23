@@ -8,8 +8,8 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 
 **Escolher o foco**
 
-- Separa a lista em "Today" e "Later". O sol de cada tarefa a coloca em Today, e o app avisa quando o dia
-  passa de 3 tarefas. O que ficou aberto continua lá no dia seguinte, com o selo "From yesterday".
+- Separa a lista em "Today" e "Later". O sol de cada tarefa a coloca em Today, que mostra quanto do dia
+  já foi feito. O que ficou aberto continua lá no dia seguinte, com o selo "From yesterday".
 - Aceita prazo por data. O que vence no dia ou está atrasado entra em Today sozinho.
 - Conclui pelo círculo e abre os detalhes pelo título, onde também fica a exclusão.
 - Mostra a prioridade com um ponto colorido e o selo "Pending" nas tarefas abertas há 24h ou mais.
@@ -28,8 +28,9 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 
 **Manter a rotina**
 
+- A tarefa nova já vem com prazo hoje e repetição diária.
 - Repete tarefas todo dia, em dias úteis, toda semana ou todo mês: concluir uma cria a próxima.
-- Recolhe em "Completed" o que foi feito em dias anteriores.
+- Recolhe em "Completed" o que foi feito em dias anteriores, separado por dia.
 - O resumo da semana (`/resumo`) mostra os focos por dia e compara o estimado com o feito.
 
 **Proteger os dados**

@@ -31,7 +31,7 @@ function HomePage(){
           <Title>{diaDaSemanaEData(hoje)}</Title>
           <MenuConfiguracoes />
         </header>
-        <AddTask onTaskSubmit={addTask} />
+        <AddTask hoje={hoje} onTaskSubmit={addTask} />
         <Tasks tasks={tasks}
           andamentoDe={andamentoDe}
           onTaskClick={toggleTask}
