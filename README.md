@@ -1,39 +1,48 @@
 # Gerenciador de Tarefas
 
-App de lista de tarefas em React 19 + Vite, publicado na Vercel. As tarefas ficam salvas no
-`localStorage` do navegador, na chave `tasks` (o timer fica na chave `pomodoro`), e nunca saem do
+App de tarefas que ajuda a decidir onde focar agora e a trabalhar em uma coisa por vez, com pausas. Feito em
+React 19 + Vite e publicado na Vercel. Não tem servidor: as tarefas ficam no navegador e nunca saem do
 aparelho.
 
 ## O que ele faz
 
-- Cria, conclui e exclui tarefas, com selo "Pendente" para as abertas há 24h ou mais.
+**Escolher o foco**
+
 - Separa a lista em "Hoje" e "Depois". O sol de cada tarefa a coloca em Hoje, e o app avisa quando o dia
-  passa de 3 tarefas. O que ficou aberto continua em Hoje, com o selo "De ontem".
+  passa de 3 tarefas. O que ficou aberto continua lá no dia seguinte, com o selo "De ontem".
 - Aceita prazo por data. O que vence no dia ou está atrasado entra em Hoje sozinho.
-- Repete tarefas todo dia, em dias úteis, toda semana ou todo mês: concluir uma cria a próxima, e reabrir
-  desfaz se a próxima ainda não foi mexida.
+- Mostra a prioridade com um ponto colorido e o selo "Pendente" nas tarefas abertas há 24h ou mais.
+- Reordena tarefas e etapas arrastando pela alça, com mouse, toque ou teclado.
+
+**Trabalhar em uma tarefa**
+
+- Em `/task/:id` ficam título, descrição, etapas, prioridade, estimativa, prazo, repetição e o Pomodoro
+  25/5/15.
+- O painel "Em andamento" destaca a etapa atual na lista e permite concluí-la ali mesmo.
+- O timer continua ao trocar de tela e ao recarregar. Só uma tarefa roda por vez, e um foco que termina com
+  o app fechado é contado ao reabrir.
+- No fim do foco e da pausa, toca três bipes e mostra a contagem no título da aba. No computador também envia
+  notificação, com a permissão pedida no primeiro Iniciar. No Android, vibra. Com a tela do celular apagada,
+  o navegador congela a página, e o aviso só chega quando você volta ao app.
+
+**Manter a rotina**
+
+- Repete tarefas todo dia, em dias úteis, toda semana ou todo mês: concluir uma cria a próxima.
 - Recolhe em "Concluídas" o que foi feito em dias anteriores.
-- Mostra a prioridade de cada tarefa com um ponto colorido.
-- Reordena a lista e as etapas de cada tarefa arrastando pela alça (mouse, toque ou teclado).
-- Na página `/task/:id`: edição de título e descrição, etapas com barra de progresso, prioridade,
-  estimativa de pomodoros e timer Pomodoro 25/5/15 que mostra a etapa atual.
-- O timer continua ao trocar de tela e ao recarregar a página. Só uma tarefa roda por vez: iniciar
-  outra pausa a anterior onde ela estava. Se o foco terminar com o app fechado, ele conta um
-  pomodoro ao reabrir, sem som.
-- Excluiu sem querer? "Desfazer" fica disponível por 8 segundos.
-- A engrenagem, no canto superior esquerdo, abre um menu. "Resumo da semana" (`/resumo`) mostra os
-  focos por dia e compara o estimado com o feito. Exportar baixa uma cópia em
-  JSON. Importar junta a cópia com a lista atual ou substitui tudo (a lista anterior fica em
-  `tasks_backup`). "Sobre o site" abre `/sobre`, que ensina a usar.
-- Pode ser instalado na tela de início e abre sem internet depois da primeira visita. Quando há versão nova,
-  avisa e só troca se a pessoa tocar em "Atualizar" (o `sw.js` é gerado no build por `pwa/plugin.js`).
+- O resumo da semana (`/resumo`) mostra os focos por dia e compara o estimado com o feito.
+
+**Proteger os dados**
+
+- "Desfazer" fica disponível por 8 segundos depois de excluir.
+- O menu da engrenagem exporta uma cópia em JSON e a importa, juntando com a lista ou substituindo tudo.
 - Abas abertas ao mesmo tempo mostram sempre a mesma lista.
-- A data de cada foco fica guardada por 12 meses na chave `focos`.
-- Na lista, o painel "Em andamento" destaca a etapa em que focar agora, com a tarefa e o
-  tempo, e permite concluir a etapa ou a tarefa ali mesmo.
-- Avisos no fim do foco e da pausa: três bipes, notificação do sistema (a permissão é pedida no
-  primeiro Iniciar), vibração no Android e contagem no título da aba. Com a tela do celular
-  apagada, o navegador congela a página e o aviso só chega quando você volta ao app.
+
+**Usar no celular**
+
+- Pode ser instalado na tela de início e abre sem internet depois da primeira visita. Quando há versão nova,
+  avisa e só troca se a pessoa tocar em "Atualizar".
+
+As regras completas de cada função estão em [`docs/produto.md`](docs/produto.md).
 
 ## Rodando localmente
 
@@ -55,7 +64,7 @@ Os testes usam Vitest, Testing Library e jsdom, e ficam fora de `src/`:
 
 | Pasta | O que tem |
 | ----- | --------- |
-| `tests/unit/` | Regras puras e hooks: modelo de dados, armazenamento, reducer, Pomodoro, datas |
+| `tests/unit/` | Regras puras e hooks: modelo de dados, reducer, prazos, Pomodoro, resumo, cópia, service worker |
 | `tests/integration/` | Componentes, páginas e rotas, renderizados como o usuário vê |
 | `tests/helpers/` | Utilitários compartilhados pelos testes |
 | `tests/e2e/` | Testes end-to-end com Playwright, num navegador de verdade |
@@ -68,8 +77,8 @@ npm run test:e2e
 
 Abrem um navegador de verdade contra o build de produção (`npm run build && npm run preview`, com os
 mesmos cabeçalhos de segurança da Vercel) e usam o app como uma pessoa: criar, concluir, excluir,
-arrastar com mouse, teclado e toque, editar, etapas, Pomodoro (com relógio simulado, os 25 minutos
-passam em segundos), rotas diretas, CSP e XSS. Ficam em `tests/e2e/` e rodam em três perfis:
+arrastar com mouse, teclado e toque, editar, etapas, Hoje, prazos, resumo, cópia, uso sem internet, Pomodoro
+(com relógio simulado, os 25 minutos passam em segundos), rotas diretas, CSP e XSS. Ficam em `tests/e2e/` e rodam em três perfis:
 `desktop` (Chrome), `android` (Pixel 7) e `iphone` (Safari/WebKit, toque).
 
 Na primeira vez, baixe os navegadores com `npx playwright install chromium webkit`. No Linux o
@@ -85,10 +94,22 @@ Dentro dos testes, o código do app é importado pelo alias `@/`, que aponta par
 npm test && npm run lint && npm run build
 ```
 
+Se a mudança aparece na tela, rode também `npm run test:e2e`, depois que o `npm test` terminar.
+
 ## Deploy
 
-A Vercel publica a cada push na `main`. O `vercel.json` faz duas coisas: devolve o `index.html`
-para qualquer caminho, para que abrir `/task/<id>` direto não dê 404, e envia cabeçalhos de
-segurança (Content-Security-Policy, `X-Content-Type-Options`, `Referrer-Policy`,
+A Vercel publica a cada push na `main`. O `vercel.json` faz três coisas: devolve o `index.html`
+para qualquer caminho, para que abrir `/task/<id>` direto não dê 404; manda revalidar sempre o `sw.js`,
+para ninguém ficar preso em uma versão antiga; e envia cabeçalhos de segurança (Content-Security-Policy, `X-Content-Type-Options`, `Referrer-Policy`,
 `X-Frame-Options`, `Permissions-Policy`). O `npm run preview` envia os mesmos cabeçalhos, para dar
 para conferir localmente.
+
+## Documentação
+
+| Arquivo | O que tem |
+| ------- | --------- |
+| [`docs/produto.md`](docs/produto.md) | Problema que o app resolve, regras de cada funcionalidade e o que ficou de fora |
+| [`docs/arquitetura.md`](docs/arquitetura.md) | Mapa do código, formato dos dados e armadilhas conhecidas |
+| [`docs/boas-praticas.md`](docs/boas-praticas.md) | Padrões de código, interface, segurança e testes |
+| [`docs/decisoes.md`](docs/decisoes.md) | Decisões tomadas e seus motivos |
+| [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md) | Regras de trabalho para assistentes de IA |

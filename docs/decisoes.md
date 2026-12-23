@@ -1,0 +1,22 @@
+# Decisões
+
+Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescente uma nova e marque a antiga como substituída.
+
+| Nº | Decisão | Motivo | O que se perde |
+| -- | ------- | ------ | -------------- |
+| 1 | Testes fora de `src/`, com importação por `@/` | Separar o código de produção dos testes | O teste fica longe do arquivo testado |
+| 2 | Dados só no aparelho, sem login por enquanto | Sem servidor, uma tela de login seria só fachada | Não há sincronização entre aparelhos |
+| 3 | Testes de navegador contra o build, com os cabeçalhos da Vercel | O jsdom não cobre arrastar, CSP nem rota direta | A suíte leva mais de um minuto |
+| 4 | Timer acima das rotas, guardado por horário de término | Ele continua ao trocar de tela e ao recarregar | O estado do timer precisa ser validado na leitura |
+| 5 | Tarefas, timer e focos em chaves separadas | Uma chave corrompida não derruba as outras | Duas gravações em um foco concluído |
+| 6 | O que não foi concluído continua em Hoje, com selo | Nada some sem a pessoa decidir | Hoje pode acumular |
+| 7 | Limite de 3 tarefas em Hoje só como aviso | Protege o foco e respeita dias atípicos | A pessoa pode ignorar |
+| 8 | Importar oferece Juntar ou Substituir | Juntar é seguro, e Substituir serve para trocar de aparelho | Uma escolha a mais |
+| 9 | Exportar e importar em um menu, e o Sobre em página | Ações rápidas não justificam trocar de tela | Nenhuma perda relevante |
+| 10 | Sem filtros na lista | Hoje já separa o que importa, e a tela fica limpa | Listas longas dependem da ordem feita à mão |
+| 11 | Concluídas de dias anteriores recolhidas | A rotina não enche a lista | Um toque a mais para vê-las |
+| 12 | Service worker próprio, sem biblioteca | São poucas linhas, e o projeto evita dependências | A manutenção é nossa |
+| 13 | Versão nova só com o aceite da pessoa | Ninguém perde o que está digitando | Alguém pode ficar um tempo na versão anterior |
+| 14 | Merge só com pedido explícito | Todo push na `main` vai para produção | A entrega espera a revisão |
+
+As decisões 1 a 3 são de 18/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.

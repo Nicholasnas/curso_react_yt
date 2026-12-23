@@ -1,6 +1,41 @@
 # CLAUDE.md: App de tarefas (curso_react_yt)
 
-App de lista de tarefas em React, de uso diário e projeto de prática. Publicado na Vercel.
+App que ajuda a decidir onde focar agora e a trabalhar em uma tarefa por vez. É de uso diário e também
+projeto de prática. Publicado na Vercel.
+
+## Onde está cada coisa
+Leia o que a tarefa pedir, antes de mudar o código:
+
+| Arquivo | Leia quando for |
+| ------- | --------------- |
+| `docs/produto.md` | Criar ou mudar uma funcionalidade: problema, regras de cada tela e o que ficou de fora |
+| `docs/arquitetura.md` | Mexer no código: mapa das pastas, formato dos dados e armadilhas conhecidas |
+| `docs/boas-praticas.md` | Escrever código, tela ou teste: padrões obrigatórios e lista do que é estar pronto |
+| `docs/decisoes.md` | Propor outro caminho: o que já foi decidido e por quê |
+| `README.md` | Rodar, testar e publicar |
+
+Mudou o comportamento, o formato dos dados ou uma decisão? Atualize o arquivo correspondente no mesmo PR.
+
+## Limites do agente
+**Pode fazer sozinho**, dentro de um plano ou pedido aprovado: criar branch local, editar, testar e commitar.
+
+**Pergunta antes:**
+- push, abrir PR e merge na `main`;
+- instalar biblioteca;
+- apagar ou sobrescrever o que não criou;
+- mudar o escopo, criar função que não foi pedida ou contrariar `docs/decisoes.md`.
+
+Uma autorização vale só para o que foi pedido naquele momento.
+
+**Nunca faz:**
+- `git push --force`, `git reset --hard`, `git clean` ou reescrever o histórico já enviado;
+- alterar a apostila ou qualquer outro repositório;
+- commitar segredo, dado pessoal ou arquivo não rastreado que não é da tarefa (ex.: `MUDANCAS.md`);
+- apagar, pular ou afrouxar teste para passar;
+- dizer que testou o que não testou. Falha e verificação pulada são informadas.
+
+Pedido ambíguo que mude o resultado: pergunte. Se o código e a documentação discordarem, avise e corrija o que
+estiver errado, sem escolher em silêncio.
 
 ## Quem estuda
 - Desenvolvedor back-end Python aprendendo React. Quer aprender fazendo.
@@ -14,20 +49,26 @@ App de lista de tarefas em React, de uso diário e projeto de prática. Publicad
   Erros encontrados nela: só avisar no chat.
 
 ## Stack
-- React 19 + Vite, JSX, Tailwind CSS 3, React Router 7 (`react-router-dom`), lucide-react, uuid, oxlint.
-- Dados no localStorage, chave `tasks`.
+- React 19 + Vite 8, JSX, Tailwind CSS 3, React Router 7 (`react-router-dom`), dnd-kit, lucide-react, uuid.
+- Testes com Vitest + Testing Library e Playwright. Lint com oxlint.
+- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro` e `focos`.
 
-## Plano (uma etapa por vez, um commit por etapa)
-1. Modelo de dados + `normalizar()` (createdAt, completedAt, priority, subtasks, pomodorosEstimated, pomodorosDone).
-2. Context `TasksContext` + hook `useTasks`; rota `/task/:id`.
-3. Card: título, primeira linha da descrição, data de criação, selo "Pendente" (não concluída e criada há 24h ou mais).
-4. Reordenar: primeiro à mão (↑ ↓ e arrastar nativo), depois com dnd-kit (alça, mouse, toque, teclado).
-5. Detalhes: roteiro de subtarefas reordenável, prioridade, Pomodoro 25/5/15 com o passo atual.
-6. vercel.json com fallback de SPA.
-Status: atualize esta linha a cada etapa concluída → Etapa atual: 6 (concluída). Etapas 1 a 6 concluídas; próxima é a 7 (login com backend), que ainda precisa de especificação própria.
+## Estado do plano
+- Etapas 1 a 6 (modelo de dados, Context, card, reordenar, detalhes e fallback de SPA): concluídas.
+- PRD "Direcionar o foco", entregas 1 a 5 (dados protegidos, Hoje, prazos, resumo da semana e app
+  instalável): concluídas em 23/12/2026.
+- Próxima: etapa 7, login com backend. Precisa de especificação própria, aprovada antes do código.
+- Uma etapa por vez. Atualize esta seção a cada etapa concluída.
+
+## Produto e visual
+- Minimalista, simples e funcional, sem poluição visual. Só entra função que vai ser usada e que ajuda a
+  direcionar o foco.
+- Textos do app em português do Brasil, curtos, dizendo o que a pessoa pode fazer.
 
 ## Regras
 - Nunca perder as tarefas salvas: toda mudança de formato passa por `normalizar()`.
+- Campo novo na tarefa: valor padrão em `normalizar()`, teste com tarefa no formato antigo e linha na tabela
+  de `docs/arquitetura.md`.
 - Estado sempre imutável (spread, map, filter; copiar antes de sort/splice).
 - Ids nas keys (`key={task.id}`), nunca o índice.
 - Testes ficam fora de `src/`, na pasta `tests/`: `tests/unit/` (regras puras e hooks), `tests/integration/` (componentes, páginas e rotas), `tests/helpers/` (utilitários de teste), `tests/e2e/` (Playwright, navegador de verdade contra o build). Imports do código usam o alias `@/` (ex.: `@/components/Button`).
@@ -43,7 +84,8 @@ Status: atualize esta linha a cada etapa concluída → Etapa atual: 6 (concluí
 - Commits pequenos, em português, no padrão Conventional Commits: `tipo(escopo): descrição`, no
   presente, com acentos, até 72 caracteres. Tipos: feat, fix, docs, style, refactor, perf, test, build,
   ci, chore. Etapa, tarefa e o porquê vão no corpo da mensagem.
-- PR com título no mesmo padrão e descrição com resumo, o que mudou, como testar e pendências.
+- PR com título no mesmo padrão e descrição com: descrição do problema, tipo de mudança, o que foi feito, como
+  testar, resultado dos testes, checklist e observações. Item não feito fica desmarcado.
 - Nunca commite `.env`, tokens ou senhas.
 
 ## Comandos
