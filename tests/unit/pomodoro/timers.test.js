@@ -81,7 +81,7 @@ describe('avancarTimers', () => {
   it('no fim do foco, mesmo horas depois, gera um único evento e deixa a pausa esperando', () => {
     const timers = iniciarTimer(timersVazios(), 'a', AGORA)
     const r = avancarTimers(timers, AGORA + 8 * 60 * MIN)
-    expect(r.evento).toEqual({ id: 'a', terminado: 'foco', proximo: 'pausaCurta', focoConcluido: true })
+    expect(r.evento).toEqual({ id: 'a', terminado: 'foco', proximo: 'pausaCurta', fimEm: AGORA + 25 * MIN, focoConcluido: true })
     expect(timerDe(r.timers, 'a')).toMatchObject({ periodo: 'pausaCurta', rodando: false, restanteMs: 5 * MIN })
     expect(avancarTimers(r.timers, AGORA + 9 * 60 * MIN).evento).toBeNull()
   })

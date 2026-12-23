@@ -27,6 +27,19 @@ export function tasksReducer(tasks, action) {
     case 'remove':
       return tasks.filter((task) => task.id !== action.id)
 
+    case 'restore':
+      if (tasks.some((task) => task.id === action.task.id)) return tasks
+      return [...tasks.slice(0, action.index), action.task, ...tasks.slice(action.index)]
+
+    case 'import': {
+      if (action.modo === 'substituir') return action.tasks
+      const existentes = new Set(tasks.map((task) => task.id))
+      return [...tasks, ...action.tasks.filter((task) => !existentes.has(task.id))]
+    }
+
+    case 'sync':
+      return action.tasks
+
     case 'move':
       return arrayMove(tasks, action.from, action.to)
 

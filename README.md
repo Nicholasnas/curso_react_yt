@@ -13,6 +13,12 @@ aparelho.
 - O timer continua ao trocar de tela e ao recarregar a página. Só uma tarefa roda por vez: iniciar
   outra pausa a anterior onde ela estava. Se o foco terminar com o app fechado, ele conta um
   pomodoro ao reabrir, sem som.
+- Excluiu sem querer? "Desfazer" fica disponível por 8 segundos.
+- A engrenagem, no canto superior esquerdo, abre um menu com três itens. Exportar baixa uma cópia em
+  JSON. Importar junta a cópia com a lista atual ou substitui tudo (a lista anterior fica em
+  `tasks_backup`). "Sobre o site" abre `/sobre`, que ensina a usar.
+- Abas abertas ao mesmo tempo mostram sempre a mesma lista.
+- A data de cada foco fica guardada por 12 meses na chave `focos`.
 - Na lista, o painel "Em andamento" destaca a etapa em que focar agora, com a tarefa e o tempo.
 - Avisos no fim do foco e da pausa: três bipes, notificação do sistema (a permissão é pedida no
   primeiro Iniciar), vibração no Android e contagem no título da aba. Com a tela do celular

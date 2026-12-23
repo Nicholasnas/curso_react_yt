@@ -1,5 +1,7 @@
-import { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
+import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react'
 import { v4 } from 'uuid'
+import { useOutraAba } from '../hooks/useOutraAba'
+import { normalizarLista } from './model'
 import { loadTasks, saveTasks } from './storage'
 import { tasksReducer } from './tasksReducer'
 
@@ -10,18 +12,28 @@ const agoraIso = () => new Date().toISOString()
 export function TasksProvider({ storage = window.localStorage, children }) {
   const [tasks, dispatch] = useReducer(tasksReducer, storage, (s) => loadTasks(s, agoraIso()))
 
+  const [naoSalvo, setNaoSalvo] = useState(false)
+
   useEffect(() => {
-    saveTasks(storage, tasks)
+    // oxlint-disable-next-line react/set-state-in-effect -- o resultado só existe depois de gravar no navegador
+    setNaoSalvo(!saveTasks(storage, tasks))
   }, [storage, tasks])
+
+  useOutraAba(storage, 'tasks', (valor) => {
+    if (Array.isArray(valor)) dispatch({ type: 'sync', tasks: normalizarLista(valor, agoraIso()) })
+  })
 
   const value = useMemo(
     () => ({
       tasks,
+      naoSalvo,
       getTask: (id) => tasks.find((task) => task.id === id),
       addTask: (title, description) =>
         dispatch({ type: 'add', title, description, now: agoraIso(), id: v4() }),
       toggleTask: (id) => dispatch({ type: 'toggle', id, now: agoraIso() }),
       removeTask: (id) => dispatch({ type: 'remove', id }),
+      restoreTask: (task, index) => dispatch({ type: 'restore', task, index }),
+      importTasks: (importadas, modo) => dispatch({ type: 'import', tasks: importadas, modo }),
       moveTask: (from, to) => dispatch({ type: 'move', from, to }),
       editTask: (id, title, description) => dispatch({ type: 'edit', id, title, description }),
       setPriority: (id, priority) => dispatch({ type: 'setPriority', id, priority }),
@@ -32,7 +44,7 @@ export function TasksProvider({ storage = window.localStorage, children }) {
       moveSubtask: (id, from, to) => dispatch({ type: 'moveSubtask', id, from, to }),
       incrementPomodoro: (id) => dispatch({ type: 'incrementPomodoro', id }),
     }),
-    [tasks],
+    [tasks, naoSalvo],
   )
 
   return <TasksContext.Provider value={value}>{children}</TasksContext.Provider>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
-import { ChevronLeftIcon, PencilIcon } from "lucide-react"
-import Title from "../components/Title";
+import { PencilIcon } from "lucide-react"
+import PageHeader from "../components/PageHeader";
 import Button from "../components/Button";
 import PomodoroTimer from "../components/PomodoroTimer";
 import EstimateStepper from "../components/EstimateStepper";
@@ -31,16 +31,7 @@ export default function TaskPage() {
     return (
         <div className="min-h-screen bg-slate-500 p-6">
             <div className="w-full max-w-[500px] mx-auto space-y-4">
-                <div className="flex justify-center items-center relative mb-6">
-                    <button
-                        type="button"
-                        aria-label="Voltar"
-                        className="absolute left-0 p-1 rounded-md text-slate-100 hover:bg-slate-600"
-                        onClick={() => navigate('/')}>
-                        <ChevronLeftIcon />
-                    </button>
-                    <Title>Detalhes da Tarefa</Title>
-                </div>
+                <PageHeader>Detalhes da Tarefa</PageHeader>
 
                 {task ? (
                     <>
