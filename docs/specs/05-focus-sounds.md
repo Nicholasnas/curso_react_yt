@@ -1,6 +1,6 @@
 # Sons de foco e avisos da sessão
 
-**Situação:** rascunho, com uma dúvida em aberto
+**Situação:** rascunho
 **Aprovação:** pendente
 
 ## Problema
@@ -54,9 +54,10 @@ Cada parte é publicada e usada antes de a próxima começar.
 | Reta final | 1 minuto antes do fim, no foco e no descanso | Dá tempo de fechar o raciocínio, até no foco de 5 minutos | n |
 | Início | Dois tons subindo no foco e dois descendo no descanso | Dá para distinguir sem olhar | n |
 | Fim | Os três bipes de hoje | A pessoa já conhece | n |
+| Sessão seguinte | Espera o Start, como hoje | O tempo não corre com a pessoa longe | n |
 | Escolha guardada | No aparelho, fora do arquivo exportado | O volume certo muda de um aparelho para outro | n |
 
-**Dúvida em aberto:** quando uma sessão termina, a próxima espera o Start, como hoje, ou começa sozinha? O texto abaixo segue o comportamento de hoje.
+**Dúvidas em aberto:** nenhuma. As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 
 ## Histórias de usuário
 

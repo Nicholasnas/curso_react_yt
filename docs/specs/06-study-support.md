@@ -7,11 +7,15 @@
 
 O app ajuda a começar e a manter o foco, mas não ajuda a descansar bem nem a lembrar do que foi estudado. Na pausa é fácil cair na rolagem das redes sociais, e o conteúdo de hoje se perde sem uma revisão.
 
+## Propósito
+
+O app passa a reunir em um só lugar as tarefas, o foco e a revisão do que foi estudado, para quem tem muita coisa disputando a atenção. Quando a parte 3 for entregue, `docs/product.md` passa a dizer isso.
+
 ## Objetivos
 
 - Lembrar a pessoa de afastar o celular no foco e de descansar longe da tela na pausa
 - Puxar pela memória no fim de cada foco de estudo
-- Marcar a revisão de um conteúdo em até 2 toques
+- Rever cada conteúdo várias vezes, em intervalos cada vez maiores, sem a pessoa montar um calendário
 
 ## Fora do escopo
 
@@ -20,7 +24,7 @@ O app ajuda a começar e a manter o foco, mas não ajuda a descansar bem nem a l
 | Bloquear outros aplicativos ou sites | Um site não tem esse acesso ao aparelho |
 | Escrever ou corrigir o que foi lembrado | Responder de cabeça basta, e mais um campo pesa na tela |
 | Cartões de memorização | Já existem aplicativos próprios para isso |
-| Calcular sozinho o melhor dia da revisão | Depende da data da prova, que o app não conhece |
+| Calcular o dia ideal para uma prova | O app não conhece a data. Ele sugere um intervalo, e a pessoa pode escolher outro |
 | Várias mensagens ao mesmo tempo ou janelas por cima da tela | A mensagem viraria mais uma distração |
 
 ## O que os estudos dizem
@@ -29,7 +33,8 @@ O app ajuda a começar e a manter o foco, mas não ajuda a descansar bem nem a l
 - **Celular por perto:** só a presença dele teve [efeito negativo na memória de trabalho](https://doi.org/10.31234/osf.io/tnyda). O efeito foi menor do que se dizia, e a evidência é limitada.
 - **Descanso tranquilo:** ficar alguns minutos sem outra atividade logo depois de aprender [melhorou a lembrança até 7 dias depois](https://doi.org/10.1177/0956797612441220). Uma [revisão de 54 estudos](https://doi.org/10.31234/osf.io/8q3br_v2), ainda em versão preliminar, encontrou o mesmo efeito.
 - **Puxar pela memória:** testar a si mesmo levou a [mais retenção depois de 6 meses](https://doi.org/10.1111/medu.12141) do que reler.
-- **Revisar em outro dia:** o melhor intervalo [depende de quando a pessoa vai usar o conteúdo](https://doi.org/10.1111/j.1467-9280.2008.02209.x). Para lembrar daqui a uma semana, foi de 20% a 40% desse prazo, cerca de 2 dias.
+- **Espaçar as revisões:** é uma das [duas técnicas de estudo mais úteis](https://www.kent.edu/kent/news/success/all-study-strategies-not-created-equal-according-kent-state-researchers), junto com testar a memória.
+- **Intervalo:** o melhor intervalo [depende de quando a pessoa vai usar o conteúdo](https://doi.org/10.1111/j.1467-9280.2008.02209.x). Para lembrar daqui a uma semana, foi de 20% a 40% desse prazo, cerca de 2 dias.
 
 ## Entregas
 
@@ -37,7 +42,7 @@ O app ajuda a começar e a manter o foco, mas não ajuda a descansar bem nem a l
 | ----- | ----------- |
 | 1 | Mensagens no foco e na pausa |
 | 2 | Tarefa de estudo e o convite para lembrar |
-| 3 | Revisar depois |
+| 3 | Revisão espaçada |
 
 ## Premissas e dúvidas
 
@@ -49,7 +54,8 @@ O app ajuda a começar e a manter o foco, mas não ajuda a descansar bem nem a l
 | Lugar da mensagem | Uma linha curta no timer, no mesmo lugar | Não cobre a tela nem pede toque | n |
 | App aberto no celular | A mensagem pede para virar o aparelho para baixo | Afastá-lo impediria de usar o timer | n |
 | Ordem na pausa | Primeiro lembrar, depois descansar | As duas coisas ajudam a memória | n |
-| Dias da revisão | Tomorrow, In 3 days e In 1 week | Cobrem os prazos comuns sem abrir calendário | n |
+| Intervalos | 1, 3, 7, 14 e 30 dias depois da última revisão | Sequência simples que cresce. O melhor intervalo muda conforme o prazo de uso, então a pessoa pode trocar | n |
+| Conteúdo esquecido | "Tomorrow" sempre aparece e recomeça a sequência | Esquecer pede uma revisão mais próxima | n |
 
 **Dúvidas em aberto:** nenhuma. As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 
@@ -85,19 +91,24 @@ O app ajuda a começar e a manter o foco, mas não ajuda a descansar bem nem a l
 
 **Teste independente**: ligar "Study task", terminar um foco e ver o convite. Desligar e ver só a sugestão.
 
-### P2: Revisar depois
+### P2: Revisão espaçada
 
-**História**: Como pessoa que estuda, quero marcar uma revisão ao concluir para rever o conteúdo no dia certo.
+**História**: Como pessoa que estuda, quero que o app me traga o conteúdo de volta em intervalos cada vez maiores para não esquecê-lo.
 
 **Critérios de aceite**:
 
-1. QUANDO a pessoa conclui uma tarefa de estudo o sistema DEVE oferecer "Tomorrow", "In 3 days", "In 1 week" e "No review"
-2. QUANDO a pessoa escolhe um dia o sistema DEVE criar uma tarefa "Review: título", com prazo nesse dia, sem repetição, com a mesma descrição e marcada como estudo
-3. QUANDO a revisão é criada o sistema DEVE oferecer Undo por 8 segundos
-4. QUANDO a pessoa conclui uma revisão o sistema DEVE oferecer outra, sem repetir "Review:" no título
-5. SE a pessoa ignora a oferta e segue usando o app o sistema DEVE fechá-la sem criar nada
+1. QUANDO a pessoa conclui uma tarefa de estudo o sistema DEVE perguntar "Review it again?", com a sugestão em destaque, até duas outras opções e "No review"
+2. O sistema DEVE sugerir 1 dia na primeira revisão e depois 3, 7, 14 e 30 dias
+3. O sistema DEVE oferecer junto da sugestão "Tomorrow" e o intervalo seguinte da sequência
+4. QUANDO a pessoa escolhe um dia o sistema DEVE criar uma tarefa "Review: título", com prazo nesse dia, sem repetição, com a mesma descrição e marcada como estudo
+5. QUANDO o dia chega o sistema DEVE mostrar a revisão em Today, como qualquer tarefa que vence no dia
+6. QUANDO a pessoa conclui uma revisão o sistema DEVE oferecer a próxima, sem repetir "Review:" no título
+7. QUANDO a pessoa escolhe "Tomorrow" em uma revisão o sistema DEVE recomeçar a sequência
+8. QUANDO a revisão de 30 dias é concluída o sistema DEVE encerrar a sequência sem perguntar
+9. QUANDO a revisão é criada o sistema DEVE oferecer Undo por 8 segundos
+10. SE a pessoa ignora a pergunta e segue usando o app o sistema DEVE fechá-la sem criar nada
 
-**Teste independente**: concluir uma tarefa de estudo, escolher "In 3 days" e encontrar a revisão em Later com o prazo certo.
+**Teste independente**: com o relógio simulado, concluir uma tarefa de estudo e aceitar cada sugestão cria revisões para 1, 3, 7, 14 e 30 dias depois, e nenhuma outra.
 
 ## Casos de borda
 
@@ -113,7 +124,7 @@ O app ajuda a começar e a manter o foco, mas não ajuda a descansar bem nem a l
 | --------- | -------- | ----- | -------- |
 | MENSAGEM-01 | P1: Mensagens no foco e na pausa | 1 | Pendente |
 | LEMBRAR-01 | P2: Lembrar antes de descansar | 2 | Pendente |
-| REVISAR-01 | P2: Revisar depois | 3 | Pendente |
+| REVISAR-01 | P2: Revisão espaçada | 3 | Pendente |
 
 ## Critérios de sucesso
 
