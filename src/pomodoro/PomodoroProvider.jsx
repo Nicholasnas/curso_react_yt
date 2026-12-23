@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { criarFoco } from '../focos/focos'
+import { limparFocosAntigos, registrarFoco } from '../focos/storage'
 import { useTasks } from '../tasks/TasksContext'
 import { criarAlertas } from './alertas'
 import { mensagemDoAviso, tituloDaAba } from './avisos'
@@ -20,9 +22,14 @@ const TICK_MS = 250
 let alertasDoNavegador = null
 const alertasPadrao = () => (alertasDoNavegador ??= criarAlertas(window))
 
+function comTrava(tarefa) {
+  if (navigator.locks === undefined) tarefa()
+  else navigator.locks.request('pomodoro-focos', tarefa).catch(tarefa)
+}
+
 export function PomodoroProvider({ storage = window.localStorage, alertas, children }) {
   const avisos = alertas ?? alertasPadrao()
-  const { tasks, incrementPomodoro } = useTasks()
+  const { tasks, getTask, incrementPomodoro } = useTasks()
   const [timers, setTimers] = useState(() => carregarTimers(storage, Date.now()))
   const [agora, setAgora] = useState(() => Date.now())
   const timersRef = useRef(timers)
@@ -33,6 +40,16 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
     setTimers(novo)
   }, [])
 
+  const contarFoco = useCallback(
+    (id, instante) => {
+      const foco = criarFoco({ taskId: id, title: getTask(id)?.title ?? '', instante })
+      comTrava(() => {
+        if (registrarFoco(storage, foco)) incrementPomodoro(id)
+      })
+    },
+    [storage, getTask, incrementPomodoro],
+  )
+
   const conferir = useCallback(
     ({ avisar }) => {
       const instante = Date.now()
@@ -40,10 +57,10 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
       const { timers: novo, evento } = avancarTimers(timersRef.current, instante)
       if (evento === null) return
       definir(novo)
-      if (evento.focoConcluido) incrementPomodoro(evento.id)
+      if (evento.focoConcluido) contarFoco(evento.id, evento.fimEm)
       if (avisar) avisos.avisar(mensagemDoAviso(evento.terminado, evento.proximo))
     },
-    [avisos, definir, incrementPomodoro],
+    [avisos, definir, contarFoco],
   )
 
   const conferirRef = useRef(conferir)
@@ -60,6 +77,10 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
   useEffect(() => {
     conferirRef.current({ avisar: false })
   }, [])
+
+  useEffect(() => {
+    limparFocosAntigos(storage, Date.now())
+  }, [storage])
 
   const estadoAtivo = timers.ativa === null ? null : timerDe(timers, timers.ativa)
   const rodando = estadoAtivo?.rodando ?? false
@@ -111,11 +132,11 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
       pular: (id) => {
         const { timers: novo, focoConcluido } = pularTimer(timersRef.current, id)
         definir(novo)
-        if (focoConcluido) incrementPomodoro(id)
+        if (focoConcluido) contarFoco(id, Date.now())
       },
       voltarAoFoco: (id) => definir(alterarTimer(timersRef.current, id, voltarAoFoco)),
     }
-  }, [timers, avisos, definir, incrementPomodoro])
+  }, [timers, avisos, definir, contarFoco])
 
   return (
     <TimersContext.Provider value={value}>

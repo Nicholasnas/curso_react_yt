@@ -43,7 +43,7 @@ export function avancarTimers(timers, agora) {
   if (estado === anterior || !anterior.rodando) return { timers, evento: null }
   return {
     timers: alterarTimer(timers, ativa, () => estado),
-    evento: { id: ativa, terminado: anterior.periodo, proximo: estado.periodo, focoConcluido },
+    evento: { id: ativa, terminado: anterior.periodo, proximo: estado.periodo, fimEm: anterior.fimEm, focoConcluido },
   }
 }
 
