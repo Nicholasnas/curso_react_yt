@@ -88,4 +88,32 @@ describe('painel Em andamento', () => {
     expect(noPainel().getByText('Pausa curta')).toBeInTheDocument()
     expect(noPainel().getByRole('button', { name: 'Iniciar' })).toBeInTheDocument()
   })
+
+  it('Concluir etapa marca a etapa atual e mantém o timer; na última, oferece Concluir tarefa', async () => {
+    localStorage.setItem(
+      'tasks',
+      JSON.stringify([{ id: 'a', title: 'Tarefa A', subtasks: [{ id: '1', title: 'Rascunho' }, { id: '2', title: 'Revisão' }] }]),
+    )
+    await iniciarEVoltar()
+    act(() => vi.advanceTimersByTime(MIN))
+    fireEvent.click(botao('Concluir etapa'))
+    expect(noPainel().getByRole('heading', { name: 'Revisão' })).toBeInTheDocument()
+    expect(noPainel().getByRole('timer')).toHaveTextContent('24:00')
+    expect(botao('Pausar')).toBeInTheDocument()
+
+    fireEvent.click(botao('Concluir etapa'))
+    expect(noPainel().getByText('Etapas concluídas')).toBeInTheDocument()
+    expect(JSON.parse(localStorage.getItem('tasks'))[0]).toMatchObject({ iscompleted: false })
+    fireEvent.click(botao('Concluir tarefa'))
+    expect(painel()).toBeNull()
+    expect(JSON.parse(localStorage.getItem('tasks'))[0]).toMatchObject({ iscompleted: true, subtasks: [{ done: true }, { done: true }] })
+  })
+
+  it('tarefa sem etapas oferece direto Concluir tarefa', async () => {
+    const app = renderApp('/task/b', { alertas })
+    fireEvent.click(botao('Iniciar'))
+    await act(() => app.router.navigate('/'))
+    expect(botao('Concluir tarefa')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Concluir etapa' })).toBeNull()
+  })
 })
