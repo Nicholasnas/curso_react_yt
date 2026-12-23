@@ -16,7 +16,7 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
   if (tasks.length === 0) {
     return (
       <div className="p-6 bg-white/90 rounded-xl shadow-sm text-center text-slate-500">
-        Nenhuma tarefa ainda. Adicione a primeira acima!
+        No tasks yet. Add your first one above!
       </div>
     );
   }
@@ -57,23 +57,23 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
   return (
     <div className="space-y-5 px-2 py-4 sm:p-4 bg-white/90 rounded-xl shadow-sm">
       <p className="px-2 text-sm text-slate-500">
-        {completed} de {tasks.length} concluída(s)
+        {completed} of {tasks.length} completed
       </p>
 
       {(deHoje.length > 0 || temOutrasAbertas) && (
         <section aria-labelledby="hoje" className="space-y-2">
           <h2 id="hoje" className="px-2 font-semibold text-slate-700">
-            Hoje
+            Today
           </h2>
           {abertasHoje > LIMITE_DE_HOJE && (
             <p className="px-2 text-sm text-amber-800">
-              Dia cheio: {abertasHoje} tarefas. Com até {LIMITE_DE_HOJE} fica mais fácil focar.
+              Busy day: {abertasHoje} tasks. It is easier to focus with up to {LIMITE_DE_HOJE}.
             </p>
           )}
           {deHoje.length > 0 ? (
             lista(deHoje)
           ) : (
-            <p className="px-2 text-sm text-slate-500">Escolha até {LIMITE_DE_HOJE} tarefas para focar hoje.</p>
+            <p className="px-2 text-sm text-slate-500">Choose up to {LIMITE_DE_HOJE} tasks to focus on today.</p>
           )}
         </section>
       )}
@@ -81,7 +81,7 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
       {outras.length > 0 && (
         <section aria-labelledby="outras" className="space-y-2">
           <h2 id="outras" className="px-2 font-semibold text-slate-700">
-            {temOutrasAbertas ? "Depois" : "Feitas hoje"}
+            {temOutrasAbertas ? "Later" : "Done today"}
           </h2>
           {lista(outras)}
         </section>
@@ -90,7 +90,7 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
       {antigas.length > 0 && (
         <details className="space-y-2">
           <summary className="cursor-pointer px-2 text-sm font-medium text-slate-600">
-            Concluídas ({antigas.length})
+            Completed ({antigas.length})
           </summary>
           {lista(antigas)}
         </details>

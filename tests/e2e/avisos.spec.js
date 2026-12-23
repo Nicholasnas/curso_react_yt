@@ -44,36 +44,36 @@ test.describe('avisos do Pomodoro', () => {
     await comTarefas(page, [{ id: 'luz', title: 'Pagar conta de luz', pomodorosEstimated: 4 }])
   })
 
-  test('com permissão, o fim do foco toca três bipes e mostra "Foco concluído!"', async ({ page, context }) => {
+  test('com permissão, o fim do foco toca três bipes e mostra "Focus complete!"', async ({ page, context }) => {
     await context.grantPermissions(['notifications'])
     await page.goto('/task/luz')
-    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
     await page.clock.fastForward(25 * 60_000 + 1_000)
 
-    await expect(page.getByText('Pausa curta')).toBeVisible()
+    await expect(page.getByText('Short break')).toBeVisible()
     await expect
       .poll(() => notificacoes(page))
-      .toEqual([{ titulo: 'Foco concluído!', corpo: 'Hora de uma pausa curta de 5 minutos.' }])
+      .toEqual([{ titulo: 'Focus complete!', corpo: 'Time for a short break: 5 minutes.' }])
     expect((await avisos(page)).bipes).toBe(3)
   })
 
   test('o fim da pausa avisa para voltar ao foco', async ({ page, context }) => {
     await context.grantPermissions(['notifications'])
     await page.goto('/task/luz')
-    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
     await page.clock.fastForward(25 * 60_000 + 1_000)
-    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
     await page.clock.fastForward(5 * 60_000 + 1_000)
 
     await expect
       .poll(() => notificacoes(page))
-      .toEqual([{ titulo: 'Pausa terminada!', corpo: 'Hora de voltar ao foco por 25 minutos.' }])
+      .toEqual([{ titulo: 'Break is over!', corpo: 'Time to focus again for 25 minutes.' }])
   })
 
   test('tocar na notificação a fecha e traz o app aberto para a frente, sem abrir outra janela', async ({ page, context }) => {
     await context.grantPermissions(['notifications'])
     await page.goto('/task/luz')
-    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
     await page.clock.fastForward(25 * 60_000 + 1_000)
     await expect.poll(() => notificacoes(page)).toHaveLength(1)
 
@@ -97,16 +97,16 @@ test.describe('avisos do Pomodoro', () => {
   test('com a permissão pendente, o pedido só acontece no clique em Iniciar', async ({ page }) => {
     await page.goto('/task/luz')
     expect((await avisos(page)).pedidosDePermissao).toBe(0)
-    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
     expect((await avisos(page)).pedidosDePermissao).toBe(1)
   })
 
   test('com a permissão já concedida, não pede de novo', async ({ page, context }) => {
     await context.grantPermissions(['notifications'])
     await page.goto('/task/luz')
-    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
-    await page.getByRole('button', { name: 'Pausar' }).click()
-    await page.getByRole('button', { name: /^(Iniciar|Continuar)$/ }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
+    await page.getByRole('button', { name: 'Pause' }).click()
+    await page.getByRole('button', { name: /^(Start|Resume)$/ }).click()
     expect((await avisos(page)).pedidosDePermissao).toBe(0)
   })
 
@@ -115,9 +115,9 @@ test.describe('avisos do Pomodoro', () => {
     await page.evaluate(() => {
       window.__permissaoForcada = 'denied'
     })
-    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
     await page.clock.fastForward(25 * 60_000 + 1_000)
-    await expect(page.getByText('Pausa curta')).toBeVisible()
+    await expect(page.getByText('Short break')).toBeVisible()
     expect(await notificacoes(page)).toEqual([])
     expect((await avisos(page)).bipes).toBe(3)
   })
@@ -126,10 +126,10 @@ test.describe('avisos do Pomodoro', () => {
     await page.goto('/task/luz')
     await page.clock.pauseAt(new Date('2026-12-18T09:30:00'))
     const original = await page.title()
-    await page.getByRole('button', { name: 'Iniciar', exact: true }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
     await page.clock.runFor(60_000)
-    await expect(page).toHaveTitle('24:00 · Foco')
-    await page.getByRole('button', { name: 'Pausar' }).click()
+    await expect(page).toHaveTitle('24:00 · Focus')
+    await page.getByRole('button', { name: 'Pause' }).click()
     await expect(page).toHaveTitle(original)
   })
 })

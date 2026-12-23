@@ -21,7 +21,7 @@ export default function TaskCard({
   const emHoje = Boolean(task.todaySince);
   const dias = emHoje || task.dueDate ? null : diasPendente(task, agora);
   const prazo = seloDePrazo(task, hoje);
-  const rotuloDeHoje = emHoje ? "Deixar para depois" : "Fazer hoje";
+  const rotuloDeHoje = emHoje ? "Move to Later" : "Do today";
 
   return (
     <div className="flex flex-1 min-w-0">
@@ -51,7 +51,7 @@ export default function TaskCard({
             <PontoDePrioridade priority={task.priority} />
             {andamento && (
               <span className="rounded-full bg-rose-100 px-2 py-0.5 font-medium text-rose-800">
-                {andamento === "rodando" ? "Em andamento" : "Pausada"}
+                {andamento === "rodando" ? "In progress" : "Paused"}
               </span>
             )}
             <span>{formatarCriadaEm(task.createdAt)}</span>
@@ -65,9 +65,9 @@ export default function TaskCard({
               </span>
             )}
             {task.repeat && (
-              <span title={`Repete: ${REPETICOES[task.repeat].toLowerCase()}`}>
+              <span title={`Repeats: ${REPETICOES[task.repeat].toLowerCase()}`}>
                 <RepeatIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="sr-only">Repete: {REPETICOES[task.repeat].toLowerCase()}</span>
+                <span className="sr-only">Repeats: {REPETICOES[task.repeat].toLowerCase()}</span>
               </span>
             )}
             {selo && (
@@ -75,7 +75,7 @@ export default function TaskCard({
             )}
             {dias !== null && (
               <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
-                Pendente há {dias} dia(s)
+                Pending for {dias} {dias === 1 ? "day" : "days"}
               </span>
             )}
           </span>
@@ -96,8 +96,8 @@ export default function TaskCard({
 
       <button
         type="button"
-        aria-label="Ver detalhes"
-        title="Ver detalhes"
+        aria-label="View details"
+        title="View details"
         className={ACAO}
         onClick={() => onSeeDetails(task)}
       >
@@ -106,8 +106,8 @@ export default function TaskCard({
 
       <button
         type="button"
-        aria-label="Excluir tarefa"
-        title="Excluir tarefa"
+        aria-label="Delete task"
+        title="Delete task"
         className={`${ACAO} hover:text-red-700`}
         onClick={() => onDelete(task.id)}
       >

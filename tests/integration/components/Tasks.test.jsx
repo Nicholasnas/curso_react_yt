@@ -27,19 +27,19 @@ describe('Tasks com dnd-kit', () => {
 
   it('cada tarefa tem uma alça de arrastar', () => {
     renderApp('/')
-    expect(screen.getByRole('button', { name: 'Arrastar: A' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Arrastar: C' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Drag: A' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Drag: C' })).toBeInTheDocument()
   })
 
   it('mover C para o topo pelo teclado resulta em C, A, B e grava a ordem', async () => {
     renderApp('/')
-    await moverPeloTeclado(screen.getByRole('button', { name: 'Arrastar: C' }), -2)
+    await moverPeloTeclado(screen.getByRole('button', { name: 'Drag: C' }), -2)
     expect(ordemSalva()).toEqual(['C', 'A', 'B'])
   })
 
   it('a ordem continua igual depois de recarregar', async () => {
     const { unmount } = renderApp('/')
-    await moverPeloTeclado(screen.getByRole('button', { name: 'Arrastar: C' }), -2)
+    await moverPeloTeclado(screen.getByRole('button', { name: 'Drag: C' }), -2)
     unmount()
     renderApp('/')
     const titulos = screen.getAllByRole('listitem').map((li) => li.querySelector('.font-medium').textContent)
@@ -49,7 +49,7 @@ describe('Tasks com dnd-kit', () => {
   it('mover muda só a posição e mantém os outros campos', async () => {
     renderApp('/')
     const antes = lerSalvas()
-    await moverPeloTeclado(screen.getByRole('button', { name: 'Arrastar: A' }), 1)
+    await moverPeloTeclado(screen.getByRole('button', { name: 'Drag: A' }), 1)
     const depois = lerSalvas()
     expect(depois).toEqual([antes[1], antes[0], antes[2]])
   })
@@ -63,7 +63,7 @@ describe('Tasks com dnd-kit', () => {
 
   it('a versão manual (↑ ↓) foi substituída', () => {
     renderApp('/')
-    expect(screen.queryByRole('button', { name: /Mover para cima/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Move up/ })).toBeNull()
   })
 })
 
@@ -82,10 +82,10 @@ describe('Tasks com o relógio andando', () => {
     vi.useRealTimers()
   })
 
-  it('o selo "Pendente" aparece sozinho quando a tarefa completa 24h com a lista aberta', () => {
+  it('o selo "Pending" aparece sozinho quando a tarefa completa 24h com a lista aberta', () => {
     renderApp('/')
-    expect(screen.queryByText(/Pendente há/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Pending for/)).not.toBeInTheDocument()
     act(() => vi.advanceTimersByTime(60_000))
-    expect(screen.getByText('Pendente há 1 dia(s)')).toBeInTheDocument()
+    expect(screen.getByText('Pending for 1 day')).toBeInTheDocument()
   })
 })

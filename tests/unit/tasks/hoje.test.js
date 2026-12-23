@@ -61,8 +61,8 @@ describe('estaEmHoje', () => {
 describe('seloDeHoje', () => {
   it.each([
     ['2026-12-23', null],
-    ['2026-12-22', 'De ontem'],
-    ['2026-12-20', 'Há 3 dias'],
+    ['2026-12-22', 'From yesterday'],
+    ['2026-12-20', 'From 3 days ago'],
   ])('posta em %s, vista em 23/12: %s', (todaySince, selo) => {
     expect(seloDeHoje(tarefa({ todaySince }), '2026-12-23')).toBe(selo)
   })

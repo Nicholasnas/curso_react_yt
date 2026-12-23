@@ -7,9 +7,9 @@ export const DURACOES = {
 }
 
 export const ROTULOS = {
-  foco: 'Foco',
-  pausaCurta: 'Pausa curta',
-  pausaLonga: 'Pausa longa',
+  foco: 'Focus',
+  pausaCurta: 'Short break',
+  pausaLonga: 'Long break',
 }
 
 const FOCOS_POR_CICLO = 4
@@ -71,7 +71,7 @@ export function voltarAoFoco(estado) {
 }
 
 export function rotuloIniciar(estado) {
-  return estado.restanteMs < DURACOES[estado.periodo] ? 'Continuar' : 'Iniciar'
+  return estado.restanteMs < DURACOES[estado.periodo] ? 'Resume' : 'Start'
 }
 
 export function formatarMmSs(ms) {

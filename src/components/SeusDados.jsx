@@ -16,6 +16,8 @@ function baixar(texto, nome) {
   URL.revokeObjectURL(url);
 }
 
+const contar = ({ length }) => `${length} ${length === 1 ? "task" : "tasks"}`;
+
 export default function SeusDados({ storage = window.localStorage }) {
   const { tasks, getTask, importTasks } = useTasks();
   const [copia, setCopia] = useState(null);
@@ -31,7 +33,7 @@ export default function SeusDados({ storage = window.localStorage }) {
   function exportar() {
     const agora = new Date();
     baixar(criarCopia({ tasks, focos: carregarFocos(storage), nowIso: agora.toISOString() }), nomeDoArquivo(agora));
-    limpar("Cópia baixada.");
+    limpar("Backup downloaded.");
   }
 
   async function escolher(event) {
@@ -39,7 +41,7 @@ export default function SeusDados({ storage = window.localStorage }) {
     if (!arquivo) return;
     limpar();
     if (arquivo.size > LIMITE_BYTES) {
-      setMensagem("O arquivo passa de 5 MB.");
+      setMensagem("The file is larger than 5 MB.");
     } else {
       try {
         setCopia(lerCopia(await arquivo.text(), new Date().toISOString()));
@@ -52,12 +54,12 @@ export default function SeusDados({ storage = window.localStorage }) {
 
   function importar(modo) {
     if (modo === "substituir" && !guardarBackup(storage, tasks)) {
-      limpar("Sem espaço para guardar a lista atual. Nada foi alterado.");
+      limpar("Not enough space to back up your current list. Nothing was changed.");
       return;
     }
     acrescentarFocos(storage, copia.focos);
     importTasks(copia.tasks, modo);
-    limpar("Cópia importada.");
+    limpar("Backup imported.");
   }
 
   const novas = copia?.tasks.filter((task) => !getTask(task.id)).length;
@@ -66,13 +68,13 @@ export default function SeusDados({ storage = window.localStorage }) {
     <>
       <button type="button" className={ITEM_DE_MENU} onClick={exportar}>
         <DownloadIcon className="h-4 w-4" aria-hidden="true" />
-        Exportar
+        Export
       </button>
       <label
         className={`${ITEM_DE_MENU} focus-within:outline focus-within:outline-2 focus-within:outline-slate-600`}
       >
         <UploadIcon className="h-4 w-4" aria-hidden="true" />
-        Importar
+        Import
         <input type="file" accept=".json,application/json" className="sr-only" onChange={escolher} />
       </label>
 
@@ -80,30 +82,30 @@ export default function SeusDados({ storage = window.localStorage }) {
         <div className="space-y-3 rounded-md bg-slate-100 p-3 text-sm text-slate-700">
           {confirmando ? (
             <p>
-              As {tasks.length} tarefa(s) de agora dão lugar às {copia.tasks.length} da cópia. Substituir mesmo?
+              This replaces your current list ({contar(tasks)}) with the backup ({contar(copia.tasks)}). Are you sure?
             </p>
           ) : (
             <p>
-              A cópia tem {copia.tasks.length} tarefa(s), {novas} nova(s) para você.
+              This backup has {contar(copia.tasks)}, {novas} new to you.
             </p>
           )}
           <div className="flex flex-wrap gap-2">
             {confirmando ? (
               <Button className="bg-red-700 px-3 hover:bg-red-800" onClick={() => importar("substituir")}>
-                Sim, substituir tudo
+                Yes, replace all
               </Button>
             ) : (
               <>
                 <Button className="bg-slate-600 px-3 hover:bg-slate-700" onClick={() => importar("juntar")}>
-                  Juntar
+                  Merge
                 </Button>
                 <Button className="px-3" onClick={() => setConfirmando(true)}>
-                  Substituir
+                  Replace
                 </Button>
               </>
             )}
             <Button className="px-3" onClick={() => limpar()}>
-              Cancelar
+              Cancel
             </Button>
           </div>
         </div>

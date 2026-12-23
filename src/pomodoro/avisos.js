@@ -5,11 +5,11 @@ const minutos = (periodo) => DURACOES[periodo] / 60_000
 export function mensagemDoAviso(terminado, proximo) {
   if (terminado === 'foco') {
     return {
-      titulo: 'Foco concluído!',
-      corpo: `Hora de uma ${ROTULOS[proximo].toLowerCase()} de ${minutos(proximo)} minutos.`,
+      titulo: 'Focus complete!',
+      corpo: `Time for a ${ROTULOS[proximo].toLowerCase()}: ${minutos(proximo)} minutes.`,
     }
   }
-  return { titulo: 'Pausa terminada!', corpo: `Hora de voltar ao foco por ${minutos('foco')} minutos.` }
+  return { titulo: 'Break is over!', corpo: `Time to focus again for ${minutos('foco')} minutes.` }
 }
 
 export function tituloDaAba(restanteMs, periodo) {

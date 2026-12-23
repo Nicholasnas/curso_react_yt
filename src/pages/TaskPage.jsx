@@ -34,7 +34,7 @@ export default function TaskPage() {
     return (
         <div className="min-h-screen bg-slate-500 p-6">
             <div className="w-full max-w-[500px] mx-auto space-y-4">
-                <PageHeader>Detalhes da Tarefa</PageHeader>
+                <PageHeader>Task Details</PageHeader>
 
                 {task ? (
                     <>
@@ -54,12 +54,12 @@ export default function TaskPage() {
                                         <h2 className="text-xl font-bold text-slate-700 break-words min-w-0">
                                             {task.title}
                                         </h2>
-                                        <Button aria-label="Editar tarefa" title="Editar tarefa" onClick={() => setEditando(true)}>
+                                        <Button aria-label="Edit task" title="Edit task" onClick={() => setEditando(true)}>
                                             <PencilIcon className="w-4 h-4" />
                                         </Button>
                                     </div>
                                     <p className="text-slate-600 whitespace-pre-wrap break-words">
-                                        {task.description || <span className="italic text-slate-400">Sem descrição.</span>}
+                                        {task.description || <span className="italic text-slate-400">No description.</span>}
                                     </p>
                                 </>
                             )}
@@ -98,9 +98,9 @@ export default function TaskPage() {
                     </>
                 ) : (
                     <div className={`${cartao} items-center text-center`}>
-                        <h2 className="text-xl font-bold text-slate-700">Tarefa não encontrada</h2>
+                        <h2 className="text-xl font-bold text-slate-700">Task not found</h2>
                         <Button className="px-4 bg-slate-600 hover:bg-slate-700" onClick={() => navigate('/')}>
-                            Voltar para a lista
+                            Back to the list
                         </Button>
                     </div>
                 )}

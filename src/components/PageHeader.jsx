@@ -9,7 +9,7 @@ export default function PageHeader({ children }) {
     <div className="relative mb-6 flex items-center justify-center">
       <button
         type="button"
-        aria-label="Voltar"
+        aria-label="Back"
         className="absolute left-0 rounded-md p-1 text-slate-100 hover:bg-slate-600"
         onClick={() => navigate("/")}
       >

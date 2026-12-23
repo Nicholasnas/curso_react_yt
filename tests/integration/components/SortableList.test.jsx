@@ -37,12 +37,12 @@ describe('SortableList', () => {
       'Segundo',
       'Terceiro',
     ])
-    expect(screen.getByRole('button', { name: 'Arrastar: Segundo' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Drag: Segundo' })).toBeInTheDocument()
   })
 
   it('pelo teclado (Espaço, seta para baixo, Espaço) chama onMove(0, 1)', async () => {
     const onMove = renderLista()
-    await moverPeloTeclado(screen.getByRole('button', { name: 'Arrastar: Primeiro' }), 1)
+    await moverPeloTeclado(screen.getByRole('button', { name: 'Drag: Primeiro' }), 1)
     expect(onMove).toHaveBeenCalledWith(0, 1)
   })
 })

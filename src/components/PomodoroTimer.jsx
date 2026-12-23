@@ -17,7 +17,7 @@ export default function PomodoroTimer({ task }) {
       <div className="flex items-center justify-between">
         <h3 className="font-semibold text-slate-700">Pomodoro</h3>
         <span className="text-sm text-slate-500">
-          {task.pomodorosDone} de {task.pomodorosEstimated} pomodoros
+          {task.pomodorosDone} of {task.pomodorosEstimated} pomodoros
         </span>
       </div>
 
@@ -29,12 +29,12 @@ export default function PomodoroTimer({ task }) {
         {formatarMmSs(restanteMs)}
       </p>
 
-      <p className="break-words text-slate-600">Agora: {passoAtual(task)}</p>
+      <p className="break-words text-slate-600">Now: {passoAtual(task)}</p>
 
       <div className="flex justify-center gap-2">
         {estado.rodando ? (
           <Button className="px-4 bg-slate-600 hover:bg-slate-700" onClick={pausar}>
-            Pausar
+            Pause
           </Button>
         ) : (
           <Button className="px-4 bg-slate-600 hover:bg-slate-700" disabled={concluida} onClick={iniciar}>
@@ -42,24 +42,24 @@ export default function PomodoroTimer({ task }) {
           </Button>
         )}
         <Button className="px-4" disabled={concluida} onClick={reiniciar}>
-          Reiniciar
+          Restart
         </Button>
       </div>
 
       <div className="flex justify-center">
         {estado.periodo === "foco" ? (
           <Button className="px-4 text-sm" disabled={concluida} onClick={pular}>
-            Pular para a pausa
+            Skip to break
           </Button>
         ) : (
           <Button className="px-4 text-sm" disabled={concluida} onClick={voltarAoFoco}>
-            Voltar ao foco
+            Back to focus
           </Button>
         )}
       </div>
 
       {concluida && (
-        <p className="text-sm text-slate-500">Tarefa concluída. Reabra na lista para usar o timer.</p>
+        <p className="text-sm text-slate-500">Task completed. Reopen it in the list to use the timer.</p>
       )}
     </section>
   );

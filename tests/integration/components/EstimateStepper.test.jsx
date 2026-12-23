@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import EstimateStepper from '@/components/EstimateStepper'
 
-const menos = () => screen.getByRole('button', { name: 'Diminuir pomodoros estimados' })
-const mais = () => screen.getByRole('button', { name: 'Aumentar pomodoros estimados' })
+const menos = () => screen.getByRole('button', { name: 'Decrease estimated pomodoros' })
+const mais = () => screen.getByRole('button', { name: 'Increase estimated pomodoros' })
 
 function montar(estimate, done = 0) {
   const onChange = vi.fn()
@@ -36,7 +36,7 @@ describe('EstimateStepper', () => {
   it('preenche uma bolinha por foco concluído', () => {
     const { bolinhas } = montar(4, 2)
     expect(bolinhas()).toEqual(['true', 'true', 'false', 'false'])
-    expect(screen.getByRole('img', { name: '2 de 4 focos concluídos' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '2 of 4 focus sessions completed' })).toBeInTheDocument()
   })
 
   it('passar da estimativa mostra os focos a mais', () => {

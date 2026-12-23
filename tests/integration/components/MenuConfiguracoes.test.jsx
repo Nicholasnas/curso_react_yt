@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { renderApp } from '../../helpers/renderApp'
 
-const engrenagem = () => screen.getByRole('button', { name: 'Configurações' })
-const menu = () => screen.queryByRole('group', { name: 'Configurações' })
+const engrenagem = () => screen.getByRole('button', { name: 'Settings' })
+const menu = () => screen.queryByRole('group', { name: 'Settings' })
 
 describe('menu da engrenagem', () => {
   beforeEach(() => localStorage.clear())
@@ -14,8 +14,8 @@ describe('menu da engrenagem', () => {
     expect(menu()).toBeNull()
     expect(engrenagem()).toHaveAttribute('aria-expanded', 'false')
     await userEvent.click(engrenagem())
-    expect(within(menu()).getByRole('button', { name: 'Exportar' })).toBeInTheDocument()
-    expect(within(menu()).getByLabelText('Importar')).toBeInTheDocument()
+    expect(within(menu()).getByRole('button', { name: 'Export' })).toBeInTheDocument()
+    expect(within(menu()).getByLabelText('Import')).toBeInTheDocument()
     expect(engrenagem()).toHaveAttribute('aria-expanded', 'true')
     expect(router.state.location.pathname).toBe('/')
     await userEvent.click(engrenagem())
@@ -40,14 +40,14 @@ describe('menu da engrenagem', () => {
     expect(engrenagem()).toHaveFocus()
   })
 
-  it('Sobre o site abre uma página com o passo a passo, e Voltar retorna à lista', async () => {
+  it('About abre uma página com o passo a passo, e Voltar retorna à lista', async () => {
     const { router } = renderApp('/')
     await userEvent.click(engrenagem())
-    await userEvent.click(screen.getByRole('link', { name: 'Sobre o site' }))
+    await userEvent.click(screen.getByRole('link', { name: 'About' }))
     expect(router.state.location.pathname).toBe('/sobre')
-    expect(screen.getByRole('heading', { level: 1, name: 'Sobre o site' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'About' })).toBeInTheDocument()
     expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(4)
-    await userEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }))
     expect(router.state.location.pathname).toBe('/')
   })
 })

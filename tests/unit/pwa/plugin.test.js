@@ -25,7 +25,7 @@ describe('montarServiceWorker', () => {
 
 it('o manifesto aponta só para ícones que existem', () => {
   const manifesto = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8'))
-  expect(manifesto).toMatchObject({ name: 'Gerenciador de Tarefas', display: 'standalone', start_url: '/' })
+  expect(manifesto).toMatchObject({ name: 'Task Manager', display: 'standalone', start_url: '/' })
   expect(manifesto.icons.map(({ sizes }) => sizes)).toEqual(['192x192', '512x512', '512x512'])
   for (const { src } of manifesto.icons) expect(existsSync(`public${src}`)).toBe(true)
 })

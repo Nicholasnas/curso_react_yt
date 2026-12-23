@@ -24,9 +24,9 @@ describe('histórico de focos', () => {
 
   it('o foco que termina gera um registro com o horário do fim, e a pausa não gera', () => {
     renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     passar(25 * MIN + 1_000)
-    clicar('Iniciar')
+    clicar('Start')
     passar(5 * MIN + 1_000)
     expect(ler('focos')).toEqual([
       { id: `a:${INICIO + 25 * MIN}`, taskId: 'a', title: 'Tarefa A', em: new Date(INICIO + 25 * MIN).toISOString() },
@@ -35,16 +35,16 @@ describe('histórico de focos', () => {
 
   it('o foco pulado também gera registro', () => {
     renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     passar(10 * MIN)
-    clicar('Pular para a pausa')
+    clicar('Skip to break')
     expect(ler('focos')).toHaveLength(1)
     expect(ler('tasks')[0].pomodorosDone).toBe(1)
   })
 
   it('se outra aba já registrou o mesmo foco, o pomodoro não é somado de novo', () => {
     renderApp('/task/a', { alertas })
-    clicar('Iniciar')
+    clicar('Start')
     localStorage.setItem(
       'focos',
       JSON.stringify([{ id: `a:${INICIO + 25 * MIN}`, taskId: 'a', title: 'Tarefa A', em: '2026-12-23T12:25:00.000Z' }]),
@@ -58,16 +58,16 @@ describe('histórico de focos', () => {
     const request = vi.fn(async (_, tarefa) => tarefa())
     Object.defineProperty(navigator, 'locks', { value: { request }, configurable: true })
     renderApp('/task/a', { alertas })
-    await act(async () => clicar('Pular para a pausa'))
+    await act(async () => clicar('Skip to break'))
     expect(request).toHaveBeenCalledExactlyOnceWith('pomodoro-focos', expect.any(Function))
     expect(ler('tasks')[0].pomodorosDone).toBe(1)
   })
 
   it('excluir a tarefa mantém os focos registrados', async () => {
     const { router } = renderApp('/task/a', { alertas })
-    clicar('Pular para a pausa')
+    clicar('Skip to break')
     await act(() => router.navigate('/'))
-    clicar('Excluir tarefa')
+    clicar('Delete task')
     expect(ler('focos')).toHaveLength(1)
   })
 })

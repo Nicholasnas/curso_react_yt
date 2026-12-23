@@ -15,15 +15,15 @@ describe('cópia das tarefas', () => {
 
   it('o arquivo diz de qual app veio, a versão e quando', () => {
     expect(JSON.parse(copia())).toMatchObject({ app: 'gerenciador-de-tarefas', versao: 1, exportadoEm: NOW })
-    expect(nomeDoArquivo(new Date(2026, 0, 5, 23, 59))).toBe('tarefas-2026-01-05.json')
+    expect(nomeDoArquivo(new Date(2026, 0, 5, 23, 59))).toBe('tasks-2026-01-05.json')
   })
 
   it.each([
-    ['texto que não é JSON', 'oi', 'Este arquivo não é uma cópia do Gerenciador de Tarefas.'],
-    ['JSON de outro app', '{"tasks":[]}', 'Este arquivo não é uma cópia do Gerenciador de Tarefas.'],
-    ['null', 'null', 'Este arquivo não é uma cópia do Gerenciador de Tarefas.'],
-    ['sem lista de tarefas', JSON.stringify({ app: 'gerenciador-de-tarefas', versao: 1 }), 'Este arquivo não é uma cópia do Gerenciador de Tarefas.'],
-    ['versão futura', JSON.stringify({ app: 'gerenciador-de-tarefas', versao: 2, tasks: [] }), 'Este arquivo é de uma versão mais nova do app.'],
+    ['texto que não é JSON', 'oi', 'This file is not a Task Manager backup.'],
+    ['JSON de outro app', '{"tasks":[]}', 'This file is not a Task Manager backup.'],
+    ['null', 'null', 'This file is not a Task Manager backup.'],
+    ['sem lista de tarefas', JSON.stringify({ app: 'gerenciador-de-tarefas', versao: 1 }), 'This file is not a Task Manager backup.'],
+    ['versão futura', JSON.stringify({ app: 'gerenciador-de-tarefas', versao: 2, tasks: [] }), 'This file is from a newer version of the app.'],
   ])('recusa %s com uma mensagem clara', (_, texto, mensagem) => {
     expect(() => lerCopia(texto, NOW)).toThrow(mensagem)
   })

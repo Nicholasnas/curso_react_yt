@@ -45,24 +45,24 @@ describe('TaskCard', () => {
     expect(container.querySelector('.line-clamp-1')).toBeNull()
   })
 
-  it('mostra "Criada em dd/mm, hh:mm"', () => {
+  it('mostra "Created Jan 5, 9:07 AM"', () => {
     renderCard(tarefa())
-    expect(screen.getByText('Criada em 05/01, 09:07')).toBeInTheDocument()
+    expect(screen.getByText('Created Jan 5, 9:07 AM')).toBeInTheDocument()
   })
 
-  it('mostra o selo "Pendente há 2 dia(s)" com 49 horas', () => {
+  it('mostra o selo "Pending for 2 days" com 49 horas', () => {
     renderCard(tarefa(), CRIADA + 49 * HORA)
-    expect(screen.getByText('Pendente há 2 dia(s)')).toBeInTheDocument()
+    expect(screen.getByText('Pending for 2 days')).toBeInTheDocument()
   })
 
   it('esconde o selo com menos de 24 horas', () => {
     renderCard(tarefa(), CRIADA + 23 * HORA)
-    expect(screen.queryByText(/Pendente há/)).toBeNull()
+    expect(screen.queryByText(/Pending for/)).toBeNull()
   })
 
   it('esconde o selo quando a tarefa está concluída', () => {
     renderCard(tarefa({ iscompleted: true }), CRIADA + 49 * HORA)
-    expect(screen.queryByText(/Pendente há/)).toBeNull()
+    expect(screen.queryByText(/Pending for/)).toBeNull()
   })
 
   it('mostra HTML do título como texto literal, sem criar elementos', () => {
@@ -80,16 +80,16 @@ describe('TaskCard', () => {
   it('os botões de detalhes e excluir chamam os callbacks com a tarefa', async () => {
     const task = tarefa()
     const { onSeeDetails, onDelete } = renderCard(task)
-    await userEvent.click(screen.getByRole('button', { name: 'Ver detalhes' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Excluir tarefa' }))
+    await userEvent.click(screen.getByRole('button', { name: 'View details' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Delete task' }))
     expect(onSeeDetails).toHaveBeenCalledWith(task)
     expect(onDelete).toHaveBeenCalledWith('t1')
   })
 
   it.each([
-    ['alta', 'Prioridade alta'],
-    ['media', 'Prioridade média'],
-    ['baixa', 'Prioridade baixa'],
+    ['alta', 'High priority'],
+    ['media', 'Medium priority'],
+    ['baixa', 'Low priority'],
   ])('mostra a prioridade %s com cor própria e texto para leitor de tela', (priority, texto) => {
     const { container } = renderCard(tarefa({ priority }))
     expect(container.querySelector(`[data-prioridade="${priority}"]`)).toHaveAttribute('title', texto)

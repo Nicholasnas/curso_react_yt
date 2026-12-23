@@ -22,64 +22,64 @@ describe('seção Hoje', () => {
 
   it('sem escolha, convida a escolher até 3 e mostra tudo em Depois', () => {
     renderApp('/')
-    expect(secao('Hoje')).toHaveTextContent('Escolha até 3 tarefas para focar hoje.')
-    expect(titulos('Depois')).toEqual(['A', 'B', 'C'])
+    expect(secao('Today')).toHaveTextContent('Choose up to 3 tasks to focus on today.')
+    expect(titulos('Later')).toEqual(['A', 'B', 'C'])
   })
 
-  it('"Fazer hoje" move para Hoje e grava o dia; "Deixar para depois" desfaz', () => {
+  it('"Do today" move para Hoje e grava o dia; "Move to Later" desfaz', () => {
     renderApp('/')
-    acao('B', 'Fazer hoje')
-    expect(titulos('Hoje')).toEqual(['B'])
-    expect(titulos('Depois')).toEqual(['A', 'C'])
+    acao('B', 'Do today')
+    expect(titulos('Today')).toEqual(['B'])
+    expect(titulos('Later')).toEqual(['A', 'C'])
     expect(salvas()[1].todaySince).toBe('2026-12-23')
-    acao('B', 'Deixar para depois')
-    expect(titulos('Hoje')).toEqual([])
-    expect(titulos('Depois')).toEqual(['A', 'B', 'C'])
+    acao('B', 'Move to Later')
+    expect(titulos('Today')).toEqual([])
+    expect(titulos('Later')).toEqual(['A', 'B', 'C'])
   })
 
   it('Hoje vem antes de Depois', () => {
     renderApp('/')
-    expect(secao('Hoje').compareDocumentPosition(secao('Depois'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(secao('Today').compareDocumentPosition(secao('Later'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 
   it('avisa a partir da 4ª tarefa aberta, sem impedir; concluir uma tira o aviso', () => {
     salvar(['A', 'B', 'C', 'D'].map((x) => t(x, { todaySince: x === 'D' ? null : '2026-12-23' })))
     renderApp('/')
-    expect(screen.queryByText(/Dia cheio/)).toBeNull()
-    acao('D', 'Fazer hoje')
-    expect(titulos('Hoje')).toEqual(['A', 'B', 'C', 'D'])
-    expect(screen.getByText('Dia cheio: 4 tarefas. Com até 3 fica mais fácil focar.')).toBeInTheDocument()
+    expect(screen.queryByText(/Busy day/)).toBeNull()
+    acao('D', 'Do today')
+    expect(titulos('Today')).toEqual(['A', 'B', 'C', 'D'])
+    expect(screen.getByText('Busy day: 4 tasks. It is easier to focus with up to 3.')).toBeInTheDocument()
     fireEvent.click(screen.getByText('A'))
-    expect(screen.queryByText(/Dia cheio/)).toBeNull()
+    expect(screen.queryByText(/Busy day/)).toBeNull()
   })
 
-  it('quando o dia vira com o app aberto, a tarefa continua em Hoje com "De ontem"', () => {
+  it('quando o dia vira com o app aberto, a tarefa continua em Hoje com "From yesterday"', () => {
     vi.setSystemTime(new Date(2026, 11, 23, 23, 58))
     renderApp('/')
-    acao('A', 'Fazer hoje')
-    expect(within(card('A')).queryByText('De ontem')).toBeNull()
+    acao('A', 'Do today')
+    expect(within(card('A')).queryByText('From yesterday')).toBeNull()
     act(() => vi.advanceTimersByTime(3 * 60_000))
-    expect(titulos('Hoje')).toEqual(['A'])
-    expect(within(card('A')).getByText('De ontem')).toBeInTheDocument()
+    expect(titulos('Today')).toEqual(['A'])
+    expect(within(card('A')).getByText('From yesterday')).toBeInTheDocument()
   })
 
-  it('em Hoje, o selo "Pendente" não aparece junto', () => {
+  it('em Hoje, o selo "Pending" não aparece junto', () => {
     salvar([t('A', { todaySince: '2026-12-20', createdAt: new Date(2026, 11, 1).toISOString() })])
     renderApp('/')
-    expect(within(card('A')).getByText('Há 3 dias')).toBeInTheDocument()
-    expect(within(card('A')).queryByText(/Pendente/)).toBeNull()
+    expect(within(card('A')).getByText('From 3 days ago')).toBeInTheDocument()
+    expect(within(card('A')).queryByText(/Pending/)).toBeNull()
   })
 
   it('com tudo concluído, não convida a escolher', () => {
     salvar([t('A', { iscompleted: true })])
     renderApp('/')
-    expect(secao('Hoje')).toBeNull()
+    expect(secao('Today')).toBeNull()
   })
 
-  it('tarefa concluída não oferece "Fazer hoje"', () => {
+  it('tarefa concluída não oferece "Do today"', () => {
     salvar([t('A', { iscompleted: true }), t('B')])
     renderApp('/')
-    expect(within(card('A')).queryByRole('button', { name: 'Fazer hoje' })).toBeNull()
+    expect(within(card('A')).queryByRole('button', { name: 'Do today' })).toBeNull()
   })
 })
 
@@ -94,8 +94,8 @@ describe('arrastar dentro da seção', () => {
     const hoje = { todaySince: '2026-12-23' }
     salvar([t('H1', hoje), t('D1'), t('H2', hoje), t('D2')])
     renderApp('/')
-    await moverPeloTeclado(screen.getByRole('button', { name: 'Arrastar: H2' }), -1)
-    expect(titulos('Hoje')).toEqual(['H2', 'H1'])
-    expect(titulos('Depois')).toEqual(['D1', 'D2'])
+    await moverPeloTeclado(screen.getByRole('button', { name: 'Drag: H2' }), -1)
+    expect(titulos('Today')).toEqual(['H2', 'H1'])
+    expect(titulos('Later')).toEqual(['D1', 'D2'])
   })
 })

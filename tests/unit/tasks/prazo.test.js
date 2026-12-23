@@ -27,10 +27,10 @@ describe('campos de prazo em normalizar', () => {
 
 describe('seloDePrazo e Hoje', () => {
   it.each([
-    ['2026-12-22', 'Atrasada', true],
-    ['2026-12-23', 'Vence hoje', true],
-    ['2026-12-24', 'Vence em 24/12', false],
-    ['2027-01-05', 'Vence em 05/01/2027', false],
+    ['2026-12-22', 'Overdue', true],
+    ['2026-12-23', 'Due today', true],
+    ['2026-12-24', 'Due Dec 24', false],
+    ['2027-01-05', 'Due Jan 5, 2027', false],
   ])('prazo %s: %s', (dueDate, texto, emHoje) => {
     expect(seloDePrazo(tarefa({ dueDate }), HOJE).texto).toBe(texto)
     expect(estaEmHoje(tarefa({ dueDate }), HOJE)).toBe(emHoje)
