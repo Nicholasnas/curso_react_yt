@@ -16,16 +16,16 @@ test.describe('página de detalhes', () => {
     await expect(page).toHaveURL('/')
   })
 
-  test('prioridade e estimativa de pomodoros são gravadas, com a estimativa limitada a 1..20', async ({ page }) => {
+  test('prioridade e estimativa mudam com um clique e continuam depois de recarregar', async ({ page }) => {
     await comTarefas(page, [conta])
     await page.goto('/task/luz')
-    await page.getByLabel('Prioridade').selectOption('alta')
-    await page.getByLabel('Pomodoros estimados').fill('30')
+    await page.getByText('Alta', { exact: true }).click()
+    await page.getByRole('button', { name: 'Aumentar pomodoros estimados' }).click()
     await expect.poll(async () => (await salva(page)).priority).toBe('alta')
-    await expect.poll(async () => (await salva(page)).pomodorosEstimated).toBe(20)
+    await expect.poll(async () => (await salva(page)).pomodorosEstimated).toBe(2)
 
     await page.reload()
-    await expect(page.getByLabel('Prioridade')).toHaveValue('alta')
+    await expect(page.getByRole('radio', { name: 'Alta' })).toBeChecked()
   })
 
   test('roteiro: adicionar, marcar e excluir passos, com o "Agora" seguindo o primeiro passo aberto', async ({ page }) => {
@@ -33,19 +33,19 @@ test.describe('página de detalhes', () => {
     await page.goto('/task/luz')
     await expect(page.getByText('Agora: Pagar conta de luz')).toBeVisible()
 
-    await page.getByRole('button', { name: 'Adicionar passo' }).click()
-    await expect(page.getByText('Informe o passo.')).toBeVisible()
+    await page.getByRole('button', { name: 'Adicionar etapa' }).click()
+    await expect(page.getByText('Informe a etapa.')).toBeVisible()
 
     for (const passo of ['Pegar o boleto', 'Abrir o app', 'Pagar']) {
-      await page.getByLabel('Novo passo').fill(passo)
-      await page.getByLabel('Novo passo').press('Enter')
+      await page.getByLabel('Nova etapa').fill(passo)
+      await page.getByLabel('Nova etapa').press('Enter')
     }
     await expect(page.getByText('Agora: Pegar o boleto')).toBeVisible()
 
-    await page.getByRole('checkbox', { name: 'Passo feito: Pegar o boleto' }).check()
+    await page.getByRole('checkbox', { name: 'Etapa feita: Pegar o boleto' }).check()
     await expect(page.getByText('Agora: Abrir o app')).toBeVisible()
 
-    await page.getByRole('button', { name: 'Excluir passo: Abrir o app' }).click()
+    await page.getByRole('button', { name: 'Excluir etapa: Abrir o app' }).click()
     await expect(page.getByText('Agora: Pagar', { exact: true })).toBeVisible()
 
     await page.reload()
@@ -74,6 +74,7 @@ test.describe('Pomodoro', () => {
     await page.clock.install({ time: new Date('2026-12-18T09:00:00') })
     await comTarefas(page, [{ ...conta, pomodorosEstimated: 4 }])
     await page.goto('/task/luz')
+    await page.clock.pauseAt(new Date('2026-12-18T09:30:00'))
   })
 
   test('começa em Foco 25:00 parado, e Iniciar faz o tempo correr', async ({ page }) => {

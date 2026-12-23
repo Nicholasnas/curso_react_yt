@@ -1,41 +1,33 @@
-import { LIMITES } from "../tasks/model";
+const OPCOES = [
+  { valor: "baixa", rotulo: "Baixa", cor: "peer-checked:bg-sky-600", ponto: "bg-sky-500" },
+  { valor: "media", rotulo: "Média", cor: "peer-checked:bg-amber-700", ponto: "bg-amber-500" },
+  { valor: "alta", rotulo: "Alta", cor: "peer-checked:bg-rose-600", ponto: "bg-rose-500" },
+];
 
-const ROTULOS = { alta: "Alta", media: "Média", baixa: "Baixa" };
-
-const campo =
-  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-700 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-300";
-
-export default function PrioritySelect({ priority, estimate, onPriorityChange, onEstimateChange }) {
-  function handleEstimate(event) {
-    if (event.target.value === "") return;
-    const valor = Number(event.target.value);
-    if (!Number.isFinite(valor)) return;
-    onEstimateChange(Math.min(LIMITES.pomodorosMax, Math.max(LIMITES.pomodorosMin, Math.round(valor))));
-  }
-
+export default function PrioritySelect({ priority, onChange }) {
   return (
-    <div className="grid grid-cols-2 gap-3">
-      <label className="flex flex-col gap-1 text-sm font-medium text-slate-600">
-        Prioridade
-        <select className={campo} value={priority} onChange={(event) => onPriorityChange(event.target.value)}>
-          {Object.entries(ROTULOS).map(([valor, rotulo]) => (
-            <option key={valor} value={valor}>
+    <fieldset className="min-w-0">
+      <legend className="mb-1 text-sm font-medium text-slate-600">Prioridade</legend>
+      <div className="flex rounded-lg bg-slate-200 p-1">
+        {OPCOES.map(({ valor, rotulo, cor, ponto }) => (
+          <label key={valor} className="relative flex-1 cursor-pointer">
+            <input
+              type="radio"
+              name="prioridade"
+              value={valor}
+              checked={priority === valor}
+              onChange={() => onChange(valor)}
+              className="peer sr-only"
+            />
+            <span
+              className={`flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-300 peer-checked:text-white peer-checked:shadow-sm peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-slate-600 ${cor}`}
+            >
+              {priority !== valor && <span className={`h-2 w-2 rounded-full ${ponto}`} />}
               {rotulo}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-medium text-slate-600">
-        Pomodoros estimados
-        <input
-          type="number"
-          className={campo}
-          min={LIMITES.pomodorosMin}
-          max={LIMITES.pomodorosMax}
-          value={estimate}
-          onChange={handleEstimate}
-        />
-      </label>
-    </div>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
