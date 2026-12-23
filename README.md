@@ -14,8 +14,9 @@ aparelho.
   outra pausa a anterior onde ela estava. Se o foco terminar com o app fechado, ele conta um
   pomodoro ao reabrir, sem som.
 - Excluiu sem querer? "Desfazer" fica disponível por 8 segundos.
-- Em "Seus dados", no fim da lista, dá para exportar uma cópia em JSON e importá-la depois, juntando
-  com a lista atual ou substituindo tudo (a lista anterior fica em `tasks_backup`).
+- A engrenagem, no canto superior esquerdo, abre as configurações. "Sobre o site" ensina a usar, e
+  "Seus dados" exporta uma cópia em JSON e a importa depois, juntando com a lista atual ou
+  substituindo tudo (a lista anterior fica em `tasks_backup`).
 - Abas abertas ao mesmo tempo mostram sempre a mesma lista.
 - A data de cada foco fica guardada por 12 meses na chave `focos`.
 - Na lista, o painel "Em andamento" destaca a etapa em que focar agora, com a tarefa e o tempo.

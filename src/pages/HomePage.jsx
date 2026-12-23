@@ -1,7 +1,8 @@
+import { Link } from "react-router-dom";
+import { SettingsIcon } from "lucide-react";
 import Tasks from "../components/Tasks.jsx";
 import AddTask from "../components/AddTask.jsx";
 import EmAndamento from "../components/EmAndamento.jsx";
-import SeusDados from "../components/SeusDados.jsx";
 import Title from "../components/Title.jsx";
 import { timerDe } from "../pomodoro/timers.js";
 import { useTimers } from "../pomodoro/usePomodoro.js";
@@ -21,10 +22,18 @@ function HomePage(){
 
   return (
     <div
-      className={`grid min-h-screen grid-cols-[minmax(0,500px)] content-start items-start justify-center gap-4 bg-slate-500 p-6 lg:grid-cols-[1fr_500px_1fr] lg:pb-6 ${
+      className={`relative grid min-h-screen grid-cols-[minmax(0,500px)] content-start items-start justify-center gap-4 bg-slate-500 p-6 lg:grid-cols-[1fr_500px_1fr] lg:pb-6 ${
         emAndamento ? "pb-48" : ""
       }`}
     >
+      <Link
+        to="/configuracoes"
+        aria-label="Configurações"
+        title="Configurações"
+        className="absolute left-4 top-6 rounded-md p-1 text-slate-100 transition-colors hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+      >
+        <SettingsIcon aria-hidden="true" />
+      </Link>
       <div className="space-y-4 lg:col-start-2">
         <Title>Gerenciador de Tarefas</Title>
         <AddTask onTaskSubmit={addTask} />
@@ -34,7 +43,6 @@ function HomePage(){
           onDeleteTaskClick={excluirTarefa}
           onMove={moveTask}
           />
-        <SeusDados />
       </div>
       {emAndamento && <EmAndamento task={emAndamento} />}
     </div>

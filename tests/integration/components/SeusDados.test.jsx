@@ -15,8 +15,7 @@ const arquivo = (texto = criarCopia({ tasks: doArquivo, focos: [foco], nowIso: N
   new File([texto], 'tarefas.json', { type: 'application/json' })
 
 async function escolher(file) {
-  renderApp('/')
-  fireEvent.click(botao('Seus dados'))
+  renderApp('/configuracoes')
   await userEvent.upload(screen.getByLabelText('Importar'), file)
 }
 
@@ -27,25 +26,14 @@ describe('Seus dados', () => {
   })
   afterEach(() => vi.restoreAllMocks())
 
-  it('começa recolhido, só com o link na tela', () => {
-    renderApp('/')
-    expect(botao('Seus dados')).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByRole('button', { name: 'Exportar' })).toBeNull()
-    fireEvent.click(botao('Seus dados'))
-    expect(botao('Exportar')).toBeInTheDocument()
-    fireEvent.click(botao('Seus dados'))
-    expect(screen.queryByRole('button', { name: 'Exportar' })).toBeNull()
-  })
-
   it('Exportar baixa um arquivo com as tarefas e os focos', async () => {
     localStorage.setItem('focos', JSON.stringify([foco]))
     let blob
     URL.createObjectURL = vi.fn((b) => ((blob = b), 'blob:x'))
     URL.revokeObjectURL = vi.fn()
     const clique = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
-    renderApp('/')
-    fireEvent.click(botao('Seus dados'))
-    fireEvent.click(botao('Exportar'))
+    renderApp('/configuracoes')
+      fireEvent.click(botao('Exportar'))
     expect(clique).toHaveBeenCalledTimes(1)
     expect(clique.mock.contexts[0].download).toMatch(/^tarefas-\d{4}-\d\d-\d\d\.json$/)
     const conteudo = JSON.parse(await blob.text())
