@@ -70,7 +70,7 @@ test.describe('dados salvos', () => {
   test('tarefas no formato antigo continuam aparecendo e ganham os campos novos', async ({ page }) => {
     await comTarefas(page, [{ id: 1, title: 'Tarefa antiga', description: 'Linha 1\nLinha 2', iscompleted: false }])
     await cartao(page, 'Tarefa antiga').getByRole('link').click()
-    await expect(page.getByText('Linha 1\nLinha 2')).toBeVisible()
+    await expect(page.getByLabel('Description')).toHaveValue('Linha 1\nLinha 2')
 
     const [salva] = await tarefasSalvas(page)
     expect(salva).toMatchObject({

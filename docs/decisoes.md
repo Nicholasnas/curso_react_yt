@@ -27,5 +27,6 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 21 | Concluídas antigas agrupadas por dia, montadas só ao abrir | A pessoa revisa o dia anterior, e a lista cresce todo dia | Não dá para reordenar as concluídas antigas |
 | 22 | Duração do foco por tarefa, em 5 opções | Uma lição de 10 minutos não cabe em um foco de 25 | Um pomodoro deixou de valer sempre 25 minutos, e o resumo soma os minutos |
 | 23 | Levar para Later uma tarefa que vence hoje muda o prazo para amanhã | Sem isso ela voltaria para Today na hora, porque o prazo a coloca lá | O prazo muda sem abrir os detalhes, por isso há aviso e Undo |
+| 24 | Descrição editada no próprio bloco e gravada a cada letra, sem botão Save | Um toque basta para detalhar a tarefa, e sair do app no meio não perde o texto | Desfazer depende do Esc ou do Ctrl+Z, antes de sair do campo |
 
 As decisões 1 a 3 são de 18/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.

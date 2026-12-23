@@ -25,7 +25,7 @@ describe('TaskPage', () => {
   it('mostra o título e a descrição da tarefa do id', () => {
     renderApp('/task/a1')
     expect(screen.getByRole('heading', { name: 'Pagar conta de luz' })).toBeInTheDocument()
-    expect(screen.getByText('Vence dia 20')).toBeInTheDocument()
+    expect(screen.getByLabelText('Description')).toHaveValue('Vence dia 20')
   })
 
   it('id inexistente mostra "Task not found" e o botão volta para a lista', async () => {
@@ -146,27 +146,24 @@ describe('TaskPage', () => {
     })
   })
 
-  describe('editar título e descrição', () => {
+  describe('editar o título', () => {
     const abrirEdicao = async () => {
       renderApp('/task/a1')
-      await userEvent.click(screen.getByRole('button', { name: 'Edit task' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Edit title' }))
     }
 
-    it('abre o formulário já preenchido com o título e a descrição atuais', async () => {
+    it('abre o formulário já preenchido com o título atual', async () => {
       await abrirEdicao()
       expect(screen.getByLabelText('Title')).toHaveValue('Pagar conta de luz')
-      expect(screen.getByLabelText('Description')).toHaveValue('Vence dia 20')
     })
 
-    it('salvar grava no storage e mostra os novos textos, inclusive com várias linhas', async () => {
+    it('salvar grava no storage, mostra o novo título e não mexe na descrição', async () => {
       await abrirEdicao()
       await userEvent.clear(screen.getByLabelText('Title'))
       await userEvent.type(screen.getByLabelText('Title'), 'Pagar luz e água')
-      await userEvent.clear(screen.getByLabelText('Description'))
-      await userEvent.type(screen.getByLabelText('Description'), 'Luz dia 20{Enter}Água dia 25')
       await userEvent.click(screen.getByRole('button', { name: 'Save' }))
 
-      expect(salva()).toMatchObject({ title: 'Pagar luz e água', description: 'Luz dia 20\nÁgua dia 25' })
+      expect(salva()).toMatchObject({ title: 'Pagar luz e água', description: 'Vence dia 20' })
       expect(screen.getByRole('heading', { name: 'Pagar luz e água' })).toBeInTheDocument()
       expect(screen.queryByLabelText('Title')).not.toBeInTheDocument()
       expect(screen.getByText('Now: Pagar luz e água')).toBeInTheDocument()
@@ -196,10 +193,9 @@ describe('TaskPage', () => {
       expect(salva().title).toBe('Pagar conta de luz')
     })
 
-    it('respeita os limites de tamanho do modelo', async () => {
+    it('respeita o limite de tamanho do modelo', async () => {
       await abrirEdicao()
       expect(screen.getByLabelText('Title')).toHaveAttribute('maxLength', '200')
-      expect(screen.getByLabelText('Description')).toHaveAttribute('maxLength', '2000')
     })
 
     it('o novo título aparece no card da lista ao voltar', async () => {
@@ -211,5 +207,62 @@ describe('TaskPage', () => {
       expect(screen.getByText('Conta paga?')).toBeInTheDocument()
     })
   })
-})
 
+  describe('bloco da descrição', () => {
+    const campo = () => screen.getByLabelText('Description')
+
+    it('uma tarefa sem descrição convida a escrever, e o texto é gravado', async () => {
+      localStorage.setItem('tasks', JSON.stringify([{ ...tarefa, description: '' }]))
+      renderApp('/task/a1')
+      expect(campo()).toHaveValue('')
+      expect(campo()).toHaveAttribute('placeholder', 'Add a description')
+      await userEvent.type(campo(), 'Uma lição e uma revisão')
+      await userEvent.tab()
+      expect(salva().description).toBe('Uma lição e uma revisão')
+      expect(campo()).toHaveValue('Uma lição e uma revisão')
+    })
+
+    it('grava enquanto a pessoa digita, antes de ela sair do campo', async () => {
+      renderApp('/task/a1')
+      await userEvent.type(campo(), '{Enter}Pelo app')
+      expect(campo()).toHaveFocus()
+      expect(salva().description).toBe('Vence dia 20\nPelo app')
+    })
+
+    it('Esc volta ao texto de antes da edição e sai do campo', async () => {
+      renderApp('/task/a1')
+      await userEvent.type(campo(), ' errado{Escape}')
+      expect(campo()).toHaveValue('Vence dia 20')
+      expect(campo()).not.toHaveFocus()
+      expect(salva().description).toBe('Vence dia 20')
+    })
+
+    it('apagar todo o texto deixa a tarefa sem descrição', async () => {
+      renderApp('/task/a1')
+      await userEvent.clear(campo())
+      await userEvent.tab()
+      expect(salva().description).toBe('')
+    })
+
+    it('entrar e sair sem digitar não muda a tarefa', async () => {
+      renderApp('/task/a1')
+      const antes = salva()
+      await userEvent.click(campo())
+      await userEvent.tab()
+      expect(salva()).toEqual(antes)
+    })
+
+    it('respeita o limite de 2.000 caracteres do modelo', () => {
+      renderApp('/task/a1')
+      expect(campo()).toHaveAttribute('maxLength', '2000')
+    })
+
+    it('vem antes do timer e das etapas', () => {
+      renderApp('/task/a1')
+      const depoisDaDescricao = (elemento) =>
+        Boolean(campo().compareDocumentPosition(elemento) & Node.DOCUMENT_POSITION_FOLLOWING)
+      expect(depoisDaDescricao(screen.getByRole('timer'))).toBe(true)
+      expect(depoisDaDescricao(screen.getByRole('heading', { name: 'Steps' }))).toBe(true)
+    })
+  })
+})

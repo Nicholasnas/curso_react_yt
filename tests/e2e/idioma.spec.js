@@ -46,7 +46,7 @@ test('UC-13: nenhuma tela mostra português, e o texto da pessoa fica como ela e
   await soEmIngles(page)
   await page.getByRole('button', { name: 'Skip to break' }).click()
   await soEmIngles(page)
-  await page.getByRole('button', { name: 'Edit task' }).click()
+  await page.getByRole('button', { name: 'Edit title' }).click()
   await soEmIngles(page)
 
   await page.goto('/')

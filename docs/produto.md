@@ -34,6 +34,8 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 ### Detalhes (`/task/:id`)
 
 - Título, descrição, etapas reordenáveis, prioridade, estimativa de 1 a 20 pomodoros, prazo, repetição, data de criação e exclusão.
+- A descrição tem um bloco próprio, entre o título e o timer. Vazio, ele ocupa uma linha com "Add a description", e cresce com o texto, até 2.000 caracteres.
+- Tocar na descrição já permite escrever, e cada letra é gravada na hora. Esc volta ao texto de antes. O lápis edita só o título.
 - O timer mostra Start antes de começar, Pause e Restart enquanto roda, e Resume e Restart na pausa. Restart não conta pomodoro.
 - O foco dura 5, 10, 20, 25 ou 30 minutos, à escolha em cada tarefa. O padrão é 25, e a próxima ocorrência herda a escolha.
 - As opções somem com o foco rodando ou pausado, e Restart as traz de volta.

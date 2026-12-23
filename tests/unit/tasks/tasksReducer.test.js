@@ -152,30 +152,37 @@ describe('tasksReducer', () => {
     })
   })
 
-  describe('edit', () => {
-    const comPassos = { ...a, priority: 'alta', subtasks: [{ id: 's1', title: 'Passo', done: true }], pomodorosDone: 2 }
+  describe('setTitle e setDescription', () => {
+    const completa = { ...a, priority: 'alta', subtasks: [{ id: 's1', title: 'Passo', done: true }], pomodorosDone: 2, description: 'antiga' }
 
-    it('troca título e descrição, sem espaços nas pontas', () => {
-      const [tarefa] = tasksReducer(congelar([a]), { type: 'edit', id: 'a', title: '  Novo título ', description: ' linha 1\nlinha 2  ' })
-      expect(tarefa.title).toBe('Novo título')
-      expect(tarefa.description).toBe('linha 1\nlinha 2')
-    })
-
-    it('mantém todos os outros campos da tarefa', () => {
-      const [tarefa] = tasksReducer(congelar([comPassos]), { type: 'edit', id: 'a', title: 'X', description: '' })
-      expect(tarefa).toEqual({ ...comPassos, title: 'X', description: '' })
+    it('setTitle troca só o título, sem espaços nas pontas', () => {
+      const [tarefa] = tasksReducer(congelar([completa]), { type: 'setTitle', id: 'a', title: '  Novo título ' })
+      expect(tarefa).toEqual({ ...completa, title: 'Novo título' })
     })
 
     it('título vazio ou só com espaços é ignorado e devolve o mesmo estado', () => {
       const estado = congelar([a, b])
-      expect(tasksReducer(estado, { type: 'edit', id: 'a', title: '   ', description: 'nova' })).toBe(estado)
+      expect(tasksReducer(estado, { type: 'setTitle', id: 'a', title: '   ' })).toBe(estado)
     })
 
-    it('só altera a tarefa do id informado', () => {
+    it('setDescription troca só a descrição, mantém as quebras de linha e tira os espaços das pontas', () => {
+      const [tarefa] = tasksReducer(congelar([completa]), { type: 'setDescription', id: 'a', description: ' linha 1\nlinha 2  ' })
+      expect(tarefa).toEqual({ ...completa, description: 'linha 1\nlinha 2' })
+    })
+
+    it('setDescription aceita texto vazio, para apagar a descrição', () => {
+      const [tarefa] = tasksReducer(congelar([completa]), { type: 'setDescription', id: 'a', description: '' })
+      expect(tarefa.description).toBe('')
+    })
+
+    it.each([
+      { type: 'setTitle', id: 'b', title: 'B2' },
+      { type: 'setDescription', id: 'b', description: 'd' },
+    ])('$type só altera a tarefa do id informado', (acao) => {
       const antes = congelar([a, b])
-      const estado = tasksReducer(antes, { type: 'edit', id: 'b', title: 'B2', description: 'd' })
-      expect(estado[0]).toBe(antes[0])
-      expect(estado[1].title).toBe('B2')
+      const depois = tasksReducer(antes, acao)
+      expect(depois[0]).toBe(antes[0])
+      expect(depois[1]).not.toBe(antes[1])
     })
   })
 })

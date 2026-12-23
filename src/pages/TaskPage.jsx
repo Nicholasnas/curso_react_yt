@@ -4,11 +4,12 @@ import { PencilIcon, TrashIcon } from "lucide-react"
 import PageHeader from "../components/PageHeader";
 import Button from "../components/Button";
 import PomodoroTimer from "../components/PomodoroTimer";
+import DescricaoDaTarefa from "../components/DescricaoDaTarefa";
 import DueDateField from "../components/DueDateField";
 import EstimateStepper from "../components/EstimateStepper";
 import PrioritySelect from "../components/PrioritySelect";
 import SubtaskList from "../components/SubtaskList";
-import TaskEditor from "../components/TaskEditor";
+import TitleEditor from "../components/TitleEditor";
 import { FOLHA } from "../components/folha";
 import { formatarCriadaEm } from "../lib/datas";
 import { useAcoesComDesfazer } from "../tasks/desfazerContexto";
@@ -19,7 +20,8 @@ const cartao = `${FOLHA} p-4 sm:p-5`;
 function Detalhes({ task }) {
     const navigate = useNavigate();
     const {
-        editTask,
+        setTitle,
+        setDescription,
         setPriority,
         setEstimate,
         setFocusMinutes,
@@ -46,8 +48,8 @@ function Detalhes({ task }) {
                         <Button
                             variante="discreto"
                             className="-mr-2 px-0 hover:bg-apagado"
-                            aria-label="Edit task"
-                            title="Edit task"
+                            aria-label="Edit title"
+                            title="Edit title"
                             onClick={() => setEditando(true)}
                         >
                             <PencilIcon className="h-5 w-5" aria-hidden="true" />
@@ -58,22 +60,23 @@ function Detalhes({ task }) {
                 {task.title}
             </PageHeader>
 
-            {editando ? (
+            {editando && (
                 <div className={cartao}>
-                    <TaskEditor
-                        task={task}
-                        onSave={(title, description) => {
-                            editTask(task.id, title, description);
+                    <TitleEditor
+                        title={task.title}
+                        onSave={(title) => {
+                            setTitle(task.id, title);
                             setEditando(false);
                         }}
                         onCancel={() => setEditando(false)}
                     />
                 </div>
-            ) : (
-                task.description && (
-                    <p className="whitespace-pre-wrap break-words px-1 text-tinta-fraca">{task.description}</p>
-                )
             )}
+
+            <DescricaoDaTarefa
+                description={task.description}
+                onChange={(description) => setDescription(task.id, description)}
+            />
 
             <div className={cartao}>
                 <PomodoroTimer task={task} onMinutesChange={(minutes) => setFocusMinutes(task.id, minutes)} />
