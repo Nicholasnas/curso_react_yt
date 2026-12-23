@@ -1,20 +1,20 @@
 import { REPETICOES } from "../tasks/prazo";
 
 const campo =
-  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-600";
+  "min-h-10 w-full rounded-xl border border-borda bg-white px-3 text-tinta focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta";
 
 export default function DueDateField({ dueDate, repeat, onDueChange, onRepeatChange }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div>
         <div className="mb-1 flex items-center justify-between text-sm">
-          <label htmlFor="prazo" className="font-medium text-slate-600">
+          <label htmlFor="prazo" className="font-medium text-tinta-fraca">
             Due date
           </label>
           {dueDate && (
             <button
               type="button"
-              className="rounded text-slate-500 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-600"
+              className="-my-3 min-h-10 rounded-lg text-tinta-fraca underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta"
               onClick={() => onDueChange(null)}
             >
               Remove due date
@@ -33,7 +33,7 @@ export default function DueDateField({ dueDate, repeat, onDueChange, onRepeatCha
 
       {dueDate && (
         <div>
-          <label htmlFor="repetir" className="mb-1 block text-sm font-medium text-slate-600">
+          <label htmlFor="repetir" className="mb-1 block text-sm font-medium text-tinta-fraca">
             Repeat
           </label>
           <select

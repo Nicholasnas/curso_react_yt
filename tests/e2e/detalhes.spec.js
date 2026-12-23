@@ -5,9 +5,9 @@ const conta = { id: 'luz', title: 'Pagar conta de luz', description: 'Vence dia 
 const salva = async (page) => (await tarefasSalvas(page))[0]
 
 test.describe('página de detalhes', () => {
-  test('"View details" abre /task/<id> com título e descrição completa, e "Back" retorna à lista', async ({ page }) => {
+  test('o título abre /task/<id> com título e descrição completa, e "Back" retorna à lista', async ({ page }) => {
     await comTarefas(page, [conta])
-    await cartao(page, 'Pagar conta de luz').getByRole('button', { name: 'View details' }).click()
+    await cartao(page, 'Pagar conta de luz').getByRole('link').click()
     await expect(page).toHaveURL('/task/luz')
     await expect(page.getByRole('heading', { name: 'Pagar conta de luz' })).toBeVisible()
     await expect(page.getByText('Pelo app do banco')).toBeVisible()
@@ -78,7 +78,7 @@ test.describe('Pomodoro', () => {
   })
 
   test('começa em Foco 25:00 parado, e Iniciar faz o tempo correr', async ({ page }) => {
-    await expect(page.getByText('Focus', { exact: true })).toBeVisible()
+    await expect(page.getByText('Ready to focus')).toBeVisible()
     await expect(page.getByRole('timer')).toHaveText('25:00')
     await page.getByRole('button', { name: 'Start', exact: true }).click()
     await page.clock.runFor(60_000)
@@ -117,7 +117,7 @@ test.describe('Pomodoro', () => {
         await expect(page.getByText('Short break')).toBeVisible()
         await page.getByRole('button', { name: 'Start', exact: true }).click()
         await page.clock.fastForward(5 * 60_000 + 1_000)
-        await expect(page.getByText('Focus', { exact: true })).toBeVisible()
+        await expect(page.getByText('Ready to focus')).toBeVisible()
       }
     }
     await expect(page.getByText('Long break')).toBeVisible()
@@ -137,9 +137,9 @@ test.describe('editar tarefa', () => {
 
     await expect(page.getByRole('heading', { name: 'Pagar luz e água' })).toBeVisible()
     await page.reload()
-    await expect(page.getByText('Água dia 25')).toBeVisible()
+    await expect(page.getByText('Luz dia 20\nÁgua dia 25')).toBeVisible()
     await page.getByRole('button', { name: 'Back', exact: true }).click()
-    await expect(cartao(page, 'Pagar luz e água')).toContainText('Luz dia 20')
+    await expect(cartao(page, 'Pagar luz e água')).toBeVisible()
   })
 })
 
@@ -167,7 +167,7 @@ test.describe('Pomodoro: pular e voltar ao foco', () => {
     await page.clock.fastForward(2 * 60_000)
     await page.getByRole('button', { name: 'Back to focus' }).click()
 
-    await expect(page.getByText('Focus', { exact: true })).toBeVisible()
+    await expect(page.getByText('Ready to focus')).toBeVisible()
     await expect(page.getByRole('timer')).toHaveText('25:00')
     expect((await salva(page)).pomodorosDone).toBe(1)
   })

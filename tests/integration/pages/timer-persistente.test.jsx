@@ -73,7 +73,7 @@ describe('timer persistente', () => {
     vi.setSystemTime(Date.now() + 8 * 60 * MIN)
     renderApp('/task/a', { alertas })
     expect(tarefas()[0].pomodorosDone).toBe(1)
-    expect(screen.getByText('Short break')).toBeInTheDocument()
+    expect(screen.getByText('Ready for a short break')).toBeInTheDocument()
     expect(tempo()).toBe('05:00')
     expect(alertas.avisar).not.toHaveBeenCalled()
   })
@@ -93,13 +93,13 @@ describe('timer persistente', () => {
   })
 
   it.each([
-    ['concluir', () => fireEvent.click(screen.getByRole('button', { name: /^Tarefa A/ }))],
-    ['excluir', () => fireEvent.click(screen.getAllByRole('button', { name: 'Delete task' })[0])],
-  ])('%s a tarefa encerra o timer dela', async (_, acao) => {
+    ['concluir', '/', 'Done: Tarefa A'],
+    ['excluir', '/task/a', 'Delete task'],
+  ])('%s a tarefa encerra o timer dela', async (_, tela, nome) => {
     const { router } = renderApp('/task/a', { alertas })
     clicar('Start')
-    await irPara(router, '/')
-    acao()
+    await irPara(router, tela)
+    await act(async () => clicar(nome))
     passar(26 * MIN)
     expect(JSON.parse(localStorage.getItem('pomodoro'))).toEqual({ ativa: null, porTarefa: {} })
     expect(tarefas().every((t) => t.pomodorosDone === 0)).toBe(true)

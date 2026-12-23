@@ -12,6 +12,6 @@ describe('Button', () => {
     render(<Button className="extra">Ok</Button>)
     const button = screen.getByRole('button', { name: 'Ok' })
     expect(button).toHaveClass('extra')
-    expect(button).toHaveClass('bg-slate-400')
+    expect(button).toHaveClass('min-h-10')
   })
 })

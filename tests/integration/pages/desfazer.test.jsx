@@ -6,7 +6,10 @@ const MIN = 60_000
 const ler = (chave) => JSON.parse(localStorage.getItem(chave))
 const ids = () => ler('tasks').map((t) => t.id)
 const botao = (name) => screen.getByRole('button', { name })
-const excluir = (i) => fireEvent.click(screen.getAllByRole('button', { name: 'Delete task' })[i])
+const excluir = async (router, id) => {
+  await act(() => router.navigate(`/task/${id}`))
+  await act(async () => fireEvent.click(botao('Delete task')))
+}
 const passar = (ms) => act(() => vi.advanceTimersByTime(ms))
 const alertas = { prepararNoGesto: vi.fn(), avisar: vi.fn() }
 
@@ -26,10 +29,10 @@ describe('desfazer exclusão', () => {
   })
   afterEach(() => vi.useRealTimers())
 
-  it('Desfazer devolve a tarefa à mesma posição, com todos os campos', () => {
-    renderApp('/', { alertas })
+  it('Desfazer devolve a tarefa à mesma posição, com todos os campos', async () => {
+    const { router } = renderApp('/', { alertas })
     const antes = ler('tasks')
-    excluir(1)
+    await excluir(router, 'b')
     expect(ids()).toEqual(['a', 'c'])
     expect(screen.getByText('Task deleted').closest('[role=status]')).not.toBeNull()
     fireEvent.click(botao('Undo'))
@@ -37,9 +40,9 @@ describe('desfazer exclusão', () => {
     expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull()
   })
 
-  it('o aviso fica até 8 segundos e depois some', () => {
-    renderApp('/', { alertas })
-    excluir(0)
+  it('o aviso fica até 8 segundos e depois some', async () => {
+    const { router } = renderApp('/', { alertas })
+    await excluir(router, 'a')
     passar(7_900)
     expect(botao('Undo')).toBeInTheDocument()
     passar(200)
@@ -47,11 +50,11 @@ describe('desfazer exclusão', () => {
     expect(ids()).toEqual(['b', 'c'])
   })
 
-  it('outra exclusão troca o aviso e recomeça os 8 segundos', () => {
-    renderApp('/', { alertas })
-    excluir(0)
+  it('outra exclusão troca o aviso e recomeça os 8 segundos', async () => {
+    const { router } = renderApp('/', { alertas })
+    await excluir(router, 'a')
     passar(5_000)
-    excluir(0)
+    await excluir(router, 'b')
     passar(5_000)
     fireEvent.click(botao('Undo'))
     expect(ids()).toEqual(['b', 'c'])
@@ -61,8 +64,7 @@ describe('desfazer exclusão', () => {
     const { router } = renderApp('/task/b', { alertas })
     fireEvent.click(botao('Start'))
     passar(10 * MIN)
-    await act(() => router.navigate('/'))
-    excluir(1)
+    await excluir(router, 'b')
     expect(screen.queryByRole('complementary')).toBeNull()
     passar(5_000)
     fireEvent.click(botao('Undo'))
@@ -73,8 +75,7 @@ describe('desfazer exclusão', () => {
   it('devolver uma tarefa não tira do painel a que está rodando agora', async () => {
     const { router } = renderApp('/task/b', { alertas })
     fireEvent.click(botao('Start'))
-    await act(() => router.navigate('/'))
-    excluir(1)
+    await excluir(router, 'b')
     await act(() => router.navigate('/task/a'))
     fireEvent.click(botao('Start'))
     fireEvent.click(botao('Undo'))

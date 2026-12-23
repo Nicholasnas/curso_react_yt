@@ -8,6 +8,12 @@ export function mesEDia(dia) {
   return `${MESES[Number(dia.slice(5, 7)) - 1]} ${Number(dia.slice(8, 10))}`
 }
 
+const DIAS_DA_SEMANA = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+export function diaDaSemanaEData(dia) {
+  return `${DIAS_DA_SEMANA[new Date(msDoDia(dia)).getUTCDay()]}, ${mesEDia(dia)}`
+}
+
 export function formatarCriadaEm(iso) {
   const data = new Date(iso)
   const horas = data.getHours()

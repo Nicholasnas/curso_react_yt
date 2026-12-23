@@ -20,5 +20,7 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 14 | Merge só com pedido explícito | Todo push na `main` vai para produção | A entrega espera a revisão |
 | 15 | Login e servidor adiados, sem data | O app tem uma pessoa só, e exportar e importar atende à troca de aparelho | A cópia entre aparelhos continua manual |
 | 16 | App em inglês, sem troca de idioma, com datas como "Dec 23" | A pessoa quer aprender inglês pelo uso diário, e o mês por extenso não se confunde com o dia | Quem não lê inglês depende da tradução do navegador |
+| 17 | Visual claro, com fonte do aparelho e traços de minuto no foco | Aparência mais atual e leve, sem baixar fonte nem biblioteca | Não há modo escuro |
+| 18 | O círculo conclui, o título abre os detalhes, e a exclusão fica só nos detalhes | Menos ícones por tarefa, e ninguém conclui ou exclui sem querer | Excluir pede um toque a mais |
 
 As decisões 1 a 3 são de 18/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.

@@ -70,8 +70,12 @@ export function voltarAoFoco(estado) {
   return entrarEm('foco', estado.focosConcluidos)
 }
 
+export function naoComecou(estado) {
+  return !estado.rodando && estado.restanteMs >= DURACOES[estado.periodo]
+}
+
 export function rotuloIniciar(estado) {
-  return estado.restanteMs < DURACOES[estado.periodo] ? 'Resume' : 'Start'
+  return naoComecou(estado) ? 'Start' : 'Resume'
 }
 
 export function formatarMmSs(ms) {

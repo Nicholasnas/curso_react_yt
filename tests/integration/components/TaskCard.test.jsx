@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import TaskCard from '@/components/TaskCard'
 
@@ -22,8 +23,8 @@ const tarefa = (extra = {}) => ({
 })
 
 function renderCard(task, agora = CRIADA + HORA, handlers = {}) {
-  const props = { onToggle: vi.fn(), onSeeDetails: vi.fn(), onDelete: vi.fn(), onToday: vi.fn(), ...handlers }
-  const resultado = render(<TaskCard task={task} agora={agora} {...props} />)
+  const props = { onToggle: vi.fn(), onToday: vi.fn(), ...handlers }
+  const resultado = render(<TaskCard task={task} agora={agora} hoje="2026-01-05" {...props} />, { wrapper: MemoryRouter })
   return { ...resultado, ...props }
 }
 
@@ -33,21 +34,16 @@ describe('TaskCard', () => {
     expect(screen.getByText('Revisar contrato')).toBeInTheDocument()
   })
 
-  it('mostra só a primeira linha da descrição, cortada em uma linha', () => {
+  it('mostra só título e informações: descrição, criação e exclusão ficam nos detalhes', () => {
     renderCard(tarefa())
-    const linha = screen.getByText('Ler a cláusula 4')
-    expect(linha).toHaveClass('line-clamp-1')
-    expect(screen.queryByText(/Depois ligar/)).toBeNull()
+    expect(screen.queryByText(/Ler a cláusula 4/)).toBeNull()
+    expect(screen.queryByText(/^Created/)).toBeNull()
+    expect(screen.queryByRole('button', { name: /Delete/ })).toBeNull()
   })
 
-  it('não mostra linha de descrição quando ela é vazia', () => {
-    const { container } = renderCard(tarefa({ description: '' }))
-    expect(container.querySelector('.line-clamp-1')).toBeNull()
-  })
-
-  it('mostra "Created Jan 5, 9:07 AM"', () => {
-    renderCard(tarefa())
-    expect(screen.getByText('Created Jan 5, 9:07 AM')).toBeInTheDocument()
+  it('junta as informações em uma linha, com minúscula depois da vírgula e o mês intacto', () => {
+    renderCard(tarefa({ dueDate: '2026-02-08', repeat: 'mensal' }), CRIADA, { andamento: 'rodando' })
+    expect(screen.getByRole('link')).toHaveTextContent('In progress, due Feb 8, every month')
   })
 
   it('mostra o selo "Pending for 2 days" com 49 horas', () => {
@@ -71,19 +67,19 @@ describe('TaskCard', () => {
     expect(container.querySelector('img')).toBeNull()
   })
 
-  it('clicar no corpo do card alterna o status da tarefa', async () => {
+  it('o círculo conclui a tarefa e não abre os detalhes', async () => {
     const { onToggle } = renderCard(tarefa())
-    await userEvent.click(screen.getByText('Revisar contrato'))
+    const circulo = screen.getByRole('button', { name: 'Done: Revisar contrato' })
+    expect(circulo).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(circulo)
     expect(onToggle).toHaveBeenCalledWith('t1')
   })
 
-  it('os botões de detalhes e excluir chamam os callbacks com a tarefa', async () => {
-    const task = tarefa()
-    const { onSeeDetails, onDelete } = renderCard(task)
-    await userEvent.click(screen.getByRole('button', { name: 'View details' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Delete task' }))
-    expect(onSeeDetails).toHaveBeenCalledWith(task)
-    expect(onDelete).toHaveBeenCalledWith('t1')
+  it('o título leva aos detalhes e não conclui a tarefa', async () => {
+    const { onToggle } = renderCard(tarefa({ id: 'a/b' }))
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/task/a%2Fb')
+    await userEvent.click(screen.getByText('Revisar contrato'))
+    expect(onToggle).not.toHaveBeenCalled()
   })
 
   it.each([
@@ -93,6 +89,6 @@ describe('TaskCard', () => {
   ])('mostra a prioridade %s com cor própria e texto para leitor de tela', (priority, texto) => {
     const { container } = renderCard(tarefa({ priority }))
     expect(container.querySelector(`[data-prioridade="${priority}"]`)).toHaveAttribute('title', texto)
-    expect(screen.getByRole('button', { name: new RegExp(`^Revisar contrato.*${texto}`) })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: new RegExp(`^Revisar contrato.*${texto}`) })).toBeInTheDocument()
   })
 })

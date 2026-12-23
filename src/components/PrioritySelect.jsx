@@ -1,14 +1,14 @@
 const OPCOES = [
-  { valor: "baixa", rotulo: "Low", cor: "peer-checked:bg-sky-600", ponto: "bg-sky-500" },
+  { valor: "baixa", rotulo: "Low", cor: "peer-checked:bg-sky-700", ponto: "bg-sky-500" },
   { valor: "media", rotulo: "Medium", cor: "peer-checked:bg-amber-700", ponto: "bg-amber-500" },
-  { valor: "alta", rotulo: "High", cor: "peer-checked:bg-rose-600", ponto: "bg-rose-500" },
+  { valor: "alta", rotulo: "High", cor: "peer-checked:bg-tomate", ponto: "bg-tomate" },
 ];
 
 export default function PrioritySelect({ priority, onChange }) {
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-1 text-sm font-medium text-slate-600">Priority</legend>
-      <div className="flex rounded-lg bg-slate-200 p-1">
+      <legend className="mb-1 text-sm font-medium text-tinta-fraca">Priority</legend>
+      <div className="flex rounded-xl bg-fundo p-1">
         {OPCOES.map(({ valor, rotulo, cor, ponto }) => (
           <label key={valor} className="relative flex-1 cursor-pointer">
             <input
@@ -20,7 +20,7 @@ export default function PrioritySelect({ priority, onChange }) {
               className="peer sr-only"
             />
             <span
-              className={`flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-300 peer-checked:text-white peer-checked:shadow-sm peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-slate-600 ${cor}`}
+              className={`flex items-center justify-center min-h-10 gap-1.5 rounded-lg px-2 text-sm font-medium transition-colors hover:bg-apagado peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-tinta ${cor}`}
             >
               {priority !== valor && <span className={`h-2 w-2 rounded-full ${ponto}`} />}
               {rotulo}

@@ -14,9 +14,9 @@ describe('TaskPage', () => {
     localStorage.setItem('tasks', JSON.stringify([tarefa]))
   })
 
-  it('"View details" leva a /task/<id> sem título nem descrição na URL', async () => {
+  it('o título na lista leva a /task/<id> sem título nem descrição na URL', async () => {
     const { router } = renderApp('/')
-    await userEvent.click(screen.getByRole('button', { name: 'View details' }))
+    await userEvent.click(screen.getByRole('link', { name: /^Pagar conta de luz/ }))
     expect(router.state.location.pathname).toBe('/task/a1')
     expect(router.state.location.search).toBe('')
     expect(router.state.location.pathname).not.toContain('Pagar')
@@ -33,6 +33,22 @@ describe('TaskPage', () => {
     expect(screen.getByText('Task not found')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Back to the list' }))
     expect(router.state.location.pathname).toBe('/')
+  })
+
+  it('mostra quando a tarefa foi criada', () => {
+    const createdAt = new Date(2026, 0, 5, 9, 7).toISOString()
+    localStorage.setItem('tasks', JSON.stringify([{ ...tarefa, createdAt }]))
+    renderApp('/task/a1')
+    expect(screen.getByText('Created Jan 5, 9:07 AM')).toBeInTheDocument()
+  })
+
+  it('"Delete task" exclui, volta para a lista e oferece Undo', async () => {
+    const { router } = renderApp('/task/a1')
+    await userEvent.click(screen.getByRole('button', { name: 'Delete task' }))
+    expect(router.state.location.pathname).toBe('/')
+    expect(JSON.parse(localStorage.getItem('tasks'))).toEqual([])
+    await userEvent.click(screen.getByRole('button', { name: 'Undo' }))
+    expect(salva().title).toBe('Pagar conta de luz')
   })
 
   it('adicionar um passo grava no storage', async () => {

@@ -49,7 +49,7 @@ describe('seção Hoje', () => {
     acao('D', 'Do today')
     expect(titulos('Today')).toEqual(['A', 'B', 'C', 'D'])
     expect(screen.getByText('Busy day: 4 tasks. It is easier to focus with up to 3.')).toBeInTheDocument()
-    fireEvent.click(screen.getByText('A'))
+    fireEvent.click(screen.getByRole('button', { name: 'Done: A' }))
     expect(screen.queryByText(/Busy day/)).toBeNull()
   })
 

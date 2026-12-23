@@ -28,14 +28,14 @@ export default function MenuConfiguracoes() {
   }, [aberto]);
 
   return (
-    <div ref={caixa} className="absolute left-4 top-6 z-20">
+    <div ref={caixa} className="relative z-20 shrink-0">
       <button
         type="button"
         ref={engrenagem}
         aria-label="Settings"
         title="Settings"
         aria-expanded={aberto}
-        className="rounded-md p-1 text-slate-100 transition-colors hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+        className="-mr-2 flex h-10 w-10 items-center justify-center rounded-xl transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta"
         onClick={() => setAberto(!aberto)}
       >
         <SettingsIcon aria-hidden="true" />
@@ -45,15 +45,15 @@ export default function MenuConfiguracoes() {
         <div
           role="group"
           aria-label="Settings"
-          className="absolute left-0 top-full mt-2 w-64 rounded-xl bg-white p-2 shadow-xl ring-1 ring-slate-300"
+          className="absolute right-0 top-full mt-2 w-64 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-apagado"
         >
           <Link to="/resumo" className={ITEM_DE_MENU}>
-            <BarChart3Icon className="h-4 w-4" aria-hidden="true" />
+            <BarChart3Icon className="h-5 w-5" aria-hidden="true" />
             Weekly summary
           </Link>
           <SeusDados />
           <Link to="/sobre" className={ITEM_DE_MENU}>
-            <InfoIcon className="h-4 w-4" aria-hidden="true" />
+            <InfoIcon className="h-5 w-5" aria-hidden="true" />
             About
           </Link>
         </div>

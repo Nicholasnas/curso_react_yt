@@ -54,9 +54,9 @@ describe('Tasks com dnd-kit', () => {
     expect(depois).toEqual([antes[1], antes[0], antes[2]])
   })
 
-  it('clicar no corpo do card alterna o status sem mudar a ordem', async () => {
+  it('concluir pelo círculo não muda a ordem', async () => {
     renderApp('/')
-    await userEvent.click(screen.getByText('B'))
+    await userEvent.click(screen.getByRole('button', { name: 'Done: B' }))
     expect(ordemSalva()).toEqual(['A', 'B', 'C'])
     expect(lerSalvas()[1].iscompleted).toBe(true)
   })

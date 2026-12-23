@@ -13,7 +13,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 | `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
 | `src/lib/` | Datas e `arrayMove` |
 | `src/hooks/` | `useAgora` (relógio da tela) e `useOutraAba` (evento `storage`) |
-| `src/components/`, `src/pages/` | Interface. As rotas estão em `src/router.jsx` |
+| `src/components/`, `src/pages/` | Interface. As cores estão em `tailwind.config.js`, e os estilos repetidos, em `folha.js`, `itemDeMenu.js` e `Button.jsx` (`variante`). As rotas estão em `src/router.jsx` |
 
 Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroProvider` → `DesfazerProvider`. Os testes usam a mesma montagem por `tests/helpers/renderApp.jsx`.
 
@@ -22,7 +22,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | Chave | Conteúdo |
 | ----- | -------- |
 | `tasks` | Lista de tarefas, na ordem da tela |
-| `tasks_backup` | Texto original de `tasks` quando estava corrompido, ou a lista anterior a um "Substituir" |
+| `tasks_backup` | Texto original de `tasks` quando estava corrompido, ou a lista anterior a um "Replace" |
 | `pomodoro` | `{ ativa, porTarefa }`: a tarefa do painel e o timer de cada uma |
 | `focos` | Um registro por foco contado: `{ id, taskId, title, em }`, por 12 meses |
 
@@ -41,7 +41,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `subtasks` | lista de `{ id, title, done }` | vazia |
 | `pomodorosEstimated` | inteiro de 1 a 20 | 1 |
 | `pomodorosDone` | inteiro a partir de 0 | 0 |
-| `todaySince` | dia `AAAA-MM-DD` em que entrou em Hoje, ou nulo | nulo |
+| `todaySince` | dia `AAAA-MM-DD` em que entrou em Today, ou nulo | nulo |
 | `dueDate` | dia `AAAA-MM-DD`, ou nulo | nulo |
 | `repeat` | `diaria`, `uteis`, `semanal`, `mensal` ou nulo | nulo |
 | `repeatDay` | dia do mês, só na repetição mensal | dia do prazo |

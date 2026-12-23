@@ -3,6 +3,7 @@ import { TrashIcon } from "lucide-react";
 import Button from "./Button";
 import Input from "./Input";
 import SortableList from "./SortableList";
+import { BOTAO_DE_ICONE } from "./folha";
 import { LIMITES } from "../tasks/model";
 
 export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMove }) {
@@ -25,9 +26,9 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-slate-700">Steps</h3>
+        <h2 className="text-lg font-semibold">Steps</h2>
         {subtasks.length > 0 && (
-          <span className="text-sm text-slate-500">
+          <span className="text-sm text-tinta-fraca">
             {feitas} of {subtasks.length}
           </span>
         )}
@@ -40,47 +41,48 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
           aria-valuemin={0}
           aria-valuenow={feitas}
           aria-valuemax={subtasks.length}
-          className="h-2 overflow-hidden rounded-full bg-slate-200"
+          className="h-1.5 overflow-hidden rounded-full bg-apagado"
         >
           <div
-            className="h-full rounded-full bg-green-600 transition-all"
+            className="h-full rounded-full bg-folha motion-safe:transition-all"
             style={{ width: `${(feitas / subtasks.length) * 100}%` }}
           />
         </div>
       ) : (
-        <p className="text-sm text-slate-500">Break the task into steps to track your progress.</p>
+        <p className="text-sm text-tinta-fraca">Break the task into steps to track your progress.</p>
       )}
 
       <SortableList
         items={subtasks}
         getLabel={(sub) => sub.title}
         onMove={onMove}
-        className="space-y-1"
-        itemClassName="items-center"
+        className="-mx-2"
         renderItem={(sub) => (
           <div
             aria-current={sub === atual ? "step" : undefined}
-            className={`flex flex-1 min-w-0 items-center gap-2 rounded-md px-2 py-1.5 ${
-              sub === atual ? "bg-rose-50 ring-1 ring-rose-300" : "bg-slate-100"
+            className={`flex flex-1 min-w-0 items-center rounded-xl pl-2 ${
+              sub === atual ? "bg-fundo font-medium" : ""
             }`}
           >
-            <input
-              type="checkbox"
-              className="h-4 w-4 shrink-0 accent-green-600"
-              aria-label={`Step done: ${sub.title}`}
-              checked={sub.done}
-              onChange={() => onToggle(sub.id)}
-            />
-            <span className={`flex-1 min-w-0 break-words ${sub.done ? "text-slate-400 line-through" : "text-slate-700"}`}>
-              {sub.title}
-            </span>
+            <label className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-3">
+              <input
+                type="checkbox"
+                className="h-5 w-5 shrink-0 accent-folha"
+                aria-label={`Step done: ${sub.title}`}
+                checked={sub.done}
+                onChange={() => onToggle(sub.id)}
+              />
+              <span className={`min-w-0 break-words ${sub.done ? "text-tinta-fraca line-through" : ""}`}>
+                {sub.title}
+              </span>
+            </label>
             <button
               type="button"
               aria-label={`Delete step: ${sub.title}`}
-              className="rounded p-1 text-slate-400 hover:bg-red-100 hover:text-red-600"
+              className={BOTAO_DE_ICONE}
               onClick={() => onRemove(sub.id)}
             >
-              <TrashIcon className="h-4 w-4" />
+              <TrashIcon className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         )}
@@ -98,11 +100,11 @@ export default function SubtaskList({ subtasks, onAdd, onToggle, onRemove, onMov
             if (erro) setErro("");
           }}
         />
-        <Button type="submit" className="shrink-0 px-3 bg-slate-600 hover:bg-slate-700">
+        <Button type="submit" className="shrink-0">
           Add step
         </Button>
       </form>
-      {erro && <p className="text-sm text-red-600">{erro}</p>}
+      {erro && <p className="text-sm text-tomate-escuro">{erro}</p>}
     </section>
   );
 }

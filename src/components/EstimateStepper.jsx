@@ -2,15 +2,15 @@ import { MinusIcon, PlusIcon } from "lucide-react";
 import { LIMITES } from "../tasks/model";
 
 const botao =
-  "flex h-8 w-8 items-center justify-center rounded-md bg-white text-slate-700 shadow-sm transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-600 disabled:cursor-not-allowed disabled:opacity-40";
+  "flex h-10 w-10 items-center justify-center rounded-lg bg-white transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta disabled:cursor-not-allowed disabled:opacity-40";
 
 export default function EstimateStepper({ estimate, done, onChange }) {
   const extras = done - estimate;
 
   return (
     <div role="group" aria-label="Estimated pomodoros" className="min-w-0">
-      <p className="mb-1 text-sm font-medium text-slate-600">Estimated pomodoros</p>
-      <div className="flex items-center justify-between rounded-lg bg-slate-200 p-1">
+      <p className="mb-1 text-sm font-medium text-tinta-fraca">Estimated pomodoros</p>
+      <div className="flex items-center justify-between rounded-xl bg-fundo p-1">
         <button
           type="button"
           aria-label="Decrease estimated pomodoros"
@@ -20,7 +20,7 @@ export default function EstimateStepper({ estimate, done, onChange }) {
         >
           <MinusIcon className="h-4 w-4" />
         </button>
-        <output className="font-semibold tabular-nums text-slate-700">{estimate}</output>
+        <output className="font-semibold tabular-nums">{estimate}</output>
         <button
           type="button"
           aria-label="Increase estimated pomodoros"
@@ -37,11 +37,11 @@ export default function EstimateStepper({ estimate, done, onChange }) {
             <span
               key={posicao}
               data-feito={posicao < done}
-              className={`h-3 w-3 rounded-full border-2 border-rose-500 ${posicao < done ? "bg-rose-500" : ""}`}
+              className={`h-3 w-3 rounded-full border-2 border-tomate ${posicao < done ? "bg-tomate" : ""}`}
             />
           ))}
         </div>
-        {extras > 0 && <span className="text-xs font-medium text-rose-700">+{extras}</span>}
+        {extras > 0 && <span className="text-xs font-medium text-tomate-escuro">+{extras}</span>}
       </div>
     </div>
   );

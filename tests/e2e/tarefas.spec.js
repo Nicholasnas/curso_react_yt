@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { cartao, comTarefas, tarefasSalvas } from './helpers'
+import { cartao, comTarefas, excluir, tarefasSalvas } from './helpers'
 
 test.describe('lista de tarefas', () => {
   test('lista vazia mostra o convite para criar a primeira', async ({ page }) => {
@@ -7,18 +7,16 @@ test.describe('lista de tarefas', () => {
     await expect(page.getByText('No tasks yet. Add your first one above!')).toBeVisible()
   })
 
-  test('criar uma tarefa mostra título, primeira linha da descrição e data, e sobrevive ao recarregar', async ({ page }) => {
+  test('criar uma tarefa mostra o título na lista e a data nos detalhes, e sobrevive ao recarregar', async ({ page }) => {
     await page.goto('/')
     await page.getByLabel('Task title').fill('Comprar pão')
-    await page.getByLabel('Task description').fill('Na padaria da esquina')
     await page.getByRole('button', { name: 'Add' }).click()
 
-    const card = cartao(page, 'Comprar pão')
-    await expect(card).toContainText('Na padaria da esquina')
-    await expect(card).toContainText(/Created [A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d{2} [AP]M/)
     await expect(page.getByLabel('Task title')).toHaveValue('')
+    await cartao(page, 'Comprar pão').getByRole('link').click()
+    await expect(page.locator('body')).toContainText(/Created [A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d{2} [AP]M/)
 
-    await page.reload()
+    await page.goto('/')
     await expect(cartao(page, 'Comprar pão')).toBeVisible()
     const [salva] = await tarefasSalvas(page)
     expect(salva).toMatchObject({ title: 'Comprar pão', iscompleted: false, priority: 'media', subtasks: [] })
@@ -39,7 +37,7 @@ test.describe('lista de tarefas', () => {
     ])
     await expect(page.getByText('0 of 2 completed')).toBeVisible()
 
-    const alternar = cartao(page, 'Lavar louça').getByRole('button', { name: /^Lavar louça/ })
+    const alternar = cartao(page, 'Lavar louça').getByRole('button', { name: /^Done: Lavar louça/ })
     await expect(alternar).toHaveAttribute('aria-pressed', 'false')
     await alternar.click()
     await expect(alternar).toHaveAttribute('aria-pressed', 'true')
@@ -59,7 +57,7 @@ test.describe('lista de tarefas', () => {
       { id: 'a', title: 'Lavar louça' },
       { id: 'b', title: 'Estudar React' },
     ])
-    await cartao(page, 'Lavar louça').getByRole('button', { name: 'Delete task' }).click()
+    await excluir(page, 'Lavar louça')
     await expect(cartao(page, 'Lavar louça')).toHaveCount(0)
     await page.reload()
     await expect(cartao(page, 'Estudar React')).toBeVisible()
@@ -70,9 +68,8 @@ test.describe('lista de tarefas', () => {
 test.describe('dados salvos', () => {
   test('tarefas no formato antigo continuam aparecendo e ganham os campos novos', async ({ page }) => {
     await comTarefas(page, [{ id: 1, title: 'Tarefa antiga', description: 'Linha 1\nLinha 2', iscompleted: false }])
-    const card = cartao(page, 'Tarefa antiga')
-    await expect(card).toContainText('Linha 1')
-    await expect(card).not.toContainText('Linha 2')
+    await cartao(page, 'Tarefa antiga').getByRole('link').click()
+    await expect(page.getByText('Linha 1\nLinha 2')).toBeVisible()
 
     const [salva] = await tarefasSalvas(page)
     expect(salva).toMatchObject({

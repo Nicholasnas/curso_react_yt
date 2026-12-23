@@ -54,10 +54,10 @@ describe('prazo', () => {
   it('concluir uma semanal cria a próxima em Depois, e reabrir a remove', () => {
     salvar([{ id: 'a', title: 'Regar', dueDate: '2026-12-23', repeat: 'semanal' }])
     renderApp('/')
-    fireEvent.click(screen.getByText('Regar'))
+    fireEvent.click(screen.getByRole('button', { name: 'Done: Regar' }))
     expect(secao('Later').getByText('Due Dec 30')).toBeInTheDocument()
-    expect(secao('Later').getByText('Repeats: every week')).toBeInTheDocument()
-    fireEvent.click(secao('Today').getByText('Regar'))
+    expect(secao('Later').getByText('every week')).toBeInTheDocument()
+    fireEvent.click(secao('Today').getByRole('button', { name: 'Done: Regar' }))
     expect(screen.getAllByText('Regar')).toHaveLength(1)
   })
 

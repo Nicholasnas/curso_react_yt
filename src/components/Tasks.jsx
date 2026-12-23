@@ -1,23 +1,16 @@
-import { useNavigate } from "react-router-dom";
 import SortableList from "./SortableList";
 import TaskCard from "./TaskCard";
+import { FOLHA } from "./folha";
 import { useAgora } from "../hooks/useAgora";
 import { diaLocal } from "../lib/datas";
 import { LIMITE_DE_HOJE, concluidaAntesDe, estaEmHoje, seloDeHoje } from "../tasks/hoje";
 
-function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onToday }) {
-  const navigate = useNavigate();
+function Tasks({ tasks, andamentoDe, onTaskClick, onMove, onToday }) {
   const agora = useAgora();
-
-  function onSeeDetailsClick(task) {
-    navigate(`/task/${encodeURIComponent(task.id)}`);
-  }
 
   if (tasks.length === 0) {
     return (
-      <div className="p-6 bg-white/90 rounded-xl shadow-sm text-center text-slate-500">
-        No tasks yet. Add your first one above!
-      </div>
+      <p className={`${FOLHA} p-6 text-center text-tinta-fraca`}>No tasks yet. Add your first one above!</p>
     );
   }
 
@@ -36,7 +29,7 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
         items={itens}
         getLabel={(task) => task.title}
         onMove={(from, to) => onMove(posicao(from), posicao(to))}
-        className="space-y-2"
+        className={`${FOLHA} px-1 py-1`}
         renderItem={(task) => (
           <TaskCard
             task={task}
@@ -45,8 +38,6 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
             andamento={andamentoDe(task.id)}
             selo={seloDeHoje(task, hoje)}
             onToggle={onTaskClick}
-            onSeeDetails={onSeeDetailsClick}
-            onDelete={onDeleteTaskClick}
             onToday={onToday}
           />
         )}
@@ -55,32 +46,32 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
   }
 
   return (
-    <div className="space-y-5 px-2 py-4 sm:p-4 bg-white/90 rounded-xl shadow-sm">
-      <p className="px-2 text-sm text-slate-500">
+    <div className="space-y-5">
+      <p className="px-1 text-sm text-tinta-fraca">
         {completed} of {tasks.length} completed
       </p>
 
       {(deHoje.length > 0 || temOutrasAbertas) && (
         <section aria-labelledby="hoje" className="space-y-2">
-          <h2 id="hoje" className="px-2 font-semibold text-slate-700">
+          <h2 id="hoje" className="px-1 text-lg font-semibold">
             Today
           </h2>
           {abertasHoje > LIMITE_DE_HOJE && (
-            <p className="px-2 text-sm text-amber-800">
+            <p className="px-1 text-sm text-tinta-fraca">
               Busy day: {abertasHoje} tasks. It is easier to focus with up to {LIMITE_DE_HOJE}.
             </p>
           )}
           {deHoje.length > 0 ? (
             lista(deHoje)
           ) : (
-            <p className="px-2 text-sm text-slate-500">Choose up to {LIMITE_DE_HOJE} tasks to focus on today.</p>
+            <p className="px-1 text-sm text-tinta-fraca">Choose up to {LIMITE_DE_HOJE} tasks to focus on today.</p>
           )}
         </section>
       )}
 
       {outras.length > 0 && (
         <section aria-labelledby="outras" className="space-y-2">
-          <h2 id="outras" className="px-2 font-semibold text-slate-700">
+          <h2 id="outras" className="px-1 text-lg font-semibold">
             {temOutrasAbertas ? "Later" : "Done today"}
           </h2>
           {lista(outras)}
@@ -89,7 +80,7 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onDeleteTaskClick, onMove, onT
 
       {antigas.length > 0 && (
         <details className="space-y-2">
-          <summary className="cursor-pointer px-2 text-sm font-medium text-slate-600">
+          <summary className="cursor-pointer rounded-lg px-1 py-2 font-medium text-tinta-fraca focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta">
             Completed ({antigas.length})
           </summary>
           {lista(antigas)}

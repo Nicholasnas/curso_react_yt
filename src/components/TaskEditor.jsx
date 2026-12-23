@@ -23,7 +23,7 @@ export default function TaskEditor({ task, onSave, onCancel }) {
 
   return (
     <form onSubmit={handleSubmit} onKeyDown={handleKeyDown} className="flex flex-col gap-3">
-      <label className="flex flex-col gap-1 text-sm font-medium text-slate-600">
+      <label className="flex flex-col gap-1 text-sm font-medium text-tinta-fraca">
         Title
         <Input
           type="text"
@@ -36,22 +36,22 @@ export default function TaskEditor({ task, onSave, onCancel }) {
           }}
         />
       </label>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <label className="flex flex-col gap-1 text-sm font-medium text-slate-600">
+      {error && <p className="text-sm text-tomate-escuro">{error}</p>}
+      <label className="flex flex-col gap-1 text-sm font-medium text-tinta-fraca">
         Description
         <textarea
           rows={4}
           maxLength={LIMITES.descricao}
           value={description}
           onChange={(event) => setDescription(event.target.value)}
-          className="w-full rounded-md border border-slate-300 bg-white px-4 py-2 font-normal text-slate-700 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-300"
+          className="w-full rounded-xl border border-borda bg-white px-3 py-2 text-base font-normal text-tinta outline-none focus:border-tinta focus:ring-2 focus:ring-apagado"
         />
       </label>
       <div className="flex justify-end gap-2">
-        <Button type="button" className="px-4" onClick={onCancel}>
+        <Button onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit" className="px-4 bg-slate-600 hover:bg-slate-700">
+        <Button type="submit" variante="principal">
           Save
         </Button>
       </div>

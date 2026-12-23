@@ -11,6 +11,7 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 - Separa a lista em "Today" e "Later". O sol de cada tarefa a coloca em Today, e o app avisa quando o dia
   passa de 3 tarefas. O que ficou aberto continua lá no dia seguinte, com o selo "From yesterday".
 - Aceita prazo por data. O que vence no dia ou está atrasado entra em Today sozinho.
+- Conclui pelo círculo e abre os detalhes pelo título, onde também fica a exclusão.
 - Mostra a prioridade com um ponto colorido e o selo "Pending" nas tarefas abertas há 24h ou mais.
 - Reordena tarefas e etapas arrastando pela alça, com mouse, toque ou teclado.
 

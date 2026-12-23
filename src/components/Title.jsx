@@ -1,6 +1,6 @@
 export default function Title({children}) {
     return (
-        <h1 className="text-2xl sm:text-3xl text-slate-100 font-bold text-center">
+        <h1 className="min-w-0 break-words text-2xl font-semibold leading-tight text-tinta">
             {children}
         </h1>
     )
