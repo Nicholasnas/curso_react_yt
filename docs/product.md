@@ -45,6 +45,8 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - O timer mostra Start antes de começar, Pause e Restart enquanto roda, e Resume e Restart na pausa. Restart não conta pomodoro.
 - O foco dura 5, 10, 20, 25 ou 30 minutos, à escolha em cada tarefa. O padrão é 25, e a próxima ocorrência herda a escolha.
 - As opções somem com o foco rodando ou pausado, e Restart as traz de volta.
+- O foco pode ter um ruído de fundo: Pink, White ou Brown, com volume. O padrão é Off, e a escolha vale para todas as tarefas e fica guardada no aparelho.
+- O ruído toca só com o foco rodando, também em outra tela ou aba. Com o app em duas abas, só uma toca. Depois de recarregar, ele volta no primeiro toque.
 - A pausa é de 5 minutos, e de 15 a cada 4 focos. Qualquer duração conta 1 pomodoro, e pular o foco também.
 - Só uma tarefa roda por vez. Iniciar outra pausa a anterior.
 - Se o foco terminar com o app fechado, ele conta ao reabrir, sem som.

@@ -149,8 +149,8 @@ Falta testar com a tela apagada em aparelhos de verdade. No iPhone há [relatos 
 
 | Requisito | História | Parte | Situação |
 | --------- | -------- | ----- | -------- |
-| SOM-01 | P1: Ruído durante o foco | 1 | Pendente |
-| SOM-02 | P1: Som em segundo plano | 1 | Pendente |
+| SOM-01 | P1: Ruído durante o foco | 1 | Verificado |
+| SOM-02 | P1: Som em segundo plano | 1 | Falta o teste em celular de verdade |
 | AVISO-01 | P2: Avisos da sessão | 2 | Pendente |
 | SOM-03 | P3: Chuva e mar | 3 | Pendente |
 | SOM-04 | P3: Música instrumental | 4 | Pendente |
