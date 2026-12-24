@@ -21,6 +21,7 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 - Em `/task/:id` ficam título, descrição, etapas, prioridade, estimativa, prazo, repetição e o Pomodoro,
   com focos de 5 a 30 minutos.
 - O painel "In progress" destaca a etapa atual na lista e permite concluí-la ali mesmo.
+- Toca um ruído de fundo durante o foco (Pink, White ou Brown), com volume, gerado no próprio aparelho.
 - O timer continua ao trocar de tela e ao recarregar. Só uma tarefa roda por vez, e um foco que termina com
   o app fechado é contado ao reabrir.
 - No fim do foco e da pausa, toca três bipes, envia uma notificação do sistema e vibra no Android. A permissão
@@ -45,7 +46,7 @@ aparelho. A interface é em inglês, para praticar o idioma no uso diário.
 - Pode ser instalado na tela de início e abre sem internet depois da primeira visita. Quando há versão nova,
   avisa e só troca se a pessoa tocar em "Update".
 
-As regras completas de cada função estão em [`docs/product.md`](docs/product.md).
+As regras completas de cada função estão em [`docs/product.md`](docs/product.md), e o que vem a seguir, em [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Rodando localmente
 

@@ -8,6 +8,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 | ----- | ---------------- |
 | `src/tasks/` | Tarefas: `model.js` (formato e `normalizar()`), `tasksReducer.js` (todas as mudanças), `TasksContext.jsx` (`useTasks`), `hoje.js`, `planejar.js` (mover entre Today e Later), `prazo.js`, `repeticao.js`, `storage.js`, `DesfazerProvider.jsx` (excluir e adiar, com Undo) |
 | `src/pomodoro/` | Timer: `pomodoro.js` (um timer), `timers.js` (um por tarefa), `PomodoroProvider.jsx`, `alertas.js` (som, notificação, vibração), `avisos.js` (textos) |
+| `src/sons/` | Ruído de fundo: `ruido.js` (gera as amostras), `preferencia.js` (escolha e volume), `tocador.js` (liga e desliga o áudio do navegador), `SomProvider.jsx` (decide quando tocar) |
 | `src/focos/` | Histórico de focos e contas do resumo da semana |
 | `src/backup/` | Montar e ler o arquivo de cópia |
 | `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
@@ -15,7 +16,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 | `src/hooks/` | `useAgora` (relógio da tela) e `useOutraAba` (evento `storage`) |
 | `src/components/`, `src/pages/` | Interface. As cores estão em `tailwind.config.js`, e os estilos repetidos, em `folha.js`, `itemDeMenu.js` e `Button.jsx` (`variante`). As rotas estão em `src/router.jsx` |
 
-Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroProvider` → `DesfazerProvider`. Os testes usam a mesma montagem por `tests/helpers/renderApp.jsx`.
+Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroProvider` → `SomProvider` → `DesfazerProvider`. Os testes usam a mesma montagem por `tests/helpers/renderApp.jsx`.
 
 ## Dados no localStorage
 
@@ -25,6 +26,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `tasks_backup` | Texto original de `tasks` quando estava corrompido, ou a lista anterior a um "Replace" |
 | `pomodoro` | `{ ativa, porTarefa }`: a tarefa do painel e o timer de cada uma |
 | `focos` | Um registro por foco contado: `{ id, taskId, title, em, minutos }`, por 12 meses. Sem `minutos`, vale 25 |
+| `som` | `{ tipo, volume }`: `nenhum`, `rosa`, `branco` ou `marrom`, e volume de 0 a 100. Fica fora da cópia exportada |
 
 ### Tarefa
 
@@ -59,6 +61,9 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 - **Duração do foco:** a tarefa guarda `focusMinutes`, e cada timer guarda os `minutos` com que começou. Por isso mudar a tarefa em outra aba não altera um foco em andamento.
 - **Reabrir uma repetição:** `repeticao.js` recria a próxima tarefa e compara com a salva. Campo novo na tarefa precisa entrar também em `criarProxima()`, se não puder ser herdado.
 - **CSP:** scripts e estilos só da própria origem, sem código inline. O `npm run preview` envia os mesmos cabeçalhos da Vercel, e o servidor de desenvolvimento não.
+- **Som bloqueado:** o navegador só libera áudio depois de um toque. Por isso `SomProvider.jsx` tenta acordar o som a cada toque enquanto o foco roda.
+- **Som em duas abas:** `navigator.locks` guarda a vez de tocar. Quem chega depois espera, e assume quando a primeira para ou fecha.
+- **Arquivo de áudio por `blob:`:** a CSP bloqueia. O ruído sai direto da Web Audio, sem arquivo.
 - **Service worker:** existe só no build. Apagar o `sw.js` não remove o app de quem já o instalou: é preciso publicar um `sw.js` que limpe o cache e se desregistre.
 - **Notificação no Android:** o Chrome de lá recusa `new Notification()`. Por isso `alertas.js` pede a notificação ao service worker e usa a forma comum só quando ele não existe, como no `npm run dev`. O toque nela é tratado em `pwa/sw.js`.
 

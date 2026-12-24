@@ -1,5 +1,6 @@
 import Button from "./Button";
 import DuracaoDoFoco from "./DuracaoDoFoco";
+import SomDoFoco from "./SomDoFoco";
 import Tracos from "./Tracos";
 import { duracaoDe, formatarMmSs, naoComecou, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
 import { usePomodoro } from "../pomodoro/usePomodoro";
@@ -65,6 +66,8 @@ export default function PomodoroTimer({ task, onMinutesChange }) {
       >
         {emFoco ? "Skip to break" : "Back to focus"}
       </Button>
+
+      {emFoco && !concluida && <SomDoFoco />}
 
       {concluida && (
         <p className="mt-2 text-sm text-tinta-fraca">Task completed. Reopen it in the list to use the timer.</p>

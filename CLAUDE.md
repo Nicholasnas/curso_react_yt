@@ -1,6 +1,6 @@
 # CLAUDE.md: App de tarefas (curso_react_yt)
 
-App que ajuda a decidir onde focar agora e a trabalhar em uma tarefa por vez. É de uso diário e também
+App que ajuda a decidir onde focar agora, a trabalhar em uma tarefa por vez e, nas próximas entregas, a revisar os estudos. É de uso diário e também
 projeto de prática. Publicado na Vercel.
 
 ## Onde está cada coisa
@@ -10,6 +10,7 @@ Leia o que a tarefa pedir, antes de mudar o código:
 | ------- | --------------- |
 | `docs/constitution.md` | Começar qualquer tarefa: princípios e qual documento vale quando dois discordam |
 | `docs/product.md` | Criar ou mudar uma funcionalidade: problema, regras de cada tela e o que ficou de fora |
+| `docs/roadmap.md` | Escolher a próxima entrega: direção, ordem e o que decide se uma ideia entra |
 | `docs/architecture.md` | Mexer no código: mapa das pastas, formato dos dados e armadilhas conhecidas |
 | `docs/guidelines.md` | Escrever código, tela ou teste: padrões obrigatórios e lista do que é estar pronto |
 | `docs/decisions.md` | Propor outro caminho: o que já foi decidido e por quê |
@@ -61,12 +62,13 @@ estiver errado, sem escolher em silêncio.
   instalável): concluídas em 23/12/2026.
 - PRD "Rotina diária em inglês", entregas 1 a 5 (app em inglês, novo visual, rotina diária, duração do foco e
   resumo, planejar arrastando): concluídas em 23/12/2026.
+- Sons, apoio ao estudo e cartões (especificações 5 a 7): a ordem e a situação ficam em `docs/roadmap.md`.
 - Etapa 7, login com backend: adiada, sem data (decisão 15). Só começa a pedido, com especificação aprovada antes do código.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.
 
 ## Produto e visual
 - Minimalista, simples e funcional, sem poluição visual. Só entra função que vai ser usada e que ajuda a
-  direcionar o foco.
+  escolher, a focar ou a aprender (decisão 26).
 - Textos do app em inglês simples e curtos, dizendo o que a pessoa pode fazer (decisão 16). Conversa, documentação,
   commits e nomes no código continuam em português. Só os arquivos de `docs/` têm nome em inglês (decisão 25).
 
