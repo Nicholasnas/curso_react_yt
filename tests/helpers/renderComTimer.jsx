@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { render } from '@testing-library/react'
 import { PomodoroProvider } from '@/pomodoro/PomodoroProvider'
+import { SomProvider } from '@/sons/SomProvider'
 import { TasksProvider, useTasks } from '@/tasks/TasksContext'
 
 export function renderComTimer(Componente, tarefa, alertas) {
@@ -11,7 +12,9 @@ export function renderComTimer(Componente, tarefa, alertas) {
     <StrictMode>
       <TasksProvider>
         <PomodoroProvider alertas={alertas}>
-          <ComTarefa />
+          <SomProvider>
+            <ComTarefa />
+          </SomProvider>
         </PomodoroProvider>
       </TasksProvider>
     </StrictMode>,

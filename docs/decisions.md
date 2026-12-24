@@ -29,5 +29,8 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 23 | Levar para Later uma tarefa que vence hoje muda o prazo para amanhã | Sem isso ela voltaria para Today na hora, porque o prazo a coloca lá | O prazo muda sem abrir os detalhes, por isso há aviso e Undo |
 | 24 | Descrição editada no próprio bloco e gravada a cada letra, sem botão Save | Um toque basta para detalhar a tarefa, e sair do app no meio não perde o texto | Desfazer depende do Esc ou do Ctrl+Z, antes de sair do campo |
 | 25 | Constituição em `docs/constitution.md` e especificações em `docs/specs/`, com nome de arquivo em inglês e texto em português | Os princípios estavam espalhados, e as especificações existiam só em um computador | Mais arquivos para manter, e o que entra neles fica público |
+| 26 | O app passa a cobrir três momentos: escolher, focar e aprender | O uso real inclui estudo, e a revisão acontecia fora do app | O escopo cresce, e cada ideia precisa passar pelas perguntas de `docs/roadmap.md` |
+| 27 | Revisão em 1, 3, 7, 15, 30 e 60 dias, igual para cartões e tarefas | É a sequência já usada, e uma regra só evita dois comportamentos | Não se adapta à data de uma prova |
+| 28 | Ruído gerado no aparelho, sem arquivo nem biblioteca | Funciona sem internet, não pesa no download e não exige licença | Só serve para ruído. Chuva e música vão precisar de arquivo |
 
 As decisões 1 a 3 são de 18/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.
