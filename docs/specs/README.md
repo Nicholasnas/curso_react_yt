@@ -8,7 +8,7 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 | 2 | [Timer persistente e detalhes da tarefa](02-persistent-timer.md) | 5 | Entregue |
 | 3 | [Direcionar o foco](03-daily-focus.md) | 11 | Entregue |
 | 4 | [Rotina diária em inglês](04-daily-routine.md) | 10 | Entregue |
-| 5 | [Sons de foco e avisos da sessão](05-focus-sounds.md) | 5 | Parte 1 em andamento |
+| 5 | [Sons de foco e avisos da sessão](05-focus-sounds.md) | 5 | Parte 1 entregue |
 | 6 | [Apoio ao estudo](06-study-support.md) | 3 | Rascunho |
 | 7 | [Cartões de revisão](07-review-cards.md) | 4 | Rascunho |
 | 8 | [Conta e sincronização](08-account-and-sync.md) | 5 | Rascunho |

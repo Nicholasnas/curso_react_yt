@@ -11,7 +11,7 @@ O app começou como um gerenciador de tarefas. Ele passa a cuidar de três momen
 | Momento | Pergunta que o app responde | Situação |
 | ------- | --------------------------- | -------- |
 | Escolher | Em que eu coloco minha energia agora? | No ar |
-| Focar | Como eu me mantenho nisso e descanso bem? | Timer no ar, sons em andamento |
+| Focar | Como eu me mantenho nisso e descanso bem? | Timer e ruídos no ar |
 | Aprender | Como eu não esqueço o que estudei? | Especificado |
 
 ## Ordem das entregas
@@ -20,7 +20,7 @@ Uma entrega por vez, cada uma com branch e PR próprios. A próxima começa depo
 
 | Nº | Entrega | Especificação | Situação |
 | -- | ------- | ------------- | -------- |
-| 1 | Ruídos com volume no foco | [5, parte 1](specs/05-focus-sounds.md) | Em andamento |
+| 1 | Ruídos com volume no foco | [5, parte 1](specs/05-focus-sounds.md) | No ar. Falta testar com a tela do celular apagada |
 | 2 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | Na fila |
 | 3 | Proteção do repositório | [8, parte 1](specs/08-account-and-sync.md) | Aguarda aprovação |
 | 4 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Aguarda aprovação |

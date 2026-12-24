@@ -1,6 +1,6 @@
 # Sons de foco e avisos da sessão
 
-**Situação:** parte 1 em andamento, e as outras em rascunho
+**Situação:** parte 1 entregue, e as outras em rascunho
 **Aprovação:** a pessoa pediu para começar pelos sons em 23/12/2026. As escolhas marcadas com `n` são conferidas no uso
 
 ## Problema
