@@ -43,7 +43,9 @@ test('UC-02 alternativo: o foco que acaba no meio da etapa conta 1 e mantém a m
   await page.clock.fastForward(25 * 60_000 + 1000)
   await expect(painel(page).getByText('Short break')).toBeVisible()
   await expect(painel(page).getByRole('heading', { name: 'Rascunho' })).toBeVisible()
-  expect((await tarefasSalvas(page))[0]).toMatchObject({ pomodorosDone: 1, subtasks: [{ done: false }, { done: false }] })
+  await expect
+    .poll(async () => (await tarefasSalvas(page))[0])
+    .toMatchObject({ pomodorosDone: 1, subtasks: [{ done: false }, { done: false }] })
 })
 
 test('concluir pelo painel uma tarefa atrasada que se repete cria uma só, sem herdar o timer', async ({ page }) => {
@@ -75,6 +77,7 @@ test('exportar, limpar o navegador e importar devolve a mesma lista, com Hoje, p
   await page.clock.fastForward(25 * 60_000 + 1000)
   await expect(painel(page).getByText('Short break')).toBeVisible()
   const dados = () => page.evaluate(() => ['tasks', 'focos'].map((chave) => JSON.parse(localStorage.getItem(chave))))
+  await expect.poll(async () => (await dados())[0].map((t) => t.pomodorosDone)).toEqual([0, 1])
   const antes = await dados()
   expect(antes[1]).toHaveLength(1)
 
@@ -91,7 +94,7 @@ test('exportar, limpar o navegador e importar devolve a mesma lista, com Hoje, p
   await page.getByLabel('Import').setInputFiles({ name: 'copia.json', mimeType: 'application/json', buffer })
   await botao(page, 'Merge').click()
   await expect(page.getByText('Backup imported.')).toBeVisible()
-  expect(await dados()).toEqual(antes)
+  await expect.poll(dados).toEqual(antes)
   await expect(cartao(page, 'Ler')).toContainText('From yesterday')
   await expect(cartao(page, 'Aluguel')).toContainText('Due Jan 31, 2027')
 })
