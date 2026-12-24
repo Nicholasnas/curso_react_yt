@@ -42,6 +42,7 @@ A leitura foi dos resumos dos artigos, e não dos textos completos.
 
 | Item | Por que ficou de fora |
 | ---- | --------------------- |
+| Escrever anotações no app | Continuam em um aplicativo próprio (decisão 30) |
 | Ler as anotações direto do aplicativo de notas | Exige acesso à pasta do aparelho, que nem todo navegador permite. O caminho é importar um arquivo |
 | Gerar perguntas com inteligência artificial dentro do app | Exige servidor e enviar as anotações para fora do aparelho (princípio 3) |
 | Criar e editar cartão na tela | Os cartões já nascem de um arquivo. Entra depois, se fizer falta |
