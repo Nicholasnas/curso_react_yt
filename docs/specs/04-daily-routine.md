@@ -13,7 +13,7 @@ Este texto é o retrato do que foi aprovado na época. Onde ele difere da tabela
 
 ## Problema
 
-O app foi feito para tarefas avulsas, e o uso real mostrou outra coisa: quase todas as tarefas se repetem todo dia e vencem no mesmo dia. Hoje a pessoa precisa abrir os detalhes de cada tarefa nova para definir prazo e repetição, não consegue arrastar uma tarefa entre as seções e recebe um aviso fixo de 3 tarefas que não combina com uma rotina maior. O timer é sempre de 25 minutos, mesmo para atividades curtas, como 10 minutos de estudo. E o resumo da semana lista cada conclusão em uma linha, então uma tarefa diária apareceria até sete vezes. Além disso, ela quer aprender inglês e passa pelo app todos os dias, mas os textos estão em português.
+O app foi feito para tarefas avulsas, e o uso real mostrou outra coisa: quase todas as tarefas se repetem todo dia e vencem no mesmo dia. Hoje a pessoa precisa abrir os detalhes de cada tarefa nova para definir prazo e repetição, não consegue arrastar uma tarefa entre as seções e recebe um aviso fixo de 3 tarefas que não combina com uma rotina maior. O timer é sempre de 25 minutos, mesmo para atividades curtas, como 10 minutos de estudo. E o resumo da semana lista cada conclusão em uma linha, então uma tarefa diária apareceria até sete vezes. Além disso, um app aberto todos os dias é uma boa chance de contato com o inglês, mas os textos estão em português.
 
 **Perguntas que o app deve responder:** o que faço hoje, quanto já fiz e o que ficou de ontem?
 
