@@ -63,7 +63,8 @@ estiver errado, sem escolher em silêncio.
 - PRD "Rotina diária em inglês", entregas 1 a 5 (app em inglês, novo visual, rotina diária, duração do foco e
   resumo, planejar arrastando): concluídas em 23/12/2026.
 - Sons, apoio ao estudo e cartões (especificações 5 a 7): a ordem e a situação ficam em `docs/roadmap.md`.
-- Etapa 7, login com backend: adiada, sem data (decisão 15). Só começa a pedido, com especificação aprovada antes do código.
+- Etapa 7, conta e sincronização: servidor em Python com FastAPI (decisão 29), em `docs/specs/08-account-and-sync.md`.
+  Rascunho: nenhum código antes da aprovação.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.
 
 ## Produto e visual

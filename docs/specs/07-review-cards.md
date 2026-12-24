@@ -46,7 +46,7 @@ A leitura foi dos resumos dos artigos, e não dos textos completos.
 | Gerar perguntas com inteligência artificial dentro do app | Exige servidor e enviar as anotações para fora do aparelho (princípio 3) |
 | Criar e editar cartão na tela | Os cartões já nascem de um arquivo. Entra depois, se fizer falta |
 | Cartões no repositório | O repositório é público, e os cartões são da pessoa |
-| Sincronizar entre aparelhos | Depende do login (decisão 15). Exportar e importar leva tudo |
+| Sincronizar entre aparelhos | Usa a base da [especificação 8](08-account-and-sync.md), que vem antes |
 
 ## Entregas
 
@@ -62,7 +62,7 @@ A leitura foi dos resumos dos artigos, e não dos textos completos.
 | Premissa / decisão | Escolha | Razão | Confirmado? |
 | ------------------ | ------- | ----- | ----------- |
 | Escolher assunto, tema, quantidade e formato | Entra | Pedido da pessoa | s |
-| Prioridade | Logo depois dos sons | A pessoa considera a revisão fundamental, e pediu os sons primeiro | s |
+| Prioridade | Depois dos sons e da sincronização | A revisão precisa seguir a pessoa entre aparelhos | n |
 | Formato sugerido na primeira vez | Flashcards, com a múltipla escolha a um toque | Lembrar sem opções fixa mais | n |
 | Intervalos | 1, 3, 7, 15, 30 e 60 dias | São os que a pessoa já usa | n |
 | Página atual | Continua funcionando até a parte 2 ser aprovada no uso | Ninguém fica sem revisar durante a mudança | n |
