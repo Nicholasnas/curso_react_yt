@@ -33,7 +33,7 @@ A [constituição](../constitution.md) só muda com aprovação. Aceitar esta es
 | Princípio | Hoje | Proposta |
 | --------- | ---- | -------- |
 | 3. Os dados são da pessoa | Ficam no aparelho. O app não envia, não mede uso e não carrega nada de outros sites | Sem entrar na conta, nada sai do aparelho. Com a conta, os dados vão só para o servidor do próprio app, e a pessoa pode exportar e excluir tudo. O app não mede uso e não carrega nada de outros sites |
-| 6. Simples de manter | Sem servidor e sem biblioteca nova que não tenha sido explicada e aprovada | Um servidor só, no mesmo repositório, e nenhuma biblioteca nova sem explicação e aprovação |
+| 6. Simples de manter | Sem servidor e sem biblioteca nova que não tenha sido explicada e aprovada | Um servidor só, e nenhuma biblioteca nova sem explicação e aprovação |
 
 A pergunta 4 do [plano](../roadmap.md) acompanha a mudança: "Funciona sem enviar dado para fora do aparelho, a não ser para a conta da própria pessoa?".
 
@@ -55,6 +55,7 @@ Cada parte tem branch e PR próprios.
 | Linguagem | Python com FastAPI | A pessoa já trabalha com ela. O ganho do Go aparece com muitos acessos ao mesmo tempo | s |
 | Banco | PostgreSQL no Neon, em São Paulo | Tem plano gratuito e [região no Brasil](https://neon.com/docs/introduction/regions) | n |
 | Hospedagem | Vercel, no mesmo endereço do app, em São Paulo | [Um projeto gratuito usa uma região](https://vercel.com/docs/functions/configuring-functions/region.md), e o mesmo endereço evita liberar acesso entre sites | n |
+| Mudança para a AWS | Depois que a sincronização estiver em uso, começando pela API | A pessoa quer aprender AWS. O servidor já nasce em contêiner e sem depender de recurso exclusivo da Vercel | s |
 | Uso sem conta | Continua igual ao de hoje | Ninguém é obrigado a enviar dados, e o app abre sem servidor | n |
 | Criação da conta | Por comando, no computador da pessoa | Não existe tela pública que alguém possa atacar | n |
 | Forma de entrar | E-mail, senha de 15 caracteres ou mais e código de aplicativo autenticador | Só a senha vazada não abre a conta | n |
@@ -63,7 +64,31 @@ Cada parte tem branch e PR próprios.
 | Tarefa excluída em um aparelho e alterada em outro | A tarefa volta | Excluir de novo é fácil, e recuperar um texto perdido não é | n |
 | Custo | Zero, com aviso se o limite chegar perto | O plano gratuito do banco [suspende o serviço em vez de cobrar](https://neon.com/faqs/free-plan-limits-and-quotas) | n |
 
-**Dúvidas em aberto:** nenhuma. As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
+**Dúvidas em aberto:**
+
+1. **Repositórios:** um só ou dois? A sugestão é dois, com o app repassando `/api` ao servidor. A comparação está em "Um ou dois repositórios".
+2. **Padrão do servidor:** a pessoa já segue um padrão em back-ends. Pastas, camadas e ferramentas esperam por ele.
+
+As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
+
+## Um ou dois repositórios
+
+| Opção | Ganho | Preço |
+| ----- | ----- | ----- |
+| Um repositório, um projeto | Uma mudança nas duas partes cabe em um PR | Python e JavaScript dividem as verificações, e o recurso da Vercel que junta os dois [está em beta](https://vercel.com/docs/services) |
+| Um repositório, dois projetos | Um PR, com publicações separadas | Um push pode publicar os dois. Pular o que não mudou [depende de workspaces do JavaScript](https://vercel.com/docs/monorepos) |
+| **Dois repositórios, mesmo endereço (sugerida)** | Testes, versões e histórico próprios. Só a API muda de lugar na ida para a AWS | Dois PRs, em ordem, quando a mudança atravessa as partes. A API precisa [recusar quem não vem pelo app](https://vercel.com/docs/routing/rewrites) |
+| Dois repositórios, dois endereços | A API pode atender outros apps | O navegador trata [cada endereço da Vercel como um site](https://vercel.com/kb/guide/can-i-set-a-cookie-from-my-vercel-project-subdomain-to-vercel-app), e o cookie de login precisaria de regras mais frouxas |
+
+Em qualquer opção o servidor é um serviço só. Na parte 2, um teste confirma que o cookie passa pelo repasse antes de o login ser escrito.
+
+## Preparação para a AWS
+
+- O servidor DEVE rodar do mesmo contêiner no computador, na Vercel e na AWS
+- Endereço do banco e segredos DEVEM chegar por configuração, nunca pelo código
+- O banco com dados reais não depende do crédito gratuito: esse plano [termina em seis meses ou quando o crédito acaba](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html), e a conta é fechada
+- Um alerta de gasto vem antes do primeiro recurso
+- A mudança tem especificação própria
 
 ## Histórias de usuário
 
@@ -189,7 +214,7 @@ A lei [não se aplica ao uso por uma pessoa para fins particulares e não econô
 
 ## Ferramentas a aprovar
 
-O repositório passa a ter a pasta do servidor, com dependências separadas das do app.
+As dependências do servidor ficam separadas das do app, em qualquer das opções de repositório. A lista pode mudar com o padrão da pessoa.
 
 | Ferramenta | Para que serve |
 | ---------- | -------------- |

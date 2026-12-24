@@ -35,6 +35,7 @@ Uma entrega por vez, cada uma com branch e PR próprios. A próxima começa depo
 | 13 | Revisão espaçada de tarefas sem cartões | [6, parte 3](specs/06-study-support.md) | Aguarda aprovação |
 | 14 | Chuva e mar | [5, parte 3](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
 | 15 | Música instrumental | [5, parte 4](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
+| 16 | Servidor na AWS | Sem especificação | Depois da sincronização em uso |
 
 ## O que decide se uma ideia entra
 
