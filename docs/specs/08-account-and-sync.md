@@ -52,10 +52,10 @@ Cada parte tem branch e PR próprios.
 
 | Premissa / decisão | Escolha | Razão | Confirmado? |
 | ------------------ | ------- | ----- | ----------- |
-| Linguagem | Python com FastAPI | A pessoa já trabalha com ela. O ganho do Go aparece com muitos acessos ao mesmo tempo | s |
+| Linguagem | Python com FastAPI | Validação e documentação da API já vêm prontas. O ganho do Go aparece com muitos acessos ao mesmo tempo | s |
 | Banco | PostgreSQL no Neon, em São Paulo | Tem plano gratuito e [região no Brasil](https://neon.com/docs/introduction/regions) | n |
 | Hospedagem | Vercel, no mesmo endereço do app, em São Paulo | [Um projeto gratuito usa uma região](https://vercel.com/docs/functions/configuring-functions/region.md), e o mesmo endereço evita liberar acesso entre sites | n |
-| Mudança para a AWS | Depois que a sincronização estiver em uso, começando pela API | A pessoa quer aprender AWS. O servidor já nasce em contêiner e sem depender de recurso exclusivo da Vercel | s |
+| Mudança para a AWS | Depois que a sincronização estiver em uso, começando pela API | O servidor já nasce em contêiner e sem depender de recurso exclusivo da Vercel | s |
 | Uso sem conta | Continua igual ao de hoje | Ninguém é obrigado a enviar dados, e o app abre sem servidor | n |
 | Criação da conta | Por comando, no computador da pessoa | Não existe tela pública que alguém possa atacar | n |
 | Forma de entrar | E-mail, senha de 15 caracteres ou mais e código de aplicativo autenticador | Só a senha vazada não abre a conta | n |
@@ -67,7 +67,7 @@ Cada parte tem branch e PR próprios.
 **Dúvidas em aberto:**
 
 1. **Repositórios:** um só ou dois? A sugestão é dois, com o app repassando `/api` ao servidor. A comparação está em "Um ou dois repositórios".
-2. **Padrão do servidor:** a pessoa já segue um padrão em back-ends. Pastas, camadas e ferramentas esperam por ele.
+2. **Padrão do servidor:** pastas, camadas e ferramentas ainda não foram definidas.
 
 As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 
@@ -214,7 +214,7 @@ A lei [não se aplica ao uso por uma pessoa para fins particulares e não econô
 
 ## Ferramentas a aprovar
 
-As dependências do servidor ficam separadas das do app, em qualquer das opções de repositório. A lista pode mudar com o padrão da pessoa.
+As dependências do servidor ficam separadas das do app, em qualquer das opções de repositório. A lista pode mudar com o padrão escolhido.
 
 | Ferramenta | Para que serve |
 | ---------- | -------------- |

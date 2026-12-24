@@ -32,24 +32,21 @@ Uma autorização vale só para o que foi pedido naquele momento.
 
 **Nunca faz:**
 - `git push --force`, `git reset --hard`, `git clean` ou reescrever o histórico já enviado;
-- alterar a apostila ou qualquer outro repositório;
+- alterar outro repositório;
 - commitar segredo, dado pessoal ou arquivo não rastreado que não é da tarefa (ex.: `MUDANCAS.md`);
+- escrever em arquivo, commit ou PR algo sobre a vida, o trabalho ou o contato de alguém: o repositório é público;
 - apagar, pular ou afrouxar teste para passar;
 - dizer que testou o que não testou. Falha e verificação pulada são informadas.
 
 Pedido ambíguo que mude o resultado: pergunte. Se o código e a documentação discordarem, avise e corrija o que
 estiver errado, sem escolher em silêncio.
 
-## Quem estuda
-- Desenvolvedor back-end Python aprendendo React. Quer aprender fazendo.
+## Como conversar
 - Explique cada mudança e o porquê. Quando eu disser "eu faço", dê o enunciado e espere minha tentativa.
-- Analogias com Python ajudam. Responda em português do Brasil.
+- Responda em português do Brasil.
 
 ## Escopo
-- Somente este repositório.
-- A apostila (`apostila-fullstack` e o Claude Doc) é OUTRO projeto: pode ser lida como guia
-  (https://claude.ai/artifact/7Mduy8svd1iWmjQEFAuKNJ, capítulos 21 a 23), nunca alterada daqui.
-  Erros encontrados nela: só avisar no chat.
+- Somente este repositório. Material de estudo de fora pode ser lido, nunca alterado daqui.
 
 ## Stack
 - React 19 + Vite 8, JSX, Tailwind CSS 3, React Router 7 (`react-router-dom`), dnd-kit, lucide-react, uuid.
@@ -96,6 +93,7 @@ estiver errado, sem escolher em silêncio.
 - PR com título no mesmo padrão e descrição com: descrição do problema, tipo de mudança, o que foi feito, como
   testar, resultado dos testes, checklist e observações. Item não feito fica desmarcado.
 - Nunca commite `.env`, tokens ou senhas.
+- O e-mail dos commits é o endereço privado do GitHub (`git config user.email` termina em `users.noreply.github.com`).
 
 ## Comandos
 npm install · npm run dev · npm test · npm run test:e2e · npm run lint · npm run build · npm run preview (Node 22: `nvm use`)

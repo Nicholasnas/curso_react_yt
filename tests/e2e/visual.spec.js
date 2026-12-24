@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { cartao, comTarefas } from './helpers'
 
 const TAREFAS = [
-  { id: 'a', title: 'Study React for the interview and write down every question that comes up', priority: 'alta', dueDate: '2026-12-21', repeat: 'uteis', subtasks: [{ id: '1', title: 'Read', done: true }, { id: '2', title: 'Practice' }] },
+  { id: 'a', title: 'Study React for the project and write down every question that comes up', priority: 'alta', dueDate: '2026-12-21', repeat: 'uteis', subtasks: [{ id: '1', title: 'Read', done: true }, { id: '2', title: 'Practice' }] },
   { id: 'b', title: 'x'.repeat(200), todaySince: '2026-12-20', description: 'y'.repeat(300) },
   { id: 'c', title: 'Read', iscompleted: true, completedAt: '2026-12-23T11:00:00.000Z' },
   { id: 'd', title: 'Buy bread', createdAt: '2026-12-20T12:00:00.000Z' },

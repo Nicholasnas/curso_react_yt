@@ -2,7 +2,7 @@
 
 App de tarefas que ajuda a decidir onde focar agora e a trabalhar em uma coisa por vez, com pausas. Feito em
 React 19 + Vite e publicado na Vercel. Não tem servidor: as tarefas ficam no navegador e nunca saem do
-aparelho. A interface é em inglês, para praticar o idioma no uso diário.
+aparelho. A interface é em inglês simples.
 
 ## O que ele faz
 
