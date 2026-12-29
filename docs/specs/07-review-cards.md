@@ -76,11 +76,15 @@ Os assuntos partem do [currículo de referência da ACM e da IEEE](https://csed.
 | Nº | Assunto | Temas iniciais |
 | -- | ------- | -------------- |
 | 1 | Redes | Camadas, IP e sub-redes, TCP e UDP, DNS, HTTP e HTTPS |
-| 2 | Estruturas de dados e algoritmos | Big O, listas, pilhas e filas, tabelas hash, árvores, grafos, ordenação e busca |
+| 2 | Estruturas de dados e algoritmos | Big O (pior caso e custo amortizado), pilhas e filas, listas ligadas, tabelas hash (colisões e fator de carga), árvores (busca, AVL e rubro-negra), heap, grafos (BFS, DFS e Dijkstra), ordenação (merge, quick e estabilidade), busca binária, recursão e programação dinâmica |
 | 3 | Sistemas operacionais | Processos e threads, memória, arquivos, concorrência |
 | 4 | Banco de dados | Modelagem, SQL, índices, transações |
-| 5 | Engenharia de software | Testes, arquitetura, controle de versão, qualidade do código |
+| 5 | Engenharia de software | TDD, código limpo, arquitetura limpa (casos de uso e direção das dependências), DDD (agregados e contextos), microsserviços, mensageria (filas, partições e entrega) e controle de versão |
 | 6 | Segurança | Autenticação, criptografia, falhas comuns na web |
+
+Os temas dos assuntos 2 e 5 foram comparados com os de um site de quiz usado como referência. Dele vêm só os conceitos, e as perguntas são escritas do zero.
+
+Depois dos fundamentos vêm as linguagens e ferramentas: Python, JavaScript, TypeScript, HTML, CSS e AWS.
 
 O segundo assunto só começa depois que os cartões de redes forem usados e o formato estiver bom.
 
