@@ -12,7 +12,8 @@ A revisão dos estudos acontece em uma página separada do app, com o próprio p
 - Revisar por perguntas dentro do app, escolhendo assunto, tema, quantidade e formato
 - Ver em Today quando há cartões para rever
 - Trazer os cartões e o progresso que já existem, sem recomeçar
-- Estudar os fundamentos da computação, com a explicação de cada alternativa sempre à vista
+- Encontrar perguntas prontas dos fundamentos da computação, separadas por nível, com a explicação sempre à vista
+- Acrescentar cartões aos poucos, a partir do que a pessoa está estudando
 
 ## O que já existe
 
@@ -26,6 +27,25 @@ Uma página pessoal, usada como referência, já resolve boa parte do problema. 
 | Intervalos | 1, 3, 7, 15, 30 e 60 dias. Acertar avança um passo, e errar volta para 1 dia |
 | Primeira resposta | Só ela muda a data. O cartão errado volta no fim da mesma sessão, como treino |
 | Treino | Cartão que ainda não venceu pode ser praticado sem mudar a data |
+
+## De onde vêm os cartões
+
+| Origem | O que é | Onde fica |
+| ------ | ------- | --------- |
+| Prontos | Fundamentos que servem para qualquer pessoa da área | Dentro do app, no repositório |
+| Da pessoa | O que ela está estudando, a partir das próprias anotações | Só no aparelho dela, por arquivo importado |
+
+Os dois tipos aparecem juntos na revisão e seguem as mesmas regras.
+
+## Níveis
+
+O nível é da pergunta, e não do quanto a pessoa já sabe. Isso continua com os intervalos.
+
+| Nível | No app | O que a pergunta pede |
+| ----- | ------ | --------------------- |
+| Iniciante | Beginner | Reconhecer um conceito e para que ele serve |
+| Intermediário | Intermediate | Comparar, calcular ou aplicar em um caso comum |
+| Avançado | Advanced | Descobrir a causa de um problema ou conhecer limites e detalhes |
 
 ## Um cartão, três formatos
 
@@ -62,6 +82,7 @@ As escolhas ficam à vista, com um toque em cada uma. O app lembra da última.
 
 ```text
 Topic       [All]  [Networks]  [Data structures]  ...
+Level       [All levels]  [Beginner]  [Intermediate]  [Advanced]
 Format      [Flashcards]  [Multiple choice]  [True or false]
 Cards       [10]  [20]  [30]  [All]
 Time limit  [Off]  [On]
@@ -71,7 +92,7 @@ Time limit  [Off]  [On]
 
 ## Fundamentos
 
-Os assuntos partem do [currículo de referência da ACM e da IEEE](https://csed.acm.org/knowledge-areas/). Cada um começa com cerca de 20 cartões, nesta ordem:
+Os assuntos partem do [currículo de referência da ACM e da IEEE](https://csed.acm.org/knowledge-areas/). Cada um entra pronto no app com cerca de 30 cartões, 10 por nível, nesta ordem:
 
 | Nº | Assunto | Temas iniciais |
 | -- | ------- | -------------- |
@@ -84,7 +105,7 @@ Os assuntos partem do [currículo de referência da ACM e da IEEE](https://csed.
 
 Os temas dos assuntos 2 e 5 foram comparados com os de um site de quiz usado como referência. Dele vêm só os conceitos, e as perguntas são escritas do zero.
 
-Depois dos fundamentos vêm as linguagens e ferramentas: Python, JavaScript, TypeScript, HTML, CSS e AWS.
+Depois dos fundamentos vêm as linguagens e ferramentas: Docker, Git, Python, JavaScript, TypeScript, HTML, CSS e AWS.
 
 O segundo assunto só começa depois que os cartões de redes forem usados e o formato estiver bom.
 
@@ -110,19 +131,22 @@ A leitura foi dos resumos dos artigos, e não dos textos completos.
 | Copiar perguntas de outros sites | São de quem escreveu. As perguntas são próprias, com fonte indicada |
 | Ranking, salas e partidas com outras pessoas | O objetivo é lembrar, e a disputa premia a velocidade |
 | Criar e editar cartão na tela | Os cartões já nascem de um arquivo. Entra depois, se fizer falta |
-| Cartões no repositório | O repositório é público, e os cartões são da pessoa. Os de fundamentos também entram por arquivo |
-| Sincronizar entre aparelhos | Usa a base da [especificação 8](08-account-and-sync.md), que vem antes |
+| Cartões da pessoa no repositório | O repositório é público. Só os prontos ficam nele, escritos do zero e sem nada de anotação particular |
+| Conta para outras pessoas | Pede especificação própria (ver a [especificação 8](08-account-and-sync.md)). Sem conta, qualquer pessoa já usa os cartões prontos no próprio aparelho |
+| Enviar sugestão de pergunta pelo app | Exige servidor e alguém para revisar. Até lá, a sugestão pode vir por uma issue no repositório |
+| Sincronizar entre aparelhos | Entra com a [especificação 8](08-account-and-sync.md). Até lá, o progresso fica em um navegador e vai na cópia exportada |
 
 ## Entregas
 
 | Parte | O que entra |
 | ----- | ----------- |
-| 1 | Importar cartões e ver assuntos e temas |
-| 2 | Sessão de revisão, com os três formatos e o tempo opcional |
-| 3 | Progresso por tema e sugestão do que rever primeiro |
-| 4 | Cartões do dia em Today e revisão com o timer |
+| 1 | Redes já no app, escolha do nível e sessão com os três formatos |
+| 2 | Tempo por questão |
+| 3 | Importar os próprios cartões e o progresso da página atual |
+| 4 | Progresso por tema e sugestão do que rever primeiro |
+| 5 | Cartões do dia em Today e revisão com o timer |
 
-Os cartões de fundamentos são conteúdo, sem código. Os 20 de redes ficam prontos antes da parte 1, para testar a importação com perguntas de verdade.
+Cada assunto novo é uma entrega pequena, só com conteúdo.
 
 ## Premissas e dúvidas
 
@@ -130,7 +154,11 @@ Os cartões de fundamentos são conteúdo, sem código. Os 20 de redes ficam pro
 | ------------------ | ------- | ----- | ----------- |
 | Escolher assunto, tema, quantidade e formato | Entra | Pedido da pessoa | s |
 | Formatos | Flashcards, múltipla escolha e verdadeiro ou falso | Pedido da pessoa | s |
-| Temas de fundamentos | Entram | Pedido da pessoa | s |
+| Temas de fundamentos | Entram prontos no app | Pedido da pessoa | s |
+| Três níveis e escolha da dificuldade | Entram | Pedido da pessoa | s |
+| Acrescentar cartões a partir das anotações | Por arquivo, na parte 3 | Pedido da pessoa. O arquivo é o caminho que não exige servidor | s |
+| Público | A própria pessoa e quem é da área de tecnologia | Pedido da pessoa | s |
+| Cartões antigos, sem nível | Entram como estão, e a pessoa define o nível quando quiser | Classificar centenas de cartões antes atrasaria o uso | n |
 | Explicação | Aparece sempre, no acerto e no erro, inclusive a das alternativas erradas | Pedido da pessoa | s |
 | Verdadeiro ou falso equilibrado | De 40% a 60% das respostas são "True" em cada sessão | A pessoa pediu respostas misturadas. A faixa exata foi escolha do assistente | n |
 | Com ou sem tempo | Escolha à vista antes de começar | Pedido da pessoa | s |
@@ -139,10 +167,10 @@ Os cartões de fundamentos são conteúdo, sem código. Os 20 de redes ficam pro
 | Tempo esgotado | Conta como erro, e o app mostra a explicação | Quem liga o tempo quer responder dentro dele | n |
 | Acerto em verdadeiro ou falso | Avança o cartão até 7 dias, no máximo | Metade dos chutes acerta. Para passar de 7 dias, a pessoa responde em outro formato | n |
 | Idioma dos cartões de fundamentos | Português, com os termos técnicos em inglês | A pergunta precisa testar o conceito, e não a leitura em outro idioma | n |
-| Prioridade | Depois dos sons e da sincronização | A revisão precisa seguir a pessoa entre aparelhos | n |
+| Prioridade | Partes 1 a 3 antes do servidor | A pessoa pediu para começar já. Os cartões prontos não precisam de conta | s |
 | Formato sugerido na primeira vez | Flashcards, com os outros dois a um toque | Lembrar sem opções fixa mais | n |
 | Intervalos | 1, 3, 7, 15, 30 e 60 dias | São os que a pessoa já usa | n |
-| Página atual | Continua funcionando até a parte 2 ser aprovada no uso | Ninguém fica sem revisar durante a mudança | n |
+| Página atual | Continua funcionando até a parte 3 ser aprovada no uso | Ninguém fica sem revisar durante a mudança | n |
 | Onde ficam os cartões | No aparelho, em chaves próprias, e na cópia exportada | Um erro nos cartões não atinge as tarefas | n |
 | Lugar no app | Tela própria, `/review`, com entrada pelo menu | A lista continua só com o que fazer agora | n |
 | Idioma | Botões em inglês, e o cartão no idioma em que foi escrito | Decisão 16 | n |
@@ -151,24 +179,40 @@ Os cartões de fundamentos são conteúdo, sem código. Os 20 de redes ficam pro
 
 ## Histórias de usuário
 
-### P1: Importar cartões
+### P1: Cartões prontos no app ⭐ MVP
 
-**História**: Como pessoa que já tem cartões em um arquivo, quero levá-los para o app para não refazer nada.
+**História**: Como pessoa da área de tecnologia, quero encontrar perguntas prontas dos fundamentos para revisar a base assim que abro o app.
 
 **Critérios de aceite**:
 
-1. QUANDO a pessoa escolhe um arquivo de cartões o sistema DEVE mostrar quantos são novos, alterados e repetidos antes de gravar
-2. O sistema DEVE aceitar pergunta com alternativas, pergunta com resposta aberta e palavra com frase de exemplo
-3. QUANDO um cartão com o mesmo id já existe o sistema DEVE atualizar o texto e manter o progresso
-4. NO CASO EM QUE o arquivo traz o progresso anterior o sistema DEVE importá-lo, sem trocar um progresso mais recente
-5. SE um cartão está sem pergunta ou sem resposta o sistema DEVE deixá-lo de fora e dizer quantos ficaram
-6. SE o arquivo não é de cartões ou passa de 5 MB o sistema DEVE recusá-lo sem mudar nada
-7. QUANDO a pessoa exporta a cópia do app o sistema DEVE incluir cartões e progresso
-8. SE uma alternativa está sem o motivo o sistema DEVE importar o cartão e dizer quantos estão sem explicação
+1. O sistema DEVE trazer o assunto Redes com 30 cartões, 10 por nível, sem importar nada, sem conta e sem internet depois da primeira visita
+2. O sistema DEVE carregar os cartões só quando a tela de revisão abre, sem atrasar a lista de tarefas
+3. QUANDO uma versão nova muda o texto de um cartão com o mesmo id o sistema DEVE manter o progresso
+4. O sistema DEVE permitir esconder um assunto que a pessoa não estuda e mostrá-lo de novo
+5. QUANDO a pessoa exporta a cópia do app o sistema DEVE levar o progresso dos cartões prontos, sem repetir o texto deles
+6. Cada pergunta pronta DEVE ter quatro alternativas plausíveis, uma certa, um motivo curto para cada uma, um nível e uma fonte confiável
+7. SE um cartão pronto descumpre o item 6 os testes do projeto DEVEM falhar
 
-**Teste independente**: importar o mesmo arquivo duas vezes mantém a quantidade de cartões.
+**Teste independente**: abrir `/review` pela primeira vez mostra Redes com 30 cartões, e a lista de tarefas continua igual.
 
-### P1: Sessão de revisão ⭐ MVP
+### P1: Escolher a dificuldade
+
+**História**: Como pessoa que está começando em um assunto e já conhece outro, quero escolher a dificuldade para treinar no ponto certo.
+
+**Critérios de aceite**:
+
+1. O sistema DEVE oferecer "All levels", "Beginner", "Intermediate" e "Advanced" na tela de início, com "All levels" na primeira vez
+2. QUANDO a pessoa troca o assunto ou o nível o sistema DEVE mostrar quantos cartões existem nessa combinação
+3. O sistema DEVE aplicar o nível também aos cartões vencidos, e deixar os outros vencidos para depois, sem mudar a data
+4. ENQUANTO um cartão não tem nível o sistema DEVE mostrá-lo só em "All levels"
+5. O sistema DEVE permitir trocar o nível de um cartão depois de respondê-lo
+6. QUANDO um cartão é importado de novo ou atualizado o sistema DEVE manter o nível escolhido pela pessoa
+7. O sistema DEVE usar os mesmos intervalos de revisão em todos os níveis
+8. SE nenhum cartão atende à escolha o sistema DEVE dizer isso e manter "Start" desligado
+
+**Teste independente**: Redes com "Advanced" abre uma sessão só com os 10 cartões avançados.
+
+### P1: Sessão de revisão
 
 **História**: Como pessoa que estuda, quero revisar só o tema e a quantidade que escolhi para caber no meu tempo.
 
@@ -208,19 +252,25 @@ Os cartões de fundamentos são conteúdo, sem código. Os 20 de redes ficam pro
 
 **Teste independente**: com o tempo ligado e o relógio simulado, 15 segundos sem responder em "True or false" mostram a explicação.
 
-### P2: Fundamentos da computação
+### P2: Trazer os próprios cartões
 
-**História**: Como pessoa que estuda computação, quero cartões prontos dos fundamentos para revisar a base sem escrever tudo.
+**História**: Como pessoa que estuda por anotações, quero acrescentar cartões aos poucos para revisar o que estou vendo agora.
 
 **Critérios de aceite**:
 
-1. O conteúdo DEVE cobrir os seis assuntos da seção "Fundamentos", um por vez
-2. Cada pergunta DEVE ter quatro alternativas, com um motivo curto para cada uma
-3. As alternativas erradas DEVEM ser plausíveis e parecidas em tamanho com a certa
-4. Cada cartão DEVE indicar uma fonte confiável, como documentação oficial, norma técnica ou livro de referência
-5. QUANDO um assunto fica pronto a pessoa DEVE revisá-lo antes de importar
+1. QUANDO a pessoa escolhe um arquivo de cartões o sistema DEVE mostrar quantos são novos, alterados e repetidos antes de gravar
+2. O sistema DEVE aceitar pergunta com alternativas, pergunta com resposta aberta e palavra com frase de exemplo
+3. QUANDO um cartão com o mesmo id já existe o sistema DEVE atualizar o texto e manter o progresso
+4. NO CASO EM QUE o arquivo traz o progresso anterior o sistema DEVE importá-lo, sem trocar um progresso mais recente
+5. SE um cartão está sem pergunta ou sem resposta o sistema DEVE deixá-lo de fora e dizer quantos ficaram
+6. SE o arquivo não é de cartões ou passa de 5 MB o sistema DEVE recusá-lo sem mudar nada
+7. QUANDO a pessoa exporta a cópia do app o sistema DEVE incluir cartões e progresso
+8. SE uma alternativa está sem o motivo o sistema DEVE importar o cartão e dizer quantos estão sem explicação
+9. NO CASO EM QUE um cartão importado é de um assunto que já vem pronto o sistema DEVE juntá-los no mesmo assunto, sem trocar o cartão pronto
+10. O sistema DEVE oferecer um arquivo de exemplo com o formato explicado
+11. O sistema DEVE permitir excluir um cartão ou um assunto importado, com Undo por 8 segundos
 
-**Teste independente**: o arquivo de redes entra sem nenhum cartão recusado nem sem explicação.
+**Teste independente**: importar o mesmo arquivo duas vezes mantém a quantidade de cartões.
 
 ### P2: Progresso por tema
 
@@ -267,12 +317,13 @@ Os cartões de fundamentos são conteúdo, sem código. Os 20 de redes ficam pro
 
 | Requisito | História | Parte | Situação |
 | --------- | -------- | ----- | -------- |
-| CARTAO-01 | P1: Importar cartões | 1 | Pendente |
-| CARTAO-02 | P1: Sessão de revisão | 2 | Pendente |
-| CARTAO-03 | P2: Progresso por tema | 3 | Pendente |
-| CARTAO-04 | P2: Revisão no dia a dia | 4 | Pendente |
-| CARTAO-05 | P2: Tempo por questão | 2 | Pendente |
-| CARTAO-06 | P2: Fundamentos da computação | Conteúdo | Pendente |
+| CARTAO-01 | P1: Cartões prontos no app | 1 | Pendente |
+| CARTAO-02 | P1: Escolher a dificuldade | 1 | Pendente |
+| CARTAO-03 | P1: Sessão de revisão | 1 | Pendente |
+| CARTAO-04 | P2: Tempo por questão | 2 | Pendente |
+| CARTAO-05 | P2: Trazer os próprios cartões | 3 | Pendente |
+| CARTAO-06 | P2: Progresso por tema | 4 | Pendente |
+| CARTAO-07 | P2: Revisão no dia a dia | 5 | Pendente |
 
 ## Critérios de sucesso
 

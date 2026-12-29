@@ -21,25 +21,26 @@ Uma entrega por vez, cada uma com branch e PR próprios. A próxima começa depo
 | Nº | Entrega | Especificação | Situação |
 | -- | ------- | ------------- | -------- |
 | 1 | Ruídos com volume no foco | [5, parte 1](specs/05-focus-sounds.md) | No ar. Falta testar com a tela do celular apagada |
-| 2 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | Na fila |
-| 3 | Proteção do repositório | [8, parte 1](specs/08-account-and-sync.md) | Aguarda aprovação |
-| 4 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Aguarda aprovação |
-| 5 | Entrar na conta | [8, parte 3](specs/08-account-and-sync.md) | Aguarda aprovação |
-| 6 | Sincronizar tarefas e focos | [8, parte 4](specs/08-account-and-sync.md) | Aguarda aprovação |
-| 7 | Importar cartões | [7, parte 1](specs/07-review-cards.md) | Aguarda aprovação |
-| 8 | Sessão de revisão, com três formatos e tempo opcional | [7, parte 2](specs/07-review-cards.md) | Aguarda aprovação |
-| 9 | Progresso por tema | [7, parte 3](specs/07-review-cards.md) | Aguarda aprovação |
-| 10 | Cartões do dia em Today | [7, parte 4](specs/07-review-cards.md) | Aguarda aprovação |
-| 11 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | Aguarda aprovação |
-| 12 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | Aguarda aprovação |
-| 13 | Calendário das metas | [9, parte 3](specs/09-goals.md) | Aguarda aprovação |
-| 14 | Mensagens no foco e na pausa | [6, parte 1](specs/06-study-support.md) | Aguarda aprovação |
-| 15 | Tarefa de estudo e convite para lembrar | [6, parte 2](specs/06-study-support.md) | Aguarda aprovação |
-| 16 | Revisão espaçada de tarefas sem cartões | [6, parte 3](specs/06-study-support.md) | Aguarda aprovação |
-| 17 | Chuva e mar | [5, parte 3](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
-| 18 | Música instrumental | [5, parte 4](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
-| 19 | Servidor na AWS | Sem especificação | Depois da sincronização em uso |
-| 20 | Aviso das metas com o app fechado | [9, parte 4](specs/09-goals.md) | Aguarda aprovação e uma mudança na constituição |
+| 2 | Cartões prontos de redes, níveis e sessão de revisão | [7, parte 1](specs/07-review-cards.md) | Aguarda aprovação |
+| 3 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | Aguarda aprovação |
+| 4 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | Aguarda aprovação |
+| 5 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | Na fila |
+| 6 | Proteção do repositório | [8, parte 1](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 7 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 8 | Entrar na conta | [8, parte 3](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 9 | Sincronizar tarefas e focos | [8, parte 4](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 10 | Progresso por tema | [7, parte 4](specs/07-review-cards.md) | Aguarda aprovação |
+| 11 | Cartões do dia em Today | [7, parte 5](specs/07-review-cards.md) | Aguarda aprovação |
+| 12 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | Aguarda aprovação |
+| 13 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | Aguarda aprovação |
+| 14 | Calendário das metas | [9, parte 3](specs/09-goals.md) | Aguarda aprovação |
+| 15 | Mensagens no foco e na pausa | [6, parte 1](specs/06-study-support.md) | Aguarda aprovação |
+| 16 | Tarefa de estudo e convite para lembrar | [6, parte 2](specs/06-study-support.md) | Aguarda aprovação |
+| 17 | Revisão espaçada de tarefas sem cartões | [6, parte 3](specs/06-study-support.md) | Aguarda aprovação |
+| 18 | Chuva e mar | [5, parte 3](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
+| 19 | Música instrumental | [5, parte 4](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
+| 20 | Servidor na AWS | Sem especificação | Depois da sincronização em uso |
+| 21 | Aviso das metas com o app fechado | [9, parte 4](specs/09-goals.md) | Aguarda aprovação e uma mudança na constituição |
 
 ## O que decide se uma ideia entra
 
