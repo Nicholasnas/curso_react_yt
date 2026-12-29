@@ -38,11 +38,11 @@ Tela **Goals**, aberta pelo menu da engrenagem. Os textos do app são em inglês
 ```text
 Goals                                        [New goal]
 
-This year
+Year
   React course                      12 of 40 steps
   1 step a day, Mon to Fri          Ends around Jul 8
 
-This month
+Month
   ○ Organize my notes
 ```
 
@@ -64,7 +64,7 @@ Calendar      Module 1 Basics       8 of 8
 
 | Parte | O que entra | Precisa de |
 | ----- | ----------- | ---------- |
-| 1 | Metas, módulos e etapas | Sincronização ([especificação 8](08-account-and-sync.md), parte 4) |
+| 1 | Metas, módulos e etapas | Nada |
 | 2 | Ritmo diário e etapa da vez em Today | Parte 1 |
 | 3 | Calendário | Parte 2 |
 | 4 | Aviso com o app fechado | Parte 2 e um servidor que rode na hora marcada |
@@ -77,8 +77,8 @@ Calendar      Module 1 Basics       8 of 8
 | Fazer um pouco por dia, em etapas | O ritmo é a regra principal | Pedido da pessoa | s |
 | Calendário e aviso | Entram, em partes separadas | Pedido da pessoa | s |
 | Dia perdido | A etapa continua sendo a próxima, e as datas seguintes andam | Acumular levaria a várias etapas no mesmo dia | s |
-| Quando entra | Depois da sincronização | Uma meta anual em um navegador só pode se perder no meio do ano | s |
-| Ordem em relação aos cartões | Depois deles | A revisão espaçada foi pedida antes | n |
+| Quando entra | Agora, antes da sincronização (decisão 35) | Pedido da pessoa. O risco de perder a meta com os dados do navegador é coberto pelo Export até lá | s |
+| Ordem em relação aos cartões | Logo depois da primeira parte deles | As duas servem ao uso diário já na primeira entrega | n |
 | Ritmo sugerido | 1 etapa por dia, de segunda a sexta | É o menor passo, e a pessoa pode mudar | n |
 | Máximo por dia | 3 etapas por meta | Acima disso o ritmo perde o sentido. "One more step" atende a um dia com mais tempo | n |
 | Fazer mais que o ritmo | Permitido, só quando a pessoa pede | A pessoa decide (princípio 4) | n |
@@ -100,7 +100,7 @@ As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 
 **Critérios de aceite**:
 
-1. O sistema DEVE criar uma meta com nome e período: "This week", "This month" ou "This year"
+1. O sistema DEVE criar uma meta com nome e período: semana, mês ou ano, o atual ou o próximo ("This year" ou "Next year"), mostrando a data em que ele termina
 2. O sistema DEVE aceitar meta sem etapas, meta só com etapas e meta com módulos e etapas
 3. QUANDO a pessoa cola uma lista o sistema DEVE mostrar quantos módulos e etapas encontrou antes de gravar
 4. QUANDO uma linha colada começa com `#` o sistema DEVE tratá-la como módulo, e as linhas seguintes, como etapas dele
@@ -110,7 +110,7 @@ As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 8. QUANDO o período termina com a meta em aberto o sistema DEVE mostrá-la em "Not finished", com a opção de trocar o período
 9. QUANDO a pessoa exclui uma meta o sistema DEVE oferecer Undo por 8 segundos e manter as tarefas que já foram criadas
 10. QUANDO a pessoa exporta a cópia do app o sistema DEVE incluir as metas
-11. ENQUANTO a pessoa está na conta dela o sistema DEVE sincronizar as metas com as mesmas regras das tarefas
+11. QUANDO a sincronização existir o sistema DEVE incluir as metas, com as mesmas regras das tarefas
 
 **Teste independente**: colar 2 módulos com 3 etapas cada cria uma meta com "0 of 6 steps".
 
@@ -180,6 +180,8 @@ As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 
 ## Dados
 
+O detalhe está no [plano](../plans/goals.md).
+
 - As metas ficam em uma chave própria, `metas`, com a própria função de normalização. Um erro nela não atinge as tarefas (decisão 5).
 - A tarefa ganha um campo com o id da etapa, vazio por padrão em `normalizar()`. Tarefas antigas não mudam.
 - A tarefa criada por uma etapa usa um id calculado a partir do id da etapa. Duas abas chegam ao mesmo id, e a tarefa não se duplica.
@@ -195,7 +197,7 @@ Isso muda o princípio 3 da [constituição](../constitution.md), que hoje diz q
 
 - **Apoio ao estudo (6):** se "Study task" já existir, ele pode ser ligado na meta e vale para todas as etapas dela.
 - **Cartões (7):** a meta cuida de avançar no conteúdo, e os cartões cuidam de não esquecê-lo. As duas coisas aparecem em Today sem depender uma da outra.
-- **Sincronização (8):** a parte 1 usa a mesma base e as mesmas regras de conflito.
+- **Sincronização (8):** quando ela chegar, as metas usam a mesma base e as mesmas regras de conflito.
 
 ## Rastreio dos requisitos
 

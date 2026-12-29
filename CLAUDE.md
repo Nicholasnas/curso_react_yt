@@ -15,6 +15,7 @@ Leia o que a tarefa pedir, antes de mudar o código:
 | `docs/guidelines.md` | Escrever código, tela ou teste: padrões obrigatórios e lista do que é estar pronto |
 | `docs/decisions.md` | Propor outro caminho: o que já foi decidido e por quê |
 | `docs/specs/` | Propor função nova (o texto vem antes do código) ou entender o que foi aprovado |
+| `docs/plans/` | Implementar o que foi aprovado: tarefas, testes e ordem de cada entrega |
 | `README.md` | Rodar, testar e publicar |
 
 Mudou o comportamento, o formato dos dados ou uma decisão? Atualize o arquivo correspondente no mesmo PR.

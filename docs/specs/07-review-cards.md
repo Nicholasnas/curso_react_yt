@@ -1,7 +1,7 @@
 # Cartões de revisão
 
-**Situação:** rascunho
-**Aprovação:** pendente
+**Situação:** aprovada, aguardando o [plano](../plans/review-cards.md)
+**Aprovação:** 29/12/2026
 
 ## Problema
 
@@ -32,7 +32,7 @@ Uma página pessoal, usada como referência, já resolve boa parte do problema. 
 
 | Origem | O que é | Onde fica |
 | ------ | ------- | --------- |
-| Prontos | Fundamentos que servem para qualquer pessoa da área | Dentro do app, no repositório |
+| Prontos | Conteúdo que serve para qualquer pessoa da área, como fundamentos, Docker, Git e full stack | Dentro do app, no repositório |
 | Da pessoa | O que ela está estudando, a partir das próprias anotações | Só no aparelho dela, por arquivo importado |
 
 Os dois tipos aparecem juntos na revisão e seguem as mesmas regras.
@@ -140,7 +140,7 @@ A leitura foi dos resumos dos artigos, e não dos textos completos.
 
 | Parte | O que entra |
 | ----- | ----------- |
-| 1 | Redes já no app, escolha do nível e sessão com os três formatos |
+| 1 | Redes, Docker, Git e full stack já no app, escolha do nível e sessão com os três formatos |
 | 2 | Tempo por questão |
 | 3 | Importar os próprios cartões e o progresso da página atual |
 | 4 | Progresso por tema e sugestão do que rever primeiro |
@@ -185,15 +185,15 @@ Cada assunto novo é uma entrega pequena, só com conteúdo.
 
 **Critérios de aceite**:
 
-1. O sistema DEVE trazer o assunto Redes com 30 cartões, 10 por nível, sem importar nada, sem conta e sem internet depois da primeira visita
+1. O sistema DEVE trazer Redes, com 30 cartões e 10 por nível, e os cartões gerais de Docker, Git e desenvolvimento full stack da página atual, sem importar nada, sem conta e sem internet depois da primeira visita
 2. O sistema DEVE carregar os cartões só quando a tela de revisão abre, sem atrasar a lista de tarefas
 3. QUANDO uma versão nova muda o texto de um cartão com o mesmo id o sistema DEVE manter o progresso
 4. O sistema DEVE permitir esconder um assunto que a pessoa não estuda e mostrá-lo de novo
 5. QUANDO a pessoa exporta a cópia do app o sistema DEVE levar o progresso dos cartões prontos, sem repetir o texto deles
-6. Cada pergunta pronta DEVE ter quatro alternativas plausíveis, uma certa, um motivo curto para cada uma, um nível e uma fonte confiável
+6. Cada cartão pronto DEVE ter nível, fonte confiável e quatro alternativas plausíveis, uma certa e todas com motivo, ou uma resposta aberta, que só serve para "Flashcards"
 7. SE um cartão pronto descumpre o item 6 os testes do projeto DEVEM falhar
 
-**Teste independente**: abrir `/review` pela primeira vez mostra Redes com 30 cartões, e a lista de tarefas continua igual.
+**Teste independente**: abrir `/review` pela primeira vez mostra Networks com 30 cartões, e a lista de tarefas continua igual.
 
 ### P1: Escolher a dificuldade
 
