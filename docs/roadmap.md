@@ -27,7 +27,7 @@ Uma entrega por vez, cada uma com branch e PR próprios. A próxima começa depo
 | 5 | Entrar na conta | [8, parte 3](specs/08-account-and-sync.md) | Aguarda aprovação |
 | 6 | Sincronizar tarefas e focos | [8, parte 4](specs/08-account-and-sync.md) | Aguarda aprovação |
 | 7 | Importar cartões | [7, parte 1](specs/07-review-cards.md) | Aguarda aprovação |
-| 8 | Sessão de revisão | [7, parte 2](specs/07-review-cards.md) | Aguarda aprovação |
+| 8 | Sessão de revisão, com três formatos e tempo opcional | [7, parte 2](specs/07-review-cards.md) | Aguarda aprovação |
 | 9 | Progresso por tema | [7, parte 3](specs/07-review-cards.md) | Aguarda aprovação |
 | 10 | Cartões do dia em Today | [7, parte 4](specs/07-review-cards.md) | Aguarda aprovação |
 | 11 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | Aguarda aprovação |
