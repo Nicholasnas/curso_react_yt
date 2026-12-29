@@ -30,12 +30,16 @@ Uma entrega por vez, cada uma com branch e PR próprios. A próxima começa depo
 | 8 | Sessão de revisão | [7, parte 2](specs/07-review-cards.md) | Aguarda aprovação |
 | 9 | Progresso por tema | [7, parte 3](specs/07-review-cards.md) | Aguarda aprovação |
 | 10 | Cartões do dia em Today | [7, parte 4](specs/07-review-cards.md) | Aguarda aprovação |
-| 11 | Mensagens no foco e na pausa | [6, parte 1](specs/06-study-support.md) | Aguarda aprovação |
-| 12 | Tarefa de estudo e convite para lembrar | [6, parte 2](specs/06-study-support.md) | Aguarda aprovação |
-| 13 | Revisão espaçada de tarefas sem cartões | [6, parte 3](specs/06-study-support.md) | Aguarda aprovação |
-| 14 | Chuva e mar | [5, parte 3](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
-| 15 | Música instrumental | [5, parte 4](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
-| 16 | Servidor na AWS | Sem especificação | Depois da sincronização em uso |
+| 11 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | Aguarda aprovação |
+| 12 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | Aguarda aprovação |
+| 13 | Calendário das metas | [9, parte 3](specs/09-goals.md) | Aguarda aprovação |
+| 14 | Mensagens no foco e na pausa | [6, parte 1](specs/06-study-support.md) | Aguarda aprovação |
+| 15 | Tarefa de estudo e convite para lembrar | [6, parte 2](specs/06-study-support.md) | Aguarda aprovação |
+| 16 | Revisão espaçada de tarefas sem cartões | [6, parte 3](specs/06-study-support.md) | Aguarda aprovação |
+| 17 | Chuva e mar | [5, parte 3](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
+| 18 | Música instrumental | [5, parte 4](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
+| 19 | Servidor na AWS | Sem especificação | Depois da sincronização em uso |
+| 20 | Aviso das metas com o app fechado | [9, parte 4](specs/09-goals.md) | Aguarda aprovação e uma mudança na constituição |
 
 ## O que decide se uma ideia entra
 

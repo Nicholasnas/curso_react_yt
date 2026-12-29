@@ -59,7 +59,7 @@ estiver errado, sem escolher em silêncio.
   instalável): concluídas em 23/12/2026.
 - PRD "Rotina diária em inglês", entregas 1 a 5 (app em inglês, novo visual, rotina diária, duração do foco e
   resumo, planejar arrastando): concluídas em 23/12/2026.
-- Sons, apoio ao estudo e cartões (especificações 5 a 7): a ordem e a situação ficam em `docs/roadmap.md`.
+- Sons, apoio ao estudo, cartões e metas (especificações 5 a 7 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
 - Etapa 7, conta e sincronização: servidor em Python com FastAPI (decisão 29), em `docs/specs/08-account-and-sync.md`.
   Rascunho: nenhum código antes da aprovação.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.

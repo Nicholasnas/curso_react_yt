@@ -34,5 +34,6 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 28 | Ruído gerado no aparelho, sem arquivo nem biblioteca | Funciona sem internet, não pesa no download e não exige licença | Só serve para ruído. Chuva e música vão precisar de arquivo |
 | 29 | Servidor em Python com FastAPI, começando pela [especificação 8](specs/08-account-and-sync.md) | Os cartões precisam funcionar em mais de um aparelho, e o FastAPI já traz validação e documentação da API. Go foi avaliado: o ganho aparece com muitos acessos ao mesmo tempo | Mais uma parte para manter, e menos velocidade bruta que em Go |
 | 30 | Anotações ficam em um aplicativo próprio, fora do app | Escrever e organizar notas já é bem resolvido por outros programas, e aqui viraria mais uma tela para manter | O conteúdo entra no app só como cartão, por arquivo importado |
+| 31 | Metas com etapas e ritmo diário, em tela própria, começando pela [especificação 9](specs/09-goals.md) | Um pouco por dia evita acumular, e a etapa da vez aparece em Today sem a pessoa procurar | Mais uma tela e mais um tipo de dado. Projetos sem ritmo e etiquetas continuam de fora |
 
-As decisões 1 a 3 são de 18/12/2026, a 30 é de 24/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.
+As decisões 1 a 3 são de 18/12/2026, a 30 é de 24/12/2026, a 31 é de 29/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.

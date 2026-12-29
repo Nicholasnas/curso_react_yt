@@ -80,7 +80,8 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 | Item | Motivo |
 | ---- | ------ |
 | Login e sincronização | Em especificação (decisão 29). Até lá, exportar e importar leva as tarefas de um aparelho a outro |
-| Aviso com o app fechado | Exige servidor e Web Push |
+| Metas e calendário | Em especificação (decisão 31) |
+| Aviso com o app fechado | Exige servidor e Web Push. Para as metas, está na [especificação 9](specs/09-goals.md) |
 | Prazo com hora | Sem aviso com o app fechado, a hora prometeria mais do que entrega |
 | Etiquetas e projetos | Organizam mais, sem ajudar a escolher o que fazer agora |
 | Filtros na lista | Today já separa o que importa |
