@@ -7,7 +7,7 @@ const ACERTO_PARA_AVANCAR = 0.8
 // O passo volta a zero no erro, então acima de zero a última revisão foi um acerto
 const acertouPorUltimo = ({ passo }) => passo > 0
 
-function estaFirme(cartoes, revisoes) {
+export function estaFirme(cartoes, revisoes) {
   const respondidos = cartoes.map(({ id }) => revisoes[id]).filter(Boolean)
   if (respondidos.length < Math.min(MINIMO_DE_RESPOSTAS, cartoes.length)) return false
   return respondidos.filter(acertouPorUltimo).length >= respondidos.length * ACERTO_PARA_AVANCAR

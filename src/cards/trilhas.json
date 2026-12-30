@@ -1,0 +1,17 @@
+{
+  "conceitos": [
+    { "id": "so-processos", "assunto": "sistemas", "tema": "Processos e threads", "ajudam": [] },
+    { "id": "so-memoria", "assunto": "sistemas", "tema": "Memória", "ajudam": ["so-processos"] },
+    { "id": "so-concorrencia", "assunto": "sistemas", "tema": "Concorrência", "ajudam": ["so-processos"] },
+    { "id": "py-tarefas", "assunto": "python", "tema": "Tarefas ao mesmo tempo", "ajudam": ["so-concorrencia"] },
+    { "id": "bd-transacoes", "assunto": "banco", "tema": "Transações", "ajudam": ["so-concorrencia"] },
+    { "id": "eng-falhas", "assunto": "engenharia", "tema": "Falhas entre serviços", "ajudam": ["bd-transacoes"] }
+  ],
+  "trilhas": [
+    {
+      "id": "concorrencia",
+      "nome": "Concurrency in practice",
+      "conceitos": ["so-processos", "so-memoria", "so-concorrencia", "py-tarefas", "bd-transacoes", "eng-falhas"]
+    }
+  ]
+}
