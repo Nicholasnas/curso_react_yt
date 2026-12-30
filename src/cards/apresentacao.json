@@ -63,10 +63,15 @@
     }
   },
   "python": {
-    "texto": "É muito usado em back-end, dados e IA. Aqui o foco é uma API segura, com FastAPI e banco de dados.",
+    "texto": "É muito usado em back-end, dados e IA. Aqui estão a linguagem, os testes e a construção de uma API segura com FastAPI.",
     "temas": {
       "Login e segurança": "Guardar senha com hash, manter a sessão e proteger rotas. Erros aqui expõem dados de pessoas.",
-      "FastAPI e banco": "Rotas com validação, sessão do banco e migrações: o caminho de uma API do pedido até os dados."
+      "FastAPI e banco": "Rotas com validação, sessão do banco e migrações: o caminho de uma API do pedido até os dados.",
+      "Base da linguagem": "Como o Python guarda valores e passa dados. A maioria dos erros estranhos do começo vem daqui.",
+      "Funções e classes": "Organizar o código em partes que se reaproveitam, sem que uma mude o estado da outra por acidente.",
+      "Erros e recursos": "Tratar o que dá errado e devolver o que foi aberto, como arquivos e conexões.",
+      "Tarefas ao mesmo tempo": "Quando usar async, threads ou processos. A escolha errada deixa a API lenta mesmo com pouco uso.",
+      "Testes e ambiente": "Provar que o código funciona e fazer com que ele rode igual em outra máquina."
     }
   },
   "git": {

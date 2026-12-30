@@ -11,9 +11,9 @@ beforeAll(async () => {
 const problemas = (falha) => cartoes.filter(falha).map(({ id }) => id)
 
 describe('cartões prontos', () => {
-  it('são 515, sem id repetido, e todo assunto da lista tem cartões', () => {
-    expect(cartoes).toHaveLength(515)
-    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(515)
+  it('são 545, sem id repetido, e todo assunto da lista tem cartões', () => {
+    expect(cartoes).toHaveLength(545)
+    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(545)
     expect([...new Set(cartoes.map(({ assunto }) => assunto))].sort()).toEqual(ASSUNTOS.map(({ id }) => id).sort())
   })
 
@@ -52,7 +52,7 @@ describe('cartões prontos', () => {
 
   it('os que têm alternativas trazem quatro, diferentes, com uma certa e todas com motivo', () => {
     const comAlternativas = cartoes.filter(({ tipo }) => tipo === 'alternativas')
-    expect(comAlternativas).toHaveLength(319)
+    expect(comAlternativas).toHaveLength(349)
     const falha = ({ tipo, alternativas }) =>
       tipo === 'alternativas' &&
       (alternativas.length !== 4 ||
