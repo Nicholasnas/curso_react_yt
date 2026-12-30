@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { criarCopia } from '@/backup/backup'
 import { criarFoco } from '@/focos/focos'
+import { metaDeTeste } from '../../helpers/metas'
 import { renderApp } from '../../helpers/renderApp'
 
 const NOW = '2026-12-23T12:00:00.000Z'
@@ -98,6 +99,35 @@ describe('Seus dados', () => {
     await escolher(grande)
     expect(await screen.findByText('The file is larger than 5 MB.')).toBeInTheDocument()
     expect(grande.text).not.toHaveBeenCalled()
+  })
+
+  describe('metas', () => {
+    const meta = (id, nome) => metaDeTeste({ id, nome, ritmo: null })
+    const nomes = () => ler('metas').map(({ nome }) => nome)
+    const comMetas = (metas) => arquivo(criarCopia({ tasks: doArquivo, focos: [], metas, nowIso: NOW }))
+    beforeEach(() => localStorage.setItem('metas', JSON.stringify([meta('m', 'Mine')])))
+
+    it('Merge mantém a que já existe e acrescenta as novas', async () => {
+      await escolher(comMetas([meta('m', 'From file'), meta('n', 'New')]))
+      expect(await screen.findByText(/It also has 2 goals\./)).toBeInTheDocument()
+      await userEvent.click(botao('Merge'))
+      expect(nomes()).toEqual(['Mine', 'New'])
+    })
+
+    it('Replace troca as metas e guarda as anteriores', async () => {
+      await escolher(comMetas([meta('n', 'New')]))
+      await userEvent.click(await screen.findByRole('button', { name: 'Replace' }))
+      await userEvent.click(botao('Yes, replace all'))
+      expect(nomes()).toEqual(['New'])
+      expect(ler('metas_backup').map(({ nome }) => nome)).toEqual(['Mine'])
+    })
+
+    it.each(['Merge', 'Replace'])('uma cópia antiga mantém as metas, em %s', async (modo) => {
+      await escolher(arquivo())
+      await userEvent.click(await screen.findByRole('button', { name: modo }))
+      if (modo === 'Replace') await userEvent.click(botao('Yes, replace all'))
+      expect(nomes()).toEqual(['Mine'])
+    })
   })
 
   describe('revisão de cartões', () => {

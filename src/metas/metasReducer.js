@@ -64,6 +64,9 @@ export function metasReducer(metas, acao) {
         ultimoDia: pendentesDe(meta).length === 0 ? null : meta.ultimoDia,
       }))
 
+    case 'trocarModulos':
+      return nosModulos(metas, id, () => acao.modulos)
+
     case 'renomearModulo':
       return nosModulos(metas, id, (modulos) =>
         modulos.map((modulo) => (modulo.id === acao.moduloId ? { ...modulo, nome: acao.nome.trim() } : modulo)),

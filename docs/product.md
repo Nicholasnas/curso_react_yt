@@ -16,7 +16,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 ### Navegação
 
-- Uma barra no topo leva às partes do app com um toque: **Tasks**, **Review** e **Summary**. A atual fica destacada.
+- Uma barra no topo leva às partes do app com um toque: **Tasks**, **Goals**, **Review** e **Summary**. A atual fica destacada.
 - A engrenagem, ao lado da barra, guarda só configurações: exportar, importar e sobre.
 - As telas de dentro, como a de uma tarefa ou de um assunto, têm a seta de voltar no lugar da barra.
 
@@ -59,6 +59,19 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - No fim de cada período há três bipes, notificação do sistema e vibração no Android. Negar a permissão só tira a notificação.
 - Com a tela do celular apagada, o aviso chega quando a pessoa volta ao app.
 
+### Metas (`/goals`)
+
+- Uma meta tem nome e período: semana, mês ou ano, o atual ou o próximo. A data em que ele termina fica à vista.
+- As etapas entram coladas em uma lista, uma por linha. Uma linha que começa com `#` dá nome a um módulo. O app mostra quantos módulos e etapas encontrou antes de gravar. O limite é de 500 etapas, com 200 caracteres cada.
+- O ritmo vai de 1 a 3 etapas por dia, nos dias da semana escolhidos. A sugestão é 1 por dia, de segunda a sexta. Sem ritmo, nada vai para Today sozinho.
+- Nos dias do ritmo, a próxima etapa aparece em Today como uma tarefa comum, com o nome da meta. As que já estão abertas contam, então os dias parados não se acumulam.
+- Levar a etapa para Later ou excluir a tarefa tira a etapa do dia. Ela volta no próximo dia do ritmo.
+- Concluir a tarefa marca a etapa, e marcar a etapa conclui a tarefa. Excluir uma tarefa concluída não desfaz a etapa.
+- "One more step" traz mais uma etapa. "Pause" para o ritmo e esconde a previsão.
+- A meta mostra o progresso, quantas etapas cabem na semana e quando deve terminar. Se a previsão passa do período, o app mostra as duas datas e não muda o ritmo.
+- A última etapa oferece "Complete goal". Uma meta com o período encerrado vai para "Not finished" e espera a decisão da pessoa.
+- Excluir uma meta, um módulo ou uma etapa oferece Undo por 8 segundos. As tarefas já criadas continuam.
+
 ### Revisão (`/review`)
 
 - Traz 425 cartões prontos: redes, Docker, Git, linguagens e desenvolvimento full stack. O cartão fica em português, e os botões, em inglês.
@@ -95,6 +108,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - **Colors** troca as cores do app, com uma amostra de cada tema: "Gray" (o padrão), "Light", "Dark" e "Dracula". Vale na hora, em todas as abas, e fica guardado no aparelho.
 - **Export** baixa uma cópia em JSON. **Import** mostra uma prévia e oferece Merge ou Replace.
 - Merge nunca altera uma tarefa que já existe. Replace pede confirmação e guarda a lista anterior.
+- A cópia leva também as metas. Merge acrescenta só as novas, e Replace troca todas e guarda as anteriores. Uma cópia antiga, sem metas, não mexe nas atuais.
 - A cópia leva também o progresso da revisão. Nos dois modos, vale a revisão mais recente de cada cartão, e nenhuma é apagada.
 - **About** (`/sobre`): como usar.
 
@@ -108,7 +122,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 | Item | Motivo |
 | ---- | ------ |
 | Login e sincronização | Em especificação (decisão 29). Até lá, exportar e importar leva as tarefas de um aparelho a outro |
-| Metas e calendário | Em especificação (decisão 31) |
+| Calendário das metas | Aprovado, na próxima entrega (decisão 31) |
 | Aviso com o app fechado | Exige servidor e Web Push. Para as metas, está na [especificação 9](specs/09-goals.md) |
 | Prazo com hora | Sem aviso com o app fechado, a hora prometeria mais do que entrega |
 | Etiquetas e projetos | Organizam mais, sem ajudar a escolher o que fazer agora |

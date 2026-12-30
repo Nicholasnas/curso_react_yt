@@ -12,7 +12,7 @@ O app começou como um gerenciador de tarefas. Ele passa a cuidar de três momen
 | ------- | --------------------------- | -------- |
 | Escolher | Em que eu coloco minha energia agora? | No ar |
 | Focar | Como eu me mantenho nisso e descanso bem? | Timer e ruídos no ar |
-| Aprender | Como eu não esqueço o que estudei? | Cartões prontos feitos. Metas em plano |
+| Aprender | Como eu não esqueço o que estudei? | Cartões prontos e metas feitos. Falta publicar |
 
 ## Ordem das entregas
 
@@ -22,8 +22,8 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fi
 | -- | ------- | ------------- | -------- |
 | 1 | Ruídos com volume no foco | [5, parte 1](specs/05-focus-sounds.md) | No ar. Falta testar com a tela do celular apagada |
 | 2 | Cartões prontos de redes, níveis e sessão de revisão | [7, parte 1](specs/07-review-cards.md) | Feita. Falta publicar |
-| 3 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
-| 4 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
+| 3 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | Feita. Falta publicar |
+| 4 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | Feita. Falta publicar |
 | 5 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | Feita. Falta publicar |
 | 6 | Calendário das metas | [9, parte 3](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
 | 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |

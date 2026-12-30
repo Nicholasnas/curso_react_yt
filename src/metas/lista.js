@@ -3,7 +3,7 @@ import { LIMITES_DA_META } from './model'
 const MODULO = /^#+\s*/
 const MARCADOR = /^(?:[-*•]\s+|\d+[.)]\s+)?(?:\[[ xX]?\]\s+)?/
 
-export function lerLista(texto) {
+export function lerLista(texto, jaExistem = 0) {
   const modulos = []
   const erros = []
   let etapas = 0
@@ -26,6 +26,10 @@ export function lerLista(texto) {
     etapas += 1
   })
 
-  if (etapas > LIMITES_DA_META.etapas) erros.push(`The list has ${etapas} steps. The limit is ${LIMITES_DA_META.etapas}.`)
+  const total = etapas + jaExistem
+  if (total > LIMITES_DA_META.etapas) {
+    const quem = jaExistem > 0 ? 'The goal would have' : 'The list has'
+    erros.push(`${quem} ${total} steps. The limit is ${LIMITES_DA_META.etapas}.`)
+  }
   return { modulos, etapas, erros }
 }

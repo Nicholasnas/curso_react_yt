@@ -5,6 +5,8 @@ import BarraDoApp from "../components/BarraDoApp.jsx";
 import Title from "../components/Title.jsx";
 import { useAgora } from "../hooks/useAgora.js";
 import { diaDaSemanaEData, diaLocal } from "../lib/datas.js";
+import { metaDaEtapa } from "../metas/ligacao.js";
+import { useMetas } from "../metas/metasContexto.js";
 import { timerDe } from "../pomodoro/timers.js";
 import { useTimers } from "../pomodoro/usePomodoro.js";
 import { useAcoesComDesfazer } from "../tasks/desfazerContexto.js";
@@ -14,6 +16,7 @@ function HomePage(){
   const { tasks, getTask, addTask, toggleTask } = useTasks();
   const { planejar } = useAcoesComDesfazer();
   const { timers } = useTimers();
+  const { metas } = useMetas();
   const hoje = diaLocal(useAgora());
   const emAndamento = timers.ativa === null ? undefined : getTask(timers.ativa);
 
@@ -34,6 +37,7 @@ function HomePage(){
         <AddTask hoje={hoje} onTaskSubmit={addTask} />
         <Tasks tasks={tasks}
           andamentoDe={andamentoDe}
+          metaDe={({ stepId }) => metaDaEtapa(metas, stepId)?.nome}
           onTaskClick={toggleTask}
           onPlan={planejar}
           />

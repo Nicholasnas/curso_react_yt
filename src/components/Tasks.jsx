@@ -11,7 +11,7 @@ import { concluidaAntesDe, concluidasPorDia, estaEmHoje, progressoDeHoje, seloDe
 
 const mesmoAlvo = (a, b) => a?.secao === b?.secao && a?.antesDe === b?.antesDe && a?.depoisDe === b?.depoisDe;
 
-function Tasks({ tasks, andamentoDe, onTaskClick, onPlan }) {
+function Tasks({ tasks, andamentoDe, metaDe, onTaskClick, onPlan }) {
   const agora = useAgora();
   const sensors = useSensoresDeArraste(coordenadasEntreSecoes);
   const [verConcluidas, setVerConcluidas] = useState(false);
@@ -66,6 +66,7 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onPlan }) {
         hoje={hoje}
         andamento={andamentoDe(task.id)}
         selo={seloDeHoje(task, hoje)}
+        meta={metaDe(task)}
         onToggle={onTaskClick}
         onPlan={onPlan}
       />

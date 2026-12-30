@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { criarCopia, lerCopia, nomeDoArquivo, LIMITE_BYTES } from '@/backup/backup'
 import { PREFERENCIAS_PADRAO } from '@/cards/storage'
 import { criarFoco } from '@/focos/focos'
+import { normalizarMetas } from '@/metas/model'
 import { criarTarefa } from '@/tasks/model'
+import { metaDeTeste } from '../../helpers/metas'
 
 const NOW = '2026-12-23T12:00:00.000Z'
 const tasks = [{ ...criarTarefa('Um', 'desc', NOW, 'a'), priority: 'alta', pomodorosDone: 3 }, criarTarefa('Dois', '', NOW, 'b')]
@@ -43,6 +45,13 @@ describe('cópia das tarefas', () => {
     const r = lerCopia(texto, NOW)
     expect(r.tasks).toEqual([criarTarefa('X', '', NOW, 'x')])
     expect(r.focos).toEqual([])
+  })
+
+  it('leva as metas, valida o que veio, e uma cópia antiga diz que não as tem', () => {
+    const metas = normalizarMetas([metaDeTeste()])
+    expect(lerCopia(criarCopia({ tasks, focos, metas, nowIso: NOW }), NOW).metas).toEqual(metas)
+    expect(lerCopia(criarCopia({ tasks, focos, metas: [5], nowIso: NOW }), NOW).metas).toEqual([])
+    expect(lerCopia(copia(), NOW).metas).toBeUndefined()
   })
 
   describe('revisão de cartões', () => {

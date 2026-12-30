@@ -18,17 +18,16 @@ export function DesfazerProvider({ children }) {
     return () => clearTimeout(id)
   }, [aviso])
 
+  const oferecerDesfazer = (texto, desfazer) => setAviso({ texto, desfazer })
+
   function excluir(id) {
     const index = tasks.findIndex((task) => task.id === id)
     if (index === -1) return
     const task = tasks[index]
     const timer = guardar(id)
-    setAviso({
-      texto: 'Task deleted',
-      desfazer: () => {
-        restoreTask(task, index)
-        devolver(id, timer)
-      },
+    oferecerDesfazer('Task deleted', () => {
+      restoreTask(task, index)
+      devolver(id, timer)
     })
     removeTask(id)
   }
@@ -38,7 +37,7 @@ export function DesfazerProvider({ children }) {
     if (index === -1) return
     const task = tasks[index]
     const adiada = naSecao(task, secao, diaLocal(Date.now())).dueDate !== task.dueDate
-    if (adiada) setAviso({ texto: 'Moved to tomorrow', desfazer: () => unplanTask(task, index) })
+    if (adiada) oferecerDesfazer('Moved to tomorrow', () => unplanTask(task, index))
     planTask(id, secao, vizinhos)
   }
 
@@ -48,7 +47,7 @@ export function DesfazerProvider({ children }) {
   }
 
   return (
-    <DesfazerContext.Provider value={{ excluir, planejar }}>
+    <DesfazerContext.Provider value={{ excluir, planejar, oferecerDesfazer }}>
       {children}
       <div role="status" className="pointer-events-none fixed inset-x-3 top-3 z-30 flex justify-center">
         {aviso && (

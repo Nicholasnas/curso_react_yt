@@ -75,13 +75,13 @@ Quem fica semanas sem abrir encontra só as etapas de um dia.
 | `src/metas/ritmo.js` | Etapas do dia e datas previstas |
 | `src/metas/ligacao.js` | Regra única entre etapa e tarefa |
 | `src/metas/storage.js` | Ler e gravar `metas` |
-| `src/metas/MetasContext.jsx` | `useMetas()` e a colocação das etapas do dia |
+| `src/metas/MetasProvider.jsx`, `src/metas/metasContexto.js` | A colocação das etapas do dia e `useMetas()` |
 | `src/pages/GoalsPage.jsx`, `src/pages/GoalPage.jsx` | Lista em `/goals` e detalhe em `/goals/:id` |
 | `src/components/goals/` | Formulário, prévia da lista, módulos, ritmo e calendário |
 
 ## Entrega 2: metas e ritmo
 
-Branch `feat/metas-com-ritmo`.
+Branch `feat/metas-com-ritmo`. **Feita em 29/12/2026.** Os módulos mudam de lugar por dois botões, para cima e para baixo, porque arrastar um bloco com 20 etapas dentro é difícil no celular. As etapas usam a alça.
 
 ### Tarefa 1: formato e lista colada
 
@@ -105,7 +105,7 @@ Testes:
 Testes:
 
 - Nenhuma ação altera o estado anterior.
-- Trocar o ritmo ou acrescentar etapas zera `ultimoDia`, para a mudança valer no mesmo dia.
+- Trocar o ritmo zera `ultimoDia`, para a mudança valer no mesmo dia. Acrescentar etapas só zera quando não havia nenhuma pendente, para não trazer de volta a que a pessoa levou para Later.
 - Concluir a última etapa não conclui a meta.
 - `metas` corrompida abre vazia, guarda o original em `metas_backup` e não muda as tarefas.
 
@@ -141,7 +141,7 @@ Testes:
 
 ### Tarefa 5: estado das metas
 
-- **Cria:** `MetasContext.jsx` e os testes
+- **Cria:** `MetasProvider.jsx`, `metasContexto.js` e os testes
 - **Muda:** `AppProviders.jsx`, com `MetasProvider` dentro de `TasksProvider`
 
 Testes:
@@ -154,7 +154,7 @@ Testes:
 ### Tarefa 6: lista e criação
 
 - **Cria:** `GoalsPage.jsx`, `NovaMeta.jsx`, `PreviaDaLista.jsx` e os testes
-- **Muda:** `router.jsx` e `MenuConfiguracoes.jsx` (item "Goals")
+- **Muda:** `router.jsx` e `BarraDoApp.jsx` (parte "Goals", decisão 38)
 
 Testes:
 

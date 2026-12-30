@@ -79,6 +79,28 @@ async function conferirRevisao(page) {
   }
 }
 
+async function conferirMetas(page) {
+  await page.goto('/goals')
+  await conferir(page)
+  await page.getByRole('button', { name: 'New goal' }).click()
+  await page.getByRole('button', { name: 'Save' }).click()
+  await page.getByLabel('Name').fill('Learn everything about React and write it down with my own words')
+  await page.getByLabel('Steps', { exact: true }).fill(`# Basics\n${'x'.repeat(200)}\nProps\n${'y'.repeat(201)}`)
+  await conferir(page)
+  await page.getByLabel('Steps', { exact: true }).fill(`# Basics\n${'x'.repeat(200)}\nProps\n# ${'z'.repeat(200)}\nState`)
+  await conferir(page)
+  await page.getByRole('button', { name: 'Save' }).click()
+  await page.getByRole('checkbox').first().check()
+  await conferir(page)
+  await page.getByRole('button', { name: 'Edit goal' }).click()
+  await page.getByRole('button', { name: 'Edit steps' }).click()
+  await conferir(page)
+  await page.goto('/goals')
+  await conferir(page)
+  await page.goto('/')
+  await conferir(page)
+}
+
 const CASOS = [
   ...[320, 375, 1024, 1280].map((largura) => ({ largura, tema: 'padrao' })),
   ...['claro', 'escuro', 'dracula'].map((tema) => ({ largura: 375, tema })),
@@ -102,6 +124,7 @@ for (const { largura, tema } of CASOS) {
       await conferir(page)
     }
     await conferirRevisao(page)
+    await conferirMetas(page)
     await page.goto('/task/a')
     await page.getByRole('button', { name: 'Start', exact: true }).click()
     await conferir(page)
@@ -147,7 +170,7 @@ test('quem pede menos movimento não vê nenhuma transição nem animação', as
         return animationName !== 'none' || transitionDuration.split(',').some((valor) => parseFloat(valor) > 0)
       }).length,
     )
-  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/review', '/review/redes']) {
+  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/goals', '/review', '/review/redes']) {
     await page.goto(rota)
     await expect(page.getByRole('heading').first()).toBeVisible()
     expect(await animados(), rota).toBe(0)

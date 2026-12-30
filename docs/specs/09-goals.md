@@ -33,7 +33,7 @@ Avançar um pouco por dia. A pessoa define a meta e o ritmo uma vez, e o app col
 
 ## Como fica
 
-Tela **Goals**, aberta pelo menu da engrenagem. Os textos do app são em inglês (decisão 16).
+Tela **Goals**, aberta pela barra do topo (decisão 38). Os textos do app são em inglês (decisão 16).
 
 ```text
 Goals                                        [New goal]
@@ -99,7 +99,7 @@ As metas complementam a lista de tarefas: a meta guarda o plano longo, e Today c
 ### CU-01: Cadastrar um curso
 
 - **Quem:** pessoa que começou um curso com vários módulos
-- **Começa quando:** ela abre "Goals" no menu da engrenagem e toca em "New goal"
+- **Começa quando:** ela abre "Goals" na barra do topo e toca em "New goal"
 - **Caminho principal:**
   1. Dá um nome e escolhe semana, mês ou ano
   2. Cola a lista de aulas, com `#` no começo do nome de cada módulo
@@ -147,7 +147,7 @@ O calendário e o aviso ganham o próprio caso de uso no começo de cada parte.
 
 | Elemento | De onde vem |
 | -------- | ----------- |
-| Página com seta de voltar, título e coluna de 500 px | "Weekly summary" |
+| Página com seta de voltar, título e coluna de 500 px | Detalhes da tarefa |
 | Etapa com círculo para marcar | Lista de tarefas e etapas da tarefa |
 | Reordenar com alça, toque e teclado | Today e Later |
 | Etapa do dia como cartão comum, com timer | Today |
@@ -264,8 +264,8 @@ Isso muda o princípio 3 da [constituição](../constitution.md), que hoje diz q
 
 | Requisito | História | Parte | Situação |
 | --------- | -------- | ----- | -------- |
-| META-01 | P1: Metas, módulos e etapas | 1 | Pendente |
-| META-02 | P1: Ritmo diário | 2 | Pendente |
+| META-01 | P1: Metas, módulos e etapas | 1 | Feito. O critério 11 espera a sincronização |
+| META-02 | P1: Ritmo diário | 2 | Feito |
 | META-03 | P2: Calendário | 3 | Pendente |
 | META-04 | P3: Aviso com o app fechado | 4 | Pendente |
 

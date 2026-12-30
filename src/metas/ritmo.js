@@ -17,10 +17,14 @@ function comSituacao(meta, tasks, hoje) {
   })
 }
 
-export function etapasDoDia(meta, tasks, hoje) {
-  if (!emAndamento(meta) || !meta.ritmo.dias.includes(diaDaSemana(hoje))) return []
+export function esperaODia(meta, hoje) {
+  if (!emAndamento(meta) || !meta.ritmo.dias.includes(diaDaSemana(hoje))) return false
   // Também cobre o relógio que voltou: o dia já atendido não se repete
-  if (meta.ultimoDia !== null && meta.ultimoDia >= hoje) return []
+  return meta.ultimoDia === null || meta.ultimoDia < hoje
+}
+
+export function etapasDoDia(meta, tasks, hoje) {
+  if (!esperaODia(meta, hoje)) return []
   const vagas = Math.max(0, meta.ritmo.porDia - feitasNoDia(meta, hoje))
   const pendentes = comSituacao(meta, tasks, hoje)
   return [

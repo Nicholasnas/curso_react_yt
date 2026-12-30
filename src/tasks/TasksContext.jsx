@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react'
 import { v4 } from 'uuid'
 import { useOutraAba } from '../hooks/useOutraAba'
 import { diaLocal } from '../lib/datas'
@@ -24,6 +24,11 @@ export function TasksProvider({ storage = window.localStorage, children }) {
     if (Array.isArray(valor)) dispatch({ type: 'sync', tasks: normalizarLista(valor, agoraIso()) })
   })
 
+  const placeSteps = useCallback(
+    (etapas) => dispatch({ type: 'placeSteps', etapas, hoje: diaLocal(Date.now()), now: agoraIso() }),
+    [],
+  )
+
   const value = useMemo(
     () => ({
       tasks,
@@ -37,6 +42,7 @@ export function TasksProvider({ storage = window.localStorage, children }) {
       importTasks: (importadas, modo) => dispatch({ type: 'import', tasks: importadas, modo }),
       setTitle: (id, title) => dispatch({ type: 'setTitle', id, title }),
       setDescription: (id, description) => dispatch({ type: 'setDescription', id, description }),
+      placeSteps,
       planTask: (id, secao, { antesDe, depoisDe } = {}) =>
         dispatch({ type: 'plan', id, secao, antesDe, depoisDe, hoje: diaLocal(Date.now()) }),
       unplanTask: ({ id, todaySince, dueDate }, index) => dispatch({ type: 'unplan', id, todaySince, dueDate, index }),
@@ -51,7 +57,7 @@ export function TasksProvider({ storage = window.localStorage, children }) {
       moveSubtask: (id, from, to) => dispatch({ type: 'moveSubtask', id, from, to }),
       incrementPomodoro: (id) => dispatch({ type: 'incrementPomodoro', id }),
     }),
-    [tasks, naoSalvo],
+    [tasks, naoSalvo, placeSteps],
   )
 
   return <TasksContext.Provider value={value}>{children}</TasksContext.Provider>

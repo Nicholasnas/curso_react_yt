@@ -4,8 +4,8 @@ A [especificação](../specs/README.md) diz o que o app deve fazer. O plano diz 
 
 | Plano | Especificação | Situação |
 | ----- | ------------- | -------- |
-| [Revisão com cartões](review-cards.md) | [7](../specs/07-review-cards.md) | Aprovado em 29/12/2026. Entregas 1 e 3 feitas |
-| [Metas com ritmo diário](goals.md) | [9](../specs/09-goals.md) | Aprovado em 29/12/2026 |
+| [Revisão com cartões](review-cards.md) | [7](../specs/07-review-cards.md) | Aprovado em 29/12/2026. Entregas 1 e 3 feitas, e parte da 6 |
+| [Metas com ritmo diário](goals.md) | [9](../specs/09-goals.md) | Aprovado em 29/12/2026. Entrega 2 feita |
 
 ## Ordem
 
@@ -13,12 +13,12 @@ Cada linha é uma branch local, criada a partir da anterior. Elas são publicada
 
 | Nº | Entrega | O que a pessoa já consegue fazer no fim dela |
 | -- | ------- | -------------------------------------------- |
-| 1 | Revisão no app | Revisar 405 cartões prontos nos três formatos, por assunto e nível |
+| 1 | Revisão no app | Revisar 425 cartões prontos nos três formatos, por assunto e nível |
 | 2 | Metas e ritmo | Cadastrar um curso e receber a etapa do dia em Today |
 | 3 | Tempo por questão | Ligar o tempo na tela de início da revisão |
 | 4 | Calendário das metas | Ver o que foi feito e o que vem |
 | 5 | Importar cartões e progresso | Acrescentar os próprios cartões e trazer as datas da página atual |
-| 6 | Mais fundamentos | Estruturas de dados, engenharia de software, Python, sistemas operacionais, banco de dados e segurança, com 30 cartões cada |
+| 6 | Mais fundamentos | Engenharia de software e arquitetura, nuvem, banco de dados com Postgres, Python, estruturas de dados, sistemas operacionais e segurança, com 30 cartões cada |
 
 As entregas 1 e 2 vêm primeiro porque já servem sozinhas para o uso diário. A 6 é só conteúdo e pode avançar um assunto por vez.
 

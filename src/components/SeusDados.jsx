@@ -10,6 +10,8 @@ import {
   salvarPreferencias,
 } from "../cards/storage";
 import { acrescentarFocos, carregarFocos } from "../focos/storage";
+import { useMetas } from "../metas/metasContexto";
+import { guardarMetas } from "../metas/storage";
 import { guardarBackup } from "../tasks/storage";
 import { ITEM_DE_MENU } from "./itemDeMenu";
 import { useTasks } from "../tasks/TasksContext";
@@ -25,6 +27,10 @@ function baixar(texto, nome) {
 
 const contar = ({ length }) => `${length} ${length === 1 ? "task" : "tasks"}`;
 
+function contarMetas({ length } = []) {
+  return length === 0 ? "" : ` It also has ${length} ${length === 1 ? "goal" : "goals"}.`;
+}
+
 function contarRevisados(revisoes = {}) {
   const total = Object.keys(revisoes).length;
   return total === 0 ? "" : ` It also has ${total} reviewed ${total === 1 ? "card" : "cards"}.`;
@@ -38,6 +44,7 @@ function importarRevisao(storage, { revisoes, preferencias }) {
 
 export default function SeusDados({ storage = window.localStorage }) {
   const { tasks, getTask, importTasks } = useTasks();
+  const { metas, importar: importarMetas } = useMetas();
   const [copia, setCopia] = useState(null);
   const [confirmando, setConfirmando] = useState(false);
   const [mensagem, setMensagem] = useState("");
@@ -53,6 +60,7 @@ export default function SeusDados({ storage = window.localStorage }) {
     const copiaAtual = criarCopia({
       tasks,
       focos: carregarFocos(storage),
+      metas,
       revisoes: carregarRevisoes(storage),
       preferencias: carregarPreferencias(storage),
       nowIso: agora.toISOString(),
@@ -77,13 +85,18 @@ export default function SeusDados({ storage = window.localStorage }) {
     event.target.value = "";
   }
 
+  function guardarAtuais() {
+    return guardarBackup(storage, tasks) && (copia.metas === undefined || guardarMetas(storage, metas));
+  }
+
   function importar(modo) {
-    if (modo === "substituir" && !guardarBackup(storage, tasks)) {
+    if (modo === "substituir" && !guardarAtuais()) {
       limpar("Not enough space to back up your current list. Nothing was changed.");
       return;
     }
     acrescentarFocos(storage, copia.focos);
     importTasks(copia.tasks, modo);
+    if (copia.metas !== undefined) importarMetas(copia.metas, modo);
     limpar(
       importarRevisao(storage, copia)
         ? "Backup imported."
@@ -115,7 +128,7 @@ export default function SeusDados({ storage = window.localStorage }) {
             </p>
           ) : (
             <p>
-              This backup has {contar(copia.tasks)}, {novas} new to you.{contarRevisados(copia.revisoes)}
+              This backup has {contar(copia.tasks)}, {novas} new to you.{contarMetas(copia.metas)}{contarRevisados(copia.revisoes)}
             </p>
           )}
           <div className="flex flex-wrap gap-2">

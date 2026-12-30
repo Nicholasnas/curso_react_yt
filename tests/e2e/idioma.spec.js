@@ -54,6 +54,18 @@ test('UC-13: nenhuma tela mostra português, e o texto da pessoa fica como ela e
   await page.getByRole('button', { name: 'Edit title' }).click()
   await soEmIngles(page)
 
+  await page.goto('/goals')
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'New goal' }).click()
+  await page.getByLabel('Name').fill('Course')
+  await page.getByLabel('Steps', { exact: true }).fill('# One\nFirst\nSecond')
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('0 of 2 steps')).toBeVisible()
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'Edit steps' }).click()
+  await soEmIngles(page)
+
   await page.goto('/review')
   await expect(page.getByRole('link', { name: /^React/ })).toBeVisible()
   await soEmIngles(page)

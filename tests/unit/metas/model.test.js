@@ -51,6 +51,8 @@ describe('lerLista', () => {
     expect(lerLista(`# ${'x'.repeat(201)}`).erros).toHaveLength(1)
     expect(lerLista(Array(501).fill('A').join('\n')).erros).toEqual(['The list has 501 steps. The limit is 500.'])
     expect(lerLista(Array(500).fill('A').join('\n')).erros).toEqual([])
+    expect(lerLista('A\nB', 499).erros).toEqual(['The goal would have 501 steps. The limit is 500.'])
+    expect(lerLista('A', 499).erros).toEqual([])
   })
 })
 
