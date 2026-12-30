@@ -57,7 +57,7 @@ Como escrever código neste projeto. Os limites do que um assistente de IA pode 
 
 ## Pronto quando
 
-- [ ] Atende ao que foi pedido, sem função extra
+- [ ] Resolve o problema pedido na menor versão possível, sem função, opção ou enfeite extra (decisão 43)
 - [ ] Tarefas no formato antigo continuam abrindo
 - [ ] No fim da entrega, `npm test`, `npm run lint` e `npm run build` sem erros, e `npm run test:e2e` se a mudança aparece na tela
 - [ ] Conferido no navegador, em tamanho de computador e de celular

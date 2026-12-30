@@ -45,9 +45,11 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fi
 
 ## O que decide se uma ideia entra
 
-1. Ela ajuda a escolher, a focar ou a aprender?
-2. Vai ser usada toda semana?
-3. Cabe sem encher a tela principal?
-4. Funciona sem enviar dado para fora do aparelho?
+1. Qual problema ela resolve, em uma frase?
+2. Ela ajuda a escolher, a focar ou a aprender?
+3. O que já existe não resolve?
+4. Vai ser usada toda semana?
+5. Cabe sem encher a tela principal?
+6. Funciona sem enviar dado para fora do aparelho?
 
-Uma resposta "não" deixa a ideia de fora ou pede uma decisão nova em [`decisions.md`](decisions.md).
+Um problema que não cabe em uma frase, ou uma resposta "não", deixa a ideia de fora ou pede uma decisão nova em [`decisions.md`](decisions.md).

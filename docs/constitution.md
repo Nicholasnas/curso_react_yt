@@ -4,7 +4,7 @@ Os princípios que não mudam de uma entrega para outra. Toda especificação, d
 
 ## Princípios
 
-1. **Foco antes de tudo.** O app ajuda a escolher em que colocar a energia, a manter o foco e a lembrar do que foi estudado. Uma função só entra se vai ser usada e serve a um desses três momentos.
+1. **Foco antes de tudo.** O app ajuda a escolher em que colocar a energia, a manter o foco e a lembrar do que foi estudado. Uma função só entra se vai ser usada e serve a um desses três momentos. Entre duas soluções, vale a mais simples que resolve o problema, sem enfeite e sem opção que ninguém pediu.
 2. **Nenhuma tarefa se perde.** Tarefas antigas abrem em qualquer versão nova. Excluir uma tarefa pode ser desfeito, e substituir a lista pede confirmação.
 3. **Os dados são da pessoa.** Eles ficam no aparelho dela. O app não envia, não mede uso e não carrega nada de outros sites.
 4. **A pessoa decide.** O app não conclui nem apaga tarefa por conta própria, e só troca de versão com o aceite dela. A `main` só recebe um merge pedido por ela.
