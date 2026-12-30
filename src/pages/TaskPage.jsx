@@ -11,7 +11,10 @@ import PrioritySelect from "../components/PrioritySelect";
 import SubtaskList from "../components/SubtaskList";
 import TitleEditor from "../components/TitleEditor";
 import { FOLHA } from "../components/folha";
+import { conceitoPorId, enderecoDoConceito } from "../cards/trilhas";
 import { formatarCriadaEm } from "../lib/datas";
+import { etapaDaTarefa, metaDaEtapa } from "../metas/ligacao";
+import { useMetas } from "../metas/metasContexto";
 import { useAcoesComDesfazer } from "../tasks/desfazerContexto";
 import { useTasks } from "../tasks/TasksContext";
 
@@ -33,7 +36,11 @@ function Detalhes({ task }) {
         moveSubtask,
     } = useTasks();
     const { excluir: excluirTarefa } = useAcoesComDesfazer();
+    const { metas } = useMetas();
     const [editando, setEditando] = useState(false);
+
+    const conceito = conceitoPorId(etapaDaTarefa(metas, task.stepId)?.conceitoId);
+    const estudar = () => navigate(enderecoDoConceito(conceito, metaDaEtapa(metas, task.stepId).trilhaId));
 
     function excluir() {
         navigate('/');
@@ -71,6 +78,12 @@ function Detalhes({ task }) {
                         onCancel={() => setEditando(false)}
                     />
                 </div>
+            )}
+
+            {conceito !== undefined && (
+                <Button variante="principal" className="w-full" onClick={estudar}>
+                    Study this topic
+                </Button>
             )}
 
             <DescricaoDaTarefa

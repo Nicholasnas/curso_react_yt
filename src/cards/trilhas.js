@@ -26,7 +26,7 @@ export function conceitoSugerido({ conceitos }, { cartoes, revisoes, meta }) {
 
 export const enderecoDaTrilha = ({ id }) => `/review/path/${id}`
 
-export function enderecoDoConceito({ id, assunto }, trilhaId) {
-  const escolha = new URLSearchParams({ concept: id, ...(trilhaId !== undefined && { path: trilhaId }) })
+export function enderecoDoConceito({ id, assunto }, trilhaId = null) {
+  const escolha = new URLSearchParams({ concept: id, ...(trilhaId !== null && { path: trilhaId }) })
   return `/review/${assunto}?${escolha}`
 }
