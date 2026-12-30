@@ -66,6 +66,31 @@ test.describe('reordenar com o dedo (celular)', () => {
 })
 
 test.describe('revisar com o dedo (celular)', () => {
+  test('TRILHA-01: abrir o último conceito da trilha, estudar e voltar para ela', async ({ page }) => {
+    await page.goto('/review')
+    await page.getByRole('link', { name: /^Concurrency in practice/ }).tap()
+    await page.getByRole('link', { name: /Falhas entre serviços/ }).tap()
+    await page.getByRole('button', { name: 'Start' }).tap()
+    await page.getByRole('button', { name: 'Show answer' }).tap()
+    await page.getByRole('button', { name: 'I knew it' }).tap()
+    await page.getByRole('button', { name: 'Back' }).tap()
+    await expect(page.getByRole('listitem').filter({ hasText: 'Falhas entre serviços' })).toContainText('Learning')
+  })
+
+  test('TRILHA-02: seguir a trilha só com toque, sem um dos conceitos', async ({ page }) => {
+    await page.goto('/review/path/concorrencia')
+    await page.getByRole('button', { name: 'Follow this path' }).tap()
+    await page.getByText('Memória', { exact: true }).tap()
+    await page.getByRole('button', { name: 'Save' }).tap()
+    await expect(page.getByText('0 of 5 steps')).toBeVisible()
+  })
+
+  test('TRILHA-03: a base do tema abre com um toque', async ({ page }) => {
+    await page.goto('/review/sistemas?concept=so-concorrencia')
+    await page.getByRole('link', { name: 'Processos e threads' }).tap()
+    await expect(page.getByRole('radio', { name: 'Processos e threads' })).toBeChecked()
+  })
+
   for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
     test(`CU-01: uma sessão inteira só com toque, em ${formato}`, async ({ page }) => {
       const total = await prepararRevisao(page, { tema: 'DNS', formato })

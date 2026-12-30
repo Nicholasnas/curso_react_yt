@@ -94,15 +94,16 @@ export async function prepararRevisao(page, { tema = '', formato }) {
 }
 
 export async function cartaoDaTela(page) {
-  const pergunta = await page.getByRole('heading', { level: 2 }).textContent()
-  return REDES.find((cartao) => semCrases(cartao.pergunta) === pergunta)
+  const naTela = await page.getByRole('heading', { level: 2 }).textContent()
+  const igual = (texto) => texto !== undefined && semCrases(texto) === naTela
+  return REDES.find(({ pergunta, alternativas }) => igual(pergunta) || alternativas.some(({ afirmacao }) => igual(afirmacao)))
 }
 
 export async function respostaCerta(page, formato) {
   if (formato === 'flashcards') return page.getByRole('button', { name: 'I knew it' })
-  const { texto } = (await cartaoDaTela(page)).alternativas.find(({ certa }) => certa)
+  const { texto, afirmacao } = (await cartaoDaTela(page)).alternativas.find(({ certa }) => certa)
   if (formato === 'alternativas') return page.getByRole('button', { name: semCrases(texto), exact: true })
-  const verdadeira = (await page.getByTestId('afirmacao').textContent()) === semCrases(texto)
+  const verdadeira = (await page.getByRole('heading', { level: 2 }).textContent()) === semCrases(afirmacao)
   return page.getByRole('button', { name: verdadeira ? 'True' : 'False', exact: true })
 }
 

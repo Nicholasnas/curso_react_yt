@@ -62,6 +62,30 @@ describe('cartões prontos', () => {
     expect(problemas(falha)).toEqual([])
   })
 
+  describe('afirmações de verdadeiro ou falso', () => {
+    const escritas = ({ alternativas }) => alternativas.filter(({ afirmacao }) => afirmacao !== '')
+    const afirmacoes = () => cartoes.flatMap((cartao) => escritas(cartao).map(({ certa, afirmacao }) => ({ id: cartao.id, certa, afirmacao })))
+
+    it('todo cartão com alternativas traz uma verdadeira e uma falsa', () => {
+      const falha = (c) => c.tipo === 'alternativas' && escritas(c).map(({ certa }) => certa).sort().join() !== 'false,true'
+      expect(problemas(falha)).toEqual([])
+    })
+
+    it('cada uma é uma frase completa, curta e sem repetição', () => {
+      const incompleta = ({ afirmacao }) => !/^["`\p{Lu}].{20,}\.$/u.test(afirmacao) || afirmacao.length > 130
+      expect(afirmacoes().filter(incompleta)).toEqual([])
+      expect(new Set(afirmacoes().map(({ afirmacao }) => afirmacao)).size).toBe(878)
+    })
+
+    it('o tamanho da frase não entrega a resposta', () => {
+      const media = (certa) => {
+        const doTipo = afirmacoes().filter((a) => a.certa === certa)
+        return doTipo.reduce((total, { afirmacao }) => total + afirmacao.length, 0) / doTipo.length
+      }
+      expect(Math.abs(media(true) - media(false))).toBeLessThan(8)
+    })
+  })
+
   it('nenhum depende de outro material nem traz e-mail', () => {
     expect(problemas((c) => /cap[ií]tulo|experimento|apostila|[\w.]+@\w+\.\w+/i.test(JSON.stringify(c)))).toEqual([])
   })

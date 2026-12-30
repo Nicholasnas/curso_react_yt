@@ -2,6 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { moverPeloTeclado, simularLayoutDeLista } from '../../helpers/dnd'
+import { metaDeTeste } from '../../helpers/metas'
 import { renderApp } from '../../helpers/renderApp'
 
 const salva = () => JSON.parse(localStorage.getItem('tasks'))[0]
@@ -78,6 +79,58 @@ describe('TaskPage', () => {
     renderApp('/task/a1')
     fireEvent.click(screen.getByRole('button', { name: 'Increase estimated pomodoros' }))
     expect(salva().pomodorosEstimated).toBe(2)
+  })
+
+  describe('tarefa de uma etapa da trilha', () => {
+    const etapaDaTrilha = { id: 'e1', titulo: 'Transações', conceitoId: 'bd-transacoes' }
+    const meta = (extra = {}, etapa = {}) =>
+      metaDeTeste({ trilhaId: 'concorrencia', ritmo: null, modulos: [{ id: 'x', nome: '', etapas: [{ ...etapaDaTrilha, ...etapa }] }], ...extra })
+    const guardar = (metas, extra = {}) => {
+      localStorage.setItem('metas', JSON.stringify(metas))
+      localStorage.setItem('tasks', JSON.stringify([{ id: 'step-e1', stepId: 'e1', title: 'Transações', ...extra }]))
+    }
+    const estudar = () => screen.queryByRole('button', { name: 'Study this topic' })
+
+    it.each([
+      ['com os nomes originais', [meta()], {}],
+      ['com o título da tarefa e o da etapa mudados', [meta({}, { titulo: 'Outro nome' })], { title: 'Mais um' }],
+    ])('%s, abre o tema certo e volta para a trilha', async (_, metas, extra) => {
+      guardar(metas, extra)
+      const { router } = renderApp('/task/step-e1')
+      await userEvent.click(estudar())
+      expect(router.state.location.pathname + router.state.location.search).toBe('/review/banco?concept=bd-transacoes&path=concorrencia')
+      expect(await screen.findByRole('radio', { name: 'Transações' })).toBeChecked()
+      await userEvent.click(screen.getByRole('button', { name: 'Back' }))
+      expect(router.state.location.pathname).toBe('/review/path/concorrencia')
+    })
+
+    it.each([
+      ['tarefa comum', [meta()], { id: 'step-e1', stepId: null }],
+      ['etapa sem conceito', [meta({}, { conceitoId: null })], {}],
+      ['conceito que saiu do app', [meta({}, { conceitoId: 'saiu' })], {}],
+      ['meta excluída', [], {}],
+    ])('%s não mostra o botão', (_, metas, extra) => {
+      guardar(metas, extra)
+      renderApp('/task/step-e1')
+      expect(screen.getByRole('heading', { name: 'Transações' })).toBeInTheDocument()
+      expect(estudar()).toBeNull()
+    })
+
+    it('acertar todos os cartões não conclui a tarefa nem a etapa', async () => {
+      guardar([meta()])
+      renderApp('/task/step-e1')
+      await userEvent.click(estudar())
+      await userEvent.click(await screen.findByRole('button', { name: 'Start' }))
+      for (let i = 0; i < 6; i += 1) {
+        await userEvent.click(screen.getByRole('button', { name: 'Show answer' }))
+        await userEvent.click(screen.getByRole('button', { name: 'I knew it' }))
+      }
+      expect(screen.getByText('6 of 6 right the first time')).toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Back' }))
+      expect(await screen.findByRole('link', { name: /Transações/ })).toHaveTextContent('Solid')
+      expect(salva().iscompleted).toBe(false)
+      expect(JSON.parse(localStorage.getItem('metas'))[0].modulos[0].etapas[0].feitaEm).toBeNull()
+    })
   })
 
   describe('com relógio simulado', () => {

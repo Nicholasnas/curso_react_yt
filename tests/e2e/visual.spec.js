@@ -61,6 +61,18 @@ async function conferir(page) {
 }
 
 async function conferirRevisao(page) {
+  await page.goto('/review/path/concorrencia')
+  await expect(page.getByText('Suggested next')).toBeVisible()
+  await conferir(page)
+  await page.getByRole('button', { name: 'Follow this path' }).click()
+  await conferir(page)
+  for (const topico of await page.getByRole('group', { name: 'Topics' }).getByRole('checkbox').all()) await topico.uncheck()
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await conferir(page)
+  await page.goto('/review/sistemas?concept=so-concorrencia')
+  await expect(page.getByText(/^Builds on:/)).toBeVisible()
+  await conferir(page)
   await page.goto('/review/docker')
   await page.getByRole('button', { name: 'Hide this topic' }).click()
   await page.getByText('Hidden topics').click()
@@ -219,7 +231,7 @@ test('quem pede menos movimento não vê nenhuma transição nem animação', as
         return animationName !== 'none' || transitionDuration.split(',').some((valor) => parseFloat(valor) > 0)
       }).length,
     )
-  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/goals', '/goals/calendar', '/review', '/review/redes', '/cards']) {
+  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/goals', '/goals/calendar', '/review', '/review/redes', '/review/path/concorrencia', '/cards']) {
     await page.goto(rota)
     await expect(page.getByRole('heading').first()).toBeVisible()
     expect(await animados(), rota).toBe(0)

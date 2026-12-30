@@ -5,10 +5,13 @@ export const PERIODOS = ['semana', 'mes', 'ano']
 
 export const LIMITES_DA_META = { nome: 200, titulo: 200, etapas: 500, porDia: 3 }
 
+export const RITMO_SUGERIDO = { porDia: 1, dias: [1, 2, 3, 4, 5] }
+
 const UM_DIA_MS = 24 * 60 * 60 * 1000
 
 const ehObjeto = (valor) => typeof valor === 'object' && valor !== null && !Array.isArray(valor)
 const texto = (valor) => (typeof valor === 'string' ? valor.trim() : '')
+const textoOuNulo = (valor) => texto(valor) || null
 const lista = (valor) => (Array.isArray(valor) ? valor.filter(ehObjeto) : [])
 const ehMomento = (valor) => typeof valor === 'string' && !Number.isNaN(Date.parse(valor))
 
@@ -46,6 +49,7 @@ function normalizarModulos(raw, idUnico) {
         id: idUnico(etapa.id),
         titulo: texto(etapa.titulo),
         feitaEm: ehDiaValido(etapa.feitaEm) ? etapa.feitaEm : null,
+        conceitoId: textoOuNulo(etapa.conceitoId),
       })),
   }))
 }
@@ -74,6 +78,7 @@ export function normalizarMeta(raw, idUnico = criadorDeIdUnico()) {
     criadaEm,
     concluidaEm: ehMomento(raw.concluidaEm) ? raw.concluidaEm : null,
     ultimoDia: ehDiaValido(raw.ultimoDia) ? raw.ultimoDia : null,
+    trilhaId: textoOuNulo(raw.trilhaId),
     modulos: normalizarModulos(raw.modulos, idUnico),
   }
 }
@@ -87,14 +92,18 @@ export function normalizarMetas(raw) {
     .filter((meta) => meta !== null)
 }
 
+// Cada etapa é o título, ou { titulo, conceitoId } quando vem de uma trilha
 export const criarModulos = (modulos, novoId = v4) =>
   modulos.map(({ nome, etapas }) => ({
     id: novoId(),
     nome,
-    etapas: etapas.map((titulo) => ({ id: novoId(), titulo, feitaEm: null })),
+    etapas: etapas.map((etapa) => {
+      const { titulo, conceitoId = null } = typeof etapa === 'string' ? { titulo: etapa } : etapa
+      return { id: novoId(), titulo, feitaEm: null, conceitoId }
+    }),
   }))
 
-export function criarMeta({ nome, periodo, proximo, modulos, ritmo, hoje, agora, novoId = v4 }) {
+export function criarMeta({ nome, periodo, proximo, modulos, ritmo, trilhaId = null, hoje, agora, novoId = v4 }) {
   return normalizarMeta({
     id: novoId(),
     nome,
@@ -102,6 +111,7 @@ export function criarMeta({ nome, periodo, proximo, modulos, ritmo, hoje, agora,
     fimDoPeriodo: fimDoPeriodo(periodo, proximo, hoje),
     ritmo,
     criadaEm: agora,
+    trilhaId,
     modulos: criarModulos(modulos, novoId),
   })
 }

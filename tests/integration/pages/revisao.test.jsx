@@ -22,7 +22,13 @@ const opcao = (name) => screen.getByRole('radio', { name })
 const preferir = (extra) => localStorage.setItem('revisao_preferencias', JSON.stringify({ ...PREFERENCIAS_PADRAO, ...extra }))
 const pergunta = () => screen.getByRole('heading', { level: 2 })
 const sem = (texto) => texto.replaceAll('`', '')
-const cartaoDaTela = () => cartoes.find((c) => sem(c.pergunta) === pergunta().textContent)
+const naTela = (texto) => sem(texto) === pergunta().textContent
+// O título é lido uma vez só: buscá-lo na tela a cada cartão deixava os testes no limite do tempo
+function cartaoDaTela() {
+  const titulo = pergunta().textContent
+  const igual = (texto) => sem(texto) === titulo
+  return cartoes.find((c) => igual(c.pergunta) || c.alternativas.some(({ afirmacao }) => igual(afirmacao)))
+}
 const certaDe = (cartao) => cartao.alternativas.find(({ certa }) => certa)
 
 const renderPagina = (carregar, caminho = '/review/all') =>
@@ -171,6 +177,26 @@ describe('início da revisão', () => {
     expect(screen.getByText('2 open questions only work as flashcards.')).toBeInTheDocument()
   })
 
+  it('um cartão sem afirmações fica fora só de True or false, e o app diz quantos', async () => {
+    const [um, outro] = cartoes.filter(({ assunto }) => assunto === 'redes')
+    const semAfirmacoes = { ...outro, alternativas: outro.alternativas.map((a) => ({ ...a, afirmacao: '' })) }
+    const { unmount } = renderPagina(async () => [um, semAfirmacoes])
+    await userEvent.click(await screen.findByRole('radio', { name: 'True or false' }))
+    expect(screen.getByText('1 card')).toBeInTheDocument()
+    expect(screen.getByText('1 card has no true or false version.')).toBeInTheDocument()
+    await userEvent.click(opcao('Multiple choice'))
+    expect(screen.getByText('2 cards')).toBeInTheDocument()
+    expect(screen.queryByText(/no true or false version/)).toBeNull()
+    unmount()
+
+    preferir({ formato: 'verdadeiro-falso' })
+    renderPagina(async () => [semAfirmacoes])
+    await screen.findByRole('button', { name: 'Start' })
+    expect(opcao('True or false')).toBeDisabled()
+    expect(opcao('Multiple choice')).toBeEnabled()
+    expect(opcao('Flashcards')).toBeChecked()
+  })
+
   it('quando só há perguntas abertas, oferece só Flashcards', async () => {
     const abertas = [{ ...cartoes.find((c) => c.tipo === 'aberta'), assunto: 'git', tema: 'Dia a dia' }]
     preferir({ formato: 'alternativas' })
@@ -222,6 +248,152 @@ describe('início da revisão', () => {
   })
 })
 
+describe('tema pelo endereço', () => {
+  const PELA_TRILHA = 'banco?concept=bd-transacoes&path=concorrencia'
+
+  it('abre com o tema do conceito marcado, e a sessão traz só os cartões dele', async () => {
+    await abrir('banco?concept=bd-transacoes')
+    expect(opcao('Transações')).toBeChecked()
+    expect(screen.getByText('6 cards')).toBeInTheDocument()
+    await userEvent.click(botao('Start'))
+    expect(screen.getByText('0 of 6 done')).toBeInTheDocument()
+    expect(cartaoDaTela().tema).toBe('Transações')
+  })
+
+  it.each([['da trilha', PELA_TRILHA, '/review/path/concorrencia'], ['de Review', 'banco?concept=bd-transacoes', '/review'], ['de uma trilha que não existe', 'banco?concept=bd-transacoes&path=outra', '/review']])(
+    'quem veio %s volta para lá',
+    async (_, endereco, destino) => {
+      const { router } = await abrir(endereco)
+      await userEvent.click(botao('Back'))
+      expect(router.state.location.pathname).toBe(destino)
+    },
+  )
+
+  it.each([['não existe', 'banco?concept=nada'], ['é de outro assunto', 'banco?concept=so-memoria'], ['vem com todos os assuntos', 'all?concept=so-memoria']])(
+    'um conceito que %s é ignorado',
+    async (_, endereco) => {
+      await abrir(endereco)
+      expect(screen.queryByRole('radio', { name: 'All themes' })?.checked ?? true).toBe(true)
+      expect(screen.getByText(endereco.startsWith('all') ? '635 cards' : '30 cards')).toBeInTheDocument()
+    },
+  )
+
+  it('pela trilha, um assunto escondido abre para estudar e continua escondido', async () => {
+    preferir({ escondidos: ['banco'] })
+    await abrir(PELA_TRILHA)
+    expect(screen.queryByRole('button', { name: 'Hide this topic' })).toBeNull()
+    await userEvent.click(opcao('Multiple choice'))
+    await userEvent.click(botao('Start'))
+    expect(cartaoDaTela().tema).toBe('Transações')
+    expect(ler('revisao_preferencias')).toMatchObject({ escondidos: ['banco'], formato: 'alternativas' })
+  })
+
+  it('sem a trilha, o conceito de um assunto escondido volta ao catálogo', async () => {
+    preferir({ escondidos: ['banco'] })
+    const { router } = renderApp('/review/banco?concept=bd-transacoes')
+    await screen.findByRole('link', { name: /^All topics/ })
+    expect(router.state.location.pathname).toBe('/review')
+  })
+})
+
+describe('base que ajuda', () => {
+  const CONCORRENCIA = 'sistemas?concept=so-concorrencia'
+  const linha = () => screen.queryByText(/^Builds on:/)
+  const base = (name) => screen.getByRole('link', { name })
+  const firmar = (tema) => {
+    const registro = { passo: 1, proxima: '2099-01-01', ultima: '2026-12-30', vezes: 1, erros: 0 }
+    localStorage.setItem('revisoes', JSON.stringify(Object.fromEntries(cartoes.filter((c) => c.tema === tema).map(({ id }) => [id, registro]))))
+  }
+  async function terminar(certas) {
+    await userEvent.click(botao('Start'))
+    for (let i = 0; screen.queryByText('Session complete') === null; i += 1) {
+      expect(linha()).toBeNull()
+      await userEvent.click(botao('Show answer'))
+      await userEvent.click(botao(i < certas || i >= 6 ? 'I knew it' : 'I forgot'))
+    }
+    expect(screen.getByText(`${certas} of 6 right the first time`)).toBeInTheDocument()
+  }
+
+  it('mostra a base não firme do tema escolhido, sem desligar o Start', async () => {
+    await abrir('sistemas')
+    expect(linha()).toBeNull()
+    await userEvent.click(opcao('Concorrência'))
+    expect(linha()).toHaveTextContent('Builds on: Processos e threads')
+    expect(within(linha()).getByText('Processos e threads')).toHaveAttribute('lang', 'pt-BR')
+    expect(botao('Start')).toBeEnabled()
+    await userEvent.click(opcao('Processos e threads'))
+    expect(linha()).toBeNull()
+  })
+
+  it('some quando a base fica firme, e não aparece em um tema fora das trilhas', async () => {
+    firmar('Processos e threads')
+    const { unmount } = await abrir(CONCORRENCIA)
+    expect(linha()).toBeNull()
+    unmount()
+    await abrir('redes')
+    await userEvent.click(opcao('DNS'))
+    expect(linha()).toBeNull()
+  })
+
+  it('tocar na base marca o tema dela, também depois de trocar o tema à mão', async () => {
+    const { router } = await abrir(CONCORRENCIA)
+    for (let vez = 0; vez < 2; vez += 1) {
+      await userEvent.click(base('Processos e threads'))
+      expect(opcao('Processos e threads')).toBeChecked()
+      await userEvent.click(opcao('Concorrência'))
+    }
+    await userEvent.click(botao('Back'))
+    expect(router.state.location.pathname).toBe('/review')
+  })
+
+  it('dentro da trilha, a base de outro assunto mantém o Back para a trilha', async () => {
+    const { router } = await abrir('banco?concept=bd-transacoes&path=concorrencia')
+    await userEvent.click(base('Concorrência'))
+    expect(router.state.location.pathname).toBe('/review/sistemas')
+    expect(opcao('Concorrência')).toBeChecked()
+    await userEvent.click(botao('Back'))
+    expect(router.state.location.pathname).toBe('/review/path/concorrencia')
+  })
+
+  it('a base de um assunto escondido abre, e ele continua escondido', async () => {
+    preferir({ escondidos: ['sistemas'] })
+    await abrir('banco?concept=bd-transacoes')
+    await userEvent.click(base('Concorrência'))
+    expect(opcao('Concorrência')).toBeChecked()
+    expect(ler('revisao_preferencias').escondidos).toEqual(['sistemas'])
+  })
+
+  it('no fim, com menos da metade certa de primeira, a linha aparece e abre a base', async () => {
+    await abrir(CONCORRENCIA)
+    await terminar(2)
+    expect(linha()).toHaveTextContent('Builds on: Processos e threads')
+    await userEvent.click(base('Processos e threads'))
+    expect(opcao('Processos e threads')).toBeChecked()
+    expect(botao('Start')).toBeEnabled()
+  })
+
+  it('no fim, com metade certa ou com a base firme, a linha não aparece', async () => {
+    const { unmount } = await abrir(CONCORRENCIA)
+    await terminar(3)
+    expect(linha()).toBeNull()
+    unmount()
+    firmar('Processos e threads')
+    await abrir(CONCORRENCIA)
+    await terminar(0)
+    expect(linha()).toBeNull()
+  })
+
+  it('em "All themes", nem uma sessão toda errada mostra a linha no fim', async () => {
+    await comecar({ assunto: 'sistemas', quantidade: 10 })
+    for (let i = 0; screen.queryByText('Session complete') === null; i += 1) {
+      expect(linha()).toBeNull()
+      await userEvent.click(botao('Show answer'))
+      await userEvent.click(botao(i < 10 ? 'I forgot' : 'I knew it'))
+    }
+    expect(linha()).toBeNull()
+  })
+})
+
 describe('responder', () => {
   const explicacoes = () => screen.getByRole('list', { name: 'Why' })
 
@@ -250,11 +422,14 @@ describe('responder', () => {
   it.each([[true], [false]])('verdadeiro ou falso mostra o motivo de todas (acerto: %s)', async (acertar) => {
     await comecar({ assunto: 'redes', formato: 'verdadeiro-falso' })
     const cartao = cartaoDaTela()
-    const afirmacao = screen.getByTestId('afirmacao').textContent
-    const verdadeira = sem(certaDe(cartao).texto) === afirmacao
+    const verdadeira = naTela(certaDe(cartao).afirmacao)
+    // Antes da resposta aparece só a frase para julgar, sem a pergunta e sem alternativa solta
+    expect(screen.queryByText(sem(cartao.pergunta))).toBeNull()
+    for (const { texto } of cartao.alternativas) expect(screen.queryByText(sem(texto))).toBeNull()
     await userEvent.click(botao(verdadeira === acertar ? 'True' : 'False'))
     expect(screen.getByRole('status', { name: 'Result' })).toHaveTextContent(acertar ? 'Correct' : 'Not quite')
     expect(screen.getByRole('status', { name: 'Result' })).toHaveTextContent(`The answer is ${verdadeira}`)
+    expect(screen.getByText(sem(cartao.pergunta))).toBeInTheDocument()
     conferirExplicacoes(cartao)
   })
 

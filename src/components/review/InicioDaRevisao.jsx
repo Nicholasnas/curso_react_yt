@@ -5,7 +5,7 @@ import apresentacao from "../../cards/apresentacao.json";
 import { nomeDoAssunto } from "../../cards/catalogo";
 import { nivelAtual } from "../../cards/nivel";
 import { situacao } from "../../cards/revisao";
-import { filtrar, segundosPorCartao, temAlternativas } from "../../cards/sessao";
+import { filtrar, segundosPorCartao, serveEm } from "../../cards/sessao";
 import Progresso from "./Progresso";
 import TextoComCodigo from "./TextoComCodigo";
 import { NOMES_DOS_NIVEIS, contarCartoes } from "./rotulos";
@@ -88,6 +88,7 @@ function Opcoes({ titulo, ajuda, ...props }) {
 export default function InicioDaRevisao({
   cartoes,
   revisoes,
+  bases,
   assunto,
   tema,
   preferencias,
@@ -101,11 +102,12 @@ export default function InicioDaRevisao({
   const doAssunto = cartoes.filter((cartao) => cartao.assunto === assunto);
 
   const escolhidos = filtrar(cartoes, { ...preferencias, assunto, tema });
-  const comAlternativas = escolhidos.filter(temAlternativas);
-  const soAbertas = escolhidos.length > 0 && comAlternativas.length === 0;
-  const formato = soAbertas ? "flashcards" : preferencias.formato;
-  const daSessao = formato === "flashcards" ? escolhidos : comAlternativas;
-  const abertasFora = escolhidos.length - daSessao.length;
+  const semUso = (valor) => escolhidos.length > 0 && !escolhidos.some((cartao) => serveEm(valor, cartao));
+  const formato = semUso(preferencias.formato) ? "flashcards" : preferencias.formato;
+  const daSessao = escolhidos.filter((cartao) => serveEm(formato, cartao));
+  const deFora = escolhidos.filter((cartao) => !serveEm(formato, cartao));
+  const abertasFora = deFora.filter(({ tipo }) => tipo === "aberta").length;
+  const semAfirmacoes = deFora.length - abertasFora;
   const paraHoje = daSessao.filter(({ id }) => situacao(revisoes[id], hoje) === "vencido").length;
 
   function ajudaDoNivel() {
@@ -121,6 +123,7 @@ export default function InicioDaRevisao({
           <Temas cartoes={doAssunto} valor={tema} onChange={onMudarTema} />
           <div aria-live="polite" className="empty:hidden">
             {tema !== null && <Explicacao texto={apresentacao[assunto]?.temas[tema]} />}
+            {bases}
           </div>
         </>
       )}
@@ -144,7 +147,7 @@ export default function InicioDaRevisao({
         titulo="Format"
         nome="formato"
         disposicao="grid grid-cols-3"
-        opcoes={FORMATOS.map((opcao) => ({ ...opcao, desligada: soAbertas && opcao.valor !== "flashcards" }))}
+        opcoes={FORMATOS.map((opcao) => ({ ...opcao, desligada: semUso(opcao.valor) }))}
         valor={formato}
         onChange={(novo) => onMudar({ formato: novo })}
       />
@@ -177,6 +180,11 @@ export default function InicioDaRevisao({
               : `${abertasFora} open questions only work as flashcards.`}
           </p>
         )}
+        {semAfirmacoes > 0 && (
+          <p>
+            {contarCartoes(semAfirmacoes)} {semAfirmacoes === 1 ? "has" : "have"} no true or false version.
+          </p>
+        )}
       </div>
 
       <Button
@@ -188,7 +196,7 @@ export default function InicioDaRevisao({
         Start
       </Button>
 
-      {assunto !== null && (
+      {assunto !== null && onEsconder && (
         <Button variante="discreto" className="w-full text-sm" onClick={onEsconder}>
           Hide this topic
         </Button>

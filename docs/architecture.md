@@ -11,7 +11,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 | `src/sons/` | Ruído de fundo: `ruido.js` (gera as amostras), `preferencia.js` (escolha e volume), `tocador.js` (liga e desliga o áudio do navegador), `SomProvider.jsx` (decide quando tocar) |
 | `src/tema/` | Cores do app: `tema.js` (lista e escolha salva), `TemaProvider.jsx` (aplica em `data-tema`). `public/tema.js` faz o mesmo antes da primeira pintura, para a tela não piscar |
 | `src/focos/` | Histórico de focos, contas do resumo da semana e `revisao.js` (o item fixo que recebe os focos da revisão) |
-| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `progresso.js` (números por tema ou assunto), `useCartoesDoDia.js` (conta da linha em Today), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `importar.js` (lê o arquivo da pessoa), `storage.js`, `apresentacao.json` (explicação breve de cada assunto e tema) |
+| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `trilhas.json` e `trilhas.js` (ordem sugerida entre temas e situação de cada um), `sessao.js` (filtrar e montar), `progresso.js` (números por tema ou assunto), `useCartoesDoDia.js` (conta da linha em Today), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `importar.js` (lê o arquivo da pessoa), `storage.js`, `apresentacao.json` (explicação breve de cada assunto e tema) |
 | `src/metas/` | Metas: `model.js` (formato), `lista.js` (lê a lista colada), `metasReducer.js` (todas as mudanças), `ritmo.js` (etapas do dia e previsão), `ligacao.js` (etapa e tarefa), `calendario.js` (dias do mês), `storage.js`, `MetasProvider.jsx` e `metasContexto.js` (`useMetas`) |
 | `src/backup/` | Montar e ler o arquivo de cópia |
 | `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
@@ -81,7 +81,8 @@ O texto dos cartões prontos não vai para o localStorage nem para a cópia. Por
 | `pausada` | verdadeiro ou falso | falso |
 | `criadaEm`, `concluidaEm` | data e hora ISO. A segunda pode ser nula | nulo na segunda |
 | `ultimoDia` | último dia `AAAA-MM-DD` em que o ritmo colocou etapas em Today | nulo |
-| `modulos` | lista de `{ id, nome, etapas: [{ id, titulo, feitaEm }] }`. `feitaEm` é o dia, ou nulo. O nome vazio indica etapas sem módulo | vazia |
+| `trilhaId` | id da trilha que criou a meta | nulo |
+| `modulos` | lista de `{ id, nome, etapas: [{ id, titulo, feitaEm, conceitoId }] }`. `feitaEm` é o dia, ou nulo. `conceitoId` é o conceito da trilha, ou nulo. O nome vazio indica etapas sem módulo | vazia |
 
 ### Cartão
 
@@ -94,7 +95,8 @@ Os prontos ficam em um arquivo por assunto em `src/cards/prontos/`, com um cart�
 | `nivel` | `iniciante`, `intermediario`, `avancado` ou nulo |
 | `tipo` | `alternativas` ou `aberta` |
 | `pergunta` | texto. Trechos entre crases aparecem como código |
-| `alternativas` | quatro `{ texto, certa, motivo }`, com uma certa. Vazia na pergunta aberta |
+| `alternativas` | quatro `{ texto, certa, motivo, afirmacao }`, com uma certa. Vazia na pergunta aberta |
+| `alternativas[].afirmacao` | frase completa para "True or false", ou vazia, que é o padrão dos cartões antigos. Nos prontos, a certa e uma das erradas têm a delas. Sem uma verdadeira e uma falsa, o cartão fica fora desse formato |
 | `dica` | texto mostrado só em "Flashcards", ou vazio |
 | `resposta` | texto, só na pergunta aberta |
 | `fonte` | `{ titulo, url }` |

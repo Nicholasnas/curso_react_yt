@@ -7,6 +7,13 @@ export const idDaTarefa = (etapaId) => `step-${etapaId}`
 export const metaDaEtapa = (metas, etapaId) =>
   etapaId ? metas.find((meta) => etapasDe(meta).some(({ id }) => id === etapaId)) : undefined
 
+export const etapaDaTarefa = (metas, etapaId) =>
+  etapaId ? metas.flatMap(etapasDe).find(({ id }) => id === etapaId) : undefined
+
+// Seguir uma trilha é ter uma meta aberta criada por ela
+export const metaDaTrilha = (metas, trilhaId) =>
+  trilhaId ? metas.find((meta) => meta.trilhaId === trilhaId && meta.concluidaEm === null) : undefined
+
 function feitaEm(task) {
   if (!task.iscompleted) return null
   return diaLocal(task.completedAt ? Date.parse(task.completedAt) : Date.parse(task.createdAt))

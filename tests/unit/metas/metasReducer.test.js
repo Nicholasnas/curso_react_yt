@@ -20,6 +20,19 @@ const mudar = (acao, estado = metas()) => metasReducer(estado, { id: 'm', ...aca
 const ordem = (meta) => etapasDe(meta).map(({ id }) => id).join('')
 
 describe('metasReducer', () => {
+  it('renomear, mover e excluir etapas mantém o conceito das que ficam', () => {
+    const etapas = ['a', 'b', 'c'].map((id) => ({ ...etapa(id), conceitoId: `de-${id}` }))
+    let estado = congelar([normalizarMeta({ id: 'm', nome: 'T', trilhaId: 't', modulos: [{ id: 'x', nome: '', etapas }] })])
+    for (const acao of [
+      { type: 'renomearEtapa', etapaId: 'a', titulo: 'Outro' },
+      { type: 'moverEtapa', moduloId: 'x', from: 0, to: 2 },
+      { type: 'removerEtapa', etapaId: 'b' },
+      { type: 'renomear', nome: 'Outra' },
+    ]) estado = congelar(metasReducer(estado, { id: 'm', ...acao }))
+    expect(estado[0].trilhaId).toBe('t')
+    expect(etapasDe(estado[0]).map(({ titulo, conceitoId }) => [titulo, conceitoId])).toEqual([['C', 'de-c'], ['Outro', 'de-a']])
+  })
+
   it('renomeia, troca o período, pausa, conclui e reabre, sem alterar o estado anterior', () => {
     expect(mudar({ type: 'renomear', nome: ' Vue ' }).nome).toBe('Vue')
     expect(mudar({ type: 'renomear', nome: ' ' }).nome).toBe('React')

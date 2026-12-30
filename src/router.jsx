@@ -4,6 +4,7 @@ import CardsPage from './pages/CardsPage'
 import GoalPage from './pages/GoalPage'
 import GoalsPage from './pages/GoalsPage'
 import HomePage from './pages/HomePage'
+import PathPage from './pages/PathPage'
 import ReviewPage from './pages/ReviewPage'
 import SummaryPage from './pages/SummaryPage'
 import TaskPage from './pages/TaskPage'
@@ -32,6 +33,10 @@ export const routes = [
   {
     path: '/cards',
     element: <CardsPage />,
+  },
+  {
+    path: '/review/path/:trilhaId',
+    element: <PathPage />,
   },
   {
     path: '/review/:assunto?',

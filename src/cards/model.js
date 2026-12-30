@@ -6,7 +6,12 @@ const texto = (valor) => (typeof valor === 'string' ? valor.trim() : '')
 function normalizarAlternativas(raw) {
   if (!Array.isArray(raw)) return []
   const alternativas = raw
-    .map((item) => ({ texto: texto(item?.texto), certa: item?.certa === true, motivo: texto(item?.motivo) }))
+    .map((item) => ({
+      texto: texto(item?.texto),
+      certa: item?.certa === true,
+      motivo: texto(item?.motivo),
+      afirmacao: texto(item?.afirmacao),
+    }))
     .filter((alternativa) => alternativa.texto !== '')
   const certas = alternativas.filter(({ certa }) => certa).length
   return certas === 1 && alternativas.length > 1 ? alternativas : []

@@ -47,11 +47,12 @@ O [`CLAUDE.md`](../CLAUDE.md) diz como um assistente de IA trabalha aqui e segue
 
 ## Do pedido à publicação
 
-1. **Especificação:** uma função nova começa por um texto em `docs/specs/`, com problema, histórias, critérios de aceite e o que fica de fora. Ajuste pequeno dispensa esse passo, e a regra muda direto em `docs/product.md`.
-2. **Aprovação:** nenhum código antes do aceite da pessoa.
-3. **Entrega:** uma branch e um PR por parte, com o teste escrito antes do código.
-4. **Conferência:** testes, lint, build e a tela em tamanho de celular e de computador.
-5. **Publicação:** merge só com pedido, e os documentos atualizados no mesmo PR.
+1. **Perguntas:** uma função nova é questionada antes de ser escrita, até não sobrar dúvida que mude o resultado ([como perguntar](specs/README.md#perguntas-antes-da-especificação)).
+2. **Especificação:** as respostas viram um texto em `docs/specs/`, com problema, histórias, critérios de aceite e o que fica de fora. Ajuste pequeno dispensa esse passo, e a regra muda direto em `docs/product.md`.
+3. **Aprovação:** nenhum código antes do aceite da pessoa.
+4. **Entrega:** uma branch e um PR por parte, com o teste escrito antes do código.
+5. **Conferência:** testes, lint, build e a tela em tamanho de celular e de computador.
+6. **Publicação:** merge só com pedido, e os documentos atualizados no mesmo PR.
 
 ## Como mudar esta página
 

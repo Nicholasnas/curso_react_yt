@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { LibraryIcon, NotebookPenIcon } from "lucide-react";
+import { LibraryIcon, NotebookPenIcon, RouteIcon } from "lucide-react";
 import Button from "../Button";
 import { FOLHA } from "../folha";
 import { ASSUNTOS, nomeDoAssunto } from "../../cards/catalogo";
 import { situacao } from "../../cards/revisao";
+import { TRILHAS, enderecoDaTrilha } from "../../cards/trilhas";
 import { ICONES_DOS_ASSUNTOS } from "./icones";
 import { TODOS_OS_ASSUNTOS, contarCartoes } from "./rotulos";
 
@@ -38,6 +39,15 @@ export default function Catalogo({ cartoes, revisoes, escondidos, hoje, onMostra
           <Contagem cartoes={visiveis} revisoes={revisoes} hoje={hoje} />
         </span>
       </Link>
+      {TRILHAS.map((trilha) => (
+        <Link key={trilha.id} to={enderecoDaTrilha(trilha)} className={`${BLOCO} items-center gap-3 p-4`}>
+          <RouteIcon className="h-6 w-6 shrink-0" aria-hidden="true" />
+          <span>
+            <span className="block font-semibold">{trilha.nome}</span>
+            <span className="block text-sm text-tinta-fraca">A path with {trilha.conceitos.length} topics</span>
+          </span>
+        </Link>
+      ))}
       <ul aria-label="Topics" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {blocos.map(({ id, nome, Icone, doAssunto }) => (
           <li key={id}>

@@ -6,8 +6,12 @@ const aberta = (id, extra) => ({ id, assunto: 'git', tema: 'Merge', nivel: 'inic
 const fechada = (id, extra) => ({
   ...aberta(id, extra),
   tipo: 'alternativas',
-  alternativas: [0, 1, 2, 3].map((n) => ({ texto: `${id}${n}`, certa: n === 0, motivo: 'm' })),
+  alternativas: [0, 1, 2, 3].map((n) => ({ texto: `${id}${n}`, certa: n === 0, motivo: 'm', afirmacao: n < 2 ? `Afirmo ${n}.` : '' })),
 })
+const semAfirmacoes = (id) => {
+  const cartao = fechada(id)
+  return { ...cartao, alternativas: cartao.alternativas.map((alternativa) => ({ ...alternativa, afirmacao: '' })) }
+}
 const lista = (n, criar = fechada) => Array.from({ length: n }, (_, i) => criar(`c${i}`))
 const TUDO = { assunto: null, tema: null, nivel: null, escondidos: [], niveis: {} }
 const ids = (cartoes) => cartoes.map(({ id }) => id)
@@ -97,11 +101,11 @@ describe('montarSessao', () => {
     expect([...contagens].sort()).toEqual([0, 1, 2, 3])
   })
 
-  it('a afirmação falsa usa qualquer uma das três alternativas erradas', () => {
+  it('verdadeiro ou falso só mostra as alternativas que têm uma afirmação escrita', () => {
     const vistas = new Set(
       Array.from({ length: 200 }, () => montar({ cartoes: lista(10), formato: 'verdadeiro-falso' }).itens.map((i) => i.mostrada)).flat(),
     )
-    expect([...vistas].sort()).toEqual([0, 1, 2, 3])
+    expect([...vistas].sort()).toEqual([0, 1])
   })
 
   it('em múltipla escolha, a certa aparece nas quatro posições', () => {
@@ -113,10 +117,20 @@ describe('montarSessao', () => {
 
   it.each(['alternativas', 'verdadeiro-falso'])('perguntas abertas ficam fora de %s, e a sessão diz quantas', (formato) => {
     const cartoes = [fechada('x'), aberta('y'), aberta('z')]
-    const { itens, semAlternativas } = montar({ cartoes, formato })
+    const { itens, deFora } = montar({ cartoes, formato })
     expect(itens.map(({ cartao }) => cartao.id)).toEqual(['x'])
-    expect(semAlternativas).toBe(2)
-    expect(montar({ cartoes }).semAlternativas).toBe(0)
+    expect(deFora).toBe(2)
+    expect(montar({ cartoes }).deFora).toBe(0)
+  })
+
+  it('sem uma afirmação verdadeira e uma falsa, o cartão fica fora só de verdadeiro ou falso', () => {
+    const soVerdadeira = fechada('z')
+    soVerdadeira.alternativas[1].afirmacao = ''
+    const cartoes = [fechada('x'), semAfirmacoes('y'), soVerdadeira]
+    const { itens, deFora } = montar({ cartoes, formato: 'verdadeiro-falso' })
+    expect(itens.map(({ cartao }) => cartao.id)).toEqual(['x'])
+    expect(deFora).toBe(2)
+    expect(montar({ cartoes, formato: 'alternativas' }).itens).toHaveLength(3)
   })
 })
 
