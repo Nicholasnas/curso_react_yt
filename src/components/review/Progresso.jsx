@@ -4,7 +4,7 @@ import { progressoPor } from "../../cards/progresso";
 import { anoSeDiferente, mesEDia } from "../../lib/datas";
 
 const NOME =
-  "min-h-10 break-words text-left font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta";
+  "min-h-10 min-w-10 break-words text-left font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta";
 
 function numeros({ paraHoje, proxima, acerto }, hoje) {
   return [

@@ -118,6 +118,36 @@ async function conferirMetas(page) {
   await conferir(page)
 }
 
+async function conferirEstudo(page) {
+  await page.evaluate(() => {
+    const registro = { passo: 1, proxima: '2026-12-23', ultima: '2026-12-20', vezes: 4, erros: 1 }
+    localStorage.setItem('revisoes', JSON.stringify({ 'redes-roteador-olha': registro }))
+    const pessoal = { id: 'v', assunto: 'y'.repeat(60), tema: 'z'.repeat(60), pergunta: 'P', resposta: 'R' }
+    localStorage.setItem('cartoes', JSON.stringify([pessoal]))
+    const estudo = { id: 's', title: 'Review: Redes', study: true, reviewDays: 7, todaySince: '2026-12-23' }
+    localStorage.setItem('tasks', JSON.stringify([...JSON.parse(localStorage.getItem('tasks')), estudo]))
+  })
+  await page.goto('/')
+  await expect(page.getByRole('link', { name: 'Review 1 card' })).toBeVisible()
+  await page.getByRole('button', { name: 'Done: Review: Redes' }).click()
+  await expect(page.getByRole('group', { name: 'Review it again?' })).toBeVisible()
+  await conferir(page)
+  await page.getByRole('button', { name: 'In 15 days' }).click()
+  await conferir(page)
+  for (const rota of ['/review/redes', '/review/all']) {
+    await page.goto(rota)
+    await page.getByText('Your progress').click()
+    await conferir(page)
+  }
+  await page.getByRole('button', { name: 'Focus for 25 min' }).click()
+  await conferir(page)
+  await page.goto('/')
+  await conferir(page)
+  await page.goto('/review/today')
+  await expect(page.getByText('0 of 1 done')).toBeVisible()
+  await conferir(page)
+}
+
 const CASOS = [
   ...[320, 375, 1024, 1280].map((largura) => ({ largura, tema: 'padrao' })),
   ...['claro', 'escuro', 'dracula'].map((tema) => ({ largura: 375, tema })),
@@ -155,6 +185,7 @@ for (const { largura, tema } of CASOS) {
     await conferir(page)
     await page.goto('/')
     await conferir(page)
+    await conferirEstudo(page)
   })
 }
 
