@@ -56,7 +56,10 @@ describe('cópia das tarefas', () => {
   })
 
   it('leva as metas, valida o que veio, e uma cópia antiga diz que não as tem', () => {
-    const metas = normalizarMetas([metaDeTeste()])
+    const { modulos } = metaDeTeste()
+    modulos[0].etapas[0].conceitoId = 'so-memoria'
+    const metas = normalizarMetas([metaDeTeste({ trilhaId: 'concorrencia', modulos })])
+    expect([metas[0].trilhaId, metas[0].modulos[0].etapas[0].conceitoId]).toEqual(['concorrencia', 'so-memoria'])
     expect(lerCopia(criarCopia({ tasks, focos, metas, nowIso: NOW }), NOW).metas).toEqual(metas)
     expect(lerCopia(criarCopia({ tasks, focos, metas: [5], nowIso: NOW }), NOW).metas).toEqual([])
     expect(lerCopia(copia(), NOW).metas).toBeUndefined()

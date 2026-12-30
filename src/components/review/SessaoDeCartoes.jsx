@@ -1,12 +1,21 @@
 import { useRef, useState } from "react";
 import { avancar, iniciar, responderItem } from "../../cards/andamento";
 import { nivelDe, segundosPorCartao } from "../../cards/sessao";
-import { registrarResposta, registrarTempoEsgotado } from "../../cards/storage";
+import { carregarRevisoes, registrarResposta, registrarTempoEsgotado } from "../../cards/storage";
 import { diaLocal } from "../../lib/datas";
 import CartaoDaSessao from "./CartaoDaSessao";
 import FimDaSessao from "./FimDaSessao";
 
-export default function SessaoDeCartoes({ storage, itens, formato, preferencias, onMudar, onNova, onEncerrar }) {
+export default function SessaoDeCartoes({
+  storage,
+  itens,
+  formato,
+  preferencias,
+  linhaDasBases,
+  onMudar,
+  onNova,
+  onEncerrar,
+}) {
   const [sessao, setSessao] = useState(() => iniciar(itens));
   const [naoSalvou, setNaoSalvou] = useState(false);
   const vezRespondida = useRef(null);
@@ -33,6 +42,7 @@ export default function SessaoDeCartoes({ storage, itens, formato, preferencias,
   const esgotar = () => concluir(false, (id, agora) => registrarTempoEsgotado(storage, id, diaLocal(agora)));
 
   const cartao = sessao.fila[0]?.cartao;
+  const travou = cartao === undefined && (sessao.total - sessao.errados.length) * 2 < sessao.total;
 
   return (
     <>
@@ -42,7 +52,7 @@ export default function SessaoDeCartoes({ storage, itens, formato, preferencias,
         </p>
       )}
       {cartao === undefined ? (
-        <FimDaSessao sessao={sessao} onNova={onNova} />
+        <FimDaSessao sessao={sessao} bases={travou && linhaDasBases?.(carregarRevisoes(storage))} onNova={onNova} />
       ) : (
         <CartaoDaSessao
           key={sessao.vez}
