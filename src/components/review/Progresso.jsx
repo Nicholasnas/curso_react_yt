@@ -30,7 +30,7 @@ export default function Progresso({ cartoes, revisoes, porAssunto, hoje, onEscol
 
   return (
     <details className="text-sm">
-      <summary className="flex min-h-10 cursor-pointer items-center rounded-xl font-medium text-tinta-fraca focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta">
+      <summary className="min-h-10 cursor-pointer rounded-xl py-2 font-medium text-tinta-fraca focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta">
         Your progress
       </summary>
       <ul aria-label="Your progress" className="divide-y divide-apagado">
