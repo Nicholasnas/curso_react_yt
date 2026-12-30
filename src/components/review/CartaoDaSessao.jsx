@@ -3,6 +3,7 @@ import { CheckIcon, XIcon } from "lucide-react";
 import Button from "../Button";
 import { FOLHA } from "../folha";
 import { nomeDoAssunto } from "../../cards/catalogo";
+import { useDuracao } from "../../cards/useDuracao";
 import { useTempo } from "../../cards/useTempo";
 import BarraDeTempo from "./BarraDeTempo";
 import Explicacoes from "./Explicacoes";
@@ -82,6 +83,8 @@ export default function CartaoDaSessao({
   const respondido = sessao.resposta !== null;
   const [virado, setVirado] = useState(false);
   const [escolhida, setEscolhida] = useState(null);
+  const duracao = useDuracao();
+  const msAteVirar = useRef(0);
   const pergunta = useRef(null);
   const resposta = useRef(null);
   const proximo = useRef(null);
@@ -103,13 +106,21 @@ export default function CartaoDaSessao({
   const restante = useTempo({
     ligado: comTempo && !revelado,
     segundos: segundos ?? 0,
-    aoAcabar: () => (flashcard ? setVirado(true) : onTempoEsgotado()),
+    aoAcabar: () => (flashcard ? virar() : onTempoEsgotado()),
   });
   const acabou = comTempo && restante === 0;
 
+  // Depois de virar, a pessoa lê a resposta, e esse tempo não conta
+  function virar() {
+    msAteVirar.current = duracao();
+    setVirado(true);
+  }
+
+  const responder = (certo) => onResponder(certo, flashcard ? msAteVirar.current : duracao());
+
   function escolher(indice) {
     setEscolhida(indice);
-    onResponder(cartao.alternativas[indice].certa);
+    responder(cartao.alternativas[indice].certa);
   }
 
   return (
@@ -172,25 +183,25 @@ export default function CartaoDaSessao({
         )}
         {afirmacao && !respondido && (
           <div className="grid grid-cols-2 gap-2">
-            <Button className="min-h-12" onClick={() => onResponder(afirmacao.certa)}>
+            <Button className="min-h-12" onClick={() => responder(afirmacao.certa)}>
               True
             </Button>
-            <Button className="min-h-12" onClick={() => onResponder(!afirmacao.certa)}>
+            <Button className="min-h-12" onClick={() => responder(!afirmacao.certa)}>
               False
             </Button>
           </div>
         )}
         {flashcard && !virado && (
-          <Button variante="principal" className="min-h-12 w-full" onClick={() => setVirado(true)}>
+          <Button variante="principal" className="min-h-12 w-full" onClick={virar}>
             Show answer
           </Button>
         )}
         {flashcard && virado && (
           <div className="grid grid-cols-2 gap-2">
-            <Button className="min-h-12" onClick={() => onResponder(false)}>
+            <Button className="min-h-12" onClick={() => responder(false)}>
               I forgot
             </Button>
-            <Button variante="principal" className="min-h-12" onClick={() => onResponder(true)}>
+            <Button variante="principal" className="min-h-12" onClick={() => responder(true)}>
               I knew it
             </Button>
           </div>

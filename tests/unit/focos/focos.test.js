@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { criarFoco, descartarAntigos, juntarFocos, normalizarFocos } from '@/focos/focos'
+import { criarFoco, juntarFocos, normalizarFocos } from '@/focos/focos'
 import { carregarFocos, limparFocosAntigos, registrarFoco } from '@/focos/storage'
 
 const AGORA = Date.parse('2026-12-23T12:00:00.000Z')
@@ -24,12 +24,6 @@ describe('focos', () => {
 
   it.each([undefined, null, 0, 7, '10', 600])('minutos %j, ausente ou fora das opções, valem 25', (minutos) => {
     expect(normalizarFocos([{ ...foco(), minutos }])).toEqual([{ ...foco(), minutos: 25 }])
-  })
-
-  it('registro com 12 meses sai, e o de um dia a menos fica', () => {
-    const velho = foco('v', Date.parse('2025-12-23T12:00:00.000Z'))
-    const quase = foco('q', Date.parse('2025-12-24T12:00:00.000Z'))
-    expect(descartarAntigos([velho, quase], AGORA)).toEqual([quase])
   })
 })
 

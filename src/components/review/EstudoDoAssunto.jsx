@@ -38,7 +38,7 @@ export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencia
     if (vezRespondida.current === sessao.vez) return;
     vezRespondida.current = sessao.vez;
     const { id } = sessao.fila[0].cartao;
-    if (!Object.hasOwn(sessao.primeiras, id)) setNaoSalvou(!registrar(id, diaLocal(Date.now())));
+    if (!Object.hasOwn(sessao.primeiras, id)) setNaoSalvou(!registrar(id, Date.now()));
     setSessao((atual) => {
       const respondida = responderItem(atual, certo);
       // No flashcard a explicação já foi lida antes de a pessoa dizer se sabia
@@ -46,11 +46,13 @@ export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencia
     });
   }
 
-  const responder = (certo) =>
-    concluir(certo, (id, dia) => registrarResposta(storage, id, { certo, formato, hoje: dia }));
+  const responder = (certo, ms) =>
+    concluir(certo, (id, agora) =>
+      registrarResposta(storage, id, { certo, formato, hoje: diaLocal(agora), agora, ms }),
+    );
 
   // Para a sessão, o cartão ainda precisa ser acertado. Para a revisão, não é um erro
-  const esgotar = () => concluir(false, (id, dia) => registrarTempoEsgotado(storage, id, dia));
+  const esgotar = () => concluir(false, (id, agora) => registrarTempoEsgotado(storage, id, diaLocal(agora)));
 
   function conteudo() {
     if (sessao === null) {

@@ -60,3 +60,12 @@ export function diasPendente(task, nowMs) {
   if (passou < UM_DIA_MS) return null
   return Math.floor(passou / UM_DIA_MS)
 }
+
+const MESES_GUARDADOS = 12
+
+// Vale para os históricos, em que cada registro traz o instante em `em`
+export function descartarAntigos(registros, agora) {
+  const limite = new Date(agora)
+  limite.setMonth(limite.getMonth() - MESES_GUARDADOS)
+  return registros.filter(({ em }) => Date.parse(em) > limite.getTime())
+}

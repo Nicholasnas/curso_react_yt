@@ -1,4 +1,5 @@
 export const NIVEIS = ['iniciante', 'intermediario', 'avancado']
+export const FORMATOS = ['flashcards', 'alternativas', 'verdadeiro-falso']
 
 const texto = (valor) => (typeof valor === 'string' ? valor.trim() : '')
 
