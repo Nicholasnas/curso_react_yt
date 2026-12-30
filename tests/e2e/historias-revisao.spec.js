@@ -55,13 +55,13 @@ test.describe('CARTAO-01: cartões prontos no app', () => {
     await expect(page.getByRole('link', { name: /^Networks/ })).toContainText('1 to review')
     await page.getByRole('link', { name: /^Networks/ }).click()
     await page.getByRole('button', { name: 'Hide this topic' }).click()
-    await expect(page.getByRole('link', { name: /^All topics/ })).toContainText('605 cards')
+    await expect(page.getByRole('link', { name: /^All topics/ })).toContainText('635 cards')
     await expect(page.getByRole('link', { name: /^Networks/ })).toHaveCount(0)
 
     await page.reload()
     await page.getByText('Hidden topics').click()
     await page.getByRole('button', { name: 'Show Networks' }).click()
-    await expect(page.getByRole('link', { name: /^All topics/ })).toContainText('635 cards')
+    await expect(page.getByRole('link', { name: /^All topics/ })).toContainText('665 cards')
     await expect(page.getByRole('link', { name: /^Networks/ })).toContainText('1 to review')
   })
 

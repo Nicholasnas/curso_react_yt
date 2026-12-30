@@ -238,7 +238,7 @@ O segundo assunto só começa depois que os cartões de redes forem usados e o f
 
 **Menor versão que resolve:** um assunto a mais no catálogo, "Logic and math", com 30 cartões. Nenhuma tela, opção ou dado novo.
 
-Os temas vêm da parte de matemática discreta do [currículo de referência](https://csed.acm.org/mathematical-and-statistical-foundations/), que a considera essencial para quem estuda computação. Cada um tem 6 cartões, 2 por nível:
+Os temas vêm da parte de matemática discreta do [currículo de referência](https://csed.acm.org/mathematical-and-statistical-foundations/), que a considera essencial para quem estuda computação. Cada um tem 6 cartões, 2 por nível, já com as frases de "True or false":
 
 | Tema | O que entra | Onde aparece no código | Exemplo de pergunta |
 | ---- | ----------- | ---------------------- | ------------------- |
@@ -250,7 +250,7 @@ Os temas vêm da parte de matemática discreta do [currículo de referência](ht
 
 "Data structures" continua com o custo dos algoritmos, as árvores e as buscas em grafos. Aqui ficam só os conceitos, sem repetir pergunta.
 
-**O que fica de fora:** equações diferenciais, cálculo, álgebra linear e estatística. Lógica de programação, como laços e variáveis, se aprende escrevendo código.
+**O que fica de fora:** equações diferenciais, cálculo, álgebra linear, estatística e aritmética modular. Lógica de programação, como laços e variáveis, se aprende escrevendo código.
 
 **O limite dos cartões:** eles ajudam a lembrar o conceito, e a prática vem de resolver exercícios. Quem quiser praticar pode criar uma meta de exercícios em Goals, que já existe.
 
@@ -327,9 +327,9 @@ Cada assunto novo é uma entrega pequena, só com conteúdo.
 | Lugar no app | Tela própria, `/review`, em uma barra no topo com Tasks e Summary | Pedido da pessoa: o app cresceu, e a engrenagem fica só com configurações | s |
 | Idioma | Botões em inglês, e o cartão no idioma em que foi escrito | Decisão 16 | n |
 | Lógica e matemática entre os fundamentos | Entra na parte 6 | Pedido da pessoa: fortalecer a base | s |
-| Os cinco temas da parte 6 | Lógica, conjuntos e relações, contagem e probabilidade, recursão e indução, grafos | São os de uso mais direto ao programar | n |
-| Nome no catálogo | "Logic and math" | Curto e simples (decisão 16) | n |
-| Símbolos matemáticos | Sempre com o significado em palavras | Quem esqueceu a notação ainda consegue responder | n |
+| Os cinco temas da parte 6 | Lógica, conjuntos e relações, contagem e probabilidade, recursão e indução, grafos | São os de uso mais direto ao programar | s |
+| Nome no catálogo | "Logic and math" | Curto e simples (decisão 16) | s |
+| Símbolos matemáticos | Sempre com o significado em palavras | Quem esqueceu a notação ainda consegue responder | s |
 
 **Dúvidas em aberto:** nenhuma. As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 
@@ -582,7 +582,7 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 | CARTAO-05 | P2: Trazer os próprios cartões | 3 | Feito |
 | CARTAO-06 | P2: Progresso por tema | 4 | Feito. O critério 4 não se aplica, porque os cartões não têm capítulo |
 | CARTAO-07 | P2: Revisão no dia a dia | 5 | Feito |
-| CARTAO-08 | P2: Firmar a base de lógica e matemática | 6 | Aguarda aprovação |
+| CARTAO-08 | P2: Firmar a base de lógica e matemática | 6 | Feito. Falta publicar |
 
 ## Critérios de sucesso
 

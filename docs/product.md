@@ -86,7 +86,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 ### Revisão (`/review`)
 
-- Traz 635 cartões prontos: redes, Docker, Git, engenharia de software, estruturas de dados, sistemas operacionais, nuvem, banco de dados, segurança, linguagens e desenvolvimento full stack. O cartão fica em português, e os botões, em inglês.
+- Traz 665 cartões prontos: redes, Docker, Git, engenharia de software, estruturas de dados, lógica e matemática, sistemas operacionais, nuvem, banco de dados, segurança, linguagens e desenvolvimento full stack. O cartão fica em português, e os botões, em inglês.
 - Abre em um catálogo, com um bloco por assunto e um para todos. Cada bloco mostra quantos cartões existem e quantos vencem hoje.
 - **Trilha:** o bloco "Concurrency in practice" abre uma lista de seis conceitos em uma ordem sugerida (`/review/path/concorrencia`). Todos ficam abertos, em qualquer ordem. "Learning" quer dizer que há resposta, e "Solid", que a pessoa acertou 80% de pelo menos 5 cartões na última vez. "Suggested next" marca o primeiro que não está firme.
 - **Seguir a trilha:** "Follow this path" pede o período, os conceitos e o ritmo, e cria uma meta com uma etapa por conceito marcado. Os firmes vêm desmarcados. Enquanto a meta está aberta, a trilha mostra "Open goal" e sugere a próxima etapa dela. Excluir ou concluir a meta para de seguir, e as respostas ficam.

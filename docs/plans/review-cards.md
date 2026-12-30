@@ -288,6 +288,8 @@ Ordem: engenharia de software e arquitetura, nuvem, banco de dados com Postgres,
 
 **Feito em 29/12/2026:** Docker ganhou os temas Networks e Compose, com 10 cartões cada, e os 12 assuntos ganharam a explicação breve. Engenharia de software entrou com 30 cartões em cinco temas, sem repetir o que "Architecture and deploy" já cobre. Nuvem entrou com mais 30, também em cinco temas, com exemplos da AWS. Banco de dados entrou com 30, com exemplos do Postgres. Python ganhou 30, sobre a linguagem, concorrência e testes. Estruturas de dados entrou com 30, do custo de um algoritmo a grafos. Sistemas operacionais entrou com 30, com exemplos do Linux. Segurança entrou com 30 e fecha a entrega.
 
+**Acrescentado em 30/12/2026 (parte 6 da especificação):** "Logic and math" entrou com 30 cartões em cinco temas, 2 por nível em cada um. As contas e as regras de lógica das respostas foram conferidas por código.
+
 ## Situações que merecem atenção
 
 | Situação | O que deve acontecer | Tarefa |

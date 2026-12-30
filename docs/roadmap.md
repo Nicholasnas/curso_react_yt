@@ -47,6 +47,7 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fo
 | 25 | Trilha com todos os conceitos abertos | [11, parte 1](specs/11-learning-paths.md) | Feita. Falta publicar |
 | 26 | Seguir a trilha como uma meta | [11, parte 2](specs/11-learning-paths.md) | Feita. Falta publicar |
 | 27 | Base que ajuda a entender um conceito | [11, parte 3](specs/11-learning-paths.md) | Feita. Falta publicar |
+| 28 | Cartões de lógica e matemática | [7, parte 6](specs/07-review-cards.md#lógica-e-matemática) | Feita. Falta publicar |
 
 ## O que decide se uma ideia entra
 

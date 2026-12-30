@@ -11,18 +11,18 @@ beforeAll(async () => {
 const problemas = (falha) => cartoes.filter(falha).map(({ id }) => id)
 
 describe('cartões prontos', () => {
-  it('são 635, sem id repetido, e todo assunto da lista tem cartões', () => {
-    expect(cartoes).toHaveLength(635)
-    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(635)
+  it('são 665, sem id repetido, e todo assunto da lista tem cartões', () => {
+    expect(cartoes).toHaveLength(665)
+    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(665)
     expect([...new Set(cartoes.map(({ assunto }) => assunto))].sort()).toEqual(ASSUNTOS.map(({ id }) => id).sort())
   })
 
-  it.each(['redes', 'engenharia', 'nuvem', 'banco', 'estruturas', 'sistemas', 'seguranca'])('%s tem 10 cartões em cada nível', (id) => {
+  it.each(['redes', 'engenharia', 'nuvem', 'banco', 'estruturas', 'sistemas', 'seguranca', 'matematica'])('%s tem 10 cartões em cada nível', (id) => {
     const doAssunto = cartoes.filter(({ assunto }) => assunto === id)
     expect(NIVEIS.map((nivel) => doAssunto.filter((c) => c.nivel === nivel).length)).toEqual([10, 10, 10])
   })
 
-  it.each(['engenharia', 'nuvem', 'banco', 'estruturas', 'sistemas', 'seguranca'])('em %s, o tamanho da alternativa certa não entrega a resposta', (id) => {
+  it.each(['engenharia', 'nuvem', 'banco', 'estruturas', 'sistemas', 'seguranca', 'matematica'])('em %s, o tamanho da alternativa certa não entrega a resposta', (id) => {
     const tamanho = ({ texto }) => texto.length
     const entrega = ({ alternativas }) =>
       tamanho(alternativas.find(({ certa }) => certa)) > 3 + Math.max(...alternativas.filter(({ certa }) => !certa).map(tamanho))
@@ -34,6 +34,19 @@ describe('cartões prontos', () => {
       const doTema = cartoes.filter((c) => c.assunto === 'docker' && c.tema === tema)
       expect(NIVEIS.map((nivel) => doTema.filter((c) => c.nivel === nivel).length)).toEqual([4, 3, 3])
     }
+  })
+
+  it('CARTAO-08: Logic and math tem cinco temas, com dois cartões de cada nível', () => {
+    const doAssunto = cartoes.filter(({ assunto }) => assunto === 'matematica')
+    const porTema = Object.groupBy(doAssunto, ({ tema }) => tema)
+    expect(Object.keys(porTema).sort()).toEqual(['Conjuntos e relações', 'Contagem e probabilidade', 'Grafos', 'Lógica', 'Recursão e indução'])
+    for (const doTema of Object.values(porTema)) {
+      expect(NIVEIS.map((nivel) => doTema.filter((c) => c.nivel === nivel).length)).toEqual([2, 2, 2])
+    }
+  })
+
+  it('CARTAO-08: nenhum cartão de Logic and math depende de um símbolo da lógica ou dos conjuntos', () => {
+    expect(problemas((c) => c.assunto === 'matematica' && /[¬∧∨→⇒⇔∀∃∈∉∪∩⊂⊆∅]/u.test(JSON.stringify(c)))).toEqual([])
   })
 
   it('todo assunto e todo tema têm uma explicação breve, e nenhuma sobra', () => {
@@ -52,7 +65,7 @@ describe('cartões prontos', () => {
 
   it('os que têm alternativas trazem quatro, diferentes, com uma certa e todas com motivo', () => {
     const comAlternativas = cartoes.filter(({ tipo }) => tipo === 'alternativas')
-    expect(comAlternativas).toHaveLength(439)
+    expect(comAlternativas).toHaveLength(469)
     const falha = ({ tipo, alternativas }) =>
       tipo === 'alternativas' &&
       (alternativas.length !== 4 ||
@@ -74,7 +87,7 @@ describe('cartões prontos', () => {
     it('cada uma é uma frase completa, curta e sem repetição', () => {
       const incompleta = ({ afirmacao }) => !/^["`\p{Lu}].{20,}\.$/u.test(afirmacao) || afirmacao.length > 130
       expect(afirmacoes().filter(incompleta)).toEqual([])
-      expect(new Set(afirmacoes().map(({ afirmacao }) => afirmacao)).size).toBe(878)
+      expect(new Set(afirmacoes().map(({ afirmacao }) => afirmacao)).size).toBe(938)
     })
 
     it('o tamanho da frase não entrega a resposta', () => {
