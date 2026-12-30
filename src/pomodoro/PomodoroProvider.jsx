@@ -93,7 +93,11 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
       if (evento.focoConcluido) contarFoco(evento.id, evento.fimEm, evento.minutos)
       if (!avisar) return
       anunciar()
-      avisos.avisar(mensagemDoAviso(evento.terminado, evento.proximo, minutosDe(evento.id)), evento.fimEm)
+      const { focosConcluidos } = timerDe(novo, evento.id)
+      avisos.avisar(
+        mensagemDoAviso(evento.terminado, evento.proximo, minutosDe(evento.id), focosConcluidos),
+        evento.fimEm,
+      )
     },
     [avisos, anunciar, conferirRetaFinal, definir, contarFoco, minutosDe],
   )

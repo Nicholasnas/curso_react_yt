@@ -125,7 +125,7 @@ describe('PomodoroTimer', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Start' }))
       act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
       expect(alertas.avisar).toHaveBeenCalledTimes(1)
-      expect(alertas.avisar).toHaveBeenCalledWith({ titulo: 'Focus complete!', corpo: 'Time for a short break: 5 minutes.' }, expect.any(Number))
+      expect(alertas.avisar).toHaveBeenCalledWith({ titulo: 'Focus complete!', corpo: 'Time for a short break: 5 minutes. Stretch or walk a little. Leave the feeds for later.' }, expect.any(Number))
     })
 
     it('no fim da pausa avisa para voltar ao foco', () => {

@@ -55,7 +55,12 @@ test.describe('avisos do Pomodoro', () => {
     await expect(page.getByText('Short break')).toBeVisible()
     await expect
       .poll(() => notificacoes(page))
-      .toEqual([{ titulo: 'Focus complete!', corpo: 'Time for a short break: 5 minutes.' }])
+      .toEqual([
+        {
+          titulo: 'Focus complete!',
+          corpo: 'Time for a short break: 5 minutes. Stretch or walk a little. Leave the feeds for later.',
+        },
+      ])
     expect((await avisos(page)).bipes).toBe(TONS_DO_INICIO + 3)
   })
 

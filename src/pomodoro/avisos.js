@@ -1,3 +1,4 @@
+import { sugestaoDaPausa } from './mensagens'
 import { PAUSAS, ROTULOS, formatarMmSs, naoComecou } from './pomodoro'
 
 const SITUACOES = {
@@ -11,11 +12,11 @@ export function situacaoDoTimer(estado) {
   return SITUACOES[estado.periodo][naoComecou(estado) ? 'parado' : 'pausado']
 }
 
-export function mensagemDoAviso(terminado, proximo, minutos) {
+export function mensagemDoAviso(terminado, proximo, minutos, focosConcluidos) {
   if (terminado === 'foco') {
     return {
       titulo: 'Focus complete!',
-      corpo: `Time for a ${ROTULOS[proximo].toLowerCase()}: ${PAUSAS[proximo] / 60_000} minutes.`,
+      corpo: `Time for a ${ROTULOS[proximo].toLowerCase()}: ${PAUSAS[proximo] / 60_000} minutes. ${sugestaoDaPausa(focosConcluidos)}`,
     }
   }
   return { titulo: 'Break is over!', corpo: `Time to focus again for ${minutos} minutes.` }

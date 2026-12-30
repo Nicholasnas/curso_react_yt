@@ -3,8 +3,11 @@ import DuracaoDoFoco from "./DuracaoDoFoco";
 import SomDoFoco from "./SomDoFoco";
 import Tracos from "./Tracos";
 import { situacaoDoTimer } from "../pomodoro/avisos";
+import { mensagemDaSessao } from "../pomodoro/mensagens";
 import { duracaoDe, formatarMmSs, naoComecou, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
 import { usePomodoro } from "../pomodoro/usePomodoro";
+
+const emTelaDeToque = () => window.matchMedia?.("(pointer: coarse)").matches ?? false;
 
 export default function PomodoroTimer({ task, onMinutesChange }) {
   const { estado, restanteMs, iniciar, pausar, reiniciar, pular, voltarAoFoco } = usePomodoro(task);
@@ -29,6 +32,11 @@ export default function PomodoroTimer({ task, onMinutesChange }) {
       {emFoco && parado && !concluida && <DuracaoDoFoco minutos={task.focusMinutes} onChange={onMinutesChange} />}
 
       <p className="mt-4 break-words">Now: {passoAtual(task)}</p>
+      {!concluida && (
+        <p aria-live="polite" className="mt-1 text-sm text-tinta-fraca">
+          {mensagemDaSessao(estado, { toque: emTelaDeToque() })}
+        </p>
+      )}
 
       <div className="mt-4 flex gap-2">
         {estado.rodando ? (

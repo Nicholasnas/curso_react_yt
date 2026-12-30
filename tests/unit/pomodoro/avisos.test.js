@@ -3,16 +3,16 @@ import { mensagemDoAviso, tituloDaAba } from '@/pomodoro/avisos'
 
 describe('mensagemDoAviso', () => {
   it('fim do foco antes da pausa curta', () => {
-    expect(mensagemDoAviso('foco', 'pausaCurta')).toEqual({
+    expect(mensagemDoAviso('foco', 'pausaCurta', 25, 1)).toEqual({
       titulo: 'Focus complete!',
-      corpo: 'Time for a short break: 5 minutes.',
+      corpo: 'Time for a short break: 5 minutes. Stretch or walk a little. Leave the feeds for later.',
     })
   })
 
   it('fim do foco antes da pausa longa', () => {
-    expect(mensagemDoAviso('foco', 'pausaLonga')).toEqual({
+    expect(mensagemDoAviso('foco', 'pausaLonga', 25, 4)).toEqual({
       titulo: 'Focus complete!',
-      corpo: 'Time for a long break: 15 minutes.',
+      corpo: 'Time for a long break: 15 minutes. Close your eyes for a minute. Leave the feeds for later.',
     })
   })
 
