@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import PageHeader from "../PageHeader";
-import { cartoesDoDia, montarSessao, temAlternativas } from "../../cards/sessao";
+import { cartoesDoDia, montarSessao, serveEm } from "../../cards/sessao";
 import { carregarRevisoes } from "../../cards/storage";
 import { diaLocal } from "../../lib/datas";
 import FocoDaRevisao from "./FocoDaRevisao";
@@ -11,8 +11,8 @@ function montar({ storage, cartoes, preferencias }) {
   const hoje = diaLocal(Date.now());
   const revisoes = carregarRevisoes(storage);
   const doDia = cartoesDoDia(cartoes, { revisoes, escondidos: preferencias.escondidos, hoje });
-  // Pergunta aberta só funciona como flashcard. Sem esta troca, ela nunca sairia da lista do dia
-  const formato = doDia.some(temAlternativas) ? preferencias.formato : "flashcards";
+  // Todo cartão funciona como flashcard. Sem esta troca, os que não servem no formato nunca sairiam da lista do dia
+  const formato = doDia.some((cartao) => serveEm(preferencias.formato, cartao)) ? preferencias.formato : "flashcards";
   const { quantidade } = preferencias;
   return { ...montarSessao({ cartoes: doDia, revisoes, formato, quantidade, hoje, sorteio: Math.random }), formato };
 }

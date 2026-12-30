@@ -11,6 +11,7 @@ Este texto é o retrato do que foi aprovado na época. Onde ele difere da tabela
 | --- | --- | --- |
 | O tempo esgotado conta como erro | O cartão mantém o intervalo e volta amanhã | Decisão 45 |
 | Assuntos com capítulos mostram os temas dentro deles | Nenhum cartão tem capítulo, então a lista é só por tema | Decisão 50 |
+| "True or false" mostra a pergunta e uma das alternativas | Mostra só uma frase completa, escrita para o formato. O texto abaixo já traz a regra nova | Decisão 53 |
 
 ## Problema
 
@@ -74,25 +75,56 @@ Além dos três níveis, a pessoa pode escolher "For you". Nele, o app olha as r
 
 ## Um cartão, três formatos
 
-A pergunta é escrita uma vez, com quatro alternativas e o motivo de cada uma. O app monta os três formatos a partir dela:
+Cada cartão tem uma pergunta, quatro alternativas com o motivo de cada uma e duas frases para "True or false". O app monta os três formatos a partir dele:
 
 | Formato | O que aparece | Como responde |
 | ------- | ------------- | ------------- |
 | Flashcards | Só a pergunta | A pessoa lembra, vira o cartão e diz se sabia |
 | Multiple choice | A pergunta e as quatro alternativas, em ordem sorteada | Escolhe uma |
-| True or false | A pergunta e uma das alternativas | Diz se aquela resposta está certa |
+| True or false | Só uma frase completa, escrita para este formato | Diz se a frase é verdadeira ou falsa |
 
-No verdadeiro ou falso, o app sorteia se mostra a alternativa certa ou uma errada. Assim as respostas ficam divididas perto da metade, sem depender de quem escreveu a pergunta.
+### True or false
 
-Exemplo do mesmo cartão em "True or false", depois da resposta:
+A pessoa lê uma frase completa e diz se ela é verdadeira. Cada cartão tem duas frases escritas para este formato, uma verdadeira e uma falsa, e o app sorteia qual delas mostrar.
+
+| Momento | O que aparece |
+| ------- | ------------- |
+| Antes da resposta | O assunto e o tema, a frase e os botões "True" e "False". Com o tempo ligado, também o relógio. A pergunta e as alternativas do cartão ficam de fora |
+| Depois da resposta | A mesma frase, se a pessoa acertou, se a frase é verdadeira ou falsa, a pergunta do cartão, as quatro alternativas com o motivo de cada uma e a fonte |
+
+Regras para escrever as frases:
+
+1. A frase faz sentido sozinha, para quem não viu a pergunta nem as alternativas.
+2. Ela afirma um fato ou uma recomendação que a explicação do cartão confirma ou desmente. "Depende" fica de fora.
+3. A frase falsa traz um engano comum, tirado de uma das alternativas erradas do cartão. Não vale inventar um absurdo nem trocar um detalhe só para enganar.
+4. As duas têm tamanho parecido, para o tamanho não entregar a resposta.
+5. Cada uma tem até 130 caracteres, termina com ponto e não é uma pergunta.
+
+| Frase | Vale? | Por quê |
+| ----- | ----- | ------- |
+| `UDP` | Não | É uma alternativa solta. A pessoa não sabe o que julgar |
+| Qual protocolo confirma a entrega? `UDP` | Não | É a múltipla escolha com uma opção só |
+| O UDP confirma a entrega e a ordem dos dados. | Sim, é a falsa | É uma frase completa, e a explicação a desmente |
+| O TCP confirma a entrega e a ordem dos dados. | Sim, é a verdadeira | É uma frase completa, e a explicação a confirma |
+
+Antes da resposta:
 
 ```text
 Networks / Transport                              4 of 10
 
-Qual protocolo confirma a entrega e a ordem dos dados?
-UDP
+O UDP confirma a entrega e a ordem dos dados.
 
-False. The answer is TCP.
+[ True ]                                        [ False ]
+```
+
+Depois da resposta:
+
+```text
+O UDP confirma a entrega e a ordem dos dados.
+
+✓ Correct. The answer is false
+
+Qual protocolo confirma a entrega e a ordem dos dados?
 
 ✓ TCP    Numera os dados e reenvia o que não chegou
 ✗ UDP    Envia sem confirmar a entrega nem a ordem
@@ -100,6 +132,8 @@ False. The answer is TCP.
 ✗ ARP    Descobre o endereço físico na rede local
                                                   [Next]
 ```
+
+Um cartão sem as duas frases, como um importado antigo, fica fora de "True or false". O app diz quantos ficaram de fora, e eles continuam nos outros formatos.
 
 ## Catálogo e tela do assunto
 
@@ -209,7 +243,7 @@ Cada assunto novo é uma entrega pequena, só com conteúdo.
 | Verdadeiro ou falso equilibrado | De 40% a 60% das respostas são "True" em cada sessão | A pessoa pediu respostas misturadas. A faixa exata foi escolha do assistente | n |
 | Com ou sem tempo | Escolha à vista antes de começar | Pedido da pessoa | s |
 | Tempo na primeira vez | Desligado | O objetivo é lembrar, e a pressa pode atrapalhar quem está aprendendo | n |
-| Duração do tempo | 15 segundos em verdadeiro ou falso e 30 nos outros | Ler quatro alternativas leva mais tempo que ler uma | n |
+| Duração do tempo | 15 segundos em verdadeiro ou falso e 30 nos outros | Ler quatro alternativas leva mais tempo que ler uma frase | n |
 | Tempo esgotado | Conta como erro, e o app mostra a explicação | Quem liga o tempo quer responder dentro dele | n |
 | Acerto em verdadeiro ou falso | Avança o cartão até 7 dias, no máximo | Metade dos chutes acerta. Para passar de 7 dias, a pessoa responde em outro formato | n |
 | Idioma dos cartões de fundamentos | Português, com os termos técnicos em inglês | A pergunta precisa testar o conceito, e não a leitura em outro idioma | n |
@@ -361,6 +395,9 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 13. QUANDO a primeira resposta em "True or false" está certa o sistema DEVE avançar o cartão até 7 dias, no máximo, e repetir o intervalo atual de quem já passou disso
 14. O sistema DEVE lembrar do nível, do formato, da quantidade e do tempo escolhidos por último
 15. O sistema DEVE mostrar os assuntos em blocos, e abrir as escolhas da sessão só depois do toque em um deles
+16. ENQUANTO um cartão de "True or false" espera a resposta o sistema DEVE mostrar uma frase do cartão e os botões "True" e "False", sem a pergunta e sem as alternativas
+17. QUANDO a pessoa responde em "True or false" o sistema DEVE dizer se ela acertou e se a frase é verdadeira ou falsa, e mostrar a pergunta e o motivo das quatro alternativas
+18. O sistema DEVE ter, em cada cartão pronto com alternativas, uma frase verdadeira e uma falsa que seguem as regras de escrita deste formato
 
 **Teste independente**: escolher um tema com 9 cartões e 10 na quantidade abre uma sessão de 9, todos do tema.
 
@@ -433,7 +470,9 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 - SE o armazenamento está cheio o sistema DEVE avisar e não gravar pela metade
 - SE a sessão atravessa a meia-noite o sistema DEVE usar o dia de cada resposta
 - SE um tema só tem perguntas abertas o sistema DEVE oferecer só "Flashcards"
-- SE a sessão mistura perguntas com e sem alternativas em "Multiple choice" ou "True or false" o sistema DEVE usar só as que têm alternativas e dizer quantas ficaram de fora
+- SE a sessão mistura perguntas com e sem alternativas em "Multiple choice" o sistema DEVE usar só as que têm alternativas e dizer quantas ficaram de fora
+- SE um cartão não tem uma frase verdadeira e uma falsa o sistema DEVE deixá-lo fora de "True or false" e dizer quantos ficaram de fora
+- SE nenhum cartão da escolha serve no formato lembrado o sistema DEVE desligar esse formato e usar "Flashcards"
 - SE uma alternativa não tem explicação o sistema DEVE mostrar "No explanation yet" no lugar dela
 - SE a sessão tem menos de 10 cartões em "True or false" o sistema DEVE sortear cada resposta com a mesma chance
 - SE o texto do cartão contém código o sistema DEVE mostrá-lo como texto, nunca executá-lo

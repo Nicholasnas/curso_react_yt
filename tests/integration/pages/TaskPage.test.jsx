@@ -127,7 +127,7 @@ describe('TaskPage', () => {
       }
       expect(screen.getByText('6 of 6 right the first time')).toBeInTheDocument()
       await userEvent.click(screen.getByRole('button', { name: 'Back' }))
-      expect(screen.getByRole('link', { name: /Transações/ })).toHaveTextContent('Solid')
+      expect(await screen.findByRole('link', { name: /Transações/ })).toHaveTextContent('Solid')
       expect(salva().iscompleted).toBe(false)
       expect(JSON.parse(localStorage.getItem('metas'))[0].modulos[0].etapas[0].feitaEm).toBeNull()
     })

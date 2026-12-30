@@ -94,7 +94,10 @@ describe('tempo por questão', () => {
     expect(screen.getByText('0 of 1 done')).toBeInTheDocument()
     const certa = alternativas.find((alternativa) => alternativa.certa).texto.replaceAll('`', '')
     if (formato === 'alternativas') clicar(certa)
-    else clicar(screen.getByTestId('afirmacao').textContent === certa ? 'True' : 'False')
+    else {
+      const verdadeira = alternativas.find((alternativa) => alternativa.certa).afirmacao.replaceAll('`', '')
+      clicar(screen.getByRole('heading', { level: 2 }).textContent === verdadeira ? 'True' : 'False')
+    }
     expect(resultado()).toHaveTextContent('Correct')
     expect(ler('revisoes')).toEqual(adiado)
 

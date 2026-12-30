@@ -55,7 +55,7 @@ describe('trilha', () => {
   it('sem nenhuma resposta, o último conceito abre com o tema marcado, e Back volta para a trilha', async () => {
     const { router } = await abrir()
     await userEvent.click(screen.getByRole('link', { name: /Falhas entre serviços/ }))
-    expect(screen.getByRole('radio', { name: 'Falhas entre serviços' })).toBeChecked()
+    expect(await screen.findByRole('radio', { name: 'Falhas entre serviços' })).toBeChecked()
     expect(screen.queryByRole('alert')).toBeNull()
     expect(screen.getByRole('button', { name: 'Start' })).toBeEnabled()
     await userEvent.click(screen.getByRole('button', { name: 'Back' }))

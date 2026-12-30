@@ -94,7 +94,7 @@ test('TRILHA-03: a linha "Builds on" leva à base, e some quando ela fica firme'
     await page.getByRole('button', { name: 'I knew it' }).click()
   }
   await page.getByRole('button', { name: 'New session' }).click()
-  await page.getByText('Concorrência', { exact: true }).click()
+  await page.getByRole('group', { name: 'Theme' }).getByText('Concorrência', { exact: true }).click()
   await expect(page.getByRole('radio', { name: 'Concorrência' })).toBeChecked()
   await expect(page.getByText(/^Builds on:/)).toHaveCount(0)
 })

@@ -95,7 +95,8 @@ Os prontos ficam em um arquivo por assunto em `src/cards/prontos/`, com um cart�
 | `nivel` | `iniciante`, `intermediario`, `avancado` ou nulo |
 | `tipo` | `alternativas` ou `aberta` |
 | `pergunta` | texto. Trechos entre crases aparecem como código |
-| `alternativas` | quatro `{ texto, certa, motivo }`, com uma certa. Vazia na pergunta aberta |
+| `alternativas` | quatro `{ texto, certa, motivo, afirmacao }`, com uma certa. Vazia na pergunta aberta |
+| `alternativas[].afirmacao` | frase completa para "True or false", ou vazia, que é o padrão dos cartões antigos. Nos prontos, a certa e uma das erradas têm a delas. Sem uma verdadeira e uma falsa, o cartão fica fora desse formato |
 | `dica` | texto mostrado só em "Flashcards", ou vazio |
 | `resposta` | texto, só na pergunta aberta |
 | `fonte` | `{ titulo, url }` |

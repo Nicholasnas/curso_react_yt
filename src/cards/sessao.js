@@ -28,7 +28,14 @@ export function filtrar(cartoes, { assunto, tema, nivel, escondidos, niveis }) {
   )
 }
 
-export const temAlternativas = ({ tipo }) => tipo === 'alternativas'
+const temAfirmacao = (certa) => (alternativa) => alternativa.certa === certa && alternativa.afirmacao !== ''
+
+// Verdadeiro ou falso pede uma frase escrita para ele. Uma alternativa solta não é uma afirmação
+export function serveEm(formato, { tipo, alternativas }) {
+  if (formato === 'flashcards') return true
+  if (formato === 'verdadeiro-falso') return [true, false].every((certa) => alternativas.some(temAfirmacao(certa)))
+  return tipo === 'alternativas'
+}
 
 export function cartoesDoDia(cartoes, { revisoes, escondidos, hoje }) {
   return cartoes.filter(
@@ -48,13 +55,14 @@ function sortearVerdadeiras(total, sorteio) {
   )
 }
 
-function alternativaMostrada({ alternativas }, verdadeira, sorteio) {
-  const indices = alternativas.map((_, i) => i).filter((i) => alternativas[i].certa === verdadeira)
+function afirmacaoMostrada({ alternativas }, verdadeira, sorteio) {
+  const serve = temAfirmacao(verdadeira)
+  const indices = alternativas.map((_, i) => i).filter((i) => serve(alternativas[i]))
   return indices[inteiroAte(indices.length, sorteio)]
 }
 
 export function montarSessao({ cartoes, revisoes, formato, quantidade, hoje, sorteio, prioridade = () => 0 }) {
-  const usaveis = formato === 'flashcards' ? cartoes : cartoes.filter(temAlternativas)
+  const usaveis = cartoes.filter((cartao) => serveEm(formato, cartao))
   const grupo = (nome) =>
     embaralhar(
       usaveis.filter(({ id }) => situacao(revisoes[id], hoje) === nome),
@@ -67,7 +75,7 @@ export function montarSessao({ cartoes, revisoes, formato, quantidade, hoje, sor
   const verdadeiras = formato === 'verdadeiro-falso' ? sortearVerdadeiras(escolhidos.length, sorteio) : []
 
   return {
-    semAlternativas: cartoes.length - usaveis.length,
+    deFora: cartoes.length - usaveis.length,
     itens: escolhidos.map((cartao, i) => ({
       cartao,
       treino: situacao(revisoes[cartao.id], hoje) === 'treino',
@@ -75,7 +83,7 @@ export function montarSessao({ cartoes, revisoes, formato, quantidade, hoje, sor
         cartao.alternativas.map((_, indice) => indice),
         sorteio,
       ),
-      mostrada: formato === 'verdadeiro-falso' ? alternativaMostrada(cartao, verdadeiras[i], sorteio) : null,
+      mostrada: formato === 'verdadeiro-falso' ? afirmacaoMostrada(cartao, verdadeiras[i], sorteio) : null,
     })),
   }
 }

@@ -98,6 +98,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - O tempo por questão começa desligado. Ligado, dá 15 segundos em "True or false" e 30 nos outros, e pausa com o app fora da tela. No fim, o app mostra a explicação sem contar erro: o cartão vencido mantém o intervalo e volta amanhã, e o novo continua novo. Ele também se repete no fim da sessão. Em "Flashcards", o tempo só vira o cartão.
 - Os níveis são "Beginner", "Intermediate" e "Advanced". Em "For you", o app usa as respostas anteriores: traz o básico até a pessoa ficar firme nele, depois o intermediário e o avançado, e volta ao básico se ela passar a errar. Isso é medido em cada assunto.
 - Formatos: "Flashcards", "Multiple choice" e "True or false". As perguntas abertas só entram em "Flashcards", e o app diz quantas ficaram de fora.
+- "True or false" mostra uma frase completa, escrita para esse formato, e a pessoa diz se ela é verdadeira. A pergunta e as alternativas aparecem só depois da resposta. Um cartão importado sem essas frases fica fora desse formato, e o app avisa.
 - Entram primeiro os cartões vencidos, depois os novos e, se sobrar espaço, os de treino.
 - Toda resposta mostra o motivo de cada alternativa, no acerto e no erro, com a fonte.
 - Acertar leva o cartão para 3, 7, 15, 30 e 60 dias. Errar traz de volta no dia seguinte e também no fim da sessão.
