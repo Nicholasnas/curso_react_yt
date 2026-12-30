@@ -1,7 +1,7 @@
 # Conta e sincronização
 
 **Situação:** rascunho, adiado sem data (decisão 42)
-**Aprovação:** pendente. A escolha de Python com FastAPI já foi feita (decisão 29)
+**Aprovação:** pendente. Já foram escolhidos Python com FastAPI (decisão 29), os dois repositórios (58) e o padrão do servidor (59)
 
 ## Problema
 
@@ -53,6 +53,8 @@ Cada parte tem branch e PR próprios.
 | Premissa / decisão | Escolha | Razão | Confirmado? |
 | ------------------ | ------- | ----- | ----------- |
 | Linguagem | Python com FastAPI | Validação e documentação da API já vêm prontas. O ganho do Go aparece com muitos acessos ao mesmo tempo | s |
+| Repositórios | Dois: `trilhei-web` e `trilhei-api`, este privado | Decisão 58 | s |
+| Padrão do servidor | Monólito modular, com uma pasta por domínio | Decisão 59 | s |
 | Banco | PostgreSQL no Neon, em São Paulo | Tem plano gratuito e [região no Brasil](https://neon.com/docs/introduction/regions) | n |
 | Hospedagem | Vercel, no mesmo endereço do app, em São Paulo | [Um projeto gratuito usa uma região](https://vercel.com/docs/functions/configuring-functions/region.md), e o mesmo endereço evita liberar acesso entre sites | n |
 | Mudança para a AWS | Depois que a sincronização estiver em uso, começando pela API | O servidor já nasce em contêiner e sem depender de recurso exclusivo da Vercel | s |
@@ -64,20 +66,53 @@ Cada parte tem branch e PR próprios.
 | Tarefa excluída em um aparelho e alterada em outro | A tarefa volta | Excluir de novo é fácil, e recuperar um texto perdido não é | n |
 | Custo | Zero, com aviso se o limite chegar perto | O plano gratuito do banco [suspende o serviço em vez de cobrar](https://neon.com/faqs/free-plan-limits-and-quotas) | n |
 
-**Dúvidas em aberto:**
-
-1. **Repositórios:** um só ou dois? A sugestão é dois, com o app repassando `/api` ao servidor. A comparação está em "Um ou dois repositórios".
-2. **Padrão do servidor:** pastas, camadas e ferramentas ainda não foram definidas.
-
 As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 
+## Padrão do servidor
+
+Um monólito modular: um código só, dividido por domínio. Cada domínio é uma pasta com os mesmos arquivos (decisão 59).
+
+| Arquivo do módulo | O que fica nele |
+| ----------------- | --------------- |
+| `router.py` | Endereços HTTP. Sem regra de negócio |
+| `schemas.py` | Entrada e saída, em Pydantic |
+| `models.py` | Tabelas, em SQLAlchemy |
+| `service.py` | Regras de negócio e casos de uso |
+| `dependencies.py` | O que o FastAPI injeta com `Depends`, como a conta da sessão |
+| `constants.py`, `config.py`, `utils.py` | Constantes, configuração e auxiliares do módulo |
+| `exceptions.py` | Erros do domínio |
+
+```
+src/
+  main.py            create_app() e lifespan
+  api.py             junta os routers em /api/v1
+  config.py          Settings, lido uma vez
+  database.py        engine assíncrono, sessão e get_db()
+  models.py          Base, mixins e nomes de constraint
+  exceptions.py      erros comuns
+  pagination.py      paginação comum
+  observability.py   registros
+  auth/              módulo da parte 3
+  sync/              módulo da parte 4
+tests/               mesma divisão de src/
+```
+
+- **Nomes:** arquivos, classes, funções e variáveis em inglês. Classes em `PascalCase`, e enums como `StrEnum`, com valores em `snake_case`. Documentos e comentários em português
+- **Banco:** constraints com sufixo fixo: `_pkey`, `_fkey`, `_key`, `_idx` e `_check`. Comportamento repetido vira mixin, como `TimestampMixin`, `SoftDeleteMixin` e `OptimisticLockMixin`
+- **Módulo novo:** criado por `poe create-module --module <nome>`, que gera os arquivos no formato
+- **Comandos:** `uv` cuida das bibliotecas, e `poe` roda as tarefas
+- **Processos:** a API, o `worker` e o `scheduler` usam o mesmo código. Os dois últimos entram quando houver trabalho para eles
+- **Desde o primeiro commit:** ruff, mypy e pytest configurados, e um teste passando
+
 ## Um ou dois repositórios
+
+A escolha foi pela terceira opção (decisão 58).
 
 | Opção | Ganho | Preço |
 | ----- | ----- | ----- |
 | Um repositório, um projeto | Uma mudança nas duas partes cabe em um PR | Python e JavaScript dividem as verificações, e o recurso da Vercel que junta os dois [está em beta](https://vercel.com/docs/services) |
 | Um repositório, dois projetos | Um PR, com publicações separadas | Um push pode publicar os dois. Pular o que não mudou [depende de workspaces do JavaScript](https://vercel.com/docs/monorepos) |
-| **Dois repositórios, mesmo endereço (sugerida)** | Testes, versões e histórico próprios. Só a API muda de lugar na ida para a AWS | Dois PRs, em ordem, quando a mudança atravessa as partes. A API precisa [recusar quem não vem pelo app](https://vercel.com/docs/routing/rewrites) |
+| **Dois repositórios, mesmo endereço (escolhida)** | Testes, versões e histórico próprios. Só a API muda de lugar na ida para a AWS | Dois PRs, em ordem, quando a mudança atravessa as partes. A API precisa [recusar quem não vem pelo app](https://vercel.com/docs/routing/rewrites) |
 | Dois repositórios, dois endereços | A API pode atender outros apps | O navegador trata [cada endereço da Vercel como um site](https://vercel.com/kb/guide/can-i-set-a-cookie-from-my-vercel-project-subdomain-to-vercel-app), e o cookie de login precisaria de regras mais frouxas |
 
 Em qualquer opção o servidor é um serviço só. Na parte 2, um teste confirma que o cookie passa pelo repasse antes de o login ser escrito.
@@ -214,15 +249,16 @@ A lei [não se aplica ao uso por uma pessoa para fins particulares e não econô
 
 ## Ferramentas a aprovar
 
-As dependências do servidor ficam separadas das do app, em qualquer das opções de repositório. A lista pode mudar com o padrão escolhido.
+As dependências do servidor ficam separadas das do app, no repositório do servidor.
 
 | Ferramenta | Para que serve |
 | ---------- | -------------- |
-| FastAPI e Pydantic | Endereços da API e validação da entrada |
-| SQLAlchemy, Alembic e psycopg | Consultas, migrações e conexão com o PostgreSQL |
-| argon2-cffi | Guardar a senha |
+| FastAPI, Uvicorn, Pydantic e pydantic-settings | Endereços da API, validação da entrada e configuração |
+| SQLAlchemy 2.0 assíncrono, Alembic e asyncpg | Consultas, migrações e conexão com o PostgreSQL |
+| pwdlib com Argon2 | Guardar a senha |
 | pyotp e cryptography | Código do autenticador e proteção da chave dele |
-| pytest, Ruff e mypy | Testes, lint e tipos |
+| uv e poethepoet | Bibliotecas travadas e comandos do projeto |
+| pytest, pytest-asyncio, pytest-cov, time-machine, Ruff e mypy | Testes, relógio simulado, lint e tipos |
 | pip-audit e OWASP ZAP | Bibliotecas vulneráveis e varredura da API |
 
 Os testes do servidor usam um PostgreSQL de verdade, em contêiner, porque um banco diferente do de produção esconderia erros.

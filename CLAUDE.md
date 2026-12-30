@@ -1,4 +1,4 @@
-# CLAUDE.md: App de tarefas (curso_react_yt)
+# CLAUDE.md: Trilhei, app de tarefas e estudo (curso_react_yt)
 
 App que ajuda a decidir onde focar agora, a trabalhar em uma tarefa por vez e a revisar os estudos. É de uso diário e também
 projeto de prática. Publicado na Vercel.
@@ -72,6 +72,7 @@ estiver errado, sem escolher em silêncio.
 - 30 cartões de lógica e matemática (especificação 7, parte 6): publicados em 30/12/2026.
 - O que falta dos sons e das metas (especificações 5 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
 - Etapa 7, conta e sincronização: adiada, sem data (decisão 42). O rascunho fica em `docs/specs/08-account-and-sync.md`, com servidor em Python e FastAPI.
+  Nome, repositórios e padrão do servidor já escolhidos (decisões 57 a 59). Na tela, o nome só muda junto com o endereço.
   Nenhum código de servidor antes de a pessoa retomar o assunto e aprovar.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.
 
