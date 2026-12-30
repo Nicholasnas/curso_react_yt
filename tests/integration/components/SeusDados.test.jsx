@@ -156,7 +156,9 @@ describe('Seus dados', () => {
     const comRevisoes = (extra) => arquivo(criarCopia({ tasks: doArquivo, focos: [], nowIso: NOW, ...extra }))
 
     it('Exportar leva o progresso, sem o texto dos cartões', async () => {
+      const resposta = { cartao: 'd01', em: NOW, certo: true, formato: 'flashcards', dias: null, ms: 4000 }
       localStorage.setItem('revisoes', JSON.stringify({ d01: registro('2026-12-23', 1) }))
+      localStorage.setItem('respostas', JSON.stringify([resposta]))
       let blob
       URL.createObjectURL = vi.fn((b) => ((blob = b), 'blob:x'))
       URL.revokeObjectURL = vi.fn()
@@ -166,6 +168,7 @@ describe('Seus dados', () => {
       fireEvent.click(botao('Export'))
       const conteudo = JSON.parse(await blob.text())
       expect(conteudo.revisoes).toEqual({ d01: registro('2026-12-23', 1) })
+      expect(conteudo.respostas).toEqual([resposta])
       expect(JSON.stringify(conteudo)).not.toContain('alternativas')
     })
 
@@ -181,12 +184,24 @@ describe('Seus dados', () => {
       expect(ler('revisoes')).toMatchObject({ a: { passo: 3 }, b: { passo: 1 } })
     })
 
+    it.each(['juntar', 'substituir'])('ao %s, o histórico de respostas se soma, sem repetir', async (modo) => {
+      const agora = new Date().toISOString()
+      const resposta = (cartao) => ({ cartao, em: agora, certo: true, formato: 'flashcards', dias: null, ms: 4000 })
+      localStorage.setItem('respostas', JSON.stringify([resposta('a'), resposta('b')]))
+      await escolher(comRevisoes({ respostas: [resposta('b'), resposta('c')] }))
+      await userEvent.click(await screen.findByRole('button', { name: modo === 'juntar' ? 'Merge' : 'Replace' }))
+      if (modo === 'substituir') await userEvent.click(botao('Yes, replace all'))
+      expect(ler('respostas')).toEqual([resposta('a'), resposta('b'), resposta('c')])
+    })
+
     it('uma cópia antiga não apaga o progresso', async () => {
+      localStorage.setItem('respostas', '[]')
       localStorage.setItem('revisoes', JSON.stringify({ a: registro('2026-12-20', 1) }))
       await escolher(arquivo())
       await userEvent.click(await screen.findByRole('button', { name: 'Merge' }))
       expect(ler('revisoes')).toEqual({ a: registro('2026-12-20', 1) })
       expect(ler('revisao_preferencias')).toBeNull()
+      expect(ler('respostas')).toEqual([])
     })
 
     it('se o progresso não couber, avisa', async () => {

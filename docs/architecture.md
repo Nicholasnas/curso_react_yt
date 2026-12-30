@@ -34,6 +34,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TemaProvider` → `TasksProvide
 | `metas_backup` | Texto original de `metas` quando estava corrompido, ou as metas anteriores a um "Replace" |
 | `tema` | Texto com o tema de cores: `padrao`, `claro`, `escuro` ou `dracula`. Fica fora da cópia exportada |
 | `revisoes` | `{ [id do cartão]: { passo, proxima, ultima, vezes, erros } }`. `passo` é a posição em 1, 3, 7, 15, 30 e 60 dias, e as datas são `AAAA-MM-DD` |
+| `respostas` | Um registro por resposta que mudou a data de um cartão: `{ cartao, em, certo, formato, dias, ms }`, por 12 meses. `dias` conta desde `ultima` e é nulo no cartão novo, e `ms` é o tempo até responder ou virar o cartão. Treino e tempo esgotado ficam de fora. Corrompida, abre vazia |
 | `revisao_preferencias` | `{ nivel, formato, quantidade, tempo, escondidos, niveis }`: últimas escolhas, assuntos escondidos e níveis trocados pela pessoa |
 | `revisoes_backup` | Texto original de `revisoes` quando estava corrompido |
 | `cartoes` | Só os cartões importados pela pessoa, no formato abaixo |

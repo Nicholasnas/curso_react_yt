@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test'
-import { cartaoDaTela, comTarefas, prepararRevisao, respostaCerta, tarefasSalvas } from './helpers'
+import {
+  cartaoDaTela,
+  comTarefas,
+  exportarCopia,
+  importarCopia,
+  lerDoNavegador,
+  prepararRevisao,
+  respostaCerta,
+  tarefasSalvas,
+} from './helpers'
 
 const ehArquivoDeCartoes = (corpo) => corpo.includes('redes-roteador-olha')
 const revisoesSalvas = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('revisoes')))
@@ -79,6 +88,27 @@ test('com o tempo ligado, 15 segundos sem resposta mostram a explicação sem co
   await expect(page.getByRole('status', { name: 'Result' })).toContainText('Time is up')
   await expect(page.getByRole('list', { name: 'Why' }).getByRole('listitem')).toHaveCount(4)
   expect(await revisoesSalvas(page)).toEqual({ [id]: { ...vencido, proxima: '2026-12-24', ultima: '2026-12-23' } })
+})
+
+test('o histórico de respostas vai na cópia e volta em um navegador limpo, sem repetir', async ({ page, browser, baseURL }) => {
+  const total = await prepararRevisao(page, { tema: 'DNS', formato: 'alternativas' })
+  await page.getByRole('button', { name: 'Start' }).click()
+  for (let feitos = 0; feitos < total; feitos += 1) {
+    await expect(page.getByText(`${feitos} of ${total} done`)).toBeVisible()
+    await (await respostaCerta(page, 'alternativas')).click()
+    await page.getByRole('button', { name: 'Next' }).click()
+  }
+  const respostas = await lerDoNavegador(page, 'respostas')
+  expect(respostas).toHaveLength(total)
+  expect(respostas[0]).toMatchObject({ certo: true, formato: 'alternativas', dias: null, ms: expect.any(Number) })
+
+  const copia = await exportarCopia(page)
+  const outro = await browser.newContext({ baseURL })
+  const limpo = await outro.newPage()
+  await importarCopia(limpo, copia)
+  await importarCopia(limpo, copia)
+  expect(await lerDoNavegador(limpo, 'respostas')).toEqual(respostas)
+  await outro.close()
 })
 
 test('depois da primeira visita, a revisão abre sem internet', async ({ page, context }) => {

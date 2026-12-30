@@ -29,7 +29,7 @@
 
 ## Entrega 1: tempo esgotado
 
-Branch `fix/tempo-esgotado-na-revisao`, criada a partir da branch destes documentos.
+Branch `fix/tempo-esgotado-na-revisao`, criada a partir da branch destes documentos. **Feita em 30/12/2026.**
 
 ### Tarefa 1: regra e gravação
 
@@ -59,7 +59,7 @@ Testes:
 
 ## Entrega 2: histórico
 
-Branch `feat/historico-de-respostas`, criada a partir da anterior.
+Branch `feat/historico-de-respostas`, criada a partir da anterior. **Feita em 30/12/2026.** A duração ficou em um hook próprio, `useDuracao.js`, e `useTempo.js` não mudou.
 
 ### Tarefa 3: guardar
 

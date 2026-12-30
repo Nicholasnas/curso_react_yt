@@ -1,6 +1,6 @@
 # Histórico de respostas e tempo esgotado
 
-**Situação:** aprovada. A entrega segue o [plano](../plans/answer-history.md)
+**Situação:** feita. Falta publicar
 **Aprovação:** 30/12/2026, as duas partes
 
 ## Problema
@@ -144,7 +144,7 @@ Uma cópia antiga abre no app novo, e o app antigo ignora o histórico de uma c�
 | Requisito | História | Parte | Situação |
 | --------- | -------- | ----- | -------- |
 | HIST-01 | P1: Tempo esgotado sem perder o progresso | 1 | Feito |
-| HIST-02 | P2: Guardar as respostas | 2 | Pendente |
+| HIST-02 | P2: Guardar as respostas | 2 | Feito |
 
 ## Critérios de sucesso
 

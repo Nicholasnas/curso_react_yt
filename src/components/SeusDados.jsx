@@ -4,9 +4,11 @@ import Button from "./Button";
 import { LIMITE_BYTES, criarCopia, lerCopia, nomeDoArquivo } from "../backup/backup";
 import { juntarCartoes } from "../cards/model";
 import {
+  acrescentarRespostas,
   acrescentarRevisoes,
   carregarCartoes,
   carregarPreferencias,
+  carregarRespostas,
   carregarRevisoes,
   juntarPreferencias,
   salvarCartoes,
@@ -50,9 +52,11 @@ function importarCartoes(storage, cartoes, modo) {
   return salvarCartoes(storage, modo === "substituir" ? juntos : juntarCartoes(juntos, atuais));
 }
 
-function importarRevisao(storage, { cartoes, revisoes, preferencias }, modo) {
+function importarRevisao(storage, { cartoes, revisoes, respostas, preferencias }, modo) {
   const comCartoes = cartoes === undefined || importarCartoes(storage, cartoes, modo);
-  const salvas = (revisoes === undefined || acrescentarRevisoes(storage, revisoes)) && comCartoes;
+  const comRevisoes = revisoes === undefined || acrescentarRevisoes(storage, revisoes);
+  const comRespostas = respostas === undefined || acrescentarRespostas(storage, respostas, Date.now());
+  const salvas = comCartoes && comRevisoes && comRespostas;
   if (preferencias === undefined) return salvas;
   return salvarPreferencias(storage, juntarPreferencias(carregarPreferencias(storage), preferencias)) && salvas;
 }
@@ -78,6 +82,7 @@ export default function SeusDados({ storage = window.localStorage }) {
       metas,
       cartoes: carregarCartoes(storage),
       revisoes: carregarRevisoes(storage),
+      respostas: carregarRespostas(storage),
       preferencias: carregarPreferencias(storage),
       nowIso: agora.toISOString(),
     });

@@ -43,7 +43,7 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fo
 | 21 | Servidor na AWS | Sem especificação | Adiada com a sincronização (decisão 42) |
 | 22 | Aviso das metas com o app fechado | [9, parte 4](specs/09-goals.md) | Aguarda aprovação e uma mudança na constituição |
 | 23 | Tempo esgotado sem perder o progresso | [10, parte 1](specs/10-answer-history.md) | Feita. Falta publicar |
-| 24 | Histórico de respostas | [10, parte 2](specs/10-answer-history.md) | Aprovada (decisão 46) |
+| 24 | Histórico de respostas | [10, parte 2](specs/10-answer-history.md) | Feita. Falta publicar |
 
 ## O que decide se uma ideia entra
 

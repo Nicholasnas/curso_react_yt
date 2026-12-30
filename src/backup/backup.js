@@ -1,3 +1,4 @@
+import { normalizarRespostas } from '../cards/respostas'
 import { normalizarCartoes, normalizarPreferencias, normalizarRevisoes } from '../cards/storage'
 import { normalizarFocos } from '../focos/focos'
 import { normalizarMetas } from '../metas/model'
@@ -16,7 +17,7 @@ export function nomeDoArquivo(data) {
   return `tasks-${data.getFullYear()}-${doisDigitos(data.getMonth() + 1)}-${doisDigitos(data.getDate())}.json`
 }
 
-export function criarCopia({ tasks, focos, metas, cartoes, revisoes, preferencias, nowIso }) {
+export function criarCopia({ tasks, focos, metas, cartoes, revisoes, respostas, preferencias, nowIso }) {
   return JSON.stringify(
     {
       app: APP,
@@ -27,6 +28,7 @@ export function criarCopia({ tasks, focos, metas, cartoes, revisoes, preferencia
       metas,
       cartoes,
       revisoes,
+      respostas,
       revisaoPreferencias: preferencias,
     },
     null,
@@ -59,6 +61,7 @@ export function lerCopia(texto, nowIso) {
     metas: raw.metas === undefined ? undefined : normalizarMetas(raw.metas),
     cartoes: raw.cartoes === undefined ? undefined : normalizarCartoes(raw.cartoes),
     revisoes: raw.revisoes === undefined ? undefined : normalizarRevisoes(raw.revisoes),
+    respostas: raw.respostas === undefined ? undefined : normalizarRespostas(raw.respostas),
     preferencias: raw.revisaoPreferencias === undefined ? undefined : normalizarPreferencias(raw.revisaoPreferencias),
   }
 }

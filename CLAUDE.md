@@ -52,7 +52,7 @@ estiver errado, sem escolher em silêncio.
 ## Stack
 - React 19 + Vite 8, JSX, Tailwind CSS 3, React Router 7 (`react-router-dom`), dnd-kit, lucide-react, uuid.
 - Testes com Vitest + Testing Library e Playwright. Lint com oxlint.
-- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro`, `focos`, `som`, `tema`, `metas`, `metas_backup`, `revisoes`, `revisao_preferencias`, `revisoes_backup`, `cartoes` e `cartoes_backup`.
+- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro`, `focos`, `som`, `tema`, `metas`, `metas_backup`, `revisoes`, `respostas`, `revisao_preferencias`, `revisoes_backup`, `cartoes` e `cartoes_backup`.
 
 ## Estado do plano
 - Etapas 1 a 6 (modelo de dados, Context, card, reordenar, detalhes e fallback de SPA): concluídas.
@@ -62,6 +62,7 @@ estiver errado, sem escolher em silêncio.
   resumo, planejar arrastando): concluídas em 23/12/2026.
 - Revisão com cartões, entregas 1, 3, 5 e 6 (catálogo, níveis, três formatos, tempo, importação e fundamentos) e a barra de navegação: publicadas em 30/12/2026.
 - Temas de cores, metas com ritmo diário (entrega 2 do plano) e calendário das metas (entrega 4): publicados em 30/12/2026.
+- Tempo esgotado sem contar erro e histórico de respostas (especificação 10): feitos em 30/12/2026, ainda sem publicar.
 - Sons, apoio ao estudo, cartões e metas (especificações 5 a 7 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
 - Etapa 7, conta e sincronização: adiada, sem data (decisão 42). O rascunho fica em `docs/specs/08-account-and-sync.md`, com servidor em Python e FastAPI.
   Nenhum código de servidor antes de a pessoa retomar o assunto e aprovar.

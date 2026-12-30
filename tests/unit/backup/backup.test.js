@@ -76,6 +76,21 @@ describe('cópia das tarefas', () => {
       expect([r, p]).toEqual([undefined, undefined])
     })
 
+    it('leva o histórico de respostas, valida o que veio, e uma cópia antiga diz que não o tem', () => {
+      const respostas = [{ cartao: 'a', em: NOW, certo: true, formato: 'flashcards', dias: null, ms: 4000 }]
+      const ida = (lista) => lerCopia(criarCopia({ tasks, focos, respostas: lista, nowIso: NOW }), NOW).respostas
+      expect(ida(respostas)).toEqual(respostas)
+      expect(ida([...respostas, { cartao: 'b' }])).toEqual(respostas)
+      expect(lerCopia(copia(), NOW).respostas).toBeUndefined()
+    })
+
+    it('um ano com 30 respostas por dia cabe no limite do arquivo', () => {
+      const respostas = Array.from({ length: 365 * 30 }, (_, i) => ({
+        cartao: 'redes-encapsulamento', em: new Date(Date.parse(NOW) - i * 1000).toISOString(), certo: false, formato: 'verdadeiro-falso', dias: 60, ms: 30000,
+      }))
+      expect(criarCopia({ tasks, focos, respostas, nowIso: NOW }).length).toBeLessThan(LIMITE_BYTES / 2)
+    })
+
     it('valida o que veio do arquivo', () => {
       const texto = criarCopia({ tasks, focos, revisoes: { ...revisoes, b: 5 }, preferencias: 'nada', nowIso: NOW })
       expect(lerCopia(texto, NOW)).toMatchObject({ revisoes, preferencias: PREFERENCIAS_PADRAO })
