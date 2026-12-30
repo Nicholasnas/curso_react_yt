@@ -27,6 +27,7 @@ function Detalhes({ task }) {
         setFocusMinutes,
         setDue,
         setRepeat,
+        setStudy,
         addSubtask,
         toggleSubtask,
         removeSubtask,
@@ -110,6 +111,19 @@ function Detalhes({ task }) {
                         onChange={(value) => setEstimate(task.id, value)}
                     />
                 </div>
+                <label className="flex min-h-11 cursor-pointer items-center gap-3">
+                    <input
+                        type="checkbox"
+                        className="h-5 w-5 shrink-0 accent-folha"
+                        aria-describedby="sobre-estudo"
+                        checked={task.study}
+                        onChange={() => setStudy(task.id, !task.study)}
+                    />
+                    Study task
+                </label>
+                <p id="sobre-estudo" className="!mt-0 text-sm text-tinta-fraca">
+                    Helps you recall after each focus and review it later.
+                </p>
             </div>
 
             <div className="flex items-center justify-between gap-3 px-1">

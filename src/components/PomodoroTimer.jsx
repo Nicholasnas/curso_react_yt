@@ -34,7 +34,7 @@ export default function PomodoroTimer({ task, onMinutesChange }) {
       <p className="mt-4 break-words">Now: {passoAtual(task)}</p>
       {!concluida && (
         <p aria-live="polite" className="mt-1 text-sm text-tinta-fraca">
-          {mensagemDaSessao(estado, { toque: emTelaDeToque() })}
+          {mensagemDaSessao(estado, { toque: emTelaDeToque(), estudo: task.study })}
         </p>
       )}
 

@@ -1,4 +1,4 @@
-import { anoSeDiferente, diaDe, mesEDia, msDoDia } from '../lib/datas'
+import { anoSeDiferente, diaDe, mesEDia, msDoDia, somarDias } from '../lib/datas'
 
 export const REPETICOES = {
   diaria: 'Every day',
@@ -6,8 +6,6 @@ export const REPETICOES = {
   semanal: 'Every week',
   mensal: 'Every month',
 }
-
-const UM_DIA_MS = 24 * 60 * 60 * 1000
 
 const diaDoMes = (dia) => Number(dia.slice(8, 10))
 
@@ -34,8 +32,6 @@ export function seloDePrazo(task, hoje) {
   if (task.dueDate < hoje) return { texto: 'Overdue', urgente: true }
   return { texto: textoDoPrazo(task.dueDate, hoje), urgente: task.dueDate === hoje }
 }
-
-const somarDias = (dia, dias) => diaDe(msDoDia(dia) + dias * UM_DIA_MS)
 
 function proximoDiaUtil(dia) {
   const seguinte = somarDias(dia, 1)

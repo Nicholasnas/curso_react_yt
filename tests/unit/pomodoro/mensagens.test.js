@@ -23,4 +23,13 @@ describe('mensagemDaSessao', () => {
     expect(mensagemDaSessao(pausa, { toque: true })).toBe(sugestaoDaPausa(2))
     expect(mensagemDaSessao(pausa, { toque: false })).toBe(sugestaoDaPausa(2))
   })
+
+  it('na tarefa de estudo, convida a lembrar até a pausa começar', () => {
+    const pronta = { ...pausa, rodando: false, restanteMs: 5 * 60_000, minutos: 25 }
+    const convite = 'What do you remember? Name three things without looking'
+    expect(mensagemDaSessao(pronta, { estudo: true })).toBe(convite)
+    expect(mensagemDaSessao({ ...pronta, rodando: true }, { estudo: true })).toBe(sugestaoDaPausa(2))
+    expect(mensagemDaSessao({ ...pronta, restanteMs: 60_000 }, { estudo: true })).toBe(sugestaoDaPausa(2))
+    expect(mensagemDaSessao(pronta, { estudo: false })).toBe(sugestaoDaPausa(2))
+  })
 })

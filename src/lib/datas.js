@@ -50,6 +50,8 @@ export function ehDiaValido(valor) {
   return !Number.isNaN(ms) && new Date(ms).toISOString().startsWith(valor)
 }
 
+export const somarDias = (dia, dias) => diaDe(msDoDia(dia) + dias * UM_DIA_MS)
+
 export function diasEntre(de, ate) {
   return Math.round((msDoDia(ate) - msDoDia(de)) / UM_DIA_MS)
 }

@@ -6,6 +6,7 @@ import { LIMITES, PRIORIDADES, criarSubtarefa, criarTarefa, ehRepeticao } from '
 import { desfazerPlano, naSecao, planejar } from './planejar'
 import { diaDaRotina } from './prazo'
 import { concluir, reabrir } from './repeticao'
+import { criarRevisao } from './revisao'
 
 function atualizar(tasks, id, mudar) {
   return tasks.map((task) => (task.id === id ? mudar(task) : task))
@@ -113,6 +114,16 @@ export function tasksReducer(tasks, action) {
     case 'setFocusMinutes':
       if (!MINUTOS_DE_FOCO.includes(action.minutes)) return tasks
       return atualizar(tasks, action.id, (task) => ({ ...task, focusMinutes: action.minutes }))
+
+    case 'setStudy':
+      return atualizar(tasks, action.id, (task) => ({ ...task, study: action.study }))
+
+    case 'addReview': {
+      const task = tasks.find(({ id }) => id === action.id)
+      if (task === undefined) return tasks
+      const { newId, dias, hoje, now } = action
+      return [...tasks, criarRevisao(task, { id: newId, dias, hoje, now })]
+    }
 
     case 'addSubtask': {
       const title = action.title.trim()

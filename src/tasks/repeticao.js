@@ -16,6 +16,7 @@ function criarProxima(task, id, nowIso) {
     dueDate,
     nextId: null,
     stepId: null,
+    reviewDays: null,
   }
 }
 

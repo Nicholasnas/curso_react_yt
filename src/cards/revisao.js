@@ -1,13 +1,10 @@
-import { diaDe, msDoDia } from '../lib/datas'
+import { somarDias } from '../lib/datas'
 
 export const PASSOS = [1, 3, 7, 15, 30, 60]
 
-const UM_DIA_MS = 24 * 60 * 60 * 1000
 const ULTIMO_PASSO = PASSOS.length - 1
 // Metade dos chutes acerta em verdadeiro ou falso, então ele não leva o cartão além de 7 dias
 const LIMITE_VERDADEIRO_FALSO = 2
-
-const somarDias = (dia, dias) => diaDe(msDoDia(dia) + dias * UM_DIA_MS)
 
 export function situacao(registro, hoje) {
   if (registro === undefined) return 'novo'
