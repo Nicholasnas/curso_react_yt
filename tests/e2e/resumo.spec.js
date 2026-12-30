@@ -15,8 +15,7 @@ test('UC-06 e UC-10: escolher 10 minutos; o foco feito hoje aparece no resumo, c
   await page.getByRole('button', { name: 'Back', exact: true }).click()
   await page.getByRole('button', { name: /^Done: Relatório/ }).click()
 
-  await page.getByRole('button', { name: 'Settings' }).click()
-  await page.getByRole('link', { name: 'Weekly summary' }).click()
+  await page.getByRole('link', { name: 'Summary', exact: true }).click()
   await expect(page.getByRole('list', { name: 'Focus time per day' })).toContainText('Wed10 min')
   await expect(page.getByRole('list', { name: 'What you did' })).toHaveText('RelatórioCompleted, estimated 1, did 110 min')
   await page.getByRole('button', { name: 'Previous week' }).click()

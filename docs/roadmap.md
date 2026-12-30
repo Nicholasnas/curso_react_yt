@@ -24,7 +24,7 @@ Uma entrega por vez, cada uma com branch e PR próprios. A próxima começa depo
 | 2 | Cartões prontos de redes, níveis e sessão de revisão | [7, parte 1](specs/07-review-cards.md) | Feita. Falta publicar |
 | 3 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
 | 4 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
-| 5 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |
+| 5 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | Feita. Falta publicar |
 | 6 | Calendário das metas | [9, parte 3](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
 | 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |
 | 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |

@@ -65,19 +65,19 @@ describe('revisões', () => {
 describe('preferências', () => {
   it('na primeira vez, sugere tudo, em flashcards, com 10 cartões', () => {
     expect(carregarPreferencias(localStorage)).toEqual({
-      assunto: null, tema: null, nivel: null, formato: 'flashcards', quantidade: 10, tempo: false, escondidos: [], niveis: {},
+      nivel: null, formato: 'flashcards', quantidade: 10, tempo: false, escondidos: [], niveis: {},
     })
   })
 
   it('salva e lê de volta', () => {
-    const escolha = { ...PREFERENCIAS_PADRAO, assunto: 'git', formato: 'alternativas', quantidade: 0, tempo: true, niveis: { a: 'avancado' } }
+    const escolha = { ...PREFERENCIAS_PADRAO, formato: 'alternativas', quantidade: 0, tempo: true, niveis: { a: 'avancado' } }
     expect(salvarPreferencias(localStorage, escolha)).toBe(true)
     expect(carregarPreferencias(localStorage)).toEqual(escolha)
   })
 
-  it('valor inválido volta ao padrão, e um tema sem assunto não vale', () => {
+  it('valor inválido volta ao padrão', () => {
     expect(
-      normalizarPreferencias({ tema: 'Merge', nivel: 'mestre', formato: 'x', quantidade: 7, tempo: 'sim', escondidos: [1, 'git'], niveis: { a: 'x', b: 'iniciante' } }),
+      normalizarPreferencias({ nivel: 'mestre', formato: 'x', quantidade: 7, tempo: 'sim', escondidos: [1, 'git'], niveis: { a: 'x', b: 'iniciante' } }),
     ).toEqual({ ...PREFERENCIAS_PADRAO, escondidos: ['git'], niveis: { b: 'iniciante' } })
     localStorage.setItem('revisao_preferencias', 'x')
     expect(carregarPreferencias(localStorage)).toEqual(PREFERENCIAS_PADRAO)

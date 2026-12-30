@@ -1,6 +1,6 @@
 # Cartões de revisão
 
-**Situação:** parte 1 feita. As outras seguem o [plano](../plans/review-cards.md)
+**Situação:** partes 1 e 2 feitas. As outras seguem o [plano](../plans/review-cards.md)
 **Aprovação:** 29/12/2026
 
 ## Problema
@@ -92,23 +92,35 @@ False. The answer is TCP.
                                                   [Next]
 ```
 
-## Tela de início da sessão
+## Catálogo e tela do assunto
 
-As escolhas ficam à vista em uma tela só, e o app lembra das últimas.
+A revisão abre em um catálogo, com um bloco por assunto. Assim a pessoa vê o que existe sem procurar em uma lista.
 
 ```text
 <  Review cards
 
-Topic    [All topics            v]
-Level    [For you] [Beginner] [Intermediate] [Advanced]
-Format   [Flashcards] [Multiple choice] [True or false]
-Cards    [10] [20] [30] [All]
+[ All topics        405 cards, 12 to review ]
 
-405 cards, 12 to review today
-[Start]
+[ Networks   ] [ Web, HTML  ] [ JavaScript ]
+[ 30 cards   ] [ 24 cards   ] [ 12 cards   ]
+[ 2 to review]
+[ TypeScript ] [ React      ] [ Next.js    ]
 ```
 
-Ao escolher um assunto, aparece a lista de temas dele. "Time limit" entra na parte 2.
+Tocar em um bloco abre a tela daquele assunto (`/review/redes`), com as escolhas da sessão. O app lembra das últimas.
+
+```text
+<  Networks
+
+Theme       [All themes           v]
+Level       [For you] [Beginner] [Intermediate] [Advanced]
+Format      [Flashcards] [Multiple choice] [True or false]
+Cards       [10] [20] [30] [All]
+Time limit  [Off] [On]
+
+30 cards, 2 to review today
+[Start]
+```
 
 ## Fundamentos
 
@@ -190,11 +202,12 @@ Cada assunto novo é uma entrega pequena, só com conteúdo.
 | Acerto em verdadeiro ou falso | Avança o cartão até 7 dias, no máximo | Metade dos chutes acerta. Para passar de 7 dias, a pessoa responde em outro formato | n |
 | Idioma dos cartões de fundamentos | Português, com os termos técnicos em inglês | A pergunta precisa testar o conceito, e não a leitura em outro idioma | n |
 | Prioridade | Partes 1 a 3 antes do servidor | A pessoa pediu para começar já. Os cartões prontos não precisam de conta | s |
+| Catálogo em blocos, com as escolhas depois do toque | Entra | Pedido da pessoa: mais visual e sem procurar em uma lista | s |
 | Formato sugerido na primeira vez | Flashcards, com os outros dois a um toque | Lembrar sem opções fixa mais | n |
 | Intervalos | 1, 3, 7, 15, 30 e 60 dias | São os que a pessoa já usa | n |
 | Página atual | Continua funcionando até a parte 3 ser aprovada no uso | Ninguém fica sem revisar durante a mudança | n |
 | Onde ficam os cartões | No aparelho, em chaves próprias, e na cópia exportada | Um erro nos cartões não atinge as tarefas | n |
-| Lugar no app | Tela própria, `/review`, com entrada pelo menu | A lista continua só com o que fazer agora | n |
+| Lugar no app | Tela própria, `/review`, em uma barra no topo com Tasks e Summary | Pedido da pessoa: o app cresceu, e a engrenagem fica só com configurações | s |
 | Idioma | Botões em inglês, e o cartão no idioma em que foi escrito | Decisão 16 | n |
 
 **Dúvidas em aberto:** nenhuma. As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
@@ -206,13 +219,14 @@ A revisão complementa as tarefas e o Pomodoro: a pessoa escolhe o que fazer em 
 ### CU-01: Revisar um assunto
 
 - **Quem:** pessoa que tem alguns minutos para estudar
-- **Começa quando:** ela abre "Review cards" no menu da engrenagem
+- **Começa quando:** ela toca em "Review", na barra do topo
 - **Caminho principal:**
-  1. O app mostra as últimas escolhas e quantos cartões existem nelas
-  2. A pessoa troca o assunto, o nível, o formato ou a quantidade, se quiser, e toca em "Start"
-  3. O app mostra um cartão por vez, com a posição na sessão
-  4. A pessoa responde, lê a explicação e toca em "Next"
-  5. No fim, o app mostra os acertos de primeira e o que vale reler
+  1. O app mostra o catálogo, com a quantidade de cartões e os que vencem hoje em cada assunto
+  2. A pessoa toca em um assunto, ou em "All topics"
+  3. O app mostra as últimas escolhas de nível, formato, quantidade e tempo. A pessoa muda o que quiser e toca em "Start"
+  4. O app mostra um cartão por vez, com a posição na sessão
+  5. A pessoa responde, lê a explicação e toca em "Next"
+  6. No fim, o app mostra os acertos de primeira e o que vale reler
 - **Outros caminhos:**
   - Errou: o cartão volta no fim da sessão, até acertar, e fica marcado para o dia seguinte
   - Saiu no meio: o que foi respondido continua salvo
@@ -238,7 +252,7 @@ A revisão complementa as tarefas e o Pomodoro: a pessoa escolhe o que fazer em 
 ### CU-04: Esconder o que não estuda
 
 - **Quem:** pessoa que não usa uma das tecnologias
-- **Caminho principal:** escolhe o assunto e toca em "Hide this topic". Ele sai da lista e de "All topics"
+- **Caminho principal:** abre o assunto e toca em "Hide this topic". Ele sai do catálogo e de "All topics"
 - **Outros caminhos:** mudou de ideia. Abre "Hidden topics" e toca em "Show"
 - **Resultado:** o assunto some sem perder o progresso
 - **Requisito:** CARTAO-01
@@ -260,7 +274,8 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 | -------- | ----------- |
 | Página com seta de voltar, título e coluna de 500 px | "Weekly summary" |
 | Blocos brancos com cantos arredondados | Lista de tarefas |
-| Assunto e tema em listas de escolha | Campo "Repeat" da criação de tarefa |
+| Assuntos em blocos brancos, com ícone, nome e quantidade | Blocos da lista de tarefas |
+| Tema em lista de escolha | Campo "Repeat" da criação de tarefa |
 | Nível, formato e quantidade em opções lado a lado | Duração do foco |
 | Botão vermelho só para começar, e escuro para avançar | Timer do Pomodoro |
 | Verde para certo e vermelho para errado, sempre com ícone e texto | Tarefa concluída e tarefa atrasada |
@@ -323,7 +338,8 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 11. O sistema DEVE sortear a posição da alternativa certa em "Multiple choice"
 12. NO CASO EM QUE a sessão é "True or false" e tem 10 cartões ou mais o sistema DEVE deixar de 40% a 60% das respostas como "True"
 13. QUANDO a primeira resposta em "True or false" está certa o sistema DEVE avançar o cartão até 7 dias, no máximo, e repetir o intervalo atual de quem já passou disso
-14. O sistema DEVE lembrar do formato, da quantidade e do tempo escolhidos por último
+14. O sistema DEVE lembrar do nível, do formato, da quantidade e do tempo escolhidos por último
+15. O sistema DEVE mostrar os assuntos em blocos, e abrir as escolhas da sessão só depois do toque em um deles
 
 **Teste independente**: escolher um tema com 9 cartões e 10 na quantidade abre uma sessão de 9, todos do tema.
 
@@ -411,8 +427,8 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 | --------- | -------- | ----- | -------- |
 | CARTAO-01 | P1: Cartões prontos no app | 1 | Feito. Um progresso corrompido é guardado à parte e abre vazio, ainda sem aviso na tela |
 | CARTAO-02 | P1: Escolher a dificuldade | 1 | Feito. O critério 6 vale também para a importação, na parte 3 |
-| CARTAO-03 | P1: Sessão de revisão | 1 | Feito. Lembrar do tempo escolhido entra na parte 2 |
-| CARTAO-04 | P2: Tempo por questão | 2 | Pendente |
+| CARTAO-03 | P1: Sessão de revisão | 1 | Feito |
+| CARTAO-04 | P2: Tempo por questão | 2 | Feito |
 | CARTAO-05 | P2: Trazer os próprios cartões | 3 | Pendente |
 | CARTAO-06 | P2: Progresso por tema | 4 | Pendente |
 | CARTAO-07 | P2: Revisão no dia a dia | 5 | Pendente |
@@ -420,6 +436,6 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 ## Critérios de sucesso
 
 - Os cartões e as datas da página atual chegam ao app sem perda
-- Do app aberto à primeira pergunta em até 3 toques
+- Do app aberto à primeira pergunta em até 4 toques
 - Responder sempre "True" acerta perto da metade, e não a maioria
 - Nenhuma tarefa muda por causa dos cartões

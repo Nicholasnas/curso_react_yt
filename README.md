@@ -37,8 +37,10 @@ aparelho. A interface é em inglês simples.
 
 **Lembrar do que estudou**
 
-- Em `/review` há 405 cartões prontos de redes, Docker, Git, linguagens e desenvolvimento full stack, em três níveis.
-- Responde como flashcard, múltipla escolha ou verdadeiro ou falso, sempre com o motivo de cada alternativa.
+- Em `/review` há um catálogo com 405 cartões prontos de redes, Docker, Git, linguagens e desenvolvimento full stack, em três níveis. Em "For you",
+  o app escolhe o nível pelas respostas anteriores.
+- Responde como flashcard, múltipla escolha ou verdadeiro ou falso, com tempo opcional e o motivo de cada
+  alternativa.
 - Cada cartão volta em 1, 3, 7, 15, 30 e 60 dias, conforme a resposta.
 
 **Proteger os dados**

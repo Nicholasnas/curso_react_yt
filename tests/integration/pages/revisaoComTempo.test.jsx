@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { carregarProntos } from '@/cards/catalogo'
 import { PREFERENCIAS_PADRAO } from '@/cards/storage'
@@ -15,6 +15,7 @@ beforeEach(() => {
 })
 afterEach(() => vi.useRealTimers())
 
+const carregar = async () => cartoes
 const ler = (chave) => JSON.parse(localStorage.getItem(chave))
 const clicar = (name) => fireEvent.click(screen.getByRole('button', { name }))
 const passar = (segundos) => act(() => vi.advanceTimersByTime(segundos * 1000))
@@ -24,7 +25,13 @@ const resultado = () => screen.getByRole('status', { name: 'Result' })
 async function abrir(preferencias) {
   localStorage.setItem('revisao_preferencias', JSON.stringify({ ...PREFERENCIAS_PADRAO, ...preferencias }))
   await act(async () => {
-    render(<ReviewPage carregar={async () => cartoes} />, { wrapper: MemoryRouter })
+    render(
+      <MemoryRouter initialEntries={['/review/redes']}>
+        <Routes>
+          <Route path="/review/:assunto?" element={<ReviewPage carregar={carregar} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
   })
 }
 

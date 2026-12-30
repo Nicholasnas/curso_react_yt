@@ -11,8 +11,6 @@ export const FORMATOS = ['flashcards', 'alternativas', 'verdadeiro-falso']
 export const QUANTIDADES = [10, 20, 30, 0]
 
 export const PREFERENCIAS_PADRAO = {
-  assunto: null,
-  tema: null,
   nivel: null,
   formato: 'flashcards',
   quantidade: 10,
@@ -92,10 +90,7 @@ export function acrescentarRevisoes(storage, novas) {
 
 export function normalizarPreferencias(raw) {
   if (!ehObjeto(raw)) return PREFERENCIAS_PADRAO
-  const assunto = ehTexto(raw.assunto) ? raw.assunto : null
   return {
-    assunto,
-    tema: assunto !== null && ehTexto(raw.tema) ? raw.tema : null,
     nivel: NIVEIS.includes(raw.nivel) ? raw.nivel : null,
     formato: FORMATOS.includes(raw.formato) ? raw.formato : PREFERENCIAS_PADRAO.formato,
     quantidade: QUANTIDADES.includes(raw.quantidade) ? raw.quantidade : PREFERENCIAS_PADRAO.quantidade,

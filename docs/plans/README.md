@@ -4,7 +4,7 @@ A [especificação](../specs/README.md) diz o que o app deve fazer. O plano diz 
 
 | Plano | Especificação | Situação |
 | ----- | ------------- | -------- |
-| [Revisão com cartões](review-cards.md) | [7](../specs/07-review-cards.md) | Aprovado em 29/12/2026. Entrega 1 feita |
+| [Revisão com cartões](review-cards.md) | [7](../specs/07-review-cards.md) | Aprovado em 29/12/2026. Entregas 1 e 3 feitas |
 | [Metas com ritmo diário](goals.md) | [9](../specs/09-goals.md) | Aprovado em 29/12/2026 |
 
 ## Ordem

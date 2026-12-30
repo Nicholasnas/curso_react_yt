@@ -14,7 +14,7 @@ export const routes = [
     element: <TaskPage />,
   },
   {
-    path: '/review',
+    path: '/review/:assunto?',
     element: <ReviewPage />,
   },
   {

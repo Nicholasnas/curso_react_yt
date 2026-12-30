@@ -9,7 +9,7 @@ for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
     const violacoes = []
     page.on('console', (aviso) => aviso.text().includes('Content Security Policy') && violacoes.push(aviso.text()))
     await comTarefas(page, [{ id: 'a', title: 'Read' }])
-    const total = await prepararRevisao(page, { assunto: 'redes', tema: 'DNS', formato })
+    const total = await prepararRevisao(page, { tema: 'DNS', formato })
 
     await page.getByRole('button', { name: 'Start' }).focus()
     await page.keyboard.press('Enter')
@@ -43,7 +43,7 @@ for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
 }
 
 test('CU-01: sair no meio mantém o que foi respondido, também depois de recarregar', async ({ page }) => {
-  await prepararRevisao(page, { assunto: 'redes', formato: 'alternativas' })
+  await prepararRevisao(page, { formato: 'alternativas' })
   await page.getByRole('button', { name: 'Start' }).click()
   const { id } = await cartaoDaTela(page)
   await (await respostaCerta(page, 'alternativas')).click()
@@ -53,12 +53,38 @@ test('CU-01: sair no meio mantém o que foi respondido, também depois de recarr
   expect(await revisoesSalvas(page)).toMatchObject({ [id]: { passo: 1, vezes: 1, erros: 0 } })
 })
 
+test('CU-01: do app aberto à primeira pergunta em até 4 toques, e o voltar do navegador leva ao catálogo', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Review', exact: true }).click()
+  await page.getByRole('link', { name: /^Networks/ }).click()
+  await page.getByRole('button', { name: 'Start' }).click()
+  await expect(page.getByText('0 of 10 done')).toBeVisible()
+  await page.goBack()
+  await expect(page).toHaveURL(/\/review$/)
+  await expect(page.getByRole('link', { name: /^All topics/ })).toBeVisible()
+})
+
+test('com o tempo ligado, 15 segundos sem resposta contam como erro', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 11, 23, 9, 0) })
+  await prepararRevisao(page, { formato: 'verdadeiro-falso' })
+  await page.getByText('On', { exact: true }).click()
+  await page.getByRole('button', { name: 'Start' }).click()
+  await expect(page.getByText('15 s')).toBeVisible()
+  await page.clock.runFor(14_000)
+  await expect(page.getByRole('button', { name: 'True', exact: true })).toBeVisible()
+  await page.clock.runFor(1500)
+  await expect(page.getByRole('status', { name: 'Result' })).toContainText('Time is up')
+  await expect(page.getByRole('list', { name: 'Why' }).getByRole('listitem')).toHaveCount(4)
+  expect(Object.values(await revisoesSalvas(page))).toMatchObject([{ erros: 1 }])
+})
+
 test('depois da primeira visita, a revisão abre sem internet', async ({ page, context }) => {
   await page.goto('/')
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
   await context.setOffline(true)
   await page.goto('/review')
   await expect(page.getByText('405 cards', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: /^Networks/ }).click()
   await page.getByRole('button', { name: 'Start' }).click()
   await expect(page.getByText('0 of 10 done')).toBeVisible()
 })
@@ -73,8 +99,7 @@ test.describe('sem o service worker, que guarda tudo para uso offline', () => {
     await page.goto('/', { waitUntil: 'networkidle' })
     expect(respostas.length).toBeGreaterThan(0)
     expect(await comCartoes()).toBe(0)
-    await page.getByRole('button', { name: 'Settings' }).click()
-    await page.getByRole('link', { name: 'Review cards' }).click()
+    await page.getByRole('link', { name: 'Review', exact: true }).click()
     await expect(page.getByText('405 cards', { exact: true })).toBeVisible()
     expect(await comCartoes()).toBeGreaterThan(0)
   })
@@ -82,8 +107,7 @@ test.describe('sem o service worker, que guarda tudo para uso offline', () => {
   test('se os cartões não chegam, "Try again" busca de novo', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.route('**/*.js', (rota) => rota.abort())
-    await page.getByRole('button', { name: 'Settings' }).click()
-    await page.getByRole('link', { name: 'Review cards' }).click()
+    await page.getByRole('link', { name: 'Review', exact: true }).click()
     await expect(page.getByText('Could not load the cards.')).toBeVisible()
     await page.unroute('**/*.js')
     await page.getByRole('button', { name: 'Try again' }).click()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ajustarEscolha, filtrar, montarSessao } from '@/cards/sessao'
+import { filtrar, montarSessao } from '@/cards/sessao'
 
 const HOJE = '2026-12-29'
 const aberta = (id, extra) => ({ id, assunto: 'git', tema: 'Merge', nivel: 'iniciante', tipo: 'aberta', alternativas: [], ...extra })
@@ -113,22 +113,5 @@ describe('prioridade na sessão', () => {
     const prioridade = ({ id }) => ({ c0: 2, c1: 0, c2: 1, c3: 0, c4: 2, c5: 3 })[id]
     const { itens } = montar({ cartoes, revisoes, prioridade })
     expect(itens.map(({ cartao }) => cartao.id)).toEqual(['c5', 'c3', 'c2', 'c4', 'c1', 'c0'])
-  })
-})
-
-describe('ajustarEscolha', () => {
-  const cartoes = [aberta('a'), aberta('c', { assunto: 'redes', tema: 'DNS' })]
-  const ajustar = (escolha) => ajustarEscolha({ ...TUDO, ...escolha }, cartoes)
-
-  it('mantém uma escolha que ainda existe', () => {
-    expect(ajustar({ assunto: 'git', tema: 'Merge' })).toMatchObject({ assunto: 'git', tema: 'Merge' })
-  })
-
-  it.each([
-    ['assunto que saiu do app', { assunto: 'cobol', tema: 'X' }, { assunto: null, tema: null }],
-    ['assunto escondido', { assunto: 'git', tema: 'Merge', escondidos: ['git'] }, { assunto: null, tema: null }],
-    ['tema que saiu do assunto', { assunto: 'git', tema: 'DNS' }, { assunto: 'git', tema: null }],
-  ])('%s volta para a escolha mais ampla', (_, escolha, esperado) => {
-    expect(ajustar(escolha)).toMatchObject(esperado)
   })
 })

@@ -62,9 +62,9 @@ A página atual de revisão tem 375 cartões de Docker, Git e desenvolvimento fu
 | Chave no localStorage | Conteúdo |
 | --------------------- | -------- |
 | `revisoes` | `{ [id do cartão]: { passo, proxima, ultima, vezes, erros } }`. `passo` vai de 0 a 5, e as datas são `AAAA-MM-DD` |
-| `revisao_preferencias` | `{ assunto, tema, nivel, formato, quantidade, escondidos: [], niveis: { [id]: nivel } }` |
+| `revisao_preferencias` | `{ nivel, formato, quantidade, tempo, escondidos: [], niveis: { [id]: nivel } }` |
 
-O campo `tempo` entra na entrega 3. O texto do cartão nunca é copiado para o localStorage. Assim uma correção publicada chega a todos sem mexer no progresso.
+O texto do cartão nunca é copiado para o localStorage. Assim uma correção publicada chega a todos sem mexer no progresso.
 
 ## Arquivos
 
@@ -77,7 +77,10 @@ O campo `tempo` entra na entrega 3. O texto do cartão nunca é copiado para o l
 | `src/cards/sessao.js` | Filtrar e montar a sessão |
 | `src/cards/andamento.js` | Fila da sessão: responder, repetir o errado e terminar |
 | `src/cards/storage.js` | Ler e gravar progresso e preferências |
-| `src/pages/ReviewPage.jsx` | Junta as três fases: início, cartão e fim |
+| `src/pages/ReviewPage.jsx` | Carrega os cartões e mostra o catálogo ou o assunto |
+| `src/components/BarraDoApp.jsx` | Tasks, Review e Summary no topo |
+| `src/components/review/Catalogo.jsx` | Um bloco por assunto |
+| `src/components/review/EstudoDoAssunto.jsx` | Sessão de um assunto: escolhas, cartões e fim |
 | `src/components/review/InicioDaRevisao.jsx` | Escolhas e contagem |
 | `src/components/review/CartaoDaSessao.jsx` | Pergunta e resposta nos três formatos |
 | `src/components/review/Explicacoes.jsx` | Todas as alternativas com o motivo |
@@ -226,7 +229,7 @@ Testes:
 
 ## Entrega 3: tempo por questão
 
-Branch `feat/tempo-na-revisao`.
+Branch `feat/tempo-na-revisao`. **Feita em 29/12/2026**, antes das metas, a pedido da pessoa.
 
 ### Tarefa 10: tempo
 
@@ -242,6 +245,14 @@ Testes com o relógio simulado:
 - Responder para o tempo. Trocar de aba pausa e voltar continua de onde parou.
 - Responder no último instante conta uma vez só.
 - O leitor de tela é avisado aos 5 segundos, e não a cada segundo.
+
+## Catálogo e navegação
+
+Branch `feat/catalogo-da-revisao`. **Feita em 29/12/2026**, a pedido da pessoa, depois de ver a primeira tela.
+
+- **Cria:** `BarraDoApp.jsx`, `Catalogo.jsx`, `EstudoDoAssunto.jsx` e os testes
+- **Muda:** `/review` mostra o catálogo, `/review/:assunto` abre as escolhas, e a engrenagem fica só com configurações
+- **Substitui:** a lista "Topic" da tarefa 6 e o item "Review cards" do menu
 
 ## Entrega 5: importar cartões e progresso
 

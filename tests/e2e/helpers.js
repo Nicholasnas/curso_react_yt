@@ -84,12 +84,12 @@ export async function arrastarComToque(page, alca, destino, { segurarMs = 350 } 
   await tocar('touchend', fim)
 }
 
-export async function prepararRevisao(page, preferencias) {
+export async function prepararRevisao(page, { tema = '', formato }) {
   await page.goto('/review')
-  await page.evaluate((valor) => localStorage.setItem('revisao_preferencias', JSON.stringify(valor)), preferencias)
-  await page.reload()
-  await page.getByRole('button', { name: 'Start' }).waitFor()
-  return REDES.filter(({ tema }) => !preferencias.tema || tema === preferencias.tema).length
+  await page.evaluate((valor) => localStorage.setItem('revisao_preferencias', JSON.stringify(valor)), { formato })
+  await page.goto('/review/redes')
+  await page.getByLabel('Theme').selectOption(tema)
+  return REDES.filter((cartao) => tema === '' || cartao.tema === tema).length
 }
 
 export async function cartaoDaTela(page) {

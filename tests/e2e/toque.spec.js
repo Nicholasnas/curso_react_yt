@@ -55,7 +55,7 @@ test.describe('reordenar com o dedo (celular)', () => {
 test.describe('revisar com o dedo (celular)', () => {
   for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
     test(`CU-01: uma sessão inteira só com toque, em ${formato}`, async ({ page }) => {
-      const total = await prepararRevisao(page, { assunto: 'redes', tema: 'DNS', formato })
+      const total = await prepararRevisao(page, { tema: 'DNS', formato })
       await page.getByRole('button', { name: 'Start' }).tap()
       for (let feitos = 0; feitos < total; feitos += 1) {
         await expect(page.getByText(`${feitos} of ${total} done`)).toBeVisible()

@@ -1,7 +1,7 @@
 import Button from "../Button";
 import OpcoesEmLinha from "../OpcoesEmLinha";
 import { FOLHA } from "../folha";
-import { ASSUNTOS, nomeDoAssunto } from "../../cards/catalogo";
+import { nomeDoAssunto } from "../../cards/catalogo";
 import { nivelAtual } from "../../cards/nivel";
 import { situacao } from "../../cards/revisao";
 import { filtrar, segundosPorCartao } from "../../cards/sessao";
@@ -54,12 +54,22 @@ function Opcoes({ titulo, ajuda, ...props }) {
   );
 }
 
-export default function InicioDaRevisao({ cartoes, revisoes, preferencias, hoje, onMudar, onComecar }) {
-  const { assunto, tema, nivel, quantidade, tempo, escondidos, niveis } = preferencias;
-  const visiveis = ASSUNTOS.filter(({ id }) => !escondidos.includes(id));
+export default function InicioDaRevisao({
+  cartoes,
+  revisoes,
+  assunto,
+  tema,
+  preferencias,
+  hoje,
+  onMudar,
+  onMudarTema,
+  onEsconder,
+  onComecar,
+}) {
+  const { nivel, quantidade, tempo, niveis } = preferencias;
   const temas = [...new Set(cartoes.filter((cartao) => cartao.assunto === assunto).map((cartao) => cartao.tema))];
 
-  const escolhidos = filtrar(cartoes, preferencias);
+  const escolhidos = filtrar(cartoes, { ...preferencias, assunto, tema });
   const comAlternativas = escolhidos.filter(temAlternativas);
   const soAbertas = escolhidos.length > 0 && comAlternativas.length === 0;
   const formato = soAbertas ? "flashcards" : preferencias.formato;
@@ -75,13 +85,6 @@ export default function InicioDaRevisao({ cartoes, revisoes, preferencias, hoje,
 
   return (
     <div className={`${FOLHA} space-y-4 p-4 sm:p-5`}>
-      <Lista
-        rotulo="Topic"
-        todos="All topics"
-        opcoes={visiveis}
-        valor={assunto}
-        onChange={(novo) => onMudar({ assunto: novo, tema: null })}
-      />
       {assunto !== null && (
         <Lista
           rotulo="Theme"
@@ -89,7 +92,7 @@ export default function InicioDaRevisao({ cartoes, revisoes, preferencias, hoje,
           opcoes={temas.map((nome) => ({ id: nome, nome }))}
           idioma="pt-BR"
           valor={tema}
-          onChange={(novo) => onMudar({ tema: novo })}
+          onChange={onMudarTema}
         />
       )}
       <Opcoes
@@ -150,34 +153,9 @@ export default function InicioDaRevisao({ cartoes, revisoes, preferencias, hoje,
       </Button>
 
       {assunto !== null && (
-        <Button
-          variante="discreto"
-          className="w-full text-sm"
-          onClick={() => onMudar({ assunto: null, tema: null, escondidos: [...escondidos, assunto] })}
-        >
+        <Button variante="discreto" className="w-full text-sm" onClick={onEsconder}>
           Hide this topic
         </Button>
-      )}
-      {escondidos.length > 0 && (
-        <details className="text-sm">
-          <summary className="flex min-h-10 cursor-pointer items-center rounded-xl px-1 text-tinta-fraca focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta">
-            Hidden topics
-          </summary>
-          <ul>
-            {escondidos.map((id) => (
-              <li key={id} className="flex items-center justify-between gap-3 px-1">
-                {nomeDoAssunto(id)}
-                <Button
-                  variante="discreto"
-                  aria-label={`Show ${nomeDoAssunto(id)}`}
-                  onClick={() => onMudar({ escondidos: escondidos.filter((outro) => outro !== id) })}
-                >
-                  Show
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </details>
       )}
     </div>
   );

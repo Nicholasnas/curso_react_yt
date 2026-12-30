@@ -26,8 +26,7 @@ describe('resumo da semana', () => {
 
   it('abre pelo menu e mostra os minutos de cada dia e os totais, contando 25 nos focos antigos', () => {
     renderApp('/')
-    fireEvent.click(botao('Settings'))
-    fireEvent.click(screen.getByRole('link', { name: 'Weekly summary' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Summary' }))
     expect(screen.getByRole('heading', { level: 1, name: 'Weekly summary' })).toBeInTheDocument()
     expect(screen.getByText('Dec 21 to Dec 27')).toBeInTheDocument()
     const dias = within(screen.getByRole('list', { name: 'Focus time per day' })).getAllByRole('listitem')

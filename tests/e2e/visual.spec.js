@@ -61,17 +61,19 @@ async function conferir(page) {
 }
 
 async function conferirRevisao(page) {
-  await page.goto('/review')
-  await page.getByLabel('Topic').selectOption('Docker')
+  await page.goto('/review/docker')
   await page.getByRole('button', { name: 'Hide this topic' }).click()
   await page.getByText('Hidden topics').click()
-  await page.getByLabel('Topic').selectOption('React')
+  await conferir(page)
+  await page.getByRole('link', { name: /^React/ }).click()
+  await page.getByText('On', { exact: true }).click()
   await conferir(page)
   for (const [formato, resposta] of [['Flashcards', 'Show answer'], ['True or false', 'True'], ['Multiple choice', null]]) {
     await page.getByText(formato, { exact: true }).click()
     await page.getByRole('button', { name: 'Start' }).click()
     await conferir(page)
-    await (resposta ? page.getByRole('button', { name: resposta }) : page.getByRole('listitem').getByRole('button').first()).click()
+    const botoes = resposta ? page.getByRole('button', { name: resposta }) : page.getByRole('listitem').getByRole('button').first()
+    await botoes.click()
     await conferir(page)
     await page.getByRole('button', { name: 'End session' }).click()
   }
@@ -138,7 +140,7 @@ test('quem pede menos movimento não vê nenhuma transição nem animação', as
         return animationName !== 'none' || transitionDuration.split(',').some((valor) => parseFloat(valor) > 0)
       }).length,
     )
-  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/review']) {
+  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/review', '/review/redes']) {
     await page.goto(rota)
     await expect(page.getByRole('heading').first()).toBeVisible()
     expect(await animados(), rota).toBe(0)

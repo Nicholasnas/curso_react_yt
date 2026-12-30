@@ -1,7 +1,7 @@
 import Tasks from "../components/Tasks.jsx";
 import AddTask from "../components/AddTask.jsx";
 import EmAndamento from "../components/EmAndamento.jsx";
-import MenuConfiguracoes from "../components/MenuConfiguracoes.jsx";
+import BarraDoApp from "../components/BarraDoApp.jsx";
 import Title from "../components/Title.jsx";
 import { useAgora } from "../hooks/useAgora.js";
 import { diaDaSemanaEData, diaLocal } from "../lib/datas.js";
@@ -29,10 +29,8 @@ function HomePage(){
       }`}
     >
       <div className="space-y-5 lg:col-start-2">
-        <header className="flex items-center justify-between gap-3">
-          <Title>{diaDaSemanaEData(hoje)}</Title>
-          <MenuConfiguracoes />
-        </header>
+        <BarraDoApp />
+        <Title>{diaDaSemanaEData(hoje)}</Title>
         <AddTask hoje={hoje} onTaskSubmit={addTask} />
         <Tasks tasks={tasks}
           andamentoDe={andamentoDe}
