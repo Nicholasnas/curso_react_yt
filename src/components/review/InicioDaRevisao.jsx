@@ -5,7 +5,7 @@ import { nomeDoAssunto } from "../../cards/catalogo";
 import { nivelAtual } from "../../cards/nivel";
 import { situacao } from "../../cards/revisao";
 import { filtrar, segundosPorCartao } from "../../cards/sessao";
-import { CAMPO, NOMES_DOS_NIVEIS, contarCartoes } from "./rotulos";
+import { NOMES_DOS_NIVEIS, contarCartoes } from "./rotulos";
 
 const TODOS = "";
 const NIVEIS = [
@@ -28,19 +28,40 @@ const TEMPO = [
 
 const temAlternativas = ({ tipo }) => tipo === "alternativas";
 
-function Lista({ rotulo, todos, opcoes, idioma, valor, onChange }) {
+function Temas({ cartoes, valor, onChange }) {
+  const nomes = [...new Set(cartoes.map(({ tema }) => tema))];
+  const temas = [
+    { valor: null, nome: "All themes", total: cartoes.length },
+    ...nomes.map((nome) => ({
+      valor: nome,
+      nome,
+      total: cartoes.filter(({ tema }) => tema === nome).length,
+      idioma: "pt-BR",
+    })),
+  ];
   return (
-    <label className="block text-sm">
-      <span className="mb-1 block font-medium text-tinta-fraca">{rotulo}</span>
-      <select value={valor ?? TODOS} onChange={(evento) => onChange(evento.target.value || null)} className={CAMPO}>
-        <option value={TODOS}>{todos}</option>
-        {opcoes.map(({ id, nome }) => (
-          <option key={id} value={id} lang={idioma}>
-            {nome}
-          </option>
+    <fieldset className="min-w-0 text-sm">
+      <legend className="mb-1 font-medium text-tinta-fraca">Theme</legend>
+      <div className="flex flex-wrap gap-2">
+        {temas.map(({ valor: tema, nome, total, idioma }) => (
+          <label key={nome} className="relative max-w-full cursor-pointer">
+            <input
+              type="radio"
+              name="tema"
+              aria-label={nome}
+              lang={idioma}
+              checked={valor === tema}
+              onChange={() => onChange(tema)}
+              className="peer sr-only"
+            />
+            <span className="flex min-h-10 items-center gap-2 rounded-xl bg-fundo px-3 font-medium transition-colors hover:bg-apagado peer-checked:bg-tinta peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-tinta">
+              <span lang={idioma}>{nome}</span>
+              <span className="tabular-nums opacity-80">{total}</span>
+            </span>
+          </label>
         ))}
-      </select>
-    </label>
+      </div>
+    </fieldset>
   );
 }
 
@@ -67,7 +88,7 @@ export default function InicioDaRevisao({
   onComecar,
 }) {
   const { nivel, quantidade, tempo, niveis } = preferencias;
-  const temas = [...new Set(cartoes.filter((cartao) => cartao.assunto === assunto).map((cartao) => cartao.tema))];
+  const doAssunto = cartoes.filter((cartao) => cartao.assunto === assunto);
 
   const escolhidos = filtrar(cartoes, { ...preferencias, assunto, tema });
   const comAlternativas = escolhidos.filter(temAlternativas);
@@ -79,22 +100,12 @@ export default function InicioDaRevisao({
 
   function ajudaDoNivel() {
     if (assunto === null) return "Follows your past answers in each topic.";
-    const doAssunto = cartoes.filter((cartao) => cartao.assunto === assunto);
     return `Your level in ${nomeDoAssunto(assunto)}: ${NOMES_DOS_NIVEIS[nivelAtual(doAssunto, revisoes, niveis)]}`;
   }
 
   return (
     <div className={`${FOLHA} space-y-4 p-4 sm:p-5`}>
-      {assunto !== null && (
-        <Lista
-          rotulo="Theme"
-          todos="All themes"
-          opcoes={temas.map((nome) => ({ id: nome, nome }))}
-          idioma="pt-BR"
-          valor={tema}
-          onChange={onMudarTema}
-        />
-      )}
+      {assunto !== null && <Temas cartoes={doAssunto} valor={tema} onChange={onMudarTema} />}
       <Opcoes
         titulo="Level"
         ajuda={nivel === null && ajudaDoNivel()}

@@ -112,7 +112,7 @@ Tocar em um bloco abre a tela daquele assunto (`/review/redes`), com as escolhas
 ```text
 <  Networks
 
-Theme       [All themes           v]
+Theme       [All themes 30] [Camadas 4] [DNS 5] ...
 Level       [For you] [Beginner] [Intermediate] [Advanced]
 Format      [Flashcards] [Multiple choice] [True or false]
 Cards       [10] [20] [30] [All]
@@ -275,7 +275,7 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 | Página com seta de voltar, título e coluna de 500 px | "Weekly summary" |
 | Blocos brancos com cantos arredondados | Lista de tarefas |
 | Assuntos em blocos brancos, com ícone, nome e quantidade | Blocos da lista de tarefas |
-| Tema em lista de escolha | Campo "Repeat" da criação de tarefa |
+| Temas em botões, todos à vista, com a quantidade | Opções lado a lado da duração do foco |
 | Nível, formato e quantidade em opções lado a lado | Duração do foco |
 | Botão vermelho só para começar, e escuro para avançar | Timer do Pomodoro |
 | Verde para certo e vermelho para errado, sempre com ícone e texto | Tarefa concluída e tarefa atrasada |

@@ -88,7 +88,7 @@ export async function prepararRevisao(page, { tema = '', formato }) {
   await page.goto('/review')
   await page.evaluate((valor) => localStorage.setItem('revisao_preferencias', JSON.stringify(valor)), { formato })
   await page.goto('/review/redes')
-  await page.getByLabel('Theme').selectOption(tema)
+  await page.getByRole('group', { name: 'Theme' }).getByText(tema || 'All themes', { exact: true }).click()
   return REDES.filter((cartao) => tema === '' || cartao.tema === tema).length
 }
 

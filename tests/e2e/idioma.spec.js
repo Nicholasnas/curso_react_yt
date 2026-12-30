@@ -8,13 +8,11 @@ const PORTUGUES =
 const textos = (page) =>
   page.evaluate(() => {
     const cartoes = [...document.querySelectorAll('[lang="pt-BR"]')]
-    // O seletor lista também as opções escondidas, então o tema sai pelo texto
-    const temas = new Set(cartoes.filter((el) => el.matches('option')).map((el) => el.textContent.trim()))
     cartoes.forEach((el) => (el.hidden = true))
     const atributos = ['aria-label', 'title', 'placeholder', 'alt'].flatMap((nome) =>
-      [...document.querySelectorAll(`[${nome}]`)].map((el) => el.getAttribute(nome)),
+      [...document.querySelectorAll(`[${nome}]:not([lang="pt-BR"])`)].map((el) => el.getAttribute(nome)),
     )
-    const visiveis = document.body.innerText.split('\n').filter((texto) => !temas.has(texto.trim()))
+    const visiveis = document.body.innerText.split('\n')
     cartoes.forEach((el) => (el.hidden = false))
     return [document.title, ...visiveis, ...atributos].filter((texto) => texto.trim() !== '')
   })

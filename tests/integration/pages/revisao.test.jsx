@@ -80,7 +80,7 @@ describe('início da revisão', () => {
   it('"All topics" junta tudo e não pede tema', async () => {
     await abrir()
     expect(screen.getByText('405 cards')).toBeInTheDocument()
-    expect(screen.queryByLabelText('Theme')).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Theme' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Hide this topic' })).toBeNull()
   })
 
@@ -99,12 +99,21 @@ describe('início da revisão', () => {
     expect(botao('Start')).toBeInTheDocument()
   })
 
+  it('mostra todos os temas do assunto à vista, com a quantidade de cada um', async () => {
+    await abrir('redes')
+    const temas = within(screen.getByRole('group', { name: 'Theme' }))
+    expect(temas.getAllByRole('radio').map((el) => el.closest('label').textContent)).toEqual([
+      'All themes30', 'Camadas4', 'IP e sub-redes7', 'TCP e UDP6', 'DNS5', 'HTTP e HTTPS8',
+    ])
+    expect(opcao('All themes')).toBeChecked()
+  })
+
   it('trocar tema e nível atualiza a contagem', async () => {
     await abrir('redes')
     await userEvent.click(opcao('Advanced'))
     expect(screen.getByText('10 cards')).toBeInTheDocument()
     await userEvent.click(opcao('For you'))
-    await userEvent.selectOptions(screen.getByLabelText('Theme'), 'DNS')
+    await userEvent.click(opcao('DNS'))
     const total = cartoes.filter((c) => c.assunto === 'redes' && c.tema === 'DNS').length
     expect(screen.getByText(`${total} cards`)).toBeInTheDocument()
   })
@@ -138,7 +147,7 @@ describe('início da revisão', () => {
     localStorage.setItem('revisoes', JSON.stringify({ 'fs01-07': registro }))
     preferir({ nivel: 'avancado' })
     await abrir('web')
-    await userEvent.selectOptions(screen.getByLabelText('Theme'), 'JavaScript assíncrono')
+    await userEvent.click(opcao('JavaScript assíncrono'))
     expect(screen.getByText('1 card, 1 to review today')).toBeInTheDocument()
   })
 

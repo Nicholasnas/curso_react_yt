@@ -252,6 +252,7 @@ Branch `feat/catalogo-da-revisao`. **Feita em 29/12/2026**, a pedido da pessoa, 
 
 - **Cria:** `BarraDoApp.jsx`, `Catalogo.jsx`, `EstudoDoAssunto.jsx` e os testes
 - **Muda:** `/review` mostra o catálogo, `/review/:assunto` abre as escolhas, e a engrenagem fica só com configurações
+- **Temas:** botões à vista com a quantidade, no lugar da lista "Theme"
 - **Substitui:** a lista "Topic" da tarefa 6 e o item "Review cards" do menu
 
 ## Entrega 5: importar cartões e progresso
