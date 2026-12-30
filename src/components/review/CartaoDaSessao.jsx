@@ -73,6 +73,7 @@ export default function CartaoDaSessao({
   segundos,
   nivel,
   onResponder,
+  onTempoEsgotado,
   onAvancar,
   onMudarNivel,
   onEncerrar,
@@ -102,7 +103,7 @@ export default function CartaoDaSessao({
   const restante = useTempo({
     ligado: comTempo && !revelado,
     segundos: segundos ?? 0,
-    aoAcabar: () => (flashcard ? setVirado(true) : onResponder(false)),
+    aoAcabar: () => (flashcard ? setVirado(true) : onTempoEsgotado()),
   });
   const acabou = comTempo && restante === 0;
 

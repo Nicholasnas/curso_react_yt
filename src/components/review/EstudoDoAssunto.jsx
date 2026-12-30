@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PageHeader from "../PageHeader";
 import { avancar, iniciar, responderItem } from "../../cards/andamento";
 import { nomeDoAssunto } from "../../cards/catalogo";
 import { prioridadePorNivel } from "../../cards/nivel";
 import { montarSessao, nivelDe, segundosPorCartao } from "../../cards/sessao";
-import { carregarRevisoes, registrarResposta } from "../../cards/storage";
+import { carregarRevisoes, registrarResposta, registrarTempoEsgotado } from "../../cards/storage";
 import { diaLocal } from "../../lib/datas";
 import CartaoDaSessao from "./CartaoDaSessao";
 import FimDaSessao from "./FimDaSessao";
@@ -15,6 +15,7 @@ export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencia
   const [sessao, setSessao] = useState(null);
   const [formato, setFormato] = useState(null);
   const [naoSalvou, setNaoSalvou] = useState(false);
+  const vezRespondida = useRef(null);
 
   function comecar(escolha) {
     const revisoes = carregarRevisoes(storage);
@@ -27,23 +28,29 @@ export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencia
       hoje: diaLocal(Date.now()),
       sorteio: Math.random,
     });
+    vezRespondida.current = null;
     setFormato(escolha.formato);
     setSessao(iniciar(itens));
   }
 
-  function responder(certo) {
-    if (sessao.resposta !== null) return;
+  function concluir(certo, registrar) {
+    // O tempo pode acabar no mesmo instante do toque, antes de a tela mudar, e só o primeiro vale
+    if (vezRespondida.current === sessao.vez) return;
+    vezRespondida.current = sessao.vez;
     const { id } = sessao.fila[0].cartao;
-    if (!Object.hasOwn(sessao.primeiras, id)) {
-      setNaoSalvou(!registrarResposta(storage, id, { certo, formato, hoje: diaLocal(Date.now()) }));
-    }
-    // Pelo estado mais novo: o tempo pode acabar no mesmo instante do toque, e só o primeiro vale
+    if (!Object.hasOwn(sessao.primeiras, id)) setNaoSalvou(!registrar(id, diaLocal(Date.now())));
     setSessao((atual) => {
       const respondida = responderItem(atual, certo);
       // No flashcard a explicação já foi lida antes de a pessoa dizer se sabia
       return formato === "flashcards" ? avancar(respondida) : respondida;
     });
   }
+
+  const responder = (certo) =>
+    concluir(certo, (id, dia) => registrarResposta(storage, id, { certo, formato, hoje: dia }));
+
+  // Para a sessão, o cartão ainda precisa ser acertado. Para a revisão, não é um erro
+  const esgotar = () => concluir(false, (id, dia) => registrarTempoEsgotado(storage, id, dia));
 
   function conteudo() {
     if (sessao === null) {
@@ -73,6 +80,7 @@ export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencia
         segundos={preferencias.tempo ? segundosPorCartao(formato) : null}
         nivel={nivelDe(cartao, preferencias.niveis)}
         onResponder={responder}
+        onTempoEsgotado={esgotar}
         onAvancar={() => setSessao(avancar(sessao))}
         onMudarNivel={(nivel) => onMudar({ niveis: { ...preferencias.niveis, [cartao.id]: nivel } })}
         onEncerrar={() => setSessao(null)}

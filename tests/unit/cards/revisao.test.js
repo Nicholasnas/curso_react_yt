@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { responder, situacao } from '@/cards/revisao'
+import { esgotarTempo, responder, situacao } from '@/cards/revisao'
 
 const HOJE = '2026-12-29'
 const vencido = (passo) => ({ passo, proxima: HOJE, ultima: '2026-12-01', vezes: 3, erros: 1 })
@@ -54,5 +54,22 @@ describe('responder', () => {
     const registro = treino(3)
     expect(r(registro, true)).toBe(registro)
     expect(r(registro, false)).toBe(registro)
+  })
+})
+
+describe('esgotarTempo', () => {
+  it('vencido mantém o passo e os contadores, e volta amanhã', () => {
+    expect(esgotarTempo(vencido(4), HOJE)).toEqual({ passo: 4, proxima: '2026-12-30', ultima: HOJE, vezes: 3, erros: 1 })
+  })
+
+  it('certo no dia seguinte, avança a partir do passo mantido', () => {
+    const amanha = { certo: true, formato: 'alternativas', hoje: '2026-12-30' }
+    expect(responder(esgotarTempo(vencido(4), HOJE), amanha)).toMatchObject({ passo: 5, proxima: '2027-02-28' })
+  })
+
+  it('novo continua novo, e o de treino não muda', () => {
+    const registro = treino(3)
+    expect(esgotarTempo(undefined, HOJE)).toBeUndefined()
+    expect(esgotarTempo(registro, HOJE)).toBe(registro)
   })
 })

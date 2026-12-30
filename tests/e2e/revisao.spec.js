@@ -64,18 +64,21 @@ test('CU-01: do app aberto à primeira pergunta em até 4 toques, e o voltar do 
   await expect(page.getByRole('link', { name: /^All topics/ })).toBeVisible()
 })
 
-test('com o tempo ligado, 15 segundos sem resposta contam como erro', async ({ page }) => {
+test('com o tempo ligado, 15 segundos sem resposta mostram a explicação sem contar erro', async ({ page }) => {
   await page.clock.install({ time: new Date(2026, 11, 23, 9, 0) })
   await prepararRevisao(page, { formato: 'verdadeiro-falso' })
   await page.getByText('On', { exact: true }).click()
   await page.getByRole('button', { name: 'Start' }).click()
   await expect(page.getByText('15 s')).toBeVisible()
+  const { id } = await cartaoDaTela(page)
+  const vencido = { passo: 4, proxima: '2026-12-23', ultima: '2026-11-23', vezes: 5, erros: 1 }
+  await page.evaluate((revisoes) => localStorage.setItem('revisoes', JSON.stringify(revisoes)), { [id]: vencido })
   await page.clock.runFor(14_000)
   await expect(page.getByRole('button', { name: 'True', exact: true })).toBeVisible()
   await page.clock.runFor(1500)
   await expect(page.getByRole('status', { name: 'Result' })).toContainText('Time is up')
   await expect(page.getByRole('list', { name: 'Why' }).getByRole('listitem')).toHaveCount(4)
-  expect(Object.values(await revisoesSalvas(page))).toMatchObject([{ erros: 1 }])
+  expect(await revisoesSalvas(page)).toEqual({ [id]: { ...vencido, proxima: '2026-12-24', ultima: '2026-12-23' } })
 })
 
 test('depois da primeira visita, a revisão abre sem internet', async ({ page, context }) => {

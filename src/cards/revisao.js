@@ -32,3 +32,9 @@ export function responder(registro, { certo, formato, hoje }) {
     erros: erros + (certo ? 0 : 1),
   }
 }
+
+// Ler devagar não é esquecer: o passo fica. Volta só amanhã porque a pessoa acabou de ler a resposta
+export function esgotarTempo(registro, hoje) {
+  if (situacao(registro, hoje) !== 'vencido') return registro
+  return { ...registro, proxima: somarDias(hoje, 1), ultima: hoje }
+}

@@ -68,7 +68,7 @@ Uma chave nova, `respostas`, com uma lista:
 
 A chave `revisoes` mantém o formato e continua decidindo as datas. Apagar o histórico não muda nenhuma revisão.
 
-As respostas ficam por 12 meses, como os focos. Com 30 por dia, um ano ocupa 1,2 milhão de caracteres, dos cerca de 5,2 milhões que o navegador do teste aceitou para o app inteiro. Gravar mais uma resposta nessa lista levou 10 ms no computador e 54 ms com o processador 6 vezes mais lento. A medição foi no Chromium, em 30/12/2026, com respostas geradas, e a lentidão foi simulada, sem um celular de verdade.
+As respostas ficam por 12 meses, como os focos. Com 30 por dia, um ano ocupa cerca de 1,25 milhão de caracteres, dos cerca de 5,2 milhões que o navegador do teste aceitou para o app inteiro. Gravar mais uma resposta nessa lista levou 10 ms no computador e 54 ms com o processador 6 vezes mais lento. A medição foi no Chromium, em 30/12/2026, com respostas geradas, e a lentidão foi simulada, sem um celular de verdade.
 
 Por isso uma chave só basta. Dividir por mês ou usar o IndexedDB, o banco de dados do navegador, traria mais código sem ganho nesse volume.
 
@@ -143,7 +143,7 @@ Uma cópia antiga abre no app novo, e o app antigo ignora o histórico de uma c�
 
 | Requisito | História | Parte | Situação |
 | --------- | -------- | ----- | -------- |
-| HIST-01 | P1: Tempo esgotado sem perder o progresso | 1 | Pendente |
+| HIST-01 | P1: Tempo esgotado sem perder o progresso | 1 | Feito |
 | HIST-02 | P2: Guardar as respostas | 2 | Pendente |
 
 ## Critérios de sucesso

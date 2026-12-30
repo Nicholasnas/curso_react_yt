@@ -3,6 +3,14 @@
 **Situação:** partes 1 a 3 feitas. As outras seguem o [plano](../plans/review-cards.md)
 **Aprovação:** 29/12/2026
 
+## O que mudou depois
+
+Este texto é o retrato do que foi aprovado na época. Onde ele difere da tabela, vale a coluna "Como é hoje".
+
+| Como foi especificado | Como é hoje | Onde mudou |
+| --- | --- | --- |
+| O tempo esgotado conta como erro | O cartão mantém o intervalo e volta amanhã | Decisão 45 |
+
 ## Problema
 
 A revisão dos estudos acontece em uma página separada do app, com o próprio progresso. A pessoa precisa lembrar de abri-la, e o tempo de revisão não entra no foco nem no resumo da semana.

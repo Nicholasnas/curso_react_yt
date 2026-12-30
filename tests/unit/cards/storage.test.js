@@ -9,6 +9,7 @@ import {
   normalizarPreferencias,
   normalizarRevisoes,
   registrarResposta,
+  registrarTempoEsgotado,
   salvarCartoes,
   salvarPreferencias,
 } from '@/cards/storage'
@@ -53,6 +54,29 @@ describe('revisões', () => {
   it('com o armazenamento cheio, devolve falso', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     expect(registrarResposta(cheio(), 'a', certo)).toBe(false)
+    vi.restoreAllMocks()
+  })
+
+  it('o tempo esgotado adia o vencido para amanhã, sem somar erro, e mantém os outros', () => {
+    const vencido = registro({ passo: 4, proxima: HOJE, ultima: '2026-11-29' })
+    localStorage.setItem('revisoes', JSON.stringify({ a: vencido, b: registro() }))
+    expect(registrarTempoEsgotado(localStorage, 'a', HOJE)).toBe(true)
+    expect(ler('revisoes')).toEqual({ a: { ...vencido, proxima: '2026-12-30', ultima: HOJE }, b: registro() })
+  })
+
+  it('o tempo esgotado em cartão novo ou de treino não grava nada', () => {
+    localStorage.setItem('revisoes', JSON.stringify({ treino: registro() }))
+    const gravar = vi.spyOn(Storage.prototype, 'setItem')
+    expect(registrarTempoEsgotado(localStorage, 'novo', HOJE)).toBe(true)
+    expect(registrarTempoEsgotado(localStorage, 'treino', HOJE)).toBe(true)
+    expect(gravar).not.toHaveBeenCalled()
+    vi.restoreAllMocks()
+  })
+
+  it('sem espaço, o tempo esgotado devolve falso', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const texto = JSON.stringify({ a: registro({ proxima: HOJE, ultima: '2026-12-26' }) })
+    expect(registrarTempoEsgotado({ ...cheio(), getItem: () => texto }, 'a', HOJE)).toBe(false)
     vi.restoreAllMocks()
   })
 

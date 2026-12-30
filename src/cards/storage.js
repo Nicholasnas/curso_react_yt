@@ -1,6 +1,6 @@
 import { ehDiaValido } from '../lib/datas'
 import { NIVEIS, normalizarCartao } from './model'
-import { PASSOS, responder } from './revisao'
+import { PASSOS, esgotarTempo, responder } from './revisao'
 
 const REVISOES = 'revisoes'
 const REVISOES_BACKUP = 'revisoes_backup'
@@ -82,10 +82,18 @@ export function carregarRevisoes(storage) {
 }
 
 // Lê de novo antes de gravar, para não apagar uma resposta dada em outra aba
-export function registrarResposta(storage, id, resposta) {
+function mudarRevisao(storage, id, mudar) {
   const revisoes = carregarRevisoes(storage)
-  const registro = responder(revisoes[id], resposta)
+  const registro = mudar(revisoes[id])
   return registro === revisoes[id] || gravar(storage, REVISOES, { ...revisoes, [id]: registro })
+}
+
+export function registrarResposta(storage, id, resposta) {
+  return mudarRevisao(storage, id, (registro) => responder(registro, resposta))
+}
+
+export function registrarTempoEsgotado(storage, id, hoje) {
+  return mudarRevisao(storage, id, (registro) => esgotarTempo(registro, hoje))
 }
 
 export function acrescentarRevisoes(storage, novas) {
