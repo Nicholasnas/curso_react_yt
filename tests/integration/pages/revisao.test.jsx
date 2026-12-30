@@ -219,6 +219,54 @@ describe('início da revisão', () => {
   })
 })
 
+describe('tema pelo endereço', () => {
+  const PELA_TRILHA = 'banco?concept=bd-transacoes&path=concorrencia'
+
+  it('abre com o tema do conceito marcado, e a sessão traz só os cartões dele', async () => {
+    await abrir('banco?concept=bd-transacoes')
+    expect(opcao('Transações')).toBeChecked()
+    expect(screen.getByText('6 cards')).toBeInTheDocument()
+    await userEvent.click(botao('Start'))
+    expect(screen.getByText('0 of 6 done')).toBeInTheDocument()
+    expect(cartaoDaTela().tema).toBe('Transações')
+  })
+
+  it.each([['da trilha', PELA_TRILHA, '/review/path/concorrencia'], ['de Review', 'banco?concept=bd-transacoes', '/review'], ['de uma trilha que não existe', 'banco?concept=bd-transacoes&path=outra', '/review']])(
+    'quem veio %s volta para lá',
+    async (_, endereco, destino) => {
+      const { router } = await abrir(endereco)
+      await userEvent.click(botao('Back'))
+      expect(router.state.location.pathname).toBe(destino)
+    },
+  )
+
+  it.each([['não existe', 'banco?concept=nada'], ['é de outro assunto', 'banco?concept=so-memoria'], ['vem com todos os assuntos', 'all?concept=so-memoria']])(
+    'um conceito que %s é ignorado',
+    async (_, endereco) => {
+      await abrir(endereco)
+      expect(screen.queryByRole('radio', { name: 'All themes' })?.checked ?? true).toBe(true)
+      expect(screen.getByText(endereco.startsWith('all') ? '635 cards' : '30 cards')).toBeInTheDocument()
+    },
+  )
+
+  it('pela trilha, um assunto escondido abre para estudar e continua escondido', async () => {
+    preferir({ escondidos: ['banco'] })
+    await abrir(PELA_TRILHA)
+    expect(screen.queryByRole('button', { name: 'Hide this topic' })).toBeNull()
+    await userEvent.click(opcao('Multiple choice'))
+    await userEvent.click(botao('Start'))
+    expect(cartaoDaTela().tema).toBe('Transações')
+    expect(ler('revisao_preferencias')).toMatchObject({ escondidos: ['banco'], formato: 'alternativas' })
+  })
+
+  it('sem a trilha, o conceito de um assunto escondido volta ao catálogo', async () => {
+    preferir({ escondidos: ['banco'] })
+    const { router } = renderApp('/review/banco?concept=bd-transacoes')
+    await screen.findByRole('link', { name: /^All topics/ })
+    expect(router.state.location.pathname).toBe('/review')
+  })
+})
+
 describe('responder', () => {
   const explicacoes = () => screen.getByRole('list', { name: 'Why' })
 

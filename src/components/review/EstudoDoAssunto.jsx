@@ -10,8 +10,18 @@ import CartaoDaSessao from "./CartaoDaSessao";
 import FimDaSessao from "./FimDaSessao";
 import InicioDaRevisao from "./InicioDaRevisao";
 
-export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencias, hoje, onMudar, onEsconder }) {
-  const [tema, setTema] = useState(null);
+export default function EstudoDoAssunto({
+  storage,
+  cartoes,
+  assunto,
+  temaInicial = null,
+  voltarPara,
+  preferencias,
+  hoje,
+  onMudar,
+  onEsconder,
+}) {
+  const [tema, setTema] = useState(temaInicial);
   const [sessao, setSessao] = useState(null);
   const [formato, setFormato] = useState(null);
   const [naoSalvou, setNaoSalvou] = useState(false);
@@ -92,7 +102,7 @@ export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencia
 
   return (
     <>
-      <PageHeader voltarPara="/review">{assunto === null ? "All topics" : nomeDoAssunto(assunto)}</PageHeader>
+      <PageHeader voltarPara={voltarPara}>{assunto === null ? "All topics" : nomeDoAssunto(assunto)}</PageHeader>
       {naoSalvou && (
         <p role="alert" className="rounded-xl bg-tomate-fundo p-3 text-sm text-tomate-escuro">
           Your last answer was not saved. Free up space in this browser before you go on.

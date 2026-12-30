@@ -182,7 +182,7 @@ export default function InicioDaRevisao({
         Start
       </Button>
 
-      {assunto !== null && (
+      {assunto !== null && onEsconder && (
         <Button variante="discreto" className="w-full text-sm" onClick={onEsconder}>
           Hide this topic
         </Button>

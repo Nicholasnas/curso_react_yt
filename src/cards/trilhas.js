@@ -16,6 +16,8 @@ export function situacaoDoConceito({ assunto, tema }, cartoes, revisoes) {
 export const conceitoSugerido = ({ conceitos }, { cartoes, revisoes }) =>
   conceitos.find((conceito) => situacaoDoConceito(conceito, cartoes, revisoes) !== 'firme')
 
+export const enderecoDaTrilha = ({ id }) => `/review/path/${id}`
+
 export function enderecoDoConceito({ id, assunto }, trilhaId) {
   const escolha = new URLSearchParams({ concept: id, ...(trilhaId !== undefined && { path: trilhaId }) })
   return `/review/${assunto}?${escolha}`
