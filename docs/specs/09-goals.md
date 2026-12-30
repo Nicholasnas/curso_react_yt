@@ -1,6 +1,6 @@
 # Metas com ritmo diário
 
-**Situação:** partes 1 a 3 feitas, conforme o [plano](../plans/goals.md). A parte 4 espera o servidor
+**Situação:** partes 1 a 3 entregues, conforme o [plano](../plans/goals.md). A parte 4 espera o servidor
 **Aprovação:** 29/12/2026
 
 ## Problema

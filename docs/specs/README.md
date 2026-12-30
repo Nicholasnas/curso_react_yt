@@ -10,11 +10,11 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 | 4 | [Rotina diária em inglês](04-daily-routine.md) | 10 | Entregue |
 | 5 | [Sons de foco e avisos da sessão](05-focus-sounds.md) | 5 | Partes 1 e 2 entregues |
 | 6 | [Apoio ao estudo](06-study-support.md) | 3 | Entregue |
-| 7 | [Cartões de revisão](07-review-cards.md) | 7 | Entregue. Frases próprias do "True or false" e cartões de lógica e matemática feitos, falta publicar |
+| 7 | [Cartões de revisão](07-review-cards.md) | 7 | Entregue |
 | 8 | [Conta e sincronização](08-account-and-sync.md) | 5 | Rascunho |
-| 9 | [Metas com ritmo diário](09-goals.md) | 4 | Partes 1 a 3 feitas |
+| 9 | [Metas com ritmo diário](09-goals.md) | 4 | Partes 1 a 3 entregues. A parte 4 espera o servidor |
 | 10 | [Histórico de respostas e tempo esgotado](10-answer-history.md) | 2 | Entregue |
-| 11 | [Trilhas de conhecimento](11-learning-paths.md) | 3 | Feita. Falta publicar |
+| 11 | [Trilhas de conhecimento](11-learning-paths.md) | 3 | Entregue |
 
 ## Como ler
 
