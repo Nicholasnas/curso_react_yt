@@ -1,6 +1,7 @@
 # Trilhas de conhecimento
 
-**Situação:** rascunho, à espera de aprovação
+**Situação:** aprovada. O código espera a aprovação do [plano](../plans/learning-paths.md)
+**Aprovação:** 30/12/2026, as três partes
 
 ## Problema
 
@@ -162,7 +163,7 @@ A situação de cada conceito é calculada das revisões, sem ser gravada. Nenhu
 | Lugar no app | Dentro de Review, sem item novo na barra | A barra tem quatro lugares (decisão 38) | n |
 | Conceito de um assunto escondido | Abre pela trilha, e o assunto continua escondido no catálogo | Esconder organiza o catálogo e não proíbe estudar | n |
 
-**Dúvidas em aberto:** nenhuma. As linhas com `n` são escolhas do assistente e valem se o texto for aprovado inteiro.
+**Dúvidas em aberto:** nenhuma. As linhas com `n` foram aceitas junto com o texto inteiro.
 
 ## Histórias de usuário
 
@@ -228,7 +229,7 @@ A situação de cada conceito é calculada das revisões, sem ser gravada. Nenhu
 
 | Onde | Mudança |
 | ---- | ------- |
-| `docs/decisions.md` | Duas decisões novas, depois da aprovação: a trilha é opcional e nunca bloqueia, e um conceito só ganha cartão quando uma trilha em uso chega nele ou quando a pessoa pede |
+| `docs/decisions.md` | Decisões 47 e 48, já registradas |
 | `src/metas/model.js` | `normalizarModulos()` descarta campos que não conhece, então os dois campos novos entram na validação, com teste de meta antiga |
 | `src/cards/nivel.js` | A medida de "firme" passa a servir também por tema |
 | Tela de escolhas da sessão | Aceita abrir com um tema já marcado e voltar para a trilha |
