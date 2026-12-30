@@ -1,0 +1,179 @@
+import { useEffect, useRef, useState } from "react";
+import { CheckIcon, XIcon } from "lucide-react";
+import Button from "../Button";
+import { FOLHA } from "../folha";
+import { nomeDoAssunto } from "../../cards/catalogo";
+import Explicacoes from "./Explicacoes";
+import TextoComCodigo from "./TextoComCodigo";
+import { CAMPO, NOMES_DOS_NIVEIS } from "./rotulos";
+
+const OPCAO =
+  "min-h-12 w-full break-words rounded-xl bg-fundo px-4 py-3 text-left transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta";
+
+function Resultado({ certo, children }) {
+  const Icone = certo ? CheckIcon : XIcon;
+  return (
+    <p className={`flex items-center gap-2 font-semibold ${certo ? "text-folha-escuro" : "text-tomate-escuro"}`}>
+      <Icone className="h-5 w-5 shrink-0" aria-hidden="true" />
+      <span>{children}</span>
+    </p>
+  );
+}
+
+function Progresso({ feitos, total }) {
+  return (
+    <div>
+      <p className="text-sm text-tinta-fraca">
+        {feitos} of {total} done
+      </p>
+      <span aria-hidden="true" className="mt-1 block h-1.5 overflow-hidden rounded-full bg-apagado">
+        <span className="block h-full bg-folha transition-all" style={{ width: `${(feitos / total) * 100}%` }} />
+      </span>
+    </div>
+  );
+}
+
+function RodapeDaResposta({ cartao, nivel, onMudarNivel }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-tinta-fraca">
+      {cartao.fonte && (
+        <a
+          href={cartao.fonte.url}
+          target="_blank"
+          rel="noreferrer"
+          className="min-w-0 break-words underline underline-offset-2 hover:text-tinta focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta"
+        >
+          Source: <span lang="pt-BR">{cartao.fonte.titulo}</span>
+        </a>
+      )}
+      <select
+        aria-label="Card level"
+        value={nivel ?? ""}
+        onChange={(evento) => onMudarNivel(evento.target.value)}
+        className={`${CAMPO} max-w-40 text-tinta`}
+      >
+        {nivel === null && <option value="">No level</option>}
+        {Object.entries(NOMES_DOS_NIVEIS).map(([valor, rotulo]) => (
+          <option key={valor} value={valor}>
+            {rotulo}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+export default function CartaoDaSessao({ sessao, formato, nivel, onResponder, onAvancar, onMudarNivel, onEncerrar }) {
+  const { cartao, ordem, mostrada, treino } = sessao.fila[0];
+  const respondido = sessao.resposta !== null;
+  const [virado, setVirado] = useState(false);
+  const [escolhida, setEscolhida] = useState(null);
+  const pergunta = useRef(null);
+  const resposta = useRef(null);
+  const proximo = useRef(null);
+
+  useEffect(() => pergunta.current.focus(), []);
+  useEffect(() => {
+    if (respondido) proximo.current?.focus();
+  }, [respondido]);
+  useEffect(() => {
+    if (virado) resposta.current.focus();
+  }, [virado]);
+
+  const flashcard = formato === "flashcards";
+  const afirmacao = formato === "verdadeiro-falso" ? cartao.alternativas[mostrada] : null;
+  const revelado = flashcard ? virado : respondido;
+
+  function escolher(indice) {
+    setEscolhida(indice);
+    onResponder(cartao.alternativas[indice].certa);
+  }
+
+  return (
+    <>
+      <Progresso feitos={sessao.feitos} total={sessao.total} />
+      <div className={`${FOLHA} space-y-4 p-4 sm:p-5`}>
+        <div className="space-y-2">
+          <p className="text-sm text-tinta-fraca">
+            {nomeDoAssunto(cartao.assunto)}, <span lang="pt-BR">{cartao.tema}</span>
+          </p>
+          <h2 ref={pergunta} tabIndex={-1} lang="pt-BR" className="break-words text-lg font-semibold leading-snug outline-none">
+            <TextoComCodigo texto={cartao.pergunta} />
+          </h2>
+          {treino && <p className="text-sm text-tinta-fraca">Practice: the review date stays the same.</p>}
+        </div>
+
+        {afirmacao && (
+          <p lang="pt-BR" data-testid="afirmacao" className="break-words rounded-xl bg-fundo p-4">
+            <TextoComCodigo texto={afirmacao.texto} />
+          </p>
+        )}
+
+        <div role="status" aria-label="Result" className="empty:hidden">
+          {respondido && (
+            <Resultado certo={sessao.resposta}>
+              {sessao.resposta ? "Correct" : "Not quite"}
+              {afirmacao && `. The answer is ${afirmacao.certa}`}
+            </Resultado>
+          )}
+        </div>
+
+        {revelado && (
+          <div ref={resposta} tabIndex={-1} className="space-y-4 outline-none">
+            <Explicacoes
+              cartao={cartao}
+              ordem={formato === "alternativas" ? ordem : undefined}
+              escolhida={escolhida}
+            />
+            <RodapeDaResposta cartao={cartao} nivel={nivel} onMudarNivel={onMudarNivel} />
+          </div>
+        )}
+
+        {formato === "alternativas" && !respondido && (
+          <ul className="space-y-2">
+            {ordem.map((indice) => (
+              <li key={indice}>
+                <button type="button" lang="pt-BR" className={OPCAO} onClick={() => escolher(indice)}>
+                  <TextoComCodigo texto={cartao.alternativas[indice].texto} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {afirmacao && !respondido && (
+          <div className="grid grid-cols-2 gap-2">
+            <Button className="min-h-12" onClick={() => onResponder(afirmacao.certa)}>
+              True
+            </Button>
+            <Button className="min-h-12" onClick={() => onResponder(!afirmacao.certa)}>
+              False
+            </Button>
+          </div>
+        )}
+        {flashcard && !virado && (
+          <Button variante="principal" className="min-h-12 w-full" onClick={() => setVirado(true)}>
+            Show answer
+          </Button>
+        )}
+        {flashcard && virado && (
+          <div className="grid grid-cols-2 gap-2">
+            <Button className="min-h-12" onClick={() => onResponder(false)}>
+              I forgot
+            </Button>
+            <Button variante="principal" className="min-h-12" onClick={() => onResponder(true)}>
+              I knew it
+            </Button>
+          </div>
+        )}
+        {respondido && (
+          <Button ref={proximo} variante="principal" className="min-h-12 w-full" onClick={onAvancar}>
+            Next
+          </Button>
+        )}
+      </div>
+      <Button variante="discreto" className="w-full text-sm" onClick={onEncerrar}>
+        End session
+      </Button>
+    </>
+  );
+}

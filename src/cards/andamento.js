@@ -1,5 +1,5 @@
 export function iniciar(itens) {
-  return { fila: itens, total: itens.length, feitos: 0, primeiras: {}, errados: [], resposta: null }
+  return { fila: itens, total: itens.length, feitos: 0, primeiras: {}, errados: [], resposta: null, vez: 0 }
 }
 
 export function responderItem(estado, certo) {
@@ -22,5 +22,6 @@ export function avancar(estado) {
     fila: estado.resposta ? resto : [...resto, atual],
     feitos: estado.feitos + (estado.resposta ? 1 : 0),
     resposta: null,
+    vez: estado.vez + 1,
   }
 }

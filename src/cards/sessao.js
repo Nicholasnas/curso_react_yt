@@ -25,6 +25,15 @@ export function filtrar(cartoes, { assunto, tema, nivel, escondidos, niveis }) {
   )
 }
 
+// A escolha salva pode citar um assunto ou tema que saiu do app ou foi escondido
+export function ajustarEscolha(escolha, cartoes) {
+  const doAssunto = cartoes.filter(
+    ({ assunto }) => assunto === escolha.assunto && !escolha.escondidos.includes(assunto),
+  )
+  if (doAssunto.length === 0) return { ...escolha, assunto: null, tema: null }
+  return doAssunto.some(({ tema }) => tema === escolha.tema) ? escolha : { ...escolha, tema: null }
+}
+
 // Diz, para cada posição da sessão, se a afirmação mostrada será a verdadeira
 function sortearVerdadeiras(total, sorteio) {
   if (total < MINIMO_PARA_EQUILIBRAR) return Array.from({ length: total }, () => sorteio() < 0.5)

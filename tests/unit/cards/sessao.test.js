@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { filtrar, montarSessao } from '@/cards/sessao'
+import { ajustarEscolha, filtrar, montarSessao } from '@/cards/sessao'
 
 const HOJE = '2026-12-29'
 const aberta = (id, extra) => ({ id, assunto: 'git', tema: 'Merge', nivel: 'iniciante', tipo: 'aberta', alternativas: [], ...extra })
@@ -103,5 +103,22 @@ describe('montarSessao', () => {
     expect(itens.map(({ cartao }) => cartao.id)).toEqual(['x'])
     expect(semAlternativas).toBe(2)
     expect(montar({ cartoes }).semAlternativas).toBe(0)
+  })
+})
+
+describe('ajustarEscolha', () => {
+  const cartoes = [aberta('a'), aberta('c', { assunto: 'redes', tema: 'DNS' })]
+  const ajustar = (escolha) => ajustarEscolha({ ...TUDO, ...escolha }, cartoes)
+
+  it('mantém uma escolha que ainda existe', () => {
+    expect(ajustar({ assunto: 'git', tema: 'Merge' })).toMatchObject({ assunto: 'git', tema: 'Merge' })
+  })
+
+  it.each([
+    ['assunto que saiu do app', { assunto: 'cobol', tema: 'X' }, { assunto: null, tema: null }],
+    ['assunto escondido', { assunto: 'git', tema: 'Merge', escondidos: ['git'] }, { assunto: null, tema: null }],
+    ['tema que saiu do assunto', { assunto: 'git', tema: 'DNS' }, { assunto: 'git', tema: null }],
+  ])('%s volta para a escolha mais ampla', (_, escolha, esperado) => {
+    expect(ajustar(escolha)).toMatchObject(esperado)
   })
 })
