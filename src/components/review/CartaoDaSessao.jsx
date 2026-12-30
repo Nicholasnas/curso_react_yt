@@ -133,7 +133,7 @@ export default function CartaoDaSessao({
             {nomeDoAssunto(cartao.assunto)}, <span lang="pt-BR">{cartao.tema}</span>
           </p>
           <h2 ref={pergunta} tabIndex={-1} lang="pt-BR" className="break-words text-lg font-semibold leading-snug outline-none">
-            <TextoComCodigo texto={cartao.pergunta} />
+            <TextoComCodigo texto={afirmacao ? afirmacao.afirmacao : cartao.pergunta} />
           </h2>
           {flashcard && cartao.dica !== "" && (
             <p lang="pt-BR" className="break-words text-tinta-fraca">
@@ -142,12 +142,6 @@ export default function CartaoDaSessao({
           )}
           {treino && <p className="text-sm text-tinta-fraca">Practice: the review date stays the same.</p>}
         </div>
-
-        {afirmacao && (
-          <p lang="pt-BR" data-testid="afirmacao" className="break-words rounded-xl bg-fundo p-4">
-            <TextoComCodigo texto={afirmacao.texto} />
-          </p>
-        )}
 
         <div role="status" aria-label="Result" className="empty:hidden">
           {respondido && (
@@ -161,6 +155,11 @@ export default function CartaoDaSessao({
 
         {revelado && (
           <div ref={resposta} tabIndex={-1} className="space-y-4 outline-none">
+            {afirmacao && (
+              <p lang="pt-BR" className="break-words font-medium">
+                <TextoComCodigo texto={cartao.pergunta} />
+              </p>
+            )}
             <Explicacoes
               cartao={cartao}
               ordem={formato === "alternativas" ? ordem : undefined}

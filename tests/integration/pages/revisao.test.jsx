@@ -22,7 +22,8 @@ const opcao = (name) => screen.getByRole('radio', { name })
 const preferir = (extra) => localStorage.setItem('revisao_preferencias', JSON.stringify({ ...PREFERENCIAS_PADRAO, ...extra }))
 const pergunta = () => screen.getByRole('heading', { level: 2 })
 const sem = (texto) => texto.replaceAll('`', '')
-const cartaoDaTela = () => cartoes.find((c) => sem(c.pergunta) === pergunta().textContent)
+const naTela = (texto) => sem(texto) === pergunta().textContent
+const cartaoDaTela = () => cartoes.find((c) => naTela(c.pergunta) || c.alternativas.some(({ afirmacao }) => naTela(afirmacao)))
 const certaDe = (cartao) => cartao.alternativas.find(({ certa }) => certa)
 
 const renderPagina = (carregar, caminho = '/review/all') =>
@@ -171,6 +172,26 @@ describe('início da revisão', () => {
     expect(screen.getByText('2 open questions only work as flashcards.')).toBeInTheDocument()
   })
 
+  it('um cartão sem afirmações fica fora só de True or false, e o app diz quantos', async () => {
+    const [um, outro] = cartoes.filter(({ assunto }) => assunto === 'redes')
+    const semAfirmacoes = { ...outro, alternativas: outro.alternativas.map((a) => ({ ...a, afirmacao: '' })) }
+    const { unmount } = renderPagina(async () => [um, semAfirmacoes])
+    await userEvent.click(await screen.findByRole('radio', { name: 'True or false' }))
+    expect(screen.getByText('1 card')).toBeInTheDocument()
+    expect(screen.getByText('1 card has no true or false version.')).toBeInTheDocument()
+    await userEvent.click(opcao('Multiple choice'))
+    expect(screen.getByText('2 cards')).toBeInTheDocument()
+    expect(screen.queryByText(/no true or false version/)).toBeNull()
+    unmount()
+
+    preferir({ formato: 'verdadeiro-falso' })
+    renderPagina(async () => [semAfirmacoes])
+    await screen.findByRole('button', { name: 'Start' })
+    expect(opcao('True or false')).toBeDisabled()
+    expect(opcao('Multiple choice')).toBeEnabled()
+    expect(opcao('Flashcards')).toBeChecked()
+  })
+
   it('quando só há perguntas abertas, oferece só Flashcards', async () => {
     const abertas = [{ ...cartoes.find((c) => c.tipo === 'aberta'), assunto: 'git', tema: 'Dia a dia' }]
     preferir({ formato: 'alternativas' })
@@ -250,11 +271,14 @@ describe('responder', () => {
   it.each([[true], [false]])('verdadeiro ou falso mostra o motivo de todas (acerto: %s)', async (acertar) => {
     await comecar({ assunto: 'redes', formato: 'verdadeiro-falso' })
     const cartao = cartaoDaTela()
-    const afirmacao = screen.getByTestId('afirmacao').textContent
-    const verdadeira = sem(certaDe(cartao).texto) === afirmacao
+    const verdadeira = naTela(certaDe(cartao).afirmacao)
+    // Antes da resposta aparece só a frase para julgar, sem a pergunta e sem alternativa solta
+    expect(screen.queryByText(sem(cartao.pergunta))).toBeNull()
+    for (const { texto } of cartao.alternativas) expect(screen.queryByText(sem(texto))).toBeNull()
     await userEvent.click(botao(verdadeira === acertar ? 'True' : 'False'))
     expect(screen.getByRole('status', { name: 'Result' })).toHaveTextContent(acertar ? 'Correct' : 'Not quite')
     expect(screen.getByRole('status', { name: 'Result' })).toHaveTextContent(`The answer is ${verdadeira}`)
+    expect(screen.getByText(sem(cartao.pergunta))).toBeInTheDocument()
     conferirExplicacoes(cartao)
   })
 

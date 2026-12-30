@@ -2,14 +2,20 @@ import { describe, expect, it } from 'vitest'
 import { normalizarCartao } from '@/cards/model'
 
 const alternativas = [
-  { texto: 'TCP', certa: true, motivo: 'Confirma a entrega.' },
-  { texto: 'UDP', certa: false, motivo: 'Não confirma.' },
+  { texto: 'TCP', certa: true, motivo: 'Confirma a entrega.', afirmacao: 'O TCP confirma a entrega.' },
+  { texto: 'UDP', certa: false, motivo: 'Não confirma.', afirmacao: '' },
 ]
 const valido = { id: 'a', assunto: 'redes', tema: 'Transporte', nivel: 'iniciante', pergunta: 'Qual?', alternativas }
 
 describe('normalizarCartao', () => {
   it('mantém um cartão com alternativas e diz o tipo', () => {
     expect(normalizarCartao(valido)).toEqual({ ...valido, tipo: 'alternativas', dica: '', resposta: '', fonte: null })
+  })
+
+  it('um cartão no formato antigo, sem afirmações, continua valendo', () => {
+    const antigas = alternativas.map(({ texto, certa, motivo }) => ({ texto, certa, motivo }))
+    const cartao = normalizarCartao({ ...valido, alternativas: antigas })
+    expect(cartao.alternativas).toEqual(antigas.map((alternativa) => ({ ...alternativa, afirmacao: '' })))
   })
 
   it('aceita uma pergunta aberta, com resposta e sem alternativas', () => {

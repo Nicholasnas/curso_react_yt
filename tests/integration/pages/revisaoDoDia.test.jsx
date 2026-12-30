@@ -105,6 +105,14 @@ describe('sessão do dia', () => {
     expect(ler('revisoes').a).toMatchObject({ passo: 2, ultima: HOJE })
   })
 
+  it('um cartão importado sem frases de True or false é revisado como flashcard', async () => {
+    const alternativas = [{ texto: 'Sim', certa: true }, { texto: 'Não', certa: false }]
+    salvar({ cartoes: [{ ...pessoal('a'), alternativas }], revisoes: { a: registro() }, revisao_preferencias: { formato: 'verdadeiro-falso' } })
+    abrir('/review/today')
+    await lembrar(1)
+    expect(ler('revisoes').a).toMatchObject({ passo: 2, ultima: HOJE })
+  })
+
   it('sem vencidos, vai para o catálogo, e "End session" volta para as tarefas', async () => {
     salvar({ cartoes: [pessoal('a')], revisoes: { a: registro('2027-01-05') } })
     const vazia = abrir('/review/today')

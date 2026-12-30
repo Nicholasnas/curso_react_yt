@@ -78,10 +78,10 @@ describe('lerArquivoDeCartoes, no formato da página de estudos', () => {
     const [q1] = ler(pagina).cartoes
     expect(q1).toMatchObject({ id: 'q1', assunto: 'docker', tema: 'Imagens', pergunta: 'O que é?' })
     expect(q1.alternativas).toEqual([
-      { texto: 'Certa', certa: true, motivo: 'Porque sim.' },
-      { texto: 'E1', certa: false, motivo: 'm1' },
-      { texto: 'E2', certa: false, motivo: 'm2' },
-      { texto: 'E3', certa: false, motivo: 'm3' },
+      { texto: 'Certa', certa: true, motivo: 'Porque sim.', afirmacao: '' },
+      { texto: 'E1', certa: false, motivo: 'm1', afirmacao: '' },
+      { texto: 'E2', certa: false, motivo: 'm2', afirmacao: '' },
+      { texto: 'E3', certa: false, motivo: 'm3', afirmacao: '' },
     ])
   })
 
@@ -96,8 +96,9 @@ describe('lerArquivoDeCartoes, no formato da página de estudos', () => {
       texto: 'build',
       certa: true,
       motivo: 'build = construir. We build the image. Nós construímos a imagem. Passado: built.',
+      afirmacao: '',
     })
-    expect(palavra.alternativas[1]).toEqual({ texto: 'buy', certa: false, motivo: 'comprar' })
+    expect(palavra.alternativas[1]).toEqual({ texto: 'buy', certa: false, motivo: 'comprar', afirmacao: '' })
   })
 
   it('converte o progresso e descarta o que está quebrado', () => {

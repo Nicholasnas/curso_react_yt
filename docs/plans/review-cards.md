@@ -130,7 +130,7 @@ São as mesmas regras da página atual, com o limite de 7 dias do verdadeiro ou 
 
 - **Cria:** `sessao.js` e `tests/unit/cards/sessao.test.js`
 - **Entrega:** `filtrar(cartoes, { assunto, tema, nivel, escondidos, niveis }) → cartões` e `montarSessao({ cartoes, revisoes, formato, quantidade, hoje, sorteio }) → { itens, semAlternativas }`
-- **Item:** `{ cartao, ordem: [índices], mostrada: índice | null }`. `mostrada` é a alternativa exibida em verdadeiro ou falso
+- **Item:** `{ cartao, ordem: [índices], mostrada: índice | null }`. `mostrada` diz de qual alternativa sai a frase exibida em verdadeiro ou falso (decisão 53)
 
 Testes:
 
@@ -139,7 +139,7 @@ Testes:
 - Networks com nível avançado traz só os 10 avançados, e o nível trocado pela pessoa vale mais que o do arquivo.
 - Em 200 sessões sorteadas de verdadeiro ou falso com 10 cartões ou mais, de 40% a 60% das respostas são "True".
 - Em múltipla escolha, a certa aparece nas quatro posições ao longo de 200 sessões.
-- Perguntas abertas ficam fora de múltipla escolha e de verdadeiro ou falso, e `semAlternativas` diz quantas foram.
+- Perguntas abertas ficam fora de múltipla escolha e de verdadeiro ou falso, e `deFora` diz quantas foram. Em verdadeiro ou falso, também ficam de fora os cartões sem as duas frases (decisão 53).
 
 ### Tarefa 4: andamento
 
