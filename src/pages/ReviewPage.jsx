@@ -8,7 +8,7 @@ import EstudoDoAssunto from "../components/review/EstudoDoAssunto";
 import { TODOS_OS_ASSUNTOS } from "../components/review/rotulos";
 import { carregarProntos } from "../cards/catalogo";
 import { carregarPreferencias, carregarRevisoes, salvarPreferencias } from "../cards/storage";
-import { conceitoPorId, enderecoDaTrilha, trilhaPorId } from "../cards/trilhas";
+import { conceitoPorId, enderecoDaTrilha, enderecoDoConceito, trilhaDoConceito, trilhaPorId } from "../cards/trilhas";
 import { useCartoes } from "../cards/useCartoes";
 import { useAgora } from "../hooks/useAgora";
 import { diaLocal } from "../lib/datas";
@@ -45,6 +45,9 @@ export default function ReviewPage({ storage = window.localStorage, carregar = c
     const escondido = escondidos.includes(assunto);
     const liberado = !escondido || (doAssunto !== undefined && trilha !== undefined);
     const existe = todos || (liberado && cartoes.some((cartao) => cartao.assunto === assunto));
+    // Um assunto escondido só abre por uma trilha, então a base dele leva à trilha em que está
+    const enderecoDaBase = (base) =>
+      enderecoDoConceito(base, (trilha ?? (escondidos.includes(base.assunto) ? trilhaDoConceito(base) : undefined))?.id);
     if (!existe) return <Navigate to={CATALOGO} replace />;
     return (
       <EstudoDoAssunto
@@ -56,6 +59,7 @@ export default function ReviewPage({ storage = window.localStorage, carregar = c
         voltarPara={trilha === undefined ? CATALOGO : enderecoDaTrilha(trilha)}
         preferencias={escondido ? { ...preferencias, escondidos: escondidos.filter((id) => id !== assunto) } : preferencias}
         hoje={hoje}
+        enderecoDaBase={enderecoDaBase}
         onMudar={mudarPreferencias}
         onEsconder={escondido ? undefined : esconder}
       />

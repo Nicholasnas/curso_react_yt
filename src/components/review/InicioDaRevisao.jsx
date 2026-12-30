@@ -89,6 +89,7 @@ function Opcoes({ titulo, ajuda, ...props }) {
 export default function InicioDaRevisao({
   cartoes,
   revisoes,
+  bases,
   assunto,
   tema,
   preferencias,
@@ -122,6 +123,7 @@ export default function InicioDaRevisao({
           <Temas cartoes={doAssunto} valor={tema} onChange={onMudarTema} />
           <div aria-live="polite" className="empty:hidden">
             {tema !== null && <Explicacao texto={apresentacao[assunto]?.temas[tema]} />}
+            {bases}
           </div>
         </>
       )}

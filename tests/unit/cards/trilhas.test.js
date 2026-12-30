@@ -3,6 +3,7 @@ import { carregarProntos } from '@/cards/catalogo'
 import { normalizarMeta } from '@/metas/model'
 import {
   TRILHAS,
+  basesQueFaltam,
   conceitoPorId,
   conceitoSugerido,
   enderecoDoConceito,
@@ -110,6 +111,25 @@ describe('conceitoSugerido', () => {
 
   it('com todos firmes, não sugere nada', () => {
     expect(sugerido(Object.assign({}, ...trilha.conceitos.map(({ id }) => respondidos(id, 6))))).toBeUndefined()
+  })
+})
+
+describe('basesQueFaltam', () => {
+  const faltam = (id, revisoes) => basesQueFaltam(conceitoPorId(id), cartoes, revisoes).map((base) => base.id)
+
+  it('traz a base que ainda não está firme, e só ela', () => {
+    expect(faltam('so-concorrencia', {})).toEqual(['so-processos'])
+    expect(faltam('so-concorrencia', respondidos('so-processos', 3, 2))).toEqual(['so-processos'])
+    expect(faltam('so-concorrencia', respondidos('so-processos', 4, 1))).toEqual([])
+  })
+
+  it('só olha um passo atrás, sem a base da base', () => {
+    expect(faltam('eng-falhas', {})).toEqual(['bd-transacoes'])
+  })
+
+  it('não traz nada para um tema sem base, fora das trilhas ou não escolhido', () => {
+    expect(faltam('so-processos', {})).toEqual([])
+    for (const tema of ['DNS', null]) expect(basesQueFaltam({ assunto: 'redes', tema }, cartoes, {})).toEqual([])
   })
 })
 

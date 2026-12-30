@@ -24,6 +24,14 @@ export function conceitoSugerido({ conceitos }, { cartoes, revisoes, meta }) {
     .find((conceito) => conceito !== undefined)
 }
 
+export function basesQueFaltam({ assunto, tema }, cartoes, revisoes) {
+  const conceito = dados.conceitos.find((outro) => outro.assunto === assunto && outro.tema === tema)
+  if (conceito === undefined) return []
+  return conceito.ajudam.map(conceitoPorId).filter((base) => situacaoDoConceito(base, cartoes, revisoes) !== 'firme')
+}
+
+export const trilhaDoConceito = ({ id }) => TRILHAS.find(({ conceitos }) => conceitos.some((outro) => outro.id === id))
+
 export const enderecoDaTrilha = ({ id }) => `/review/path/${id}`
 
 export function enderecoDoConceito({ id, assunto }, trilhaId = null) {

@@ -5,7 +5,9 @@ import { nomeDoAssunto } from "../../cards/catalogo";
 import { prioridadePorNivel } from "../../cards/nivel";
 import { montarSessao, nivelDe, segundosPorCartao } from "../../cards/sessao";
 import { carregarRevisoes, registrarResposta, registrarTempoEsgotado } from "../../cards/storage";
+import { basesQueFaltam } from "../../cards/trilhas";
 import { diaLocal } from "../../lib/datas";
+import BasesQueFaltam from "./BasesQueFaltam";
 import CartaoDaSessao from "./CartaoDaSessao";
 import FimDaSessao from "./FimDaSessao";
 import InicioDaRevisao from "./InicioDaRevisao";
@@ -18,6 +20,7 @@ export default function EstudoDoAssunto({
   voltarPara,
   preferencias,
   hoje,
+  enderecoDaBase,
   onMudar,
   onEsconder,
 }) {
@@ -64,12 +67,18 @@ export default function EstudoDoAssunto({
   // Para a sessão, o cartão ainda precisa ser acertado. Para a revisão, não é um erro
   const esgotar = () => concluir(false, (id, agora) => registrarTempoEsgotado(storage, id, diaLocal(agora)));
 
+  const linhaDasBases = (revisoes) => (
+    <BasesQueFaltam bases={basesQueFaltam({ assunto, tema }, cartoes, revisoes)} enderecoDaBase={enderecoDaBase} />
+  );
+
   function conteudo() {
     if (sessao === null) {
+      const revisoes = carregarRevisoes(storage);
       return (
         <InicioDaRevisao
           cartoes={cartoes}
-          revisoes={carregarRevisoes(storage)}
+          revisoes={revisoes}
+          bases={linhaDasBases(revisoes)}
           assunto={assunto}
           tema={tema}
           preferencias={preferencias}
@@ -81,7 +90,16 @@ export default function EstudoDoAssunto({
         />
       );
     }
-    if (sessao.fila.length === 0) return <FimDaSessao sessao={sessao} onNova={() => setSessao(null)} />;
+    if (sessao.fila.length === 0) {
+      const travou = (sessao.total - sessao.errados.length) * 2 < sessao.total;
+      return (
+        <FimDaSessao
+          sessao={sessao}
+          bases={travou && linhaDasBases(carregarRevisoes(storage))}
+          onNova={() => setSessao(null)}
+        />
+      );
+    }
 
     const { cartao } = sessao.fila[0];
     return (

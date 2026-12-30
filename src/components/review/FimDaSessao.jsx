@@ -9,7 +9,7 @@ function respostaDe({ tipo, alternativas, resposta }) {
   return alternativas.find(({ certa }) => certa);
 }
 
-export default function FimDaSessao({ sessao: { total, errados }, onNova }) {
+export default function FimDaSessao({ sessao: { total, errados }, bases, onNova }) {
   const navigate = useNavigate();
   const titulo = useRef(null);
 
@@ -24,6 +24,7 @@ export default function FimDaSessao({ sessao: { total, errados }, onNova }) {
         <p className="text-tinta-fraca">
           {total - errados.length} of {total} right the first time
         </p>
+        {bases}
       </div>
 
       {errados.length === 0 ? (

@@ -267,6 +267,104 @@ describe('tema pelo endereço', () => {
   })
 })
 
+describe('base que ajuda', () => {
+  const CONCORRENCIA = 'sistemas?concept=so-concorrencia'
+  const linha = () => screen.queryByText(/^Builds on:/)
+  const base = (name) => screen.getByRole('link', { name })
+  const firmar = (tema) => {
+    const registro = { passo: 1, proxima: '2099-01-01', ultima: '2026-12-30', vezes: 1, erros: 0 }
+    localStorage.setItem('revisoes', JSON.stringify(Object.fromEntries(cartoes.filter((c) => c.tema === tema).map(({ id }) => [id, registro]))))
+  }
+  async function terminar(certas) {
+    await userEvent.click(botao('Start'))
+    for (let i = 0; screen.queryByText('Session complete') === null; i += 1) {
+      expect(linha()).toBeNull()
+      await userEvent.click(botao('Show answer'))
+      await userEvent.click(botao(i < certas || i >= 6 ? 'I knew it' : 'I forgot'))
+    }
+    expect(screen.getByText(`${certas} of 6 right the first time`)).toBeInTheDocument()
+  }
+
+  it('mostra a base não firme do tema escolhido, sem desligar o Start', async () => {
+    await abrir('sistemas')
+    expect(linha()).toBeNull()
+    await userEvent.click(opcao('Concorrência'))
+    expect(linha()).toHaveTextContent('Builds on: Processos e threads')
+    expect(within(linha()).getByText('Processos e threads')).toHaveAttribute('lang', 'pt-BR')
+    expect(botao('Start')).toBeEnabled()
+    await userEvent.click(opcao('Processos e threads'))
+    expect(linha()).toBeNull()
+  })
+
+  it('some quando a base fica firme, e não aparece em um tema fora das trilhas', async () => {
+    firmar('Processos e threads')
+    const { unmount } = await abrir(CONCORRENCIA)
+    expect(linha()).toBeNull()
+    unmount()
+    await abrir('redes')
+    await userEvent.click(opcao('DNS'))
+    expect(linha()).toBeNull()
+  })
+
+  it('tocar na base marca o tema dela, também depois de trocar o tema à mão', async () => {
+    const { router } = await abrir(CONCORRENCIA)
+    for (let vez = 0; vez < 2; vez += 1) {
+      await userEvent.click(base('Processos e threads'))
+      expect(opcao('Processos e threads')).toBeChecked()
+      await userEvent.click(opcao('Concorrência'))
+    }
+    await userEvent.click(botao('Back'))
+    expect(router.state.location.pathname).toBe('/review')
+  })
+
+  it('dentro da trilha, a base de outro assunto mantém o Back para a trilha', async () => {
+    const { router } = await abrir('banco?concept=bd-transacoes&path=concorrencia')
+    await userEvent.click(base('Concorrência'))
+    expect(router.state.location.pathname).toBe('/review/sistemas')
+    expect(opcao('Concorrência')).toBeChecked()
+    await userEvent.click(botao('Back'))
+    expect(router.state.location.pathname).toBe('/review/path/concorrencia')
+  })
+
+  it('a base de um assunto escondido abre, e ele continua escondido', async () => {
+    preferir({ escondidos: ['sistemas'] })
+    await abrir('banco?concept=bd-transacoes')
+    await userEvent.click(base('Concorrência'))
+    expect(opcao('Concorrência')).toBeChecked()
+    expect(ler('revisao_preferencias').escondidos).toEqual(['sistemas'])
+  })
+
+  it('no fim, com menos da metade certa de primeira, a linha aparece e abre a base', async () => {
+    await abrir(CONCORRENCIA)
+    await terminar(2)
+    expect(linha()).toHaveTextContent('Builds on: Processos e threads')
+    await userEvent.click(base('Processos e threads'))
+    expect(opcao('Processos e threads')).toBeChecked()
+    expect(botao('Start')).toBeEnabled()
+  })
+
+  it('no fim, com metade certa ou com a base firme, a linha não aparece', async () => {
+    const { unmount } = await abrir(CONCORRENCIA)
+    await terminar(3)
+    expect(linha()).toBeNull()
+    unmount()
+    firmar('Processos e threads')
+    await abrir(CONCORRENCIA)
+    await terminar(0)
+    expect(linha()).toBeNull()
+  })
+
+  it('em "All themes", nem uma sessão toda errada mostra a linha no fim', async () => {
+    await comecar({ assunto: 'sistemas', quantidade: 10 })
+    for (let i = 0; screen.queryByText('Session complete') === null; i += 1) {
+      expect(linha()).toBeNull()
+      await userEvent.click(botao('Show answer'))
+      await userEvent.click(botao(i < 10 ? 'I forgot' : 'I knew it'))
+    }
+    expect(linha()).toBeNull()
+  })
+})
+
 describe('responder', () => {
   const explicacoes = () => screen.getByRole('list', { name: 'Why' })
 
