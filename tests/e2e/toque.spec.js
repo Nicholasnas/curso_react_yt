@@ -85,6 +85,12 @@ test.describe('revisar com o dedo (celular)', () => {
     await expect(page.getByText('0 of 5 steps')).toBeVisible()
   })
 
+  test('TRILHA-03: a base do tema abre com um toque', async ({ page }) => {
+    await page.goto('/review/sistemas?concept=so-concorrencia')
+    await page.getByRole('link', { name: 'Processos e threads' }).tap()
+    await expect(page.getByRole('radio', { name: 'Processos e threads' })).toBeChecked()
+  })
+
   for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
     test(`CU-01: uma sessão inteira só com toque, em ${formato}`, async ({ page }) => {
       const total = await prepararRevisao(page, { tema: 'DNS', formato })

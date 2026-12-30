@@ -157,7 +157,7 @@ Testes:
 
 ## Entrega 3: base que ajuda
 
-Branch `feat/base-do-conceito`, criada a partir da anterior. Requisito TRILHA-03.
+Branch `feat/base-do-conceito`, criada a partir da anterior. Requisito TRILHA-03. **Feita em 30/12/2026.**
 
 ### Tarefa 7: linha "Builds on"
 
@@ -183,6 +183,7 @@ Teste no navegador da linha e do toque nela, documentos, verificação completa 
 | A pessoa toca na mesma base duas vezes, trocando o tema à mão no meio | O tema da base é marcado de novo. A tela usa a chave da navegação, e não só o endereço | 7 |
 | O nível guardado é "Advanced", e o conceito tem só 2 cartões nele | A sessão abre com 2, e a pessoa vê e troca o nível, como hoje | 2 |
 | A trilha é seguida em duas abas ao mesmo tempo | Pode nascer uma segunda meta. A tela abre a primeira, e a outra pode ser excluída | 5 |
+| A base é de um assunto escondido, e a pessoa não veio de uma trilha | O link abre a base pela trilha em que ela está, e "Back" leva a essa trilha | 7 |
 | Undo depois de excluir a meta | A trilha volta a mostrar "Open goal" | 5 |
 | Uma versão antiga do app abre uma cópia nova | Os campos somem, e a meta continua como uma meta comum | 4 |
 

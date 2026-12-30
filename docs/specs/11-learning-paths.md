@@ -1,6 +1,6 @@
 # Trilhas de conhecimento
 
-**Situação:** partes 1 e 2 feitas, ainda sem publicar. A terceira segue o [plano](../plans/learning-paths.md)
+**Situação:** as três partes feitas, ainda sem publicar, conforme o [plano](../plans/learning-paths.md)
 **Aprovação:** 30/12/2026, as três partes
 
 ## Problema
@@ -223,6 +223,7 @@ A situação de cada conceito é calculada das revisões, sem ser gravada. Nenhu
 - SE o endereço traz uma trilha que não existe o sistema DEVE voltar para Review
 - SE a pessoa tem cartões próprios no mesmo tema o sistema DEVE contá-los na situação do conceito
 - SE a pessoa importa uma cópia antiga, sem esses campos, o sistema DEVE abrir as metas normalmente
+- SE a base é de um assunto escondido o sistema DEVE abri-la pela trilha em que ela está, e o assunto continua escondido
 - SE os cartões não carregam o sistema DEVE mostrar o aviso e o "Try again" que Review já tem
 
 ## O que muda no que já existe
@@ -243,7 +244,7 @@ A situação de cada conceito é calculada das revisões, sem ser gravada. Nenhu
 | --------- | -------- | ----- | -------- |
 | TRILHA-01 | P1: Ver a trilha e estudar qualquer conceito | 1 | Feito |
 | TRILHA-02 | P2: Seguir a trilha no próprio ritmo | 2 | Feito |
-| TRILHA-03 | P3: Saber qual base ajuda | 3 | Pendente |
+| TRILHA-03 | P3: Saber qual base ajuda | 3 | Feito |
 
 ## Critérios de sucesso
 

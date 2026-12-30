@@ -46,7 +46,7 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fo
 | 24 | Histórico de respostas | [10, parte 2](specs/10-answer-history.md) | Feita. Falta publicar |
 | 25 | Trilha com todos os conceitos abertos | [11, parte 1](specs/11-learning-paths.md) | Feita. Falta publicar |
 | 26 | Seguir a trilha como uma meta | [11, parte 2](specs/11-learning-paths.md) | Feita. Falta publicar |
-| 27 | Base que ajuda a entender um conceito | [11, parte 3](specs/11-learning-paths.md) | Aprovada (decisão 47) |
+| 27 | Base que ajuda a entender um conceito | [11, parte 3](specs/11-learning-paths.md) | Feita. Falta publicar |
 
 ## O que decide se uma ideia entra
 

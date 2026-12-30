@@ -78,3 +78,37 @@ test('a cópia leva a trilha seguida para um navegador limpo', async ({ page, br
   await expect(limpo.getByRole('button', { name: 'Open goal' })).toBeVisible()
   await outro.close()
 })
+
+test('TRILHA-03: a linha "Builds on" leva à base, e some quando ela fica firme', async ({ page }) => {
+  await page.goto('/review/sistemas')
+  await page.getByText('Concorrência', { exact: true }).click()
+  await expect(page.getByText(/^Builds on:/)).toHaveText('Builds on: Processos e threads')
+  await expect(page.getByRole('button', { name: 'Start' })).toBeEnabled()
+
+  await page.getByRole('link', { name: 'Processos e threads' }).click()
+  await expect(page.getByRole('radio', { name: 'Processos e threads' })).toBeChecked()
+  await page.getByRole('button', { name: 'Start' }).click()
+  for (let feitos = 0; feitos < 6; feitos += 1) {
+    await expect(page.getByText(`${feitos} of 6 done`)).toBeVisible()
+    await page.getByRole('button', { name: 'Show answer' }).click()
+    await page.getByRole('button', { name: 'I knew it' }).click()
+  }
+  await page.getByRole('button', { name: 'New session' }).click()
+  await page.getByText('Concorrência', { exact: true }).click()
+  await expect(page.getByRole('radio', { name: 'Concorrência' })).toBeChecked()
+  await expect(page.getByText(/^Builds on:/)).toHaveCount(0)
+})
+
+test('TRILHA-03: quem erra a maior parte vê a base no fim da sessão', async ({ page }) => {
+  await page.goto('/review/banco?concept=bd-transacoes&path=concorrencia')
+  await page.getByRole('button', { name: 'Start' }).click()
+  for (let vez = 0; vez < 12; vez += 1) {
+    await page.getByRole('button', { name: 'Show answer' }).click()
+    await page.getByRole('button', { name: vez < 6 ? 'I forgot' : 'I knew it' }).click()
+  }
+  await expect(page.getByText('0 of 6 right the first time')).toBeVisible()
+  await page.getByRole('link', { name: 'Concorrência' }).click()
+  await expect(page.getByRole('radio', { name: 'Concorrência' })).toBeChecked()
+  await page.getByRole('button', { name: 'Back', exact: true }).click()
+  await expect(page).toHaveURL(/\/review\/path\/concorrencia$/)
+})
