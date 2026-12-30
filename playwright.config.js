@@ -11,6 +11,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORTA}`,
     trace: 'retain-on-failure',
+    // Sem isto, o Linux recebe as notificações dos testes e às vezes as fecha antes da conferência
+    launchOptions: { env: { ...process.env, DBUS_SESSION_BUS_ADDRESS: 'disabled:' } },
   },
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORTA} --strictPort`,

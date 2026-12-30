@@ -119,8 +119,9 @@ Os prontos ficam em um arquivo por assunto em `src/cards/prontos/`, com um cart�
 
 ## Testes
 
-- Regra pura vai em `tests/unit/`, tela em `tests/integration/` e caso de uso em `tests/e2e/`.
+- Regra pura vai em `tests/unit/`, tela em `tests/integration/` e caso de uso em `tests/e2e/`. Os arquivos `historias-*.spec.js` seguem as histórias das especificações, com o número do requisito e do critério no nome do teste.
 - Busque elementos pelo papel e nome acessível. Classe de estilo muda com o visual e quebra o teste.
 - Datas usam relógio simulado: `vi.setSystemTime` no Vitest e `page.clock` no Playwright. Para pular minutos, prefira `fastForward`.
 - Rode `npm test` e `npm run test:e2e` um depois do outro. Juntos, sobrecarregam a máquina e estouram o tempo.
+- Os testes de navegador não usam as notificações do sistema (`playwright.config.js`). No Linux, o ambiente gráfico às vezes fechava uma delas no meio do teste.
 - O perfil `iphone` do Playwright precisa de pacotes do sistema. Sem eles, use `--project=desktop --project=android` e registre que o Safari não foi testado.
