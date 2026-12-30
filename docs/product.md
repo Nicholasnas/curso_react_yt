@@ -61,9 +61,10 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 ### Revisão (`/review`)
 
-- Traz 405 cartões prontos: redes, Docker, Git, linguagens e desenvolvimento full stack. O cartão fica em português, e os botões, em inglês.
+- Traz 425 cartões prontos: redes, Docker, Git, linguagens e desenvolvimento full stack. O cartão fica em português, e os botões, em inglês.
 - Abre em um catálogo, com um bloco por assunto e um para todos. Cada bloco mostra quantos cartões existem e quantos vencem hoje.
 - Tocar em um bloco abre as escolhas da sessão: tema, nível, formato, quantidade e tempo. Todos os temas ficam à vista, com a quantidade de cartões. O app lembra das últimas escolhas, menos do tema.
+- Cada assunto e cada tema trazem uma explicação breve, em português: o que é e por que importa no trabalho. Quem nunca viu o conceito sabe do que se trata antes de responder.
 - O tempo por questão começa desligado. Ligado, dá 15 segundos em "True or false" e 30 nos outros, e pausa com o app fora da tela. No fim, conta como erro e mostra a explicação. Em "Flashcards", ele só vira o cartão.
 - Os níveis são "Beginner", "Intermediate" e "Advanced". Em "For you", o app usa as respostas anteriores: traz o básico até a pessoa ficar firme nele, depois o intermediário e o avançado, e volta ao básico se ela passar a errar. Isso é medido em cada assunto.
 - Formatos: "Flashcards", "Multiple choice" e "True or false". As perguntas abertas só entram em "Flashcards", e o app diz quantas ficaram de fora.

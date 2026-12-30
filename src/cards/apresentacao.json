@@ -1,0 +1,128 @@
+{
+  "redes": {
+    "texto": "Todo sistema que você usa ou constrói conversa por uma rede. Conhecer o caminho de um pedido ajuda a entender lentidão, erros de conexão e segurança, em qualquer linguagem.",
+    "temas": {
+      "Camadas": "A comunicação é dividida em camadas, e cada uma resolve um problema. Saber em qual delas está a falha encurta muito a investigação.",
+      "IP e sub-redes": "O IP é o endereço de cada máquina, e a sub-rede agrupa endereços. Aparece ao configurar servidores, containers e nuvem.",
+      "TCP e UDP": "São as duas formas mais comuns de levar dados: o TCP confirma a entrega, e o UDP prefere a velocidade.",
+      "DNS": "Troca um nome, como `exemplo.com`, pelo endereço da máquina. Está por trás de todo domínio e de muita falha em produção.",
+      "HTTP e HTTPS": "É a língua entre o navegador e o servidor, e a base das APIs. O HTTPS acrescenta criptografia e a identidade do site."
+    }
+  },
+  "web": {
+    "texto": "É a base de tudo que roda no navegador. Com ela clara, frameworks como o React deixam de parecer mágica.",
+    "temas": {
+      "Funcionamento da web": "O que acontece entre digitar um endereço e ver a página. É também uma pergunta comum em entrevistas.",
+      "Origem e CORS": "O navegador limita o que um site pode ler de outro. Entender essa regra resolve um dos erros mais frequentes ao ligar o front a uma API.",
+      "JavaScript assíncrono": "Como a página espera uma resposta sem travar. É usado em toda busca de dados.",
+      "SPA SSR e SSG": "Três lugares para montar a página: no navegador, no servidor a cada pedido ou antes, no build. A escolha afeta a velocidade e o custo.",
+      "HTML": "Dá significado ao conteúdo. O elemento certo já traz teclado, leitor de tela e formulário funcionando.",
+      "CSS": "Cuida do visual e da adaptação a cada tamanho de tela. Flexbox e Grid resolvem quase todo layout."
+    }
+  },
+  "javascript": {
+    "texto": "É a linguagem do navegador e também de muitos servidores. Uma boa base aqui facilita TypeScript, React e Node.",
+    "temas": {
+      "JavaScript essencial": "Objetos, funções e comparações, com os detalhes que mais causam erro no dia a dia.",
+      "npm e build": "O npm instala e fixa as versões das bibliotecas, e o build prepara o código para ir ao ar.",
+      "JavaScript assíncrono": "Promises e `async`/`await`: o jeito de esperar uma API ou um arquivo sem parar o resto."
+    }
+  },
+  "typescript": {
+    "texto": "É JavaScript com tipos, conferidos antes de rodar. Em projetos com várias pessoas, evita erros e documenta o que cada função espera.",
+    "temas": {
+      "TypeScript na prática": "Como os tipos entram em um projeto de verdade e o que eles não conseguem garantir.",
+      "TypeScript tipos": "Uniões, campos opcionais e genéricos: as peças para descrever dados com precisão.",
+      "React com tipos": "Tipos em propriedades, eventos e estado de componentes. O editor passa a apontar o erro enquanto você escreve."
+    }
+  },
+  "react": {
+    "texto": "É uma das bibliotecas mais usadas para criar interfaces. A ideia central vale para outras: a tela é o resultado do estado.",
+    "temas": {
+      "React estado": "O estado é a memória do componente. Ele nunca é alterado direto: a tela muda quando você entrega um valor novo.",
+      "React renderização": "Quando e por que um componente roda de novo. Ajuda a achar lentidão e comportamento estranho.",
+      "Estado na prática": "Decidir o que guardar e o que calcular na hora. Menos estado significa menos lugares para discordar.",
+      "Onde guardar cada dado": "No componente, na URL, no servidor ou no navegador. A escolha errada costuma aparecer só quando o app cresce.",
+      "Listas e key": "A `key` diz ao React quem é cada item. Sem ela correta, um item pode ficar com os dados de outro.",
+      "Formulários": "Ler, validar e enviar o que a pessoa digita, com erros claros. Presente em quase todo sistema.",
+      "useEffect": "Liga o componente ao que está fora do React, como um relógio ou uma assinatura. Muito código funciona melhor sem ele.",
+      "Fetch e condição de corrida": "Buscar dados quando as respostas podem chegar fora de ordem, sem mostrar o resultado antigo.",
+      "Reducer e Context": "O reducer junta as regras de mudança em um lugar só, e o Context entrega o valor sem passar por cada componente.",
+      "Hooks próprios": "Funções que reaproveitam lógica com estado entre componentes.",
+      "TanStack Query": "Cuida dos dados que vêm do servidor: cache, atualização e estados de carga e erro.",
+      "Zod e variáveis públicas": "O Zod confere os dados de fora em tempo de execução. E tudo que vai para o navegador pode ser lido por qualquer pessoa.",
+      "Rotas": "Ligam cada endereço a uma tela, sem recarregar a página, com voltar e link direto funcionando.",
+      "Validação de formulários": "Regras em um lugar só, mostradas na hora certa. O servidor precisa conferir de novo."
+    }
+  },
+  "nextjs": {
+    "texto": "É um framework sobre o React que também roda no servidor. Aparece em muitas vagas de full stack.",
+    "temas": {
+      "Server e Client Components": "Uma parte da tela roda no servidor e outra no navegador. Saber separar reduz o que a pessoa precisa baixar.",
+      "Cache e streaming": "Guardar respostas prontas e enviar a página em partes, para algo útil aparecer antes."
+    }
+  },
+  "python": {
+    "texto": "É muito usado em back-end, dados e IA. Aqui o foco é uma API segura, com FastAPI e banco de dados.",
+    "temas": {
+      "Login e segurança": "Guardar senha com hash, manter a sessão e proteger rotas. Erros aqui expõem dados de pessoas.",
+      "FastAPI e banco": "Rotas com validação, sessão do banco e migrações: o caminho de uma API do pedido até os dados."
+    }
+  },
+  "git": {
+    "texto": "Guarda o histórico do código e permite que várias pessoas trabalhem juntas. Faz parte da rotina de quase todo time.",
+    "temas": {
+      "Dia a dia": "O ciclo de ver o que mudou, preparar e gravar um commit que outra pessoa entenda.",
+      "Branches e conflitos": "Trabalhar em paralelo sem atrapalhar ninguém e resolver quando duas mudanças tocam o mesmo trecho.",
+      "Merge e rebase": "Duas formas de juntar trabalho. Uma preserva a história como foi, e a outra a reescreve em linha reta.",
+      "Desfazer e guardar": "Voltar atrás com segurança. Saber a diferença entre os comandos evita perder trabalho.",
+      "Histórico e hooks": "Descobrir quando e por que algo mudou, e rodar checagens automáticas antes do commit."
+    }
+  },
+  "docker": {
+    "texto": "Empacota a aplicação com tudo que ela precisa, para rodar igual na sua máquina e no servidor. É a base para entender nuvem e Kubernetes.",
+    "temas": {
+      "Containers": "Um processo isolado, criado a partir de uma imagem. É a peça que você inicia, para e remove no dia a dia.",
+      "Portas e acesso": "Como chegar a um programa que roda dentro do container e como entrar nele para investigar.",
+      "Volumes": "Guardam os dados fora do container. Sem eles, o banco some junto com o container removido.",
+      "Imagens": "O pacote pronto e imutável de onde saem os containers. Menor e bem identificada, é mais rápida e segura.",
+      "Dockerfile": "A receita da imagem. A ordem das linhas muda o tempo do build, e o conteúdo muda a segurança.",
+      "Buildx": "Constrói imagens para mais de um tipo de processador e reaproveita o cache entre máquinas, como no CI.",
+      "Networks": "Como os containers se encontram e conversam, e o que fica visível para fora. É onde nasce boa parte dos erros de conexão.",
+      "Compose": "Descreve vários containers em um arquivo, como API, banco e cache, e sobe tudo com um comando. Muito usado no ambiente de desenvolvimento."
+    }
+  },
+  "ferramentas": {
+    "texto": "Dão segurança para mudar o código sem medo. Em um time, são elas que barram o erro antes de ele chegar a quem usa.",
+    "temas": {
+      "Lint e formatação": "O lint aponta erros prováveis, e o formatador cuida do estilo. A revisão fica livre para o que importa.",
+      "Testes de componente": "Verificam a tela como a pessoa a usa: procurar um botão, clicar e ver o resultado.",
+      "Estratégia": "O que testar e em que nível, para ganhar confiança sem deixar a suíte lenta.",
+      "Playwright e dublês": "Testes em um navegador de verdade, e substitutos para o que é lento ou externo, como uma API."
+    }
+  },
+  "arquitetura": {
+    "texto": "São as decisões difíceis de mudar depois: como as partes se dividem, se protegem e chegam ao ar. É o que costuma diferenciar um nível pleno.",
+    "temas": {
+      "Arquiteturas": "Formas de organizar front, API e banco, com o custo de cada uma. Não existe a certa para todos os casos.",
+      "Mesma origem e cookies": "Servir o front e a API no mesmo endereço simplifica o login e deixa os cookies mais seguros.",
+      "Sessão no front": "Como a tela sabe quem está logado, e por que a proteção de verdade fica no servidor.",
+      "Proxy e requisições": "Um intermediário recebe o pedido e o repassa. Está no desenvolvimento, na nuvem e nos balanceadores.",
+      "Fallback e cache": "Fazer uma rota abrir direto e decidir por quanto tempo cada arquivo fica guardado.",
+      "AWS e segredos": "Publicar na nuvem e guardar senhas e chaves fora do código e do repositório.",
+      "Performance": "Medir primeiro, achar o gargalo e só então mexer. A percepção de quem usa é o que conta.",
+      "Acessibilidade": "Funcionar com teclado, leitor de tela e bom contraste. Em muitos lugares também é exigência legal.",
+      "Tailwind e Docker": "O build do front dentro de um container, com as versões fixas e uma imagem final pequena.",
+      "Logs e WebSocket": "Registrar o que aconteceu para investigar depois, e manter uma conexão aberta para dados em tempo real."
+    }
+  },
+  "ia": {
+    "texto": "Assistentes de código já fazem parte do trabalho. Quem sabe pedir, conferir e proteger o projeto aproveita mais e aprende junto.",
+    "temas": {
+      "Estudar e pedir ajuda": "Usar a IA para entender, com pistas e perguntas, em vez de só copiar a resposta.",
+      "Revisar e proteger": "Conferir o que foi gerado e cuidar do que é enviado. A responsabilidade pelo código continua sendo sua.",
+      "Agentes no projeto": "Ferramentas que leem o projeto e fazem mudanças. Regras escritas e testes mantêm o trabalho sob controle.",
+      "Portfólio": "Mostrar o que você decidiu e aprendeu, inclusive onde a IA ajudou."
+    }
+  }
+}

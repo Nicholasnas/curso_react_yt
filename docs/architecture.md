@@ -11,7 +11,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 | `src/sons/` | Ruído de fundo: `ruido.js` (gera as amostras), `preferencia.js` (escolha e volume), `tocador.js` (liga e desliga o áudio do navegador), `SomProvider.jsx` (decide quando tocar) |
 | `src/tema/` | Cores do app: `tema.js` (lista e escolha salva), `TemaProvider.jsx` (aplica em `data-tema`). `public/tema.js` faz o mesmo antes da primeira pintura, para a tela não piscar |
 | `src/focos/` | Histórico de focos e contas do resumo da semana |
-| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `storage.js` |
+| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `storage.js` `apresentacao.json` tem a explicação breve de cada assunto e tema |
 | `src/backup/` | Montar e ler o arquivo de cópia |
 | `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
 | `src/lib/` | Datas e `arrayMove` |

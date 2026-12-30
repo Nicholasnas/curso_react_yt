@@ -1,10 +1,12 @@
 import Button from "../Button";
 import OpcoesEmLinha from "../OpcoesEmLinha";
 import { FOLHA } from "../folha";
+import apresentacao from "../../cards/apresentacao.json";
 import { nomeDoAssunto } from "../../cards/catalogo";
 import { nivelAtual } from "../../cards/nivel";
 import { situacao } from "../../cards/revisao";
 import { filtrar, segundosPorCartao } from "../../cards/sessao";
+import TextoComCodigo from "./TextoComCodigo";
 import { NOMES_DOS_NIVEIS, contarCartoes } from "./rotulos";
 
 const TODOS = "";
@@ -65,6 +67,15 @@ function Temas({ cartoes, valor, onChange }) {
   );
 }
 
+function Explicacao({ texto }) {
+  if (!texto) return null;
+  return (
+    <p lang="pt-BR" className="text-tinta">
+      <TextoComCodigo texto={texto} />
+    </p>
+  );
+}
+
 function Opcoes({ titulo, ajuda, ...props }) {
   return (
     <fieldset className="min-w-0 text-sm">
@@ -105,7 +116,15 @@ export default function InicioDaRevisao({
 
   return (
     <div className={`${FOLHA} space-y-4 p-4 sm:p-5`}>
-      {assunto !== null && <Temas cartoes={doAssunto} valor={tema} onChange={onMudarTema} />}
+      {assunto !== null && (
+        <>
+          <Explicacao texto={apresentacao[assunto]?.texto} />
+          <Temas cartoes={doAssunto} valor={tema} onChange={onMudarTema} />
+          <div aria-live="polite" className="empty:hidden">
+            {tema !== null && <Explicacao texto={apresentacao[assunto]?.temas[tema]} />}
+          </div>
+        </>
+      )}
       <Opcoes
         titulo="Level"
         ajuda={nivel === null && ajudaDoNivel()}

@@ -107,7 +107,7 @@ A revisão abre em um catálogo, com um bloco por assunto. Assim a pessoa vê o 
 [ TypeScript ] [ React      ] [ Next.js    ]
 ```
 
-Tocar em um bloco abre a tela daquele assunto (`/review/redes`), com as escolhas da sessão. O app lembra das últimas.
+Tocar em um bloco abre a tela daquele assunto (`/review/redes`), com uma explicação breve e as escolhas da sessão. O app lembra das últimas. Escolher um tema mostra também a explicação dele.
 
 ```text
 <  Networks
@@ -192,6 +192,9 @@ Cada assunto novo é uma entrega pequena, só com conteúdo.
 | Medida de "firme" | 5 cartões e 80% de acerto na última revisão | Poucas respostas já mudam o nível, e um chute isolado pesa pouco | n |
 | Acrescentar cartões a partir das anotações | Por arquivo, na parte 3 | Pedido da pessoa. O arquivo é o caminho que não exige servidor | s |
 | Público | A própria pessoa e quem é da área de tecnologia | Pedido da pessoa | s |
+| Explicação breve de cada assunto e tema | Entra, em até 200 caracteres | Pedido da pessoa: mostrar conceitos que o mercado usa e que nem sempre aparecem na faculdade | s |
+| Cartões importados | Complementam os prontos, nos mesmos assuntos e temas | Pedido da pessoa | s |
+| Networks e Compose, em Docker | Entram prontos, com 10 cartões cada | Pedido da pessoa. Os fatos foram conferidos na documentação do Docker | s |
 | Cartões antigos, sem nível | Entram como estão, e a pessoa define o nível quando quiser | Classificar centenas de cartões antes atrasaria o uso | n |
 | Explicação | Aparece sempre, no acerto e no erro, inclusive a das alternativas erradas | Pedido da pessoa | s |
 | Verdadeiro ou falso equilibrado | De 40% a 60% das respostas são "True" em cada sessão | A pessoa pediu respostas misturadas. A faixa exata foi escolha do assistente | n |

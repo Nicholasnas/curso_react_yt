@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { ASSUNTOS, carregarProntos } from '@/cards/catalogo'
+import apresentacao from '@/cards/apresentacao.json'
 import { NIVEIS } from '@/cards/model'
 
 let cartoes
@@ -10,9 +11,9 @@ beforeAll(async () => {
 const problemas = (falha) => cartoes.filter(falha).map(({ id }) => id)
 
 describe('cartões prontos', () => {
-  it('são 405, sem id repetido, e todo assunto da lista tem cartões', () => {
-    expect(cartoes).toHaveLength(405)
-    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(405)
+  it('são 425, sem id repetido, e todo assunto da lista tem cartões', () => {
+    expect(cartoes).toHaveLength(425)
+    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(425)
     expect([...new Set(cartoes.map(({ assunto }) => assunto))].sort()).toEqual(ASSUNTOS.map(({ id }) => id).sort())
   })
 
@@ -21,13 +22,30 @@ describe('cartões prontos', () => {
     expect(NIVEIS.map((nivel) => redes.filter((c) => c.nivel === nivel).length)).toEqual([10, 10, 10])
   })
 
+  it('Docker cobre Networks e Compose, com 10 cartões cada e os três níveis', () => {
+    for (const tema of ['Networks', 'Compose']) {
+      const doTema = cartoes.filter((c) => c.assunto === 'docker' && c.tema === tema)
+      expect(NIVEIS.map((nivel) => doTema.filter((c) => c.nivel === nivel).length)).toEqual([4, 3, 3])
+    }
+  })
+
+  it('todo assunto e todo tema têm uma explicação breve, e nenhuma sobra', () => {
+    const temas = Object.fromEntries(
+      ASSUNTOS.map(({ id }) => [id, [...new Set(cartoes.filter((c) => c.assunto === id).map(({ tema }) => tema))].sort()]),
+    )
+    const explicados = Object.fromEntries(Object.entries(apresentacao).map(([id, item]) => [id, Object.keys(item.temas).sort()]))
+    expect(explicados).toEqual(temas)
+    const textos = Object.values(apresentacao).flatMap((item) => [item.texto, ...Object.values(item.temas)])
+    expect(textos.filter((texto) => texto.length < 40 || texto.length > 200)).toEqual([])
+  })
+
   it('todos têm nível, tema e fonte https', () => {
     expect(problemas((c) => !NIVEIS.includes(c.nivel) || c.tema === 'Geral' || !c.fonte?.url.startsWith('https://'))).toEqual([])
   })
 
   it('os que têm alternativas trazem quatro, diferentes, com uma certa e todas com motivo', () => {
     const comAlternativas = cartoes.filter(({ tipo }) => tipo === 'alternativas')
-    expect(comAlternativas).toHaveLength(209)
+    expect(comAlternativas).toHaveLength(229)
     const falha = ({ tipo, alternativas }) =>
       tipo === 'alternativas' &&
       (alternativas.length !== 4 ||

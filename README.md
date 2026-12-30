@@ -37,7 +37,7 @@ aparelho. A interface é em inglês simples.
 
 **Lembrar do que estudou**
 
-- Em `/review` há um catálogo com 405 cartões prontos de redes, Docker, Git, linguagens e desenvolvimento full stack, em três níveis. Em "For you",
+- Em `/review` há um catálogo com 425 cartões prontos de redes, Docker, Git, linguagens e desenvolvimento full stack, em três níveis. Em "For you",
   o app escolhe o nível pelas respostas anteriores.
 - Responde como flashcard, múltipla escolha ou verdadeiro ou falso, com tempo opcional e o motivo de cada
   alternativa.

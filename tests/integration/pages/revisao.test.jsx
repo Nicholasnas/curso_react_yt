@@ -62,7 +62,7 @@ describe('início da revisão', () => {
     expect(blocos[0]).toHaveTextContent('Networks30 cards1 to review')
     expect(blocos[1]).toHaveTextContent('Web, HTML and CSS24 cards')
     expect(blocos[1]).not.toHaveTextContent('to review')
-    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('405 cards1 to review')
+    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('425 cards1 to review')
     expect(screen.queryByRole('button', { name: 'Start' })).toBeNull()
   })
 
@@ -79,7 +79,7 @@ describe('início da revisão', () => {
 
   it('"All topics" junta tudo e não pede tema', async () => {
     await abrir()
-    expect(screen.getByText('405 cards')).toBeInTheDocument()
+    expect(screen.getByText('425 cards')).toBeInTheDocument()
     expect(screen.queryByRole('group', { name: 'Theme' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Hide this topic' })).toBeNull()
   })
@@ -106,6 +106,16 @@ describe('início da revisão', () => {
       'All themes30', 'Camadas4', 'IP e sub-redes7', 'TCP e UDP6', 'DNS5', 'HTTP e HTTPS8',
     ])
     expect(opcao('All themes')).toBeChecked()
+  })
+
+  it('explica em poucas palavras o assunto e o tema escolhido', async () => {
+    await abrir('docker')
+    expect(screen.getByText(/^Empacota a aplicação/)).toHaveAttribute('lang', 'pt-BR')
+    expect(screen.queryByText(/^Descreve vários containers/)).toBeNull()
+    await userEvent.click(opcao('Compose'))
+    expect(screen.getByText(/^Descreve vários containers/)).toHaveAttribute('lang', 'pt-BR')
+    await userEvent.click(opcao('All themes'))
+    expect(screen.queryByText(/^Descreve vários containers/)).toBeNull()
   })
 
   it('trocar tema e nível atualiza a contagem', async () => {
@@ -196,7 +206,7 @@ describe('início da revisão', () => {
     await userEvent.click(screen.getByText('Hidden topics'))
     await userEvent.click(botao('Show Docker'))
     expect(screen.getByRole('link', { name: /^Docker/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('405 cards')
+    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('425 cards')
   })
 
   it('se os cartões não carregam, avisa e permite tentar de novo', async () => {

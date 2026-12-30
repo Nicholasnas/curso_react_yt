@@ -284,7 +284,9 @@ Testes: prévia antes de gravar, exclusão com Undo por 8 segundos, e uma jornad
 
 Cada assunto é uma branch de conteúdo com 30 cartões, 10 por nível. As perguntas são escritas do zero, com fonte, e a pessoa as lê antes de entrarem.
 
-Ordem: estruturas de dados, engenharia de software, Python, sistemas operacionais, banco de dados e segurança. Docker ganha os temas Compose e Network, a partir do que a pessoa estiver estudando.
+Ordem: engenharia de software e arquitetura, nuvem, banco de dados com Postgres, Python, estruturas de dados, sistemas operacionais e segurança. Todo assunto e todo tema novo entram com a explicação breve em `src/cards/apresentacao.json`, e um teste confere.
+
+**Feito em 29/12/2026:** Docker ganhou os temas Networks e Compose, com 10 cartões cada, e os 12 assuntos ganharam a explicação breve.
 
 ## Situações que merecem atenção
 
