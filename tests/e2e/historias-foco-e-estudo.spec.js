@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { cartao, comTarefas, exportarCopia, lerDoNavegador, salvarNoNavegador, tarefasSalvas } from './helpers'
+import { cartao, comTarefas, exportarCopia, importarCopia, lerDoNavegador, salvarNoNavegador, tarefasSalvas } from './helpers'
 
 // Os testes seguem as histórias das especificações 5, 6 e 7. O número é o do critério de aceite
 const QUARTA = new Date(2026, 11, 30, 9, 0)
@@ -48,6 +48,16 @@ test.describe('CARTAO-07: cartões do dia junto das tarefas', () => {
     await expect(page.getByRole('link', { name: /^Review \d/ })).toHaveCount(0)
     await page.goto('/resumo')
     await expect(page.getByRole('list', { name: 'What you did' })).toHaveText('ReviewDid 125 min')
+  })
+
+  test('5: a linha aparece logo depois de importar uma cópia', async ({ page }) => {
+    await salvarNoNavegador(page, { revisoes: { [CARTAO]: registro() } })
+    const copia = await exportarCopia(page)
+    await page.evaluate(() => localStorage.clear())
+    await importarCopia(page, copia)
+    await page.keyboard.press('Escape')
+    await page.getByRole('link', { name: 'Review 1 card' }).click()
+    await expect(page.getByText('0 of 1 done')).toBeVisible()
   })
 
   test('sem cartões para hoje, a tela de tarefas não baixa nenhum cartão', async ({ page }) => {

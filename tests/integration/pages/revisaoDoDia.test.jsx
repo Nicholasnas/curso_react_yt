@@ -1,5 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { criarCopia } from '@/backup/backup'
 import { alertasFalsos } from '../../helpers/alertas'
 import { renderApp } from '../../helpers/renderApp'
 
@@ -12,6 +13,14 @@ const botao = (name) => screen.getByRole('button', { name })
 const linha = (name) => screen.findByRole('link', { name })
 const esperar = (ms = 0) => act(() => vi.advanceTimersByTimeAsync(ms))
 const abrir = (caminho = '/') => renderApp(caminho, { alertas: alertasFalsos() })
+
+async function importar(dados) {
+  const copia = criarCopia({ tasks: [], focos: [], ...dados, nowIso: new Date().toISOString() })
+  fireEvent.click(botao('Settings'))
+  fireEvent.change(screen.getByLabelText('Import'), { target: { files: [new File([copia], 'copia.json')] } })
+  fireEvent.click(await screen.findByRole('button', { name: 'Merge' }))
+  expect(await screen.findByText('Backup imported.')).toBeInTheDocument()
+}
 
 async function lembrar(vezes) {
   for (let i = 0; i < vezes; i += 1) {
@@ -81,6 +90,24 @@ describe('linha da revisão em Today', () => {
     const newValue = JSON.stringify({ a: registro(), b: registro('2027-01-05') })
     act(() => window.dispatchEvent(new StorageEvent('storage', { key: 'revisoes', newValue, storageArea: localStorage })))
     expect(await linha('Review 1 card')).toBeInTheDocument()
+  })
+
+  it('aparece logo depois de importar uma cópia, mesmo sem nenhuma tarefa nova', async () => {
+    abrir()
+    await importar({ cartoes: [pessoal('a'), pessoal('b')], revisoes: { a: registro(), b: registro() } })
+    expect(await linha('Review 2 cards')).toBeInTheDocument()
+  })
+
+  it('ao importar, soma os cartões novos da cópia e tira os do assunto que ela esconde', async () => {
+    salvar({ cartoes: [pessoal('a'), pessoal('b', { assunto: 'Outro' })], revisoes: { a: registro(), b: registro() } })
+    abrir()
+    await linha('Review 2 cards')
+    await importar({
+      cartoes: [pessoal('c'), pessoal('d')],
+      revisoes: { c: registro(), d: registro() },
+      preferencias: { escondidos: ['Outro'], niveis: {} },
+    })
+    expect(await linha('Review 3 cards')).toBeInTheDocument()
   })
 })
 

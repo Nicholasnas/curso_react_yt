@@ -536,6 +536,7 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 2. QUANDO não há cartões vencidos o sistema DEVE esconder a linha
 3. O sistema DEVE deixar a linha fora da contagem "N of M done"
 4. QUANDO a pessoa inicia um foco pela revisão o sistema DEVE somar os minutos no resumo da semana, como "Review"
+5. QUANDO a pessoa importa uma cópia com cartões vencidos o sistema DEVE atualizar a linha na hora, sem a pessoa trocar de tela
 
 **Teste independente**: com 3 cartões vencidos aparece "Review 3 cards", e a linha some ao terminar.
 
