@@ -19,11 +19,12 @@
 
 ```js
 // Na chave `respostas`, uma lista em ordem de chegada
-{ cartao, em, certo: boolean, formato, dias: número | null }
+{ cartao, em, certo: boolean, formato, dias: número | null, ms: número }
 ```
 
 - `em` é a data e hora em ISO, como em `focos`.
 - `dias` é a diferença entre `ultima` e hoje antes da resposta, nunca negativa. No cartão novo, é nulo.
+- `ms` vai do cartão na tela até a resposta, ou até virar o flashcard. Com o app fora da tela, a conta pausa.
 - `cartao` e `em`, juntos, identificam a resposta.
 
 ## Entrega 1: tempo esgotado
@@ -63,17 +64,18 @@ Branch `feat/historico-de-respostas`, criada a partir da anterior.
 ### Tarefa 3: guardar
 
 - **Cria:** `src/cards/respostas.js` e os testes
-- **Muda:** `src/cards/storage.js`, `EstudoDoAssunto.jsx`, `src/focos/focos.js`, `src/lib/datas.js` e os testes
+- **Muda:** `src/cards/storage.js`, `src/cards/useTempo.js`, `CartaoDaSessao.jsx`, `EstudoDoAssunto.jsx`, `src/focos/focos.js`, `src/lib/datas.js` e os testes
 - **Entrega:** `criarResposta`, `normalizarRespostas(raw)`, `juntarRespostas(atuais, novas)`, `carregarRespostas(storage)` e `acrescentarRespostas(storage, novas, agora) → boolean`
 - O corte de 12 meses já existe em `focos.js`. Ele vai para `src/lib/datas.js`, e os dois históricos usam a mesma função
 - `registrarResposta` grava o progresso e, se ele mudou e foi salvo, acrescenta a resposta. O corte acontece nessa mesma gravação
 
 Testes:
 
-- Um cartão vencido grava um registro com os cinco campos. O novo grava `dias: null`.
+- Um cartão vencido grava um registro com os seis campos. O novo grava `dias: null`.
 - Treino, repetição na sessão e tempo esgotado não gravam nada.
 - Uma sessão com 10 cartões vencidos e 2 erros gera 10 registros.
 - Uma resposta de 12 meses e 1 dia sai na gravação seguinte. Uma de 11 meses fica.
+- A duração é medida com o tempo por questão ligado e desligado, para com o app fora da tela e, no flashcard, para ao virar.
 - Com o relógio atrasado, `dias` é zero.
 - Uma resposta gravada por outra aba continua lá.
 - Texto corrompido abre vazio, e `tasks` e `revisoes` ficam intactas.

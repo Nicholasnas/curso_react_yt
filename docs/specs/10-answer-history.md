@@ -21,13 +21,14 @@ Hoje um cartão que chegou a 60 dias volta para 1 dia se o tempo acaba em "Multi
 
 - Separar "não deu tempo" de "não lembrei"
 - Guardar o que permite medir a lembrança depois de 7, 30 ou 60 dias
+- Guardar quanto tempo cada resposta levou, para um dia ajustar os 15 e 30 segundos
 
 ## Fora do escopo
 
 | Item | Por que ficou de fora |
 | ---- | --------------------- |
 | Tela com gráficos ou taxas | Entra quando houver respostas suficientes para dizer algo |
-| Guardar a duração de cada resposta | Só serviria para ajustar o tempo por questão, que ainda não foi pedido como entrega |
+| Ajustar o tempo por questão ao ritmo da pessoa | Entra depois, com as durações guardadas aqui |
 | Guardar treinos, repetições na sessão e tempos esgotados | Não medem se a pessoa lembrou |
 | Mudar os intervalos de revisão | Contraria a decisão 27 |
 | Aviso ou contador novo na tela | "Time is up" e a explicação já dizem o que aconteceu |
@@ -53,7 +54,7 @@ O resto fica igual: a explicação aparece, o cartão volta no fim da sessão at
 Uma chave nova, `respostas`, com uma lista:
 
 ```json
-{ "cartao": "redes-roteador-olha", "em": "2027-03-10T12:30:00.000Z", "certo": true, "formato": "alternativas", "dias": 30 }
+{ "cartao": "redes-roteador-olha", "em": "2027-03-10T12:30:00.000Z", "certo": true, "formato": "alternativas", "dias": 30, "ms": 11240 }
 ```
 
 | Campo | Por que guardar |
@@ -63,6 +64,7 @@ Uma chave nova, `respostas`, com uma lista:
 | `certo` | É o que se quer medir |
 | `formato` | Metade dos chutes acerta em verdadeiro ou falso |
 | `dias` | Dias desde a data `ultima` do cartão, ou `null` no cartão novo. É o intervalo que a pessoa conseguiu lembrar |
+| `ms` | Quanto tempo a pessoa levou até responder, ou até virar o flashcard, só com o app na tela. Mostra se 15 e 30 segundos servem para ela |
 
 A chave `revisoes` mantém o formato e continua decidindo as datas. Apagar o histórico não muda nenhuma revisão.
 
@@ -79,6 +81,7 @@ Por isso uma chave só basta. Dividir por mês ou usar o IndexedDB, o banco de d
 | Quando o cartão volta | Amanhã, no mesmo passo | A resposta acabou de ser lida | n |
 | Cartão novo com tempo esgotado | Continua novo | Ainda não há resposta para medir | n |
 | Fazer a parte 2 antes da tela que vai usá-la | Entra agora | O histórico não pode ser recuperado depois | s |
+| Guardar o tempo de cada resposta | Entra | Pedido da pessoa. Não pode ser recuperado depois | s |
 | Prazo do histórico | 12 meses | É a regra dos focos, e cobre várias voltas do intervalo de 60 dias | n |
 
 **Dúvidas em aberto:** nenhuma. As linhas com `n` foram aceitas junto com o texto inteiro.
@@ -110,6 +113,8 @@ Por isso uma chave só basta. Dividir por mês ou usar o IndexedDB, o banco de d
 4. QUANDO a pessoa exporta a cópia o sistema DEVE incluir o histórico
 5. QUANDO a pessoa importa uma cópia, em Merge ou Replace, o sistema DEVE juntar as respostas às do aparelho, sem repetir as de mesmo cartão e mesmo instante
 6. NO CASO EM QUE a cópia não traz histórico o sistema DEVE manter o do aparelho
+7. O sistema DEVE medir a duração com o tempo por questão ligado ou desligado, e pausar a medida com o app fora da tela
+8. QUANDO a pessoa vira um flashcard o sistema DEVE encerrar a medida nesse momento
 
 **Teste independente**: uma sessão com 10 cartões vencidos e 2 erros gera 10 registros. Exportar, limpar o navegador e importar devolve os 10, e importar outra vez não acrescenta nenhum.
 
