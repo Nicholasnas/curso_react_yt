@@ -8,7 +8,7 @@ import InicioDaRevisao from "../components/review/InicioDaRevisao";
 import { avancar, iniciar, responderItem } from "../cards/andamento";
 import { carregarProntos } from "../cards/catalogo";
 import { prioridadePorNivel } from "../cards/nivel";
-import { ajustarEscolha, montarSessao, nivelDe } from "../cards/sessao";
+import { ajustarEscolha, montarSessao, nivelDe, segundosPorCartao } from "../cards/sessao";
 import {
   carregarPreferencias,
   carregarRevisoes,
@@ -70,9 +70,12 @@ export default function ReviewPage({ storage = window.localStorage, carregar = c
     if (!Object.hasOwn(sessao.primeiras, id)) {
       setNaoSalvou(!registrarResposta(storage, id, { certo, formato, hoje: diaLocal(Date.now()) }));
     }
-    const respondida = responderItem(sessao, certo);
-    // No flashcard a explicação já foi lida antes de a pessoa dizer se sabia
-    setSessao(formato === "flashcards" ? avancar(respondida) : respondida);
+    // Pelo estado mais novo: o tempo pode acabar no mesmo instante do toque, e só o primeiro vale
+    setSessao((atual) => {
+      const respondida = responderItem(atual, certo);
+      // No flashcard a explicação já foi lida antes de a pessoa dizer se sabia
+      return formato === "flashcards" ? avancar(respondida) : respondida;
+    });
   }
 
   function conteudo() {
@@ -107,6 +110,7 @@ export default function ReviewPage({ storage = window.localStorage, carregar = c
         key={sessao.vez}
         sessao={sessao}
         formato={formato}
+        segundos={preferencias.tempo ? segundosPorCartao(formato) : null}
         nivel={nivelDe(cartao, preferencias.niveis)}
         onResponder={responder}
         onAvancar={() => setSessao(avancar(sessao))}

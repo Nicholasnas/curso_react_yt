@@ -16,6 +16,7 @@ export const PREFERENCIAS_PADRAO = {
   nivel: null,
   formato: 'flashcards',
   quantidade: 10,
+  tempo: false,
   escondidos: [],
   niveis: {},
 }
@@ -98,6 +99,7 @@ export function normalizarPreferencias(raw) {
     nivel: NIVEIS.includes(raw.nivel) ? raw.nivel : null,
     formato: FORMATOS.includes(raw.formato) ? raw.formato : PREFERENCIAS_PADRAO.formato,
     quantidade: QUANTIDADES.includes(raw.quantidade) ? raw.quantidade : PREFERENCIAS_PADRAO.quantidade,
+    tempo: raw.tempo === true,
     escondidos: Array.isArray(raw.escondidos) ? raw.escondidos.filter(ehTexto) : [],
     niveis: ehObjeto(raw.niveis)
       ? Object.fromEntries(Object.entries(raw.niveis).filter(([, nivel]) => NIVEIS.includes(nivel)))

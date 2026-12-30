@@ -4,7 +4,7 @@ import { FOLHA } from "../folha";
 import { ASSUNTOS, nomeDoAssunto } from "../../cards/catalogo";
 import { nivelAtual } from "../../cards/nivel";
 import { situacao } from "../../cards/revisao";
-import { filtrar } from "../../cards/sessao";
+import { filtrar, segundosPorCartao } from "../../cards/sessao";
 import { CAMPO, NOMES_DOS_NIVEIS, contarCartoes } from "./rotulos";
 
 const TODOS = "";
@@ -20,6 +20,10 @@ const FORMATOS = [
 const QUANTIDADES = [
   ...[10, 20, 30].map((valor) => ({ valor, rotulo: valor, descricao: `${valor} cards` })),
   { valor: 0, rotulo: "All", descricao: "All cards" },
+];
+const TEMPO = [
+  { valor: "off", rotulo: "Off" },
+  { valor: "on", rotulo: "On" },
 ];
 
 const temAlternativas = ({ tipo }) => tipo === "alternativas";
@@ -51,7 +55,7 @@ function Opcoes({ titulo, ajuda, ...props }) {
 }
 
 export default function InicioDaRevisao({ cartoes, revisoes, preferencias, hoje, onMudar, onComecar }) {
-  const { assunto, tema, nivel, quantidade, escondidos, niveis } = preferencias;
+  const { assunto, tema, nivel, quantidade, tempo, escondidos, niveis } = preferencias;
   const visiveis = ASSUNTOS.filter(({ id }) => !escondidos.includes(id));
   const temas = [...new Set(cartoes.filter((cartao) => cartao.assunto === assunto).map((cartao) => cartao.tema))];
 
@@ -111,6 +115,14 @@ export default function InicioDaRevisao({ cartoes, revisoes, preferencias, hoje,
         opcoes={QUANTIDADES}
         valor={quantidade}
         onChange={(novo) => onMudar({ quantidade: novo })}
+      />
+      <Opcoes
+        titulo="Time limit"
+        ajuda={tempo && `${segundosPorCartao(formato)} seconds per card`}
+        nome="tempo"
+        opcoes={TEMPO}
+        valor={tempo ? "on" : "off"}
+        onChange={(novo) => onMudar({ tempo: novo === "on" })}
       />
 
       <div aria-live="polite" className="text-sm text-tinta-fraca">

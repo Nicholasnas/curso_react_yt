@@ -2,6 +2,9 @@ import { situacao } from './revisao'
 
 const MINIMO_PARA_EQUILIBRAR = 10
 
+// Ler quatro alternativas, ou lembrar sem opções, leva mais tempo que julgar uma frase
+export const segundosPorCartao = (formato) => (formato === 'verdadeiro-falso' ? 15 : 30)
+
 const inteiroAte = (limite, sorteio) => Math.floor(sorteio() * limite)
 
 function embaralhar(lista, sorteio) {

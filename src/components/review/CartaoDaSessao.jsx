@@ -3,6 +3,8 @@ import { CheckIcon, XIcon } from "lucide-react";
 import Button from "../Button";
 import { FOLHA } from "../folha";
 import { nomeDoAssunto } from "../../cards/catalogo";
+import { useTempo } from "../../cards/useTempo";
+import BarraDeTempo from "./BarraDeTempo";
 import Explicacoes from "./Explicacoes";
 import TextoComCodigo from "./TextoComCodigo";
 import { CAMPO, NOMES_DOS_NIVEIS } from "./rotulos";
@@ -65,7 +67,16 @@ function RodapeDaResposta({ cartao, nivel, onMudarNivel }) {
   );
 }
 
-export default function CartaoDaSessao({ sessao, formato, nivel, onResponder, onAvancar, onMudarNivel, onEncerrar }) {
+export default function CartaoDaSessao({
+  sessao,
+  formato,
+  segundos,
+  nivel,
+  onResponder,
+  onAvancar,
+  onMudarNivel,
+  onEncerrar,
+}) {
   const { cartao, ordem, mostrada, treino } = sessao.fila[0];
   const respondido = sessao.resposta !== null;
   const [virado, setVirado] = useState(false);
@@ -87,6 +98,14 @@ export default function CartaoDaSessao({ sessao, formato, nivel, onResponder, on
   const afirmacao = formato === "verdadeiro-falso" ? cartao.alternativas[mostrada] : null;
   const revelado = flashcard ? virado : respondido;
 
+  const comTempo = segundos !== null;
+  const restante = useTempo({
+    ligado: comTempo && !revelado,
+    segundos: segundos ?? 0,
+    aoAcabar: () => (flashcard ? setVirado(true) : onResponder(false)),
+  });
+  const acabou = comTempo && restante === 0;
+
   function escolher(indice) {
     setEscolhida(indice);
     onResponder(cartao.alternativas[indice].certa);
@@ -96,6 +115,7 @@ export default function CartaoDaSessao({ sessao, formato, nivel, onResponder, on
     <>
       <Progresso feitos={sessao.feitos} total={sessao.total} />
       <div className={`${FOLHA} space-y-4 p-4 sm:p-5`}>
+        {comTempo && <BarraDeTempo restante={restante} segundos={segundos} />}
         <div className="space-y-2">
           <p className="text-sm text-tinta-fraca">
             {nomeDoAssunto(cartao.assunto)}, <span lang="pt-BR">{cartao.tema}</span>
@@ -115,10 +135,11 @@ export default function CartaoDaSessao({ sessao, formato, nivel, onResponder, on
         <div role="status" aria-label="Result" className="empty:hidden">
           {respondido && (
             <Resultado certo={sessao.resposta}>
-              {sessao.resposta ? "Correct" : "Not quite"}
+              {acabou ? "Time is up" : sessao.resposta ? "Correct" : "Not quite"}
               {afirmacao && `. The answer is ${afirmacao.certa}`}
             </Resultado>
           )}
+          {flashcard && virado && acabou && <p className="font-semibold">Time is up</p>}
         </div>
 
         {revelado && (
