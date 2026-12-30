@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { DownloadIcon, UploadIcon } from "lucide-react";
 import Button from "./Button";
+import { avisarImportacao } from "../backup/aviso";
 import { LIMITE_BYTES, criarCopia, lerCopia, nomeDoArquivo } from "../backup/backup";
 import { juntarCartoes } from "../cards/model";
 import {
@@ -118,11 +119,9 @@ export default function SeusDados({ storage = window.localStorage }) {
     acrescentarFocos(storage, copia.focos);
     importTasks(copia.tasks, modo);
     if (copia.metas !== undefined) importarMetas(copia.metas, modo);
-    limpar(
-      importarRevisao(storage, copia, modo)
-        ? "Backup imported."
-        : "Tasks imported, but there was no space for the card reviews.",
-    );
+    const comRevisao = importarRevisao(storage, copia, modo);
+    avisarImportacao();
+    limpar(comRevisao ? "Backup imported." : "Tasks imported, but there was no space for the card reviews.");
   }
 
   const novas = copia?.tasks.filter((task) => !getTask(task.id)).length;

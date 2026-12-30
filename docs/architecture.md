@@ -13,7 +13,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 | `src/focos/` | Histórico de focos, contas do resumo da semana e `revisao.js` (o item fixo que recebe os focos da revisão) |
 | `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `trilhas.json` e `trilhas.js` (ordem sugerida entre temas e situação de cada um), `sessao.js` (filtrar e montar), `progresso.js` (números por tema ou assunto), `useCartoesDoDia.js` (conta da linha em Today), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `importar.js` (lê o arquivo da pessoa), `storage.js`, `apresentacao.json` (explicação breve de cada assunto e tema) |
 | `src/metas/` | Metas: `model.js` (formato), `lista.js` (lê a lista colada), `metasReducer.js` (todas as mudanças), `ritmo.js` (etapas do dia e previsão), `ligacao.js` (etapa e tarefa), `calendario.js` (dias do mês), `storage.js`, `MetasProvider.jsx` e `metasContexto.js` (`useMetas`) |
-| `src/backup/` | Montar e ler o arquivo de cópia |
+| `src/backup/` | Montar e ler o arquivo de cópia, e avisar a tela quando uma é importada (`aviso.js`) |
 | `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
 | `src/lib/` | Datas e `arrayMove` |
 | `src/hooks/` | `useAgora` (relógio da tela) e `useOutraAba` (evento `storage`) |
@@ -106,6 +106,7 @@ Os prontos ficam em um arquivo por assunto em `src/cards/prontos/`, com um cart�
 - **Etapa e tarefa:** enquanto a tarefa da etapa existe, ela diz se a etapa foi feita, e `acompanharTarefas()` copia para a meta. Mude a etapa por `marcarEtapa` do `useMetas`, que escolhe o lado certo. A tarefa usa o id `step-<id da etapa>`, para duas abas não a duplicarem.
 - **Etapa do dia uma vez só:** `ultimoDia` impede que uma etapa levada para Later volte no mesmo dia. Trocar o ritmo o zera, para a mudança valer na hora.
 - **Cartões fora do pacote principal:** `catalogo.js` usa importação dinâmica, e a lista de tarefas abre sem baixá-los. A exceção é o dia com revisão vencida: `useCartoesDoDia` os baixa depois que a lista já abriu (decisão 47). Um `import` direto de `prontos/` em qualquer tela desfaz isso. O service worker guarda todos em segundo plano, para a revisão abrir sem internet.
+- **Cópia importada:** o navegador só avisa as outras abas quando os dados mudam. Uma tela que guarda no estado o que leu da revisão precisa de `ouvirImportacao()`, de `src/backup/aviso.js`, para não mostrar o que havia antes.
 - **Texto do cartão nunca vira HTML:** `TextoComCodigo.jsx` separa os trechos entre crases e devolve elementos do React.
 - **Dias e horas:** "que dia é hoje" vem de `diaLocal()`, no fuso do aparelho. Fatiar um texto ISO dá o dia em UTC e erra à noite no Brasil. Contas entre dias usam `msDoDia()` e `diaDe()`.
 - **Posição ao arrastar:** cada seção mostra só parte da lista, e outra aba pode mudá-la no meio do arraste. Por isso `planTask` recebe os ids das vizinhas, nunca índices.

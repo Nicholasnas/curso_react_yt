@@ -29,7 +29,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - Today mostra o progresso ("2 of 5 done"), contando só as tarefas do dia, e "All done for today" no fim. Não há limite de tarefas.
 - O que ficou aberto continua em Today no dia seguinte, com o selo "From yesterday" ou "From N days ago".
 - **Later** mostra as outras. **Completed (N)** recolhe o que foi concluído em dias anteriores, em grupos por dia: "Yesterday", "Mon, Dec 21" e "Earlier" para as sem data.
-- Quando há cartões vencidos, Today termina com a linha "Review N cards", que abre a sessão com eles. Ela fica fora da contagem e some quando a revisão do dia acaba.
+- Quando há cartões vencidos, Today termina com a linha "Review N cards", que abre a sessão com eles. Ela fica fora da contagem, some quando a revisão do dia acaba e aparece logo depois de importar uma cópia com cartões vencidos.
 - Uma tarefa concluída continua à vista até o dia virar.
 - Arrastar reordena dentro da seção e leva a tarefa de Today para Later e de volta, na posição em que foi solta. Os botões "Do today" e "Move to Later" fazem o mesmo.
 - Ir para Today não muda o prazo. Ir para Later muda só o de quem vence hoje ou está atrasada, para amanhã, com "Moved to tomorrow" e Undo por 8 segundos.
