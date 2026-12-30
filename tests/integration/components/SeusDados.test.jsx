@@ -99,4 +99,55 @@ describe('Seus dados', () => {
     expect(await screen.findByText('The file is larger than 5 MB.')).toBeInTheDocument()
     expect(grande.text).not.toHaveBeenCalled()
   })
+
+  describe('revisão de cartões', () => {
+    const registro = (ultima, passo) => ({ passo, proxima: '2027-01-10', ultima, vezes: 1, erros: 0 })
+    const comRevisoes = (extra) => arquivo(criarCopia({ tasks: doArquivo, focos: [], nowIso: NOW, ...extra }))
+
+    it('Exportar leva o progresso, sem o texto dos cartões', async () => {
+      localStorage.setItem('revisoes', JSON.stringify({ d01: registro('2026-12-23', 1) }))
+      let blob
+      URL.createObjectURL = vi.fn((b) => ((blob = b), 'blob:x'))
+      URL.revokeObjectURL = vi.fn()
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+      renderApp('/')
+      fireEvent.click(botao('Settings'))
+      fireEvent.click(botao('Export'))
+      const conteudo = JSON.parse(await blob.text())
+      expect(conteudo.revisoes).toEqual({ d01: registro('2026-12-23', 1) })
+      expect(JSON.stringify(conteudo)).not.toContain('alternativas')
+    })
+
+    it.each(['juntar', 'substituir'])('ao %s, fica a revisão mais recente de cada cartão', async (modo) => {
+      localStorage.setItem('revisoes', JSON.stringify({ a: registro('2026-12-20', 1), b: registro('2026-12-28', 1) }))
+      await escolher(comRevisoes({ revisoes: { a: registro('2026-12-25', 3), b: registro('2026-12-01', 3) } }))
+      expect(await screen.findByText(/It also has 2 reviewed cards\./)).toBeInTheDocument()
+      if (modo === 'juntar') await userEvent.click(botao('Merge'))
+      else {
+        await userEvent.click(botao('Replace'))
+        await userEvent.click(botao('Yes, replace all'))
+      }
+      expect(ler('revisoes')).toMatchObject({ a: { passo: 3 }, b: { passo: 1 } })
+    })
+
+    it('uma cópia antiga não apaga o progresso', async () => {
+      localStorage.setItem('revisoes', JSON.stringify({ a: registro('2026-12-20', 1) }))
+      await escolher(arquivo())
+      await userEvent.click(await screen.findByRole('button', { name: 'Merge' }))
+      expect(ler('revisoes')).toEqual({ a: registro('2026-12-20', 1) })
+      expect(ler('revisao_preferencias')).toBeNull()
+    })
+
+    it('se o progresso não couber, avisa', async () => {
+      await escolher(comRevisoes({ revisoes: { a: registro('2026-12-25', 3) } }))
+      vi.spyOn(console, 'error').mockImplementation(() => {})
+      const original = Storage.prototype.setItem
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (chave, valor) {
+        if (chave === 'revisoes') throw new Error('QuotaExceeded')
+        return original.call(this, chave, valor)
+      })
+      await userEvent.click(await screen.findByRole('button', { name: 'Merge' }))
+      expect(screen.getByText('Tasks imported, but there was no space for the card reviews.')).toBeInTheDocument()
+    })
+  })
 })

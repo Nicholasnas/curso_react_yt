@@ -2,6 +2,13 @@ import { useState } from "react";
 import { DownloadIcon, UploadIcon } from "lucide-react";
 import Button from "./Button";
 import { LIMITE_BYTES, criarCopia, lerCopia, nomeDoArquivo } from "../backup/backup";
+import {
+  acrescentarRevisoes,
+  carregarPreferencias,
+  carregarRevisoes,
+  juntarPreferencias,
+  salvarPreferencias,
+} from "../cards/storage";
 import { acrescentarFocos, carregarFocos } from "../focos/storage";
 import { guardarBackup } from "../tasks/storage";
 import { ITEM_DE_MENU } from "./itemDeMenu";
@@ -18,6 +25,17 @@ function baixar(texto, nome) {
 
 const contar = ({ length }) => `${length} ${length === 1 ? "task" : "tasks"}`;
 
+function contarRevisados(revisoes = {}) {
+  const total = Object.keys(revisoes).length;
+  return total === 0 ? "" : ` It also has ${total} reviewed ${total === 1 ? "card" : "cards"}.`;
+}
+
+function importarRevisao(storage, { revisoes, preferencias }) {
+  const salvas = revisoes === undefined || acrescentarRevisoes(storage, revisoes);
+  if (preferencias === undefined) return salvas;
+  return salvarPreferencias(storage, juntarPreferencias(carregarPreferencias(storage), preferencias)) && salvas;
+}
+
 export default function SeusDados({ storage = window.localStorage }) {
   const { tasks, getTask, importTasks } = useTasks();
   const [copia, setCopia] = useState(null);
@@ -32,7 +50,14 @@ export default function SeusDados({ storage = window.localStorage }) {
 
   function exportar() {
     const agora = new Date();
-    baixar(criarCopia({ tasks, focos: carregarFocos(storage), nowIso: agora.toISOString() }), nomeDoArquivo(agora));
+    const copiaAtual = criarCopia({
+      tasks,
+      focos: carregarFocos(storage),
+      revisoes: carregarRevisoes(storage),
+      preferencias: carregarPreferencias(storage),
+      nowIso: agora.toISOString(),
+    });
+    baixar(copiaAtual, nomeDoArquivo(agora));
     limpar("Backup downloaded.");
   }
 
@@ -59,7 +84,11 @@ export default function SeusDados({ storage = window.localStorage }) {
     }
     acrescentarFocos(storage, copia.focos);
     importTasks(copia.tasks, modo);
-    limpar("Backup imported.");
+    limpar(
+      importarRevisao(storage, copia)
+        ? "Backup imported."
+        : "Tasks imported, but there was no space for the card reviews.",
+    );
   }
 
   const novas = copia?.tasks.filter((task) => !getTask(task.id)).length;
@@ -86,7 +115,7 @@ export default function SeusDados({ storage = window.localStorage }) {
             </p>
           ) : (
             <p>
-              This backup has {contar(copia.tasks)}, {novas} new to you.
+              This backup has {contar(copia.tasks)}, {novas} new to you.{contarRevisados(copia.revisoes)}
             </p>
           )}
           <div className="flex flex-wrap gap-2">

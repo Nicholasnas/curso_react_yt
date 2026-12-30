@@ -1,0 +1,122 @@
+import { ehDiaValido } from '../lib/datas'
+import { NIVEIS } from './model'
+import { PASSOS, responder } from './revisao'
+
+const REVISOES = 'revisoes'
+const REVISOES_BACKUP = 'revisoes_backup'
+const PREFERENCIAS = 'revisao_preferencias'
+
+export const FORMATOS = ['flashcards', 'alternativas', 'verdadeiro-falso']
+// Zero quer dizer todos os cartões da escolha
+export const QUANTIDADES = [10, 20, 30, 0]
+
+export const PREFERENCIAS_PADRAO = {
+  assunto: null,
+  tema: null,
+  nivel: null,
+  formato: 'flashcards',
+  quantidade: 10,
+  escondidos: [],
+  niveis: {},
+}
+
+const ehObjeto = (valor) => typeof valor === 'object' && valor !== null && !Array.isArray(valor)
+const contador = (valor, minimo) => Number.isInteger(valor) && valor >= minimo
+const ehTexto = (valor) => typeof valor === 'string' && valor !== ''
+
+function lerJson(texto) {
+  try {
+    return JSON.parse(texto)
+  } catch {
+    return undefined
+  }
+}
+
+function gravar(storage, chave, valor) {
+  try {
+    storage.setItem(chave, JSON.stringify(valor))
+    return true
+  } catch (erro) {
+    console.error('Não foi possível salvar a revisão.', erro)
+    return false
+  }
+}
+
+function ehRegistro(raw) {
+  return (
+    ehObjeto(raw) &&
+    contador(raw.passo, 0) &&
+    raw.passo < PASSOS.length &&
+    ehDiaValido(raw.proxima) &&
+    ehDiaValido(raw.ultima) &&
+    contador(raw.vezes, 1) &&
+    contador(raw.erros, 0)
+  )
+}
+
+export function normalizarRevisoes(raw) {
+  if (!ehObjeto(raw)) return {}
+  return Object.fromEntries(
+    Object.entries(raw)
+      .filter(([, registro]) => ehRegistro(registro))
+      .map(([id, { passo, proxima, ultima, vezes, erros }]) => [id, { passo, proxima, ultima, vezes, erros }]),
+  )
+}
+
+export function carregarRevisoes(storage) {
+  const texto = storage.getItem(REVISOES)
+  if (texto === null) return {}
+  const valor = lerJson(texto)
+  if (ehObjeto(valor)) return normalizarRevisoes(valor)
+  try {
+    storage.setItem(REVISOES_BACKUP, texto)
+  } catch (erro) {
+    console.error('Não foi possível guardar a revisão corrompida.', erro)
+  }
+  return {}
+}
+
+// Lê de novo antes de gravar, para não apagar uma resposta dada em outra aba
+export function registrarResposta(storage, id, resposta) {
+  const revisoes = carregarRevisoes(storage)
+  const registro = responder(revisoes[id], resposta)
+  return registro === revisoes[id] || gravar(storage, REVISOES, { ...revisoes, [id]: registro })
+}
+
+export function acrescentarRevisoes(storage, novas) {
+  const atuais = carregarRevisoes(storage)
+  const maisRecentes = Object.entries(novas).filter(([id, { ultima }]) => !atuais[id] || ultima > atuais[id].ultima)
+  return maisRecentes.length === 0 || gravar(storage, REVISOES, { ...atuais, ...Object.fromEntries(maisRecentes) })
+}
+
+export function normalizarPreferencias(raw) {
+  if (!ehObjeto(raw)) return PREFERENCIAS_PADRAO
+  const assunto = ehTexto(raw.assunto) ? raw.assunto : null
+  return {
+    assunto,
+    tema: assunto !== null && ehTexto(raw.tema) ? raw.tema : null,
+    nivel: NIVEIS.includes(raw.nivel) ? raw.nivel : null,
+    formato: FORMATOS.includes(raw.formato) ? raw.formato : PREFERENCIAS_PADRAO.formato,
+    quantidade: QUANTIDADES.includes(raw.quantidade) ? raw.quantidade : PREFERENCIAS_PADRAO.quantidade,
+    escondidos: Array.isArray(raw.escondidos) ? raw.escondidos.filter(ehTexto) : [],
+    niveis: ehObjeto(raw.niveis)
+      ? Object.fromEntries(Object.entries(raw.niveis).filter(([, nivel]) => NIVEIS.includes(nivel)))
+      : {},
+  }
+}
+
+export function carregarPreferencias(storage) {
+  return normalizarPreferencias(lerJson(storage.getItem(PREFERENCIAS)))
+}
+
+export function salvarPreferencias(storage, preferencias) {
+  return gravar(storage, PREFERENCIAS, preferencias)
+}
+
+export function juntarPreferencias(atuais, novas) {
+  return {
+    ...atuais,
+    escondidos: [...new Set([...atuais.escondidos, ...novas.escondidos])],
+    niveis: { ...novas.niveis, ...atuais.niveis },
+  }
+}

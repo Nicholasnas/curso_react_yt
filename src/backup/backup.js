@@ -1,3 +1,4 @@
+import { normalizarPreferencias, normalizarRevisoes } from '../cards/storage'
 import { normalizarFocos } from '../focos/focos'
 import { normalizarLista } from '../tasks/model'
 
@@ -14,8 +15,12 @@ export function nomeDoArquivo(data) {
   return `tasks-${data.getFullYear()}-${doisDigitos(data.getMonth() + 1)}-${doisDigitos(data.getDate())}.json`
 }
 
-export function criarCopia({ tasks, focos, nowIso }) {
-  return JSON.stringify({ app: APP, versao: VERSAO, exportadoEm: nowIso, tasks, focos }, null, 2)
+export function criarCopia({ tasks, focos, revisoes, preferencias, nowIso }) {
+  return JSON.stringify(
+    { app: APP, versao: VERSAO, exportadoEm: nowIso, tasks, focos, revisoes, revisaoPreferencias: preferencias },
+    null,
+    2,
+  )
 }
 
 function lerJson(texto) {
@@ -36,5 +41,11 @@ export function lerCopia(texto, nowIso) {
   if (raw?.app !== APP || !Number.isInteger(raw.versao)) throw new Error(NAO_E_COPIA)
   if (raw.versao > VERSAO) throw new Error('This file is from a newer version of the app.')
   if (!Array.isArray(raw.tasks)) throw new Error(NAO_E_COPIA)
-  return { tasks: semRepetir(normalizarLista(raw.tasks, nowIso)), focos: normalizarFocos(raw.focos) }
+  return {
+    tasks: semRepetir(normalizarLista(raw.tasks, nowIso)),
+    focos: normalizarFocos(raw.focos),
+    // Cópia de antes dos cartões não traz estes campos: indefinido diz "sem dados", e não "apagar"
+    revisoes: raw.revisoes === undefined ? undefined : normalizarRevisoes(raw.revisoes),
+    preferencias: raw.revisaoPreferencias === undefined ? undefined : normalizarPreferencias(raw.revisaoPreferencias),
+  }
 }
