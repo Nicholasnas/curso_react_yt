@@ -1,6 +1,6 @@
 # Apoio ao estudo
 
-**Situação:** feita, falta publicar. Segue o [plano](../plans/focus-and-study.md)
+**Situação:** entregue. Segue o [plano](../plans/focus-and-study.md)
 **Aprovação:** 30/12/2026
 
 ## Problema

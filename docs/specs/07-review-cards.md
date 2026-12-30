@@ -1,6 +1,6 @@
 # Cartões de revisão
 
-**Situação:** partes 1 a 3 entregues. As partes 4 e 5 estão feitas e seguem o [plano](../plans/focus-and-study.md)
+**Situação:** entregue. As partes 4 e 5 seguiram o [plano](../plans/focus-and-study.md). As frases próprias de "True or false" estão feitas, falta publicar
 **Aprovação:** 29/12/2026
 
 ## O que mudou depois
@@ -11,7 +11,7 @@ Este texto é o retrato do que foi aprovado na época. Onde ele difere da tabela
 | --- | --- | --- |
 | O tempo esgotado conta como erro | O cartão mantém o intervalo e volta amanhã | Decisão 45 |
 | Assuntos com capítulos mostram os temas dentro deles | Nenhum cartão tem capítulo, então a lista é só por tema | Decisão 50 |
-| "True or false" mostra a pergunta e uma das alternativas | Mostra só uma frase completa, escrita para o formato. O texto abaixo já traz a regra nova | Decisão 53 |
+| "True or false" mostra a pergunta e uma das alternativas | São três exercícios separados, e "True or false" mostra só uma frase completa, escrita para ele. O texto abaixo já traz a regra nova | Decisão 53 |
 
 ## Problema
 
@@ -73,15 +73,62 @@ Além dos três níveis, a pessoa pode escolher "For you". Nele, o app olha as r
 - **Revisões do dia:** os cartões vencidos continuam vindo antes, em qualquer nível, para nada ser esquecido.
 - **Onde fica:** o nível é calculado a partir do progresso que já está no aparelho. Nada novo é guardado, e ele vai junto no Export.
 
-## Um cartão, três formatos
+## Três tipos de exercício
 
-Cada cartão tem uma pergunta, quatro alternativas com o motivo de cada uma e duas frases para "True or false". O app monta os três formatos a partir dele:
+Flashcards, Multiple choice e True or false são exercícios diferentes. Cada um tem a própria tela, a própria forma de responder e o próprio conteúdo no cartão. A pessoa escolhe um antes de começar, e a sessão inteira usa só ele.
 
-| Formato | O que aparece | Como responde |
-| ------- | ------------- | ------------- |
-| Flashcards | Só a pergunta | A pessoa lembra, vira o cartão e diz se sabia |
-| Multiple choice | A pergunta e as quatro alternativas, em ordem sorteada | Escolhe uma |
-| True or false | Só uma frase completa, escrita para este formato | Diz se a frase é verdadeira ou falsa |
+| | Flashcards | Multiple choice | True or false |
+| --- | --- | --- | --- |
+| O que exercita | Lembrar sem ajuda | Reconhecer a certa entre opções parecidas | Julgar se uma frase está correta |
+| O que aparece antes da resposta | Só a pergunta, e a dica se houver | A pergunta e as quatro alternativas | Só uma frase completa |
+| Como responde | Vira o cartão e diz se sabia | Toca em uma alternativa | Toca em "True" ou "False" |
+| Quem corrige | A própria pessoa | O app | O app |
+| Conteúdo que usa | Pergunta e resposta | Pergunta e quatro alternativas | Uma frase verdadeira e uma falsa, escritas para ele |
+| Cartões que entram | Todos | Os que têm alternativas | Os que têm as duas frases |
+| Até onde um acerto leva | 60 dias | 60 dias | 7 dias, porque metade dos chutes acerta. Quem já passou disso mantém o intervalo |
+| Tempo, se estiver ligado | 30 segundos. No fim, o cartão só vira | 30 segundos. No fim, mostra a explicação | 15 segundos. No fim, mostra a explicação |
+
+Nenhum exercício aproveita a tela do outro: alternativas só aparecem para escolher em "Multiple choice", e "True or false" nunca mostra a pergunta antes da resposta.
+
+O que é igual nos três: depois da resposta, a pessoa vê a explicação e a fonte. Se o cartão tem alternativas, vê o motivo de cada uma. O cartão errado volta no fim da sessão, e só a primeira resposta muda a data.
+
+### Flashcards
+
+A pessoa lê a pergunta e tenta lembrar a resposta sozinha. Nada na tela ajuda a adivinhar.
+
+| Momento | O que aparece |
+| ------- | ------------- |
+| Antes de virar | O assunto e o tema, a pergunta, a dica se o cartão tiver uma, e o botão "Show answer" |
+| Depois de virar | A resposta com a explicação, a fonte e os botões "I forgot" e "I knew it" |
+| Depois de dizer se sabia | O próximo cartão |
+
+```text
+Networks / Transport                              4 of 10
+
+Qual protocolo confirma a entrega e a ordem dos dados?
+
+[ Show answer ]
+```
+
+### Multiple choice
+
+A pessoa lê a pergunta e escolhe uma entre quatro alternativas. Só uma está certa, e a ordem é sorteada a cada vez.
+
+| Momento | O que aparece |
+| ------- | ------------- |
+| Antes da resposta | O assunto e o tema, a pergunta e as quatro alternativas |
+| Depois da resposta | "Correct" ou "Not quite", qual foi a escolhida, o motivo de cada alternativa, a fonte e o botão "Next" |
+
+```text
+Networks / Transport                              4 of 10
+
+Qual protocolo confirma a entrega e a ordem dos dados?
+
+[ UDP ]
+[ ARP ]
+[ TCP ]
+[ IP  ]
+```
 
 ### True or false
 
@@ -133,7 +180,7 @@ Qual protocolo confirma a entrega e a ordem dos dados?
                                                   [Next]
 ```
 
-Um cartão sem as duas frases, como um importado antigo, fica fora de "True or false". O app diz quantos ficaram de fora, e eles continuam nos outros formatos.
+Um cartão sem as duas frases, como um importado antigo, fica fora de "True or false". O app diz quantos ficaram de fora, e eles continuam nos exercícios em que servem.
 
 ## Catálogo e tela do assunto
 
@@ -215,7 +262,7 @@ A leitura foi dos resumos dos artigos, e não dos textos completos.
 
 | Parte | O que entra |
 | ----- | ----------- |
-| 1 | Redes, Docker, Git e full stack já no app, escolha do nível e sessão com os três formatos |
+| 1 | Redes, Docker, Git e full stack já no app, escolha do nível e sessão com os três tipos de exercício |
 | 2 | Tempo por questão |
 | 3 | Importar os próprios cartões e o progresso da página atual |
 | 4 | Progresso por tema e sugestão do que rever primeiro |

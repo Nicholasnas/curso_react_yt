@@ -1,6 +1,6 @@
 # Sons de foco e avisos da sessão
 
-**Situação:** parte 1 entregue e parte 2 feita. As outras estão em rascunho
+**Situação:** partes 1 e 2 entregues. As outras estão em rascunho
 **Aprovação:** a pessoa pediu para começar pelos sons em 23/12/2026. As escolhas marcadas com `n` são conferidas no uso. A parte 2 foi aprovada em 30/12/2026
 
 ## O que mudou depois

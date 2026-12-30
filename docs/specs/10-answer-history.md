@@ -1,6 +1,6 @@
 # Histórico de respostas e tempo esgotado
 
-**Situação:** feita. Falta publicar
+**Situação:** entregue
 **Aprovação:** 30/12/2026, as duas partes
 
 ## Problema
