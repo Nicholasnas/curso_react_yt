@@ -13,7 +13,7 @@ Cada linha é uma branch local, criada a partir da anterior. Elas são publicada
 
 | Nº | Entrega | O que a pessoa já consegue fazer no fim dela |
 | -- | ------- | -------------------------------------------- |
-| 1 | Revisão no app | Revisar 485 cartões prontos nos três formatos, por assunto e nível |
+| 1 | Revisão no app | Revisar 515 cartões prontos nos três formatos, por assunto e nível |
 | 2 | Metas e ritmo | Cadastrar um curso e receber a etapa do dia em Today |
 | 3 | Tempo por questão | Ligar o tempo na tela de início da revisão |
 | 4 | Calendário das metas | Ver o que foi feito e o que vem |

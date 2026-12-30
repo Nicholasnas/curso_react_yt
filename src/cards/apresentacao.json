@@ -126,6 +126,16 @@
       "Logs e WebSocket": "Registrar o que aconteceu para investigar depois, e manter uma conexão aberta para dados em tempo real."
     }
   },
+  "banco": {
+    "texto": "É onde os dados vivem por mais tempo que o código. Os exemplos usam o Postgres, e quase tudo vale para outros bancos SQL.",
+    "temas": {
+      "Modelagem": "Como dividir os dados em tabelas e deixar o próprio banco recusar o que não faz sentido.",
+      "Consultas": "Buscar, juntar e resumir dados com SQL, e os enganos que devolvem um resultado errado sem avisar.",
+      "Índices e desempenho": "Por que uma consulta fica lenta, como descobrir a causa e quanto custa acelerar.",
+      "Transações": "O que acontece quando algo falha no meio, ou quando duas pessoas mexem no mesmo dado.",
+      "Operação": "Cuidar do banco em produção: cópias, conexões, limpeza e mudanças sem parar o sistema."
+    }
+  },
   "nuvem": {
     "texto": "É alugar computadores, bancos e redes pela internet e pagar pelo uso. Os exemplos são da AWS, e as ideias valem nos outros provedores.",
     "temas": {

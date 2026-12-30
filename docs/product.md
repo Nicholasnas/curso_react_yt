@@ -74,7 +74,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 ### Revisão (`/review`)
 
-- Traz 485 cartões prontos: redes, Docker, Git, engenharia de software, nuvem, linguagens e desenvolvimento full stack. O cartão fica em português, e os botões, em inglês.
+- Traz 515 cartões prontos: redes, Docker, Git, engenharia de software, nuvem, banco de dados, linguagens e desenvolvimento full stack. O cartão fica em português, e os botões, em inglês.
 - Abre em um catálogo, com um bloco por assunto e um para todos. Cada bloco mostra quantos cartões existem e quantos vencem hoje.
 - Tocar em um bloco abre as escolhas da sessão: tema, nível, formato, quantidade e tempo. Todos os temas ficam à vista, com a quantidade de cartões. O app lembra das últimas escolhas, menos do tema.
 - Cada assunto e cada tema trazem uma explicação breve, em português: o que é e por que importa no trabalho. Quem nunca viu o conceito sabe do que se trata antes de responder.

@@ -5,6 +5,7 @@ import {
   BrainIcon,
   CloudIcon,
   ContainerIcon,
+  DatabaseIcon,
   FileTypeIcon,
   GitBranchIcon,
   GlobeIcon,
@@ -28,6 +29,7 @@ export const ICONES_DOS_ASSUNTOS = {
   ferramentas: WrenchIcon,
   engenharia: BlocksIcon,
   arquitetura: LayersIcon,
+  banco: DatabaseIcon,
   nuvem: CloudIcon,
   ia: BrainIcon,
 };

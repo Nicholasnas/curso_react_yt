@@ -11,18 +11,18 @@ beforeAll(async () => {
 const problemas = (falha) => cartoes.filter(falha).map(({ id }) => id)
 
 describe('cartões prontos', () => {
-  it('são 485, sem id repetido, e todo assunto da lista tem cartões', () => {
-    expect(cartoes).toHaveLength(485)
-    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(485)
+  it('são 515, sem id repetido, e todo assunto da lista tem cartões', () => {
+    expect(cartoes).toHaveLength(515)
+    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(515)
     expect([...new Set(cartoes.map(({ assunto }) => assunto))].sort()).toEqual(ASSUNTOS.map(({ id }) => id).sort())
   })
 
-  it.each(['redes', 'engenharia', 'nuvem'])('%s tem 10 cartões em cada nível', (id) => {
+  it.each(['redes', 'engenharia', 'nuvem', 'banco'])('%s tem 10 cartões em cada nível', (id) => {
     const doAssunto = cartoes.filter(({ assunto }) => assunto === id)
     expect(NIVEIS.map((nivel) => doAssunto.filter((c) => c.nivel === nivel).length)).toEqual([10, 10, 10])
   })
 
-  it.each(['engenharia', 'nuvem'])('em %s, o tamanho da alternativa certa não entrega a resposta', (id) => {
+  it.each(['engenharia', 'nuvem', 'banco'])('em %s, o tamanho da alternativa certa não entrega a resposta', (id) => {
     const tamanho = ({ texto }) => texto.length
     const entrega = ({ alternativas }) =>
       tamanho(alternativas.find(({ certa }) => certa)) > 3 + Math.max(...alternativas.filter(({ certa }) => !certa).map(tamanho))
@@ -52,7 +52,7 @@ describe('cartões prontos', () => {
 
   it('os que têm alternativas trazem quatro, diferentes, com uma certa e todas com motivo', () => {
     const comAlternativas = cartoes.filter(({ tipo }) => tipo === 'alternativas')
-    expect(comAlternativas).toHaveLength(289)
+    expect(comAlternativas).toHaveLength(319)
     const falha = ({ tipo, alternativas }) =>
       tipo === 'alternativas' &&
       (alternativas.length !== 4 ||
