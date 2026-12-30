@@ -189,7 +189,7 @@ Testes:
 
 Testes:
 
-- Nos três formatos, a resposta mostra a alternativa certa e o motivo de todas, tanto no acerto quanto no erro.
+- Cada formato tem a própria explicação, tanto no acerto quanto no erro (decisão 77): "Flashcards" mostra a resposta certa e o motivo, "Multiple choice", o motivo de todas, e "True or false", o motivo da frase e a versão correta.
 - Certo e errado são ditos por texto e ícone, além da cor, e anunciados ao leitor de tela.
 - Em "Flashcards", a resposta só aparece depois de "Show answer", com "I forgot" e "I knew it".
 - Depois de responder, o foco do teclado vai para "Next".

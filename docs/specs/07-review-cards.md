@@ -80,7 +80,8 @@ Flashcards, Multiple choice e True or false são exercícios diferentes. Cada um
 | | Flashcards | Multiple choice | True or false |
 | --- | --- | --- | --- |
 | O que exercita | Lembrar sem ajuda | Reconhecer a certa entre opções parecidas | Julgar se uma frase está correta |
-| O que aparece antes da resposta | Só a pergunta, e a dica se houver | A pergunta e as quatro alternativas | Só uma frase completa |
+| O que aparece antes da resposta | Só a pergunta, e a dica se houver | A pergunta e as quatro alternativas | Uma pergunta só: "Verdadeiro ou falso: …?", com a frase dentro |
+| O que explica depois | A resposta certa e o motivo dela | O motivo de cada alternativa | O motivo da frase e, se ela for falsa, a versão correta |
 | Como responde | Vira o cartão e diz se sabia | Toca em uma alternativa | Toca em "True" ou "False" |
 | Quem corrige | A própria pessoa | O app | O app |
 | Conteúdo que usa | Pergunta e resposta | Pergunta e quatro alternativas | Uma frase verdadeira e uma falsa, escritas para ele |
@@ -88,9 +89,9 @@ Flashcards, Multiple choice e True or false são exercícios diferentes. Cada um
 | Até onde um acerto leva | 60 dias | 60 dias | 7 dias, porque metade dos chutes acerta. Quem já passou disso mantém o intervalo |
 | Tempo, se estiver ligado | 30 segundos. No fim, o cartão só vira | 30 segundos. No fim, mostra a explicação | 15 segundos. No fim, mostra a explicação |
 
-Nenhum exercício aproveita a tela do outro: alternativas só aparecem para escolher em "Multiple choice", e "True or false" nunca mostra a pergunta antes da resposta.
+Nenhum exercício aproveita a tela do outro: as quatro alternativas só aparecem em "Multiple choice", e "True or false" nunca mostra a pergunta do cartão, nem na explicação (decisão 77).
 
-O que é igual nos três: depois da resposta, a pessoa vê a explicação e a fonte. Se o cartão tem alternativas, vê o motivo de cada uma. O cartão errado volta no fim da sessão, e só a primeira resposta muda a data.
+O que é igual nos três: depois da resposta, a pessoa vê a explicação e a fonte. O cartão errado volta no fim da sessão, e só a primeira resposta muda a data.
 
 ### Flashcards
 
@@ -99,7 +100,7 @@ A pessoa lê a pergunta e tenta lembrar a resposta sozinha. Nada na tela ajuda a
 | Momento | O que aparece |
 | ------- | ------------- |
 | Antes de virar | O assunto e o tema, a pergunta, a dica se o cartão tiver uma, e o botão "Show answer" |
-| Depois de virar | A resposta com a explicação, a fonte e os botões "I forgot" e "I knew it" |
+| Depois de virar | A resposta certa com o motivo, sem as alternativas erradas, a fonte e os botões "I forgot" e "I knew it" |
 | Depois de dizer se sabia | O próximo cartão |
 
 ```text
@@ -136,8 +137,9 @@ A pessoa lê uma frase completa e diz se ela é verdadeira. Cada cartão tem dua
 
 | Momento | O que aparece |
 | ------- | ------------- |
-| Antes da resposta | O assunto e o tema, a frase e os botões "True" e "False". Com o tempo ligado, também o relógio. A pergunta e as alternativas do cartão ficam de fora |
-| Depois da resposta | A mesma frase, se a pessoa acertou, se a frase é verdadeira ou falsa, a pergunta do cartão, as quatro alternativas com o motivo de cada uma e a fonte |
+| Antes da resposta | O assunto e o tema, a frase em forma de pergunta e os botões "True" e "False". Com o tempo ligado, também o relógio. A pergunta e as alternativas do cartão ficam de fora |
+| Depois da resposta | A mesma pergunta, se a pessoa acertou, se a frase é verdadeira ou falsa, o motivo dela e a fonte. Se a frase é falsa, também a versão correta, em "What is true". A pergunta e as alternativas do cartão continuam de fora |
+| No fim da sessão | Em "Worth reading again", a versão correta do que foi errado e o motivo dela |
 
 Regras para escrever as frases:
 
@@ -145,7 +147,10 @@ Regras para escrever as frases:
 2. Ela afirma um fato ou uma recomendação que a explicação do cartão confirma ou desmente. "Depende" fica de fora.
 3. A frase falsa traz um engano comum, tirado de uma das alternativas erradas do cartão. Não vale inventar um absurdo nem trocar um detalhe só para enganar.
 4. As duas têm tamanho parecido, para o tamanho não entregar a resposta.
-5. Cada uma tem até 130 caracteres, termina com ponto e não é uma pergunta.
+5. Cada uma tem até 130 caracteres e é escrita no cartão como afirmação, com ponto final. O app a transforma em pergunta: põe "Verdadeiro ou falso:" na frente e troca o ponto por "?".
+6. A falsa afirma uma coisa só. Um fato certo com um motivo errado, como "usa UDP porque ele criptografa", deixa a dúvida sobre qual parte julgar.
+7. As palavras não entregam a resposta: "pode" e "costuma" não ficam só nas verdadeiras, nem "sempre" e "basta" só nas falsas.
+8. O motivo explica a frase sozinho, sem depender da pergunta ou de outra alternativa, e não repete a frase. Ele é o mesmo que aparece em "Multiple choice", e precisa servir nos dois.
 
 | Frase | Vale? | Por quê |
 | ----- | ----- | ------- |
@@ -159,7 +164,7 @@ Antes da resposta:
 ```text
 Networks / Transport                              4 of 10
 
-O UDP confirma a entrega e a ordem dos dados.
+Verdadeiro ou falso: o UDP confirma a entrega e a ordem dos dados?
 
 [ True ]                                        [ False ]
 ```
@@ -167,16 +172,14 @@ O UDP confirma a entrega e a ordem dos dados.
 Depois da resposta:
 
 ```text
-O UDP confirma a entrega e a ordem dos dados.
+Verdadeiro ou falso: o UDP confirma a entrega e a ordem dos dados?
 
 ✓ Correct. The answer is false
 
-Qual protocolo confirma a entrega e a ordem dos dados?
+Ele envia sem confirmar a entrega nem a ordem.
 
-✓ TCP    Numera os dados e reenvia o que não chegou
-✗ UDP    Envia sem confirmar a entrega nem a ordem
-✗ IP     Leva o pacote até o destino, sem garantir a entrega
-✗ ARP    Descobre o endereço físico na rede local
+What is true
+O TCP confirma a entrega e a ordem dos dados.
                                                   [Next]
 ```
 
@@ -470,8 +473,8 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 13. QUANDO a primeira resposta em "True or false" está certa o sistema DEVE avançar o cartão até 7 dias, no máximo, e repetir o intervalo atual de quem já passou disso
 14. O sistema DEVE lembrar do nível, do formato, da quantidade e do tempo escolhidos por último
 15. O sistema DEVE mostrar os assuntos em blocos, e abrir as escolhas da sessão só depois do toque em um deles
-16. ENQUANTO um cartão de "True or false" espera a resposta o sistema DEVE mostrar uma frase do cartão e os botões "True" e "False", sem a pergunta e sem as alternativas
-17. QUANDO a pessoa responde em "True or false" o sistema DEVE dizer se ela acertou e se a frase é verdadeira ou falsa, e mostrar a pergunta e o motivo das quatro alternativas
+16. ENQUANTO um cartão de "True or false" espera a resposta o sistema DEVE mostrar uma frase do cartão em forma de pergunta, com "?", e os botões "True" e "False", sem a pergunta e sem as alternativas do cartão
+17. QUANDO a pessoa responde em "True or false" o sistema DEVE dizer se ela acertou e se a frase é verdadeira ou falsa, e mostrar o motivo daquela frase e, SE ela for falsa, a versão correta, sem a pergunta e sem as alternativas
 18. O sistema DEVE ter, em cada cartão pronto com alternativas, uma frase verdadeira e uma falsa que seguem as regras de escrita deste formato
 
 **Teste independente**: escolher um tema com 9 cartões e 10 na quantidade abre uma sessão de 9, todos do tema.

@@ -69,6 +69,7 @@ estiver errado, sem escolher em silêncio.
 - Cartões do dia em Today, progresso por tema, avisos da sessão, mensagens e tarefa de estudo com revisão (especificações 5 a 7): publicados em 30/12/2026.
 - Trilhas de conhecimento (especificação 11): entregas 1 a 3 (ver a trilha, seguir como meta e a base que ajuda) feitas em 30/12/2026, ainda sem publicar.
 - "True or false" com frases próprias (decisão 53): feito em 30/12/2026, ainda sem publicar.
+- Explicação própria em cada formato de revisão e textos dos cartões revistos (decisão 77): feito em 30/12/2026, ainda sem publicar.
 - 30 cartões de lógica e matemática (especificação 7, parte 6): feitos em 30/12/2026, ainda sem publicar.
 - O que falta dos sons e das metas (especificações 5 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
 - Etapa 7, conta e sincronização: adiada, sem data (decisão 42). O rascunho fica em `docs/specs/08-account-and-sync.md`, com servidor em Python e FastAPI.
