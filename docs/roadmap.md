@@ -12,22 +12,22 @@ O app começou como um gerenciador de tarefas. Ele passa a cuidar de três momen
 | ------- | --------------------------- | -------- |
 | Escolher | Em que eu coloco minha energia agora? | No ar |
 | Focar | Como eu me mantenho nisso e descanso bem? | Timer e ruídos no ar |
-| Aprender | Como eu não esqueço o que estudei? | Cartões prontos e metas feitos. Falta publicar |
+| Aprender | Como eu não esqueço o que estudei? | Cartões prontos e metas no ar |
 
 ## Ordem das entregas
 
-Uma entrega por vez, cada uma com branch própria. As da revisão e das metas ficam locais e são publicadas juntas no fim (decisão 40).
+Uma entrega por vez, cada uma com branch própria. As da revisão e das metas foram publicadas juntas em 30/12/2026 (decisão 40).
 
 | Nº | Entrega | Especificação | Situação |
 | -- | ------- | ------------- | -------- |
 | 1 | Ruídos com volume no foco | [5, parte 1](specs/05-focus-sounds.md) | No ar. Falta testar com a tela do celular apagada |
-| 2 | Cartões prontos de redes, níveis e sessão de revisão | [7, parte 1](specs/07-review-cards.md) | Feita. Falta publicar |
-| 3 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | Feita. Falta publicar |
-| 4 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | Feita. Falta publicar |
-| 5 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | Feita. Falta publicar |
-| 6 | Calendário das metas | [9, parte 3](specs/09-goals.md) | Feita. Falta publicar |
-| 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | Feita. Falta publicar |
-| 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | Feita. Falta publicar |
+| 2 | Cartões prontos de redes, níveis e sessão de revisão | [7, parte 1](specs/07-review-cards.md) | No ar |
+| 3 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | No ar |
+| 4 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | No ar |
+| 5 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | No ar |
+| 6 | Calendário das metas | [9, parte 3](specs/09-goals.md) | No ar |
+| 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | No ar |
+| 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | No ar |
 | 9 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | Na fila |
 | 10 | Proteção do repositório | [8, parte 1](specs/08-account-and-sync.md) | Aguarda aprovação |
 | 11 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |

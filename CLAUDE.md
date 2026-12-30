@@ -60,8 +60,8 @@ estiver errado, sem escolher em silêncio.
   instalável): concluídas em 23/12/2026.
 - PRD "Rotina diária em inglês", entregas 1 a 5 (app em inglês, novo visual, rotina diária, duração do foco e
   resumo, planejar arrastando): concluídas em 23/12/2026.
-- Revisão com cartões, entregas 1, 3, 5 e 6 (catálogo, níveis, três formatos, tempo, importação e fundamentos) e a barra de navegação: feitas em 29/12/2026, ainda sem publicar.
-- Temas de cores, metas com ritmo diário (entrega 2 do plano) e calendário das metas (entrega 4): feitos em 29/12/2026, ainda sem publicar.
+- Revisão com cartões, entregas 1, 3, 5 e 6 (catálogo, níveis, três formatos, tempo, importação e fundamentos) e a barra de navegação: publicadas em 30/12/2026.
+- Temas de cores, metas com ritmo diário (entrega 2 do plano) e calendário das metas (entrega 4): publicados em 30/12/2026.
 - Sons, apoio ao estudo, cartões e metas (especificações 5 a 7 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
 - Etapa 7, conta e sincronização: adiada, sem data (decisão 42). O rascunho fica em `docs/specs/08-account-and-sync.md`, com servidor em Python e FastAPI.
   Nenhum código de servidor antes de a pessoa retomar o assunto e aprovar.

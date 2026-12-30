@@ -22,8 +22,9 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 
 ## Especificação nova
 
-1. Crie `NN-short-name.md`, com o próximo número, nome em inglês e texto em português.
-2. Inclua problema, objetivos, fora do escopo, premissas, histórias com critérios de aceite, casos de borda e rastreio dos requisitos.
-3. Não escreva nome, contato nem detalhe da vida de ninguém: o repositório é público.
-4. Depois da aprovação, escreva o [plano](../plans/README.md) e comece o código só com o aceite dele.
-5. Quando uma decisão mudar algo já entregue, acrescente uma linha em "O que mudou depois", sem reescrever o texto antigo.
+1. Escreva em uma frase o problema que ela resolve e qual é a menor versão que o resolve (decisão 43). Se a frase não sair, a especificação não começa.
+2. Crie `NN-short-name.md`, com o próximo número, nome em inglês e texto em português.
+3. Inclua problema, objetivos, fora do escopo, premissas, histórias com critérios de aceite, casos de borda e rastreio dos requisitos.
+4. Não escreva nome, contato nem detalhe da vida de ninguém: o repositório é público.
+5. Depois da aprovação, escreva o [plano](../plans/README.md) e comece o código só com o aceite dele.
+6. Quando uma decisão mudar algo já entregue, acrescente uma linha em "O que mudou depois", sem reescrever o texto antigo.
