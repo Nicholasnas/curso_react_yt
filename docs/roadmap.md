@@ -48,8 +48,11 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fo
 1. Qual problema ela resolve, em uma frase?
 2. Ela ajuda a escolher, a focar ou a aprender?
 3. O que já existe não resolve?
-4. Vai ser usada toda semana?
-5. Cabe sem encher a tela principal?
-6. Funciona sem enviar dado para fora do aparelho?
+4. O problema aparece na rotina, e não só uma vez?
+5. Cabe sem encher a tela?
+6. A pessoa termina e volta para a atividade, sem nada que a segure no app?
+7. Funciona sem enviar dado para fora do aparelho?
+
+As perguntas 5 e 6 seguem a seção ["Simples na tela"](constitution.md#simples-na-tela) da constituição.
 
 Um problema que não cabe em uma frase, ou uma resposta "não", deixa a ideia de fora ou pede uma decisão nova em [`decisions.md`](decisions.md).

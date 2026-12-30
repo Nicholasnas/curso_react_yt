@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Ser uma ferramenta de apoio aos estudos e às tarefas do dia a dia.
+Ser uma ferramenta de apoio aos estudos e às tarefas do dia a dia. A pessoa entra, faz o que veio fazer e volta para a atividade ([constituição](constitution.md#simples-na-tela)).
 
 ## Problema
 
@@ -137,4 +137,5 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 | Prazo com hora | Sem aviso com o app fechado, a hora prometeria mais do que entrega |
 | Etiquetas e projetos | Organizam mais, sem ajudar a escolher o que fazer agora |
 | Filtros na lista | Today já separa o que importa |
+| Pontos, medalhas, ranking e sequência de dias | Prendem a pessoa no app, e a atenção é da atividade (decisão 44) |
 | Ordenar por prioridade sozinho | Desfaria a ordem arrastada à mão |

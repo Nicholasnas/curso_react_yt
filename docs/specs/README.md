@@ -22,7 +22,7 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 
 ## Especificação nova
 
-1. Escreva em uma frase o problema que ela resolve e qual é a menor versão que o resolve (decisão 43). Se a frase não sair, a especificação não começa.
+1. Escreva em uma frase o problema que ela resolve e qual é a menor versão que o resolve na tela ([constituição](../constitution.md#simples-na-tela)). Se a frase não sair, a especificação não começa.
 2. Crie `NN-short-name.md`, com o próximo número, nome em inglês e texto em português.
 3. Inclua problema, objetivos, fora do escopo, premissas, histórias com critérios de aceite, casos de borda e rastreio dos requisitos.
 4. Não escreva nome, contato nem detalhe da vida de ninguém: o repositório é público.

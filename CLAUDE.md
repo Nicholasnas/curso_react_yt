@@ -68,13 +68,16 @@ estiver errado, sem escolher em silêncio.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.
 
 ## Produto e visual
-- **Simples e objetivo vem antes de completo (decisão 43).** O app nasceu para gerenciar tarefas. O que veio depois só
-  fica porque resolve um problema de quem o usa para trabalhar e estudar. Antes de propor ou escrever qualquer coisa:
+- **A regra é a seção "Simples na tela" de `docs/constitution.md` (decisão 44).** A pessoa entra, faz o que veio fazer e
+  volta para a atividade. Nada no app existe para segurá-la na tela. Antes de propor ou escrever qualquer coisa:
   1. Diga em uma frase qual problema ela resolve. Sem problema claro, não faça.
   2. Veja se o que já existe resolve, ou se dá para tirar algo em vez de acrescentar.
-  3. Faça a menor versão que resolve. Opção, configuração, animação e enfeite que ninguém pediu ficam de fora.
-  4. Se houver dúvida se vale a pena, diga isso à pessoa e recomende o caminho mais simples.
-- Sem poluição visual. Só entra função que vai ser usada e que ajuda a escolher, a focar ou a aprender (decisão 26).
+  3. Mostre na tela a menor versão que resolve, sem opção, animação ou enfeite que ninguém pediu.
+  4. Confira se ela não prende a pessoa: sem pontos, medalhas, ranking, sequência de dias ou mensagem para voltar.
+  5. Se houver dúvida se vale a pena, diga isso à pessoa e recomende o caminho mais simples.
+- A regra é sobre a tela. Não corte por causa dela validação, segurança, acessibilidade, teste ou proteção dos dados. Sobre
+  um dado que não aparece, explique o custo e pergunte.
+- Só entra função que vai ser usada e que ajuda a escolher, a focar ou a aprender (decisão 26).
 - Textos do app em inglês simples e curtos, dizendo o que a pessoa pode fazer (decisão 16). Conversa, documentação,
   commits e nomes no código continuam em português. Só os arquivos de `docs/` têm nome em inglês (decisão 25).
 
