@@ -14,7 +14,7 @@ const cartao = `${FOLHA} space-y-4 p-4 sm:p-5`;
 const seta =
   `${BOTAO_DE_ICONE} disabled:opacity-30 disabled:hover:bg-transparent`;
 
-const passou = ({ excluida, estimados, feitos }) => !excluida && feitos > estimados;
+const passou = ({ excluida, revisao, estimados, feitos }) => !excluida && !revisao && feitos > estimados;
 
 function situacao({ excluida, vezes }) {
   if (excluida) return "Deleted";
@@ -107,12 +107,15 @@ export default function SummaryPage({ storage = window.localStorage }) {
             <h2 className="font-semibold">What you did</h2>
             <ul aria-label="What you did" className="space-y-3">
               {linhas.map((linha) => (
-                <li key={linha.title} className="flex items-baseline justify-between gap-4">
+                <li key={`${linha.revisao}:${linha.title}`} className="flex items-baseline justify-between gap-4">
                   <div className="min-w-0">
                     <p className="break-words font-medium">{linha.title}</p>
                     <p className="text-sm text-tinta-fraca">
-                      {situacao(linha)}, {linha.excluida ? "" : `estimated ${linha.estimados}, `}
-                      <span className={`whitespace-nowrap ${passou(linha) ? "font-semibold text-tomate-escuro" : ""}`}>did {linha.feitos}</span>
+                      {!linha.revisao && `${situacao(linha)}, `}
+                      {!linha.revisao && !linha.excluida && `estimated ${linha.estimados}, `}
+                      <span className={`whitespace-nowrap ${passou(linha) ? "font-semibold text-tomate-escuro" : ""}`}>
+                        {linha.revisao ? "Did" : "did"} {linha.feitos}
+                      </span>
                     </p>
                   </div>
                   {linha.minutos > 0 && (

@@ -1,21 +1,17 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import PageHeader from "../PageHeader";
-import { avancar, iniciar, responderItem } from "../../cards/andamento";
 import { nomeDoAssunto } from "../../cards/catalogo";
 import { prioridadePorNivel } from "../../cards/nivel";
-import { montarSessao, nivelDe, segundosPorCartao } from "../../cards/sessao";
-import { carregarRevisoes, registrarResposta, registrarTempoEsgotado } from "../../cards/storage";
+import { montarSessao } from "../../cards/sessao";
+import { carregarRevisoes } from "../../cards/storage";
 import { diaLocal } from "../../lib/datas";
-import CartaoDaSessao from "./CartaoDaSessao";
-import FimDaSessao from "./FimDaSessao";
+import FocoDaRevisao from "./FocoDaRevisao";
 import InicioDaRevisao from "./InicioDaRevisao";
+import SessaoDeCartoes from "./SessaoDeCartoes";
 
 export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencias, hoje, onMudar, onEsconder }) {
   const [tema, setTema] = useState(null);
   const [sessao, setSessao] = useState(null);
-  const [formato, setFormato] = useState(null);
-  const [naoSalvou, setNaoSalvou] = useState(false);
-  const vezRespondida = useRef(null);
 
   function comecar(escolha) {
     const revisoes = carregarRevisoes(storage);
@@ -28,35 +24,14 @@ export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencia
       hoje: diaLocal(Date.now()),
       sorteio: Math.random,
     });
-    vezRespondida.current = null;
-    setFormato(escolha.formato);
-    setSessao(iniciar(itens));
+    setSessao({ itens, formato: escolha.formato });
   }
 
-  function concluir(certo, registrar) {
-    // O tempo pode acabar no mesmo instante do toque, antes de a tela mudar, e só o primeiro vale
-    if (vezRespondida.current === sessao.vez) return;
-    vezRespondida.current = sessao.vez;
-    const { id } = sessao.fila[0].cartao;
-    if (!Object.hasOwn(sessao.primeiras, id)) setNaoSalvou(!registrar(id, Date.now()));
-    setSessao((atual) => {
-      const respondida = responderItem(atual, certo);
-      // No flashcard a explicação já foi lida antes de a pessoa dizer se sabia
-      return formato === "flashcards" ? avancar(respondida) : respondida;
-    });
-  }
-
-  const responder = (certo, ms) =>
-    concluir(certo, (id, agora) =>
-      registrarResposta(storage, id, { certo, formato, hoje: diaLocal(agora), agora, ms }),
-    );
-
-  // Para a sessão, o cartão ainda precisa ser acertado. Para a revisão, não é um erro
-  const esgotar = () => concluir(false, (id, agora) => registrarTempoEsgotado(storage, id, diaLocal(agora)));
-
-  function conteudo() {
-    if (sessao === null) {
-      return (
+  return (
+    <>
+      <PageHeader voltarPara="/review">{assunto === null ? "All topics" : nomeDoAssunto(assunto)}</PageHeader>
+      <FocoDaRevisao />
+      {sessao === null ? (
         <InicioDaRevisao
           cartoes={cartoes}
           revisoes={carregarRevisoes(storage)}
@@ -69,36 +44,16 @@ export default function EstudoDoAssunto({ storage, cartoes, assunto, preferencia
           onEsconder={onEsconder}
           onComecar={comecar}
         />
-      );
-    }
-    if (sessao.fila.length === 0) return <FimDaSessao sessao={sessao} onNova={() => setSessao(null)} />;
-
-    const { cartao } = sessao.fila[0];
-    return (
-      <CartaoDaSessao
-        key={sessao.vez}
-        sessao={sessao}
-        formato={formato}
-        segundos={preferencias.tempo ? segundosPorCartao(formato) : null}
-        nivel={nivelDe(cartao, preferencias.niveis)}
-        onResponder={responder}
-        onTempoEsgotado={esgotar}
-        onAvancar={() => setSessao(avancar(sessao))}
-        onMudarNivel={(nivel) => onMudar({ niveis: { ...preferencias.niveis, [cartao.id]: nivel } })}
-        onEncerrar={() => setSessao(null)}
-      />
-    );
-  }
-
-  return (
-    <>
-      <PageHeader voltarPara="/review">{assunto === null ? "All topics" : nomeDoAssunto(assunto)}</PageHeader>
-      {naoSalvou && (
-        <p role="alert" className="rounded-xl bg-tomate-fundo p-3 text-sm text-tomate-escuro">
-          Your last answer was not saved. Free up space in this browser before you go on.
-        </p>
+      ) : (
+        <SessaoDeCartoes
+          {...sessao}
+          storage={storage}
+          preferencias={preferencias}
+          onMudar={onMudar}
+          onNova={() => setSessao(null)}
+          onEncerrar={() => setSessao(null)}
+        />
       )}
-      {conteudo()}
     </>
   );
 }

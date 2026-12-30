@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { AppProviders } from '@/AppProviders'
 import { carregarProntos } from '@/cards/catalogo'
 import { PREFERENCIAS_PADRAO } from '@/cards/storage'
 import ReviewPage from '@/pages/ReviewPage'
@@ -29,11 +30,13 @@ async function comecar(preferencias) {
   localStorage.setItem('revisao_preferencias', JSON.stringify({ ...PREFERENCIAS_PADRAO, ...preferencias }))
   await act(async () => {
     render(
-      <MemoryRouter initialEntries={['/review/redes']}>
-        <Routes>
-          <Route path="/review/:assunto?" element={<ReviewPage carregar={async () => cartoes} />} />
-        </Routes>
-      </MemoryRouter>,
+      <AppProviders>
+        <MemoryRouter initialEntries={['/review/redes']}>
+          <Routes>
+            <Route path="/review/:assunto?" element={<ReviewPage carregar={async () => cartoes} />} />
+          </Routes>
+        </MemoryRouter>
+      </AppProviders>,
     )
   })
   clicar('Start')

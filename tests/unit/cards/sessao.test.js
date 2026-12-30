@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { filtrar, montarSessao } from '@/cards/sessao'
+import { cartoesDoDia, filtrar, montarSessao } from '@/cards/sessao'
 
 const HOJE = '2026-12-29'
 const aberta = (id, extra) => ({ id, assunto: 'git', tema: 'Merge', nivel: 'iniciante', tipo: 'aberta', alternativas: [], ...extra })
@@ -36,6 +36,20 @@ describe('filtrar', () => {
   it('o nível trocado pela pessoa vale mais que o do arquivo', () => {
     const niveis = { a: 'avancado', b: 'iniciante' }
     expect(ids(filtrar(cartoes, { ...TUDO, nivel: 'avancado', niveis }))).toEqual(['a', 'c'])
+  })
+})
+
+describe('cartoesDoDia', () => {
+  it('traz só os vencidos de assuntos à vista, e ignora o progresso de cartão que não existe mais', () => {
+    const cartoes = [aberta('a'), aberta('b'), aberta('c'), aberta('d', { assunto: 'redes' }), aberta('e')]
+    const revisoes = {
+      a: registro(HOJE),
+      b: registro('2026-12-01'),
+      c: registro('2026-12-30'),
+      d: registro(HOJE),
+      excluido: registro(HOJE),
+    }
+    expect(ids(cartoesDoDia(cartoes, { revisoes, escondidos: ['redes'], hoje: HOJE }))).toEqual(['a', 'b'])
   })
 })
 

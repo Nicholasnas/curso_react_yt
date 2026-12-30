@@ -1,4 +1,15 @@
-import { PAUSAS, ROTULOS, formatarMmSs } from './pomodoro'
+import { PAUSAS, ROTULOS, formatarMmSs, naoComecou } from './pomodoro'
+
+const SITUACOES = {
+  foco: { parado: 'Ready to focus', rodando: 'Focusing', pausado: 'Focus paused' },
+  pausaCurta: { parado: 'Ready for a short break', rodando: 'Short break', pausado: 'Short break paused' },
+  pausaLonga: { parado: 'Ready for a long break', rodando: 'Long break', pausado: 'Long break paused' },
+}
+
+export function situacaoDoTimer(estado) {
+  if (estado.rodando) return SITUACOES[estado.periodo].rodando
+  return SITUACOES[estado.periodo][naoComecou(estado) ? 'parado' : 'pausado']
+}
 
 export function mensagemDoAviso(terminado, proximo, minutos) {
   if (terminado === 'foco') {

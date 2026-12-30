@@ -10,4 +10,7 @@ export const CAMPO =
 // Nome usado no endereço: /review/all
 export const TODOS_OS_ASSUNTOS = "all";
 
+// E /review/today, com os vencidos de todos os assuntos
+export const REVISAO_DO_DIA = "today";
+
 export const contarCartoes = (total) => `${total} ${total === 1 ? "card" : "cards"}`;

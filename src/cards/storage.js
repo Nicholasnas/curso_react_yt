@@ -166,3 +166,9 @@ export function carregarCartoes(storage) {
 export function salvarCartoes(storage, cartoes) {
   return gravar(storage, CARTOES, cartoes)
 }
+
+// Os prontos vêm primeiro e nunca são trocados por um cartão da pessoa com o mesmo id
+export function comOsDaPessoa(prontos, storage) {
+  const ids = new Set(prontos.map(({ id }) => id))
+  return [...prontos, ...carregarCartoes(storage).filter(({ id }) => !ids.has(id))]
+}

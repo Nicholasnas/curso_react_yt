@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { criarFoco } from '../focos/focos'
+import { REVISAO } from '../focos/revisao'
 import { limparFocosAntigos, registrarFoco } from '../focos/storage'
 import { useOutraAba } from '../hooks/useOutraAba'
 import { useTasks } from '../tasks/TasksContext'
 import { criarAlertas } from './alertas'
 import { mensagemDoAviso, tituloDaAba } from './avisos'
 import { RelogioContext, TimersContext } from './contextos'
-import { FOCO_PADRAO, pausar, restante, voltarAoFoco } from './pomodoro'
+import { FOCO_PADRAO, estadoInicial, pausar, restante, voltarAoFoco } from './pomodoro'
 import { carregarTimers, salvarTimers } from './storage'
 import {
   alterarTimer,
@@ -44,16 +45,17 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
     setTimers(novo)
   }, [])
 
-  const minutosDe = useCallback((id) => getTask(id)?.focusMinutes ?? FOCO_PADRAO, [getTask])
+  const itemDe = useCallback((id) => (id === REVISAO.id ? REVISAO : getTask(id)), [getTask])
+  const minutosDe = useCallback((id) => itemDe(id)?.focusMinutes ?? FOCO_PADRAO, [itemDe])
 
   const contarFoco = useCallback(
     (id, instante, minutos) => {
-      const foco = criarFoco({ taskId: id, title: getTask(id)?.title ?? '', instante, minutos })
+      const foco = criarFoco({ taskId: id, title: itemDe(id)?.title ?? '', instante, minutos })
       comTrava(() => {
         if (registrarFoco(storage, foco)) incrementPomodoro(id)
       })
     },
-    [storage, getTask, incrementPomodoro],
+    [storage, itemDe, incrementPomodoro],
   )
 
   const conferir = useCallback(
@@ -76,7 +78,7 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
 
   useEffect(() => {
     const abertas = tasks.filter((task) => !task.iscompleted).map((task) => task.id)
-    const novo = manterApenas(timersRef.current, abertas)
+    const novo = manterApenas(timersRef.current, [...abertas, REVISAO.id])
     if (novo !== timersRef.current) definir(novo)
   }, [tasks, definir])
 
@@ -149,6 +151,7 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
       guardar: (id) => guardarTimer(timersRef.current, id, Date.now()),
       devolver: (id, guardado) => definir(devolverTimer(timersRef.current, id, guardado)),
       voltarAoFoco: (id) => definir(alterarTimer(timersRef.current, id, voltarAoFoco)),
+      encerrar: (id) => definir(alterarTimer(reiniciarTimer(timersRef.current, id), id, () => estadoInicial())),
     }
   }, [timers, avisos, definir, contarFoco, minutosDe])
 
