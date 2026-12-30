@@ -101,6 +101,16 @@
       "Playwright e dublês": "Testes em um navegador de verdade, e substitutos para o que é lento ou externo, como uma API."
     }
   },
+  "engenharia": {
+    "texto": "É o que mantém um sistema fácil de mudar e firme quando algo falha. As ideias valem em qualquer linguagem, e o mercado as cobra em entrevistas e no dia a dia.",
+    "temas": {
+      "Código fácil de mudar": "Dividir bem as partes e reduzir a dependência entre elas, para mudar um pedaço sem quebrar o resto.",
+      "Estilos de arquitetura": "Monólito, microsserviços, filas e eventos. Cada estilo resolve um problema e cobra um preço.",
+      "Falhas entre serviços": "A rede falha, e a resposta pode nunca chegar. Aqui estão as formas de tentar de novo sem repetir o efeito.",
+      "Escala e operação": "Atender mais gente sem parar, medir se o serviço está bom e publicar versões com menos risco.",
+      "Decisões e qualidade": "Definir o que é bom o bastante, testar com bom custo e mudar dados sem derrubar quem está usando."
+    }
+  },
   "arquitetura": {
     "texto": "São as decisões difíceis de mudar depois: como as partes se dividem, se protegem e chegam ao ar. É o que costuma diferenciar um nível pleno.",
     "temas": {

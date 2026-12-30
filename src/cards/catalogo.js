@@ -11,6 +11,7 @@ export const ASSUNTOS = [
   { id: 'git', nome: 'Git' },
   { id: 'docker', nome: 'Docker' },
   { id: 'ferramentas', nome: 'Tools and testing' },
+  { id: 'engenharia', nome: 'Software engineering' },
   { id: 'arquitetura', nome: 'Architecture and deploy' },
   { id: 'ia', nome: 'AI for developers' },
 ]

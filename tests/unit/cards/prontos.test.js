@@ -11,15 +11,22 @@ beforeAll(async () => {
 const problemas = (falha) => cartoes.filter(falha).map(({ id }) => id)
 
 describe('cartões prontos', () => {
-  it('são 425, sem id repetido, e todo assunto da lista tem cartões', () => {
-    expect(cartoes).toHaveLength(425)
-    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(425)
+  it('são 455, sem id repetido, e todo assunto da lista tem cartões', () => {
+    expect(cartoes).toHaveLength(455)
+    expect(new Set(cartoes.map(({ id }) => id)).size).toBe(455)
     expect([...new Set(cartoes.map(({ assunto }) => assunto))].sort()).toEqual(ASSUNTOS.map(({ id }) => id).sort())
   })
 
-  it('Networks tem 10 cartões em cada nível', () => {
-    const redes = cartoes.filter(({ assunto }) => assunto === 'redes')
-    expect(NIVEIS.map((nivel) => redes.filter((c) => c.nivel === nivel).length)).toEqual([10, 10, 10])
+  it.each(['redes', 'engenharia'])('%s tem 10 cartões em cada nível', (id) => {
+    const doAssunto = cartoes.filter(({ assunto }) => assunto === id)
+    expect(NIVEIS.map((nivel) => doAssunto.filter((c) => c.nivel === nivel).length)).toEqual([10, 10, 10])
+  })
+
+  it('em Software engineering, o tamanho da alternativa certa não entrega a resposta', () => {
+    const tamanho = ({ texto }) => texto.length
+    const entrega = ({ alternativas }) =>
+      tamanho(alternativas.find(({ certa }) => certa)) > 3 + Math.max(...alternativas.filter(({ certa }) => !certa).map(tamanho))
+    expect(cartoes.filter((c) => c.assunto === 'engenharia' && entrega(c)).length).toBeLessThanOrEqual(3)
   })
 
   it('Docker cobre Networks e Compose, com 10 cartões cada e os três níveis', () => {
@@ -45,7 +52,7 @@ describe('cartões prontos', () => {
 
   it('os que têm alternativas trazem quatro, diferentes, com uma certa e todas com motivo', () => {
     const comAlternativas = cartoes.filter(({ tipo }) => tipo === 'alternativas')
-    expect(comAlternativas).toHaveLength(229)
+    expect(comAlternativas).toHaveLength(259)
     const falha = ({ tipo, alternativas }) =>
       tipo === 'alternativas' &&
       (alternativas.length !== 4 ||

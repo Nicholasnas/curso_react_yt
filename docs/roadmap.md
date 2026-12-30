@@ -27,7 +27,7 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fi
 | 5 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | Feita. Falta publicar |
 | 6 | Calendário das metas | [9, parte 3](specs/09-goals.md) | Feita. Falta publicar |
 | 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | Feita. Falta publicar |
-| 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |
+| 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado. Engenharia de software feita, falta publicar. O próximo é nuvem |
 | 9 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | Na fila |
 | 10 | Proteção do repositório | [8, parte 1](specs/08-account-and-sync.md) | Aguarda aprovação |
 | 11 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Aguarda aprovação |

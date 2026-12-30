@@ -1,5 +1,6 @@
 import {
   AtomIcon,
+  BlocksIcon,
   BracesIcon,
   BrainIcon,
   ContainerIcon,
@@ -24,6 +25,7 @@ export const ICONES_DOS_ASSUNTOS = {
   git: GitBranchIcon,
   docker: ContainerIcon,
   ferramentas: WrenchIcon,
+  engenharia: BlocksIcon,
   arquitetura: LayersIcon,
   ia: BrainIcon,
 };
