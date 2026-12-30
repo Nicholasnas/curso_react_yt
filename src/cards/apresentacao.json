@@ -126,6 +126,16 @@
       "Busca e ordenação": "Achar e ordenar com pouco esforço, e reconhecer quando dividir o problema ajuda."
     }
   },
+  "sistemas": {
+    "texto": "É o que existe entre o seu código e a máquina. Explica por que um programa trava, some ou fica lento, e como os containers funcionam.",
+    "temas": {
+      "Processos e threads": "Como o sistema roda vários programas ao mesmo tempo e o que cada um enxerga do outro.",
+      "Memória": "De onde vem a memória de um programa e o que acontece quando ela acaba, inclusive em um container.",
+      "Arquivos e permissões": "Como o Linux guarda arquivos e decide quem pode ler, alterar e executar.",
+      "Concorrência": "O que dá errado quando duas partes mexem no mesmo dado, e como evitar.",
+      "Linux em produção": "Ler os sinais de um servidor com problema: carga, limites, processos e containers."
+    }
+  },
   "arquitetura": {
     "texto": "São as decisões difíceis de mudar depois: como as partes se dividem, se protegem e chegam ao ar. É o que costuma diferenciar um nível pleno.",
     "temas": {

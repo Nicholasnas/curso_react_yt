@@ -286,7 +286,7 @@ Cada assunto é uma branch de conteúdo com 30 cartões, 10 por nível. As pergu
 
 Ordem: engenharia de software e arquitetura, nuvem, banco de dados com Postgres, Python, estruturas de dados, sistemas operacionais e segurança. Todo assunto e todo tema novo entram com a explicação breve em `src/cards/apresentacao.json`, e um teste confere.
 
-**Feito em 29/12/2026:** Docker ganhou os temas Networks e Compose, com 10 cartões cada, e os 12 assuntos ganharam a explicação breve. Engenharia de software entrou com 30 cartões em cinco temas, sem repetir o que "Architecture and deploy" já cobre. Nuvem entrou com mais 30, também em cinco temas, com exemplos da AWS. Banco de dados entrou com 30, com exemplos do Postgres. Python ganhou 30, sobre a linguagem, concorrência e testes. Estruturas de dados entrou com 30, do custo de um algoritmo a grafos. O próximo assunto é sistemas operacionais.
+**Feito em 29/12/2026:** Docker ganhou os temas Networks e Compose, com 10 cartões cada, e os 12 assuntos ganharam a explicação breve. Engenharia de software entrou com 30 cartões em cinco temas, sem repetir o que "Architecture and deploy" já cobre. Nuvem entrou com mais 30, também em cinco temas, com exemplos da AWS. Banco de dados entrou com 30, com exemplos do Postgres. Python ganhou 30, sobre a linguagem, concorrência e testes. Estruturas de dados entrou com 30, do custo de um algoritmo a grafos. Sistemas operacionais entrou com 30, com exemplos do Linux. O próximo assunto é segurança.
 
 ## Situações que merecem atenção
 
