@@ -56,7 +56,7 @@ Cada parte tem branch e PR próprios.
 | Premissa / decisão | Escolha | Razão | Confirmado? |
 | ------------------ | ------- | ----- | ----------- |
 | Linguagem | Python com FastAPI | Validação e documentação da API já vêm prontas. O ganho do Go aparece com muitos acessos ao mesmo tempo | s |
-| Repositórios | Dois: `trilhei-web` e `trilhei-api`, este privado | Decisão 58 | s |
+| Repositórios | Dois, públicos e na mesma organização: `trilhei-web` e `trilhei-api` | Decisão 58 | s |
 | Padrão do servidor | Monólito modular, com uma pasta por domínio | Decisão 59 | s |
 | Banco | PostgreSQL no Neon, em São Paulo | Decisão 61. Tem plano gratuito, dorme sem uso e tem [região no Brasil](https://neon.com/docs/introduction/regions) | s |
 | Hospedagem | Vercel, no mesmo endereço do app, em São Paulo | [Um projeto gratuito usa uma região](https://vercel.com/docs/functions/configuring-functions/region.md), e o mesmo endereço evita liberar acesso entre sites | n |
@@ -137,7 +137,7 @@ Roda no GitHub Actions a cada PR, nos dois repositórios (decisão 63). Cada lin
 | Contrato | Tipos gerados do OpenAPI, quando o servidor existir | Aviso se o OpenAPI mudar |
 
 - No app, os jobs de tipos e de formatação entram junto com o TypeScript. Lint, testes, navegador e build estão em `.github/workflows/ci.yml`
-- No repositório privado do plano gratuito, a verificação mostra a falha, mas não impede o merge
+- Os dois repositórios são públicos, então a falha de um job impede o merge também no plano gratuito
 
 ## Documentos nos dois repositórios
 
@@ -164,7 +164,7 @@ Roda no GitHub Actions a cada PR, nos dois repositórios (decisão 63). Cada lin
 **Critérios de aceite**:
 
 1. QUANDO um PR é aberto ou atualizado o sistema DEVE rodar lint, testes, build e testes de navegador
-2. SE uma verificação falha o sistema DEVE mostrar a falha no PR e, no repositório público, impedir o merge na `main`
+2. SE uma verificação falha o sistema DEVE impedir o merge na `main`
 3. O sistema DEVE recusar push direto e push forçado na `main`
 4. QUANDO uma biblioteca usada tem falha conhecida o sistema DEVE abrir um alerta e propor a correção
 5. SE um segredo aparece em um commit o sistema DEVE recusar o push
