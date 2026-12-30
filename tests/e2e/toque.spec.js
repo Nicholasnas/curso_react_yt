@@ -66,6 +66,17 @@ test.describe('reordenar com o dedo (celular)', () => {
 })
 
 test.describe('revisar com o dedo (celular)', () => {
+  test('TRILHA-01: abrir o último conceito da trilha, estudar e voltar para ela', async ({ page }) => {
+    await page.goto('/review')
+    await page.getByRole('link', { name: /^Concurrency in practice/ }).tap()
+    await page.getByRole('link', { name: /Falhas entre serviços/ }).tap()
+    await page.getByRole('button', { name: 'Start' }).tap()
+    await page.getByRole('button', { name: 'Show answer' }).tap()
+    await page.getByRole('button', { name: 'I knew it' }).tap()
+    await page.getByRole('button', { name: 'Back' }).tap()
+    await expect(page.getByRole('listitem').filter({ hasText: 'Falhas entre serviços' })).toContainText('Learning')
+  })
+
   for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
     test(`CU-01: uma sessão inteira só com toque, em ${formato}`, async ({ page }) => {
       const total = await prepararRevisao(page, { tema: 'DNS', formato })

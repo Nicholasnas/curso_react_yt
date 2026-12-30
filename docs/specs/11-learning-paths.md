@@ -1,6 +1,6 @@
 # Trilhas de conhecimento
 
-**Situação:** aprovada. O código espera a aprovação do [plano](../plans/learning-paths.md)
+**Situação:** parte 1 feita, ainda sem publicar. As outras seguem o [plano](../plans/learning-paths.md)
 **Aprovação:** 30/12/2026, as três partes
 
 ## Problema
@@ -241,7 +241,7 @@ A situação de cada conceito é calculada das revisões, sem ser gravada. Nenhu
 
 | Requisito | História | Parte | Situação |
 | --------- | -------- | ----- | -------- |
-| TRILHA-01 | P1: Ver a trilha e estudar qualquer conceito | 1 | Pendente |
+| TRILHA-01 | P1: Ver a trilha e estudar qualquer conceito | 1 | Feito |
 | TRILHA-02 | P2: Seguir a trilha no próprio ritmo | 2 | Pendente |
 | TRILHA-03 | P3: Saber qual base ajuda | 3 | Pendente |
 

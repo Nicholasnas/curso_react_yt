@@ -43,7 +43,7 @@ O endereço guarda a escolha, então recarregar a página mantém o tema. Um con
 
 ## Entrega 1: ver a trilha
 
-Branch `feat/trilha-de-conceitos`, criada a partir da branch destes documentos. Requisito TRILHA-01.
+Branch `feat/trilha-de-conceitos`, criada a partir da branch destes documentos. Requisito TRILHA-01. **Feita em 30/12/2026.**
 
 ### Tarefa 1: conteúdo e regras
 

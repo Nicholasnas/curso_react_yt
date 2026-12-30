@@ -7,7 +7,7 @@ A [especificação](../specs/README.md) diz o que o app deve fazer. O plano diz 
 | [Revisão com cartões](review-cards.md) | [7](../specs/07-review-cards.md) | Feito em 30/12/2026 |
 | [Metas com ritmo diário](goals.md) | [9](../specs/09-goals.md) | Feito em 29/12/2026 |
 | [Histórico de respostas e tempo esgotado](answer-history.md) | [10](../specs/10-answer-history.md) | Feito em 30/12/2026 |
-| [Trilhas de conhecimento](learning-paths.md) | [11](../specs/11-learning-paths.md) | À espera de aprovação |
+| [Trilhas de conhecimento](learning-paths.md) | [11](../specs/11-learning-paths.md) | Entrega 1 feita |
 
 ## Ordem
 
