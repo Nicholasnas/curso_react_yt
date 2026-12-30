@@ -58,7 +58,7 @@ Cada parte tem branch e PR próprios.
 | Linguagem | Python com FastAPI | Validação e documentação da API já vêm prontas. O ganho do Go aparece com muitos acessos ao mesmo tempo | s |
 | Repositórios | Dois: `trilhei-web` e `trilhei-api`, este privado | Decisão 58 | s |
 | Padrão do servidor | Monólito modular, com uma pasta por domínio | Decisão 59 | s |
-| Banco | PostgreSQL no Neon, em São Paulo | Tem plano gratuito e [região no Brasil](https://neon.com/docs/introduction/regions) | n |
+| Banco | PostgreSQL no Neon, em São Paulo | Decisão 61. Tem plano gratuito, dorme sem uso e tem [região no Brasil](https://neon.com/docs/introduction/regions) | s |
 | Hospedagem | Vercel, no mesmo endereço do app, em São Paulo | [Um projeto gratuito usa uma região](https://vercel.com/docs/functions/configuring-functions/region.md), e o mesmo endereço evita liberar acesso entre sites | n |
 | Mudança para a AWS | Depois que a sincronização estiver em uso, começando pela API | O servidor já nasce em contêiner e sem depender de recurso exclusivo da Vercel | s |
 | Uso sem conta | Continua igual ao de hoje | Ninguém é obrigado a enviar dados, e o app abre sem servidor | n |
