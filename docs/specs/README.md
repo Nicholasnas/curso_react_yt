@@ -13,6 +13,7 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 | 7 | [Cartões de revisão](07-review-cards.md) | 7 | Partes 1 a 3 feitas |
 | 8 | [Conta e sincronização](08-account-and-sync.md) | 5 | Rascunho |
 | 9 | [Metas com ritmo diário](09-goals.md) | 4 | Partes 1 a 3 feitas |
+| 10 | [Histórico de respostas e tempo esgotado](10-answer-history.md) | 2 | Aprovada |
 
 ## Como ler
 
