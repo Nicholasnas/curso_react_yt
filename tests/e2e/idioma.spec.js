@@ -79,6 +79,8 @@ test('UC-13: nenhuma tela mostra português, e o texto da pessoa fica como ela e
   await page.getByRole('link', { name: /^Concurrency in practice/ }).click()
   await expect(page.getByText('Suggested next')).toBeVisible()
   await soEmIngles(page)
+  await page.getByRole('button', { name: 'Follow this path' }).click()
+  await soEmIngles(page)
   await page.goBack()
   await page.getByRole('link', { name: /^React/ }).click()
   await soEmIngles(page)

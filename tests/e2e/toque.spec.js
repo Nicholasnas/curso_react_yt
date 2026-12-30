@@ -77,6 +77,14 @@ test.describe('revisar com o dedo (celular)', () => {
     await expect(page.getByRole('listitem').filter({ hasText: 'Falhas entre serviços' })).toContainText('Learning')
   })
 
+  test('TRILHA-02: seguir a trilha só com toque, sem um dos conceitos', async ({ page }) => {
+    await page.goto('/review/path/concorrencia')
+    await page.getByRole('button', { name: 'Follow this path' }).tap()
+    await page.getByText('Memória', { exact: true }).tap()
+    await page.getByRole('button', { name: 'Save' }).tap()
+    await expect(page.getByText('0 of 5 steps')).toBeVisible()
+  })
+
   for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
     test(`CU-01: uma sessão inteira só com toque, em ${formato}`, async ({ page }) => {
       const total = await prepararRevisao(page, { tema: 'DNS', formato })

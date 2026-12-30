@@ -143,6 +143,15 @@ describe('Seus dados', () => {
       expect(ler('metas_backup').map(({ nome }) => nome)).toEqual(['Mine'])
     })
 
+    it.each(['Merge', 'Replace'])('a trilha da meta e o conceito da etapa voltam iguais, em %s', async (modo) => {
+      const etapas = [{ id: 'e', titulo: 'Memória', feitaEm: null, conceitoId: 'so-memoria' }]
+      const daTrilha = { ...meta('n', 'Path'), trilhaId: 'concorrencia', modulos: [{ id: 'z', nome: '', etapas }] }
+      await escolher(comMetas([daTrilha]))
+      await userEvent.click(await screen.findByRole('button', { name: modo }))
+      if (modo === 'Replace') await userEvent.click(botao('Yes, replace all'))
+      expect(ler('metas').at(-1)).toMatchObject(daTrilha)
+    })
+
     it.each(['Merge', 'Replace'])('uma cópia antiga mantém as metas, em %s', async (modo) => {
       await escolher(arquivo())
       await userEvent.click(await screen.findByRole('button', { name: modo }))

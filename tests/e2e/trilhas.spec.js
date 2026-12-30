@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test'
-import { lerDoNavegador } from './helpers'
+import { cartao, exportarCopia, importarCopia, lerDoNavegador } from './helpers'
 
+const seguir = async (page, ...desmarcados) => {
+  await page.goto('/review/path/concorrencia')
+  await page.getByRole('button', { name: 'Follow this path' }).click()
+  for (const nome of desmarcados) await page.getByRole('checkbox', { name: nome }).uncheck()
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Concurrency in practice' })).toBeVisible()
+}
 const conceito = (page, nome) => page.getByRole('listitem').filter({ hasText: nome })
 
 test('TRILHA-01: estudar fora da ordem firma o conceito e mantém a sugestão no começo', async ({ page }) => {
@@ -34,4 +41,40 @@ test('a trilha abre pelo teclado, e um endereço errado volta para Review', asyn
 
   await page.goto('/review/path/outra')
   await expect(page).toHaveURL(/\/review$/)
+})
+
+test('TRILHA-02: seguir a trilha leva a etapa para Today, dela ao estudo, e a sugestão anda', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 11, 29, 9, 0) })
+  await seguir(page, 'Processos e threads', 'Memória')
+  await expect(page.getByText('0 of 4 steps')).toBeVisible()
+
+  await page.goto('/')
+  await expect(page.getByRole('region', { name: 'Today' }).getByRole('listitem')).toHaveCount(1)
+  await expect(cartao(page, 'Concorrência')).toContainText('Concurrency in practice')
+  await cartao(page, 'Concorrência').getByRole('link').click()
+  await page.getByRole('button', { name: 'Study this topic' }).click()
+  await expect(page.getByRole('radio', { name: 'Concorrência' })).toBeChecked()
+  await page.getByRole('button', { name: 'Back', exact: true }).click()
+  await expect(conceito(page, 'Concorrência')).toContainText('Suggested next')
+
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Done: Concorrência' }).click()
+  await page.goto('/review/path/concorrencia')
+  await expect(conceito(page, 'Tarefas ao mesmo tempo')).toContainText('Suggested next')
+  await page.getByRole('button', { name: 'Open goal' }).click()
+  await expect(page.getByText('1 of 4 steps')).toBeVisible()
+})
+
+test('a cópia leva a trilha seguida para um navegador limpo', async ({ page, browser, baseURL }) => {
+  await seguir(page, 'Memória')
+  const copia = await exportarCopia(page)
+  const metas = await lerDoNavegador(page, 'metas')
+
+  const outro = await browser.newContext({ baseURL })
+  const limpo = await outro.newPage()
+  await importarCopia(limpo, copia)
+  expect(await lerDoNavegador(limpo, 'metas')).toEqual(metas)
+  await limpo.goto('/review/path/concorrencia')
+  await expect(limpo.getByRole('button', { name: 'Open goal' })).toBeVisible()
+  await outro.close()
 })

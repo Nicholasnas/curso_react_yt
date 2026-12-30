@@ -102,7 +102,7 @@ Testes:
 
 ## Entrega 2: seguir a trilha
 
-Branch `feat/seguir-trilha`, criada a partir da anterior. Requisito TRILHA-02.
+Branch `feat/seguir-trilha`, criada a partir da anterior. Requisito TRILHA-02. **Feita em 30/12/2026.**
 
 ### Tarefa 4: campos na meta
 

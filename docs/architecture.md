@@ -79,7 +79,8 @@ O texto dos cartões prontos não vai para o localStorage nem para a cópia. Por
 | `pausada` | verdadeiro ou falso | falso |
 | `criadaEm`, `concluidaEm` | data e hora ISO. A segunda pode ser nula | nulo na segunda |
 | `ultimoDia` | último dia `AAAA-MM-DD` em que o ritmo colocou etapas em Today | nulo |
-| `modulos` | lista de `{ id, nome, etapas: [{ id, titulo, feitaEm }] }`. `feitaEm` é o dia, ou nulo. O nome vazio indica etapas sem módulo | vazia |
+| `trilhaId` | id da trilha que criou a meta | nulo |
+| `modulos` | lista de `{ id, nome, etapas: [{ id, titulo, feitaEm, conceitoId }] }`. `feitaEm` é o dia, ou nulo. `conceitoId` é o conceito da trilha, ou nulo. O nome vazio indica etapas sem módulo | vazia |
 
 ### Cartão
 
