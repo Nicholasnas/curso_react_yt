@@ -87,7 +87,9 @@ estiver errado, sem escolher em silêncio.
 ## Git e deploy
 - A Vercel publica a cada push na `main`. Uma branch por entrega, criada a partir da `main`, no formato
   `tipo/descricao-curta` (ex.: `feat/avisos-pomodoro`, `fix/selo-pendente`, `docs/readme`).
-- Push da branch só quando eu pedir (gera o link de pré-visualização da Vercel para eu testar no celular).
+- As entregas da revisão e das metas ficam só na máquina até eu aprovar o conjunto. Nelas, cada branch sai da anterior, e a última reúne tudo. No fim, um push
+  e um PR só (decisão 40).
+- Push da branch só quando eu pedir: todo push gera uma publicação na Vercel, mesmo fora da `main`.
 - Merge na `main` só quando eu pedir explicitamente.
 - O GitHub apaga a branch no merge. Não reaproveite uma branch já mesclada: crie outra a partir da `main`.
 - Commits pequenos, em português, no padrão Conventional Commits: `tipo(escopo): descrição`, no

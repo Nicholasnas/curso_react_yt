@@ -16,7 +16,7 @@ O app começou como um gerenciador de tarefas. Ele passa a cuidar de três momen
 
 ## Ordem das entregas
 
-Uma entrega por vez, cada uma com branch e PR próprios. A próxima começa depois que a anterior foi usada por alguns dias.
+Uma entrega por vez, cada uma com branch própria. As da revisão e das metas ficam locais e são publicadas juntas no fim (decisão 40).
 
 | Nº | Entrega | Especificação | Situação |
 | -- | ------- | ------------- | -------- |

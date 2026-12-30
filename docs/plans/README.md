@@ -9,7 +9,7 @@ A [especificação](../specs/README.md) diz o que o app deve fazer. O plano diz 
 
 ## Ordem
 
-Cada linha é uma branch com o próprio PR. A verificação completa acontece uma vez, no fim de cada entrega.
+Cada linha é uma branch local, criada a partir da anterior. Elas são publicadas juntas no fim, em um PR só (decisão 40). A verificação completa acontece uma vez, no fim de cada entrega.
 
 | Nº | Entrega | O que a pessoa já consegue fazer no fim dela |
 | -- | ------- | -------------------------------------------- |
@@ -31,7 +31,7 @@ As entregas 1 e 2 vêm primeiro porque já servem sozinhas para o uso diário. A
 
 O teste continua sendo escrito antes do código. Uma entrega só vai para a `main` depois da verificação completa (decisão 36).
 
-## O que o PR de cada entrega traz
+## O que a descrição de cada entrega traz
 
 - Os casos de uso e as histórias atendidos, com o número do requisito
 - Uma imagem da tela em tamanho de celular e de computador
