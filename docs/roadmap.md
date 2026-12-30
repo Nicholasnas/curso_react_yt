@@ -30,9 +30,9 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fi
 | 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado. Engenharia de software feita, falta publicar. O próximo é nuvem |
 | 9 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | Na fila |
 | 10 | Proteção do repositório | [8, parte 1](specs/08-account-and-sync.md) | Aguarda aprovação |
-| 11 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Aguarda aprovação |
-| 12 | Entrar na conta | [8, parte 3](specs/08-account-and-sync.md) | Aguarda aprovação |
-| 13 | Sincronizar tarefas e focos | [8, parte 4](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 11 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |
+| 12 | Entrar na conta | [8, parte 3](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |
+| 13 | Sincronizar tarefas e focos | [8, parte 4](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |
 | 14 | Progresso por tema | [7, parte 4](specs/07-review-cards.md) | Na fila |
 | 15 | Cartões do dia em Today | [7, parte 5](specs/07-review-cards.md) | Na fila |
 | 16 | Mensagens no foco e na pausa | [6, parte 1](specs/06-study-support.md) | Aguarda aprovação |
@@ -40,7 +40,7 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fi
 | 18 | Revisão espaçada de tarefas sem cartões | [6, parte 3](specs/06-study-support.md) | Aguarda aprovação |
 | 19 | Chuva e mar | [5, parte 3](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
 | 20 | Música instrumental | [5, parte 4](specs/05-focus-sounds.md) | Só se os ruídos forem usados |
-| 21 | Servidor na AWS | Sem especificação | Depois da sincronização em uso |
+| 21 | Servidor na AWS | Sem especificação | Adiada com a sincronização (decisão 42) |
 | 22 | Aviso das metas com o app fechado | [9, parte 4](specs/09-goals.md) | Aguarda aprovação e uma mudança na constituição |
 
 ## O que decide se uma ideia entra

@@ -63,8 +63,8 @@ estiver errado, sem escolher em silêncio.
 - Revisão com cartões, entregas 1, 3 e 5 (catálogo, níveis, três formatos, tempo e importação) e a barra de navegação: feitas em 29/12/2026, ainda sem publicar.
 - Temas de cores, metas com ritmo diário (entrega 2 do plano) e calendário das metas (entrega 4): feitos em 29/12/2026, ainda sem publicar.
 - Sons, apoio ao estudo, cartões e metas (especificações 5 a 7 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
-- Etapa 7, conta e sincronização: servidor em Python com FastAPI (decisão 29), em `docs/specs/08-account-and-sync.md`.
-  Rascunho: nenhum código antes da aprovação.
+- Etapa 7, conta e sincronização: adiada, sem data (decisão 42). O rascunho fica em `docs/specs/08-account-and-sync.md`, com servidor em Python e FastAPI.
+  Nenhum código de servidor antes de a pessoa retomar o assunto e aprovar.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.
 
 ## Produto e visual

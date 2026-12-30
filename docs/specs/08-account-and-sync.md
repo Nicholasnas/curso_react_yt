@@ -1,6 +1,6 @@
 # Conta e sincronização
 
-**Situação:** rascunho
+**Situação:** rascunho, adiado sem data (decisão 42)
 **Aprovação:** pendente. A escolha de Python com FastAPI já foi feita (decisão 29)
 
 ## Problema
