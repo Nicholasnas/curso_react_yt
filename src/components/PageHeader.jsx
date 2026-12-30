@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { ChevronLeftIcon } from "lucide-react";
 import Title from "./Title";
 
-export default function PageHeader({ children, acao = null }) {
+export default function PageHeader({ children, acao = null, voltarPara = "/" }) {
   const navigate = useNavigate();
 
   return (
@@ -11,7 +11,7 @@ export default function PageHeader({ children, acao = null }) {
         type="button"
         aria-label="Back"
         className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-tinta transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta"
-        onClick={() => navigate("/")}
+        onClick={() => navigate(voltarPara)}
       >
         <ChevronLeftIcon aria-hidden="true" />
       </button>

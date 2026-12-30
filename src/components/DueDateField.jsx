@@ -1,7 +1,7 @@
 import { REPETICOES } from "../tasks/prazo";
 
 const campo =
-  "min-h-10 w-full rounded-xl border border-borda bg-white px-3 text-tinta focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta";
+  "min-h-10 w-full rounded-xl border border-borda bg-cartao px-3 text-tinta focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta";
 
 export default function DueDateField({ dueDate, repeat, onDueChange, onRepeatChange }) {
   return (

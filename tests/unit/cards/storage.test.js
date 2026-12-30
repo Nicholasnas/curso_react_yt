@@ -1,0 +1,116 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  PREFERENCIAS_PADRAO,
+  acrescentarRevisoes,
+  carregarCartoes,
+  carregarPreferencias,
+  carregarRevisoes,
+  juntarPreferencias,
+  normalizarPreferencias,
+  normalizarRevisoes,
+  registrarResposta,
+  salvarCartoes,
+  salvarPreferencias,
+} from '@/cards/storage'
+
+const HOJE = '2026-12-29'
+const registro = (extra) => ({ passo: 1, proxima: '2027-01-01', ultima: HOJE, vezes: 1, erros: 0, ...extra })
+const certo = { certo: true, formato: 'flashcards', hoje: HOJE }
+const ler = (chave) => JSON.parse(localStorage.getItem(chave))
+const cheio = () => ({ getItem: () => null, setItem: () => { throw new Error('QuotaExceeded') } })
+
+beforeEach(() => localStorage.clear())
+
+describe('revisões', () => {
+  it('sem nada salvo, abre vazio', () => {
+    expect(carregarRevisoes(localStorage)).toEqual({})
+  })
+
+  it('registrar grava a resposta e mantém as outras, inclusive as de outra aba', () => {
+    expect(registrarResposta(localStorage, 'a', certo)).toBe(true)
+    localStorage.setItem('revisoes', JSON.stringify({ ...ler('revisoes'), outra: registro() }))
+    registrarResposta(localStorage, 'b', certo)
+    expect(Object.keys(ler('revisoes')).sort()).toEqual(['a', 'b', 'outra'])
+    expect(ler('revisoes').a).toEqual(registro())
+  })
+
+  it('texto corrompido abre vazio, guarda o original e não toca nas tarefas', () => {
+    localStorage.setItem('tasks', '[{"id":"t"}]')
+    localStorage.setItem('revisoes', '{quebrado')
+    expect(carregarRevisoes(localStorage)).toEqual({})
+    expect(localStorage.getItem('revisoes_backup')).toBe('{quebrado')
+    expect(localStorage.getItem('tasks')).toBe('[{"id":"t"}]')
+  })
+
+  it('descarta só os registros inválidos', () => {
+    const bom = registro()
+    expect(
+      normalizarRevisoes({ bom, passo: registro({ passo: 9 }), dia: registro({ proxima: 'ontem' }), nulo: null, vezes: registro({ vezes: -1 }) }),
+    ).toEqual({ bom })
+    expect(normalizarRevisoes([1])).toEqual({})
+  })
+
+  it('com o armazenamento cheio, devolve falso', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(registrarResposta(cheio(), 'a', certo)).toBe(false)
+    vi.restoreAllMocks()
+  })
+
+  it('ao juntar, vale a revisão mais recente de cada cartão', () => {
+    localStorage.setItem('revisoes', JSON.stringify({ a: registro({ ultima: '2026-12-20' }), b: registro({ ultima: '2026-12-28' }) }))
+    const novas = { a: registro({ ultima: '2026-12-25', passo: 3 }), b: registro({ ultima: '2026-12-01', passo: 3 }), c: registro() }
+    expect(acrescentarRevisoes(localStorage, novas)).toBe(true)
+    expect(ler('revisoes')).toMatchObject({ a: { passo: 3 }, b: { passo: 1 }, c: { passo: 1 } })
+  })
+})
+
+describe('preferências', () => {
+  it('na primeira vez, sugere tudo, em flashcards, com 10 cartões', () => {
+    expect(carregarPreferencias(localStorage)).toEqual({
+      nivel: null, formato: 'flashcards', quantidade: 10, tempo: false, escondidos: [], niveis: {},
+    })
+  })
+
+  it('salva e lê de volta', () => {
+    const escolha = { ...PREFERENCIAS_PADRAO, formato: 'alternativas', quantidade: 0, tempo: true, niveis: { a: 'avancado' } }
+    expect(salvarPreferencias(localStorage, escolha)).toBe(true)
+    expect(carregarPreferencias(localStorage)).toEqual(escolha)
+  })
+
+  it('valor inválido volta ao padrão', () => {
+    expect(
+      normalizarPreferencias({ nivel: 'mestre', formato: 'x', quantidade: 7, tempo: 'sim', escondidos: [1, 'git'], niveis: { a: 'x', b: 'iniciante' } }),
+    ).toEqual({ ...PREFERENCIAS_PADRAO, escondidos: ['git'], niveis: { b: 'iniciante' } })
+    localStorage.setItem('revisao_preferencias', 'x')
+    expect(carregarPreferencias(localStorage)).toEqual(PREFERENCIAS_PADRAO)
+  })
+
+  it('ao juntar uma cópia, soma níveis e assuntos escondidos e mantém as escolhas atuais', () => {
+    const atual = { ...PREFERENCIAS_PADRAO, formato: 'alternativas', escondidos: ['git'], niveis: { a: 'avancado' } }
+    const copia = { ...PREFERENCIAS_PADRAO, quantidade: 30, escondidos: ['git', 'docker'], niveis: { a: 'iniciante', b: 'iniciante' } }
+    expect(juntarPreferencias(atual, copia)).toEqual({
+      ...atual, escondidos: ['git', 'docker'], niveis: { a: 'avancado', b: 'iniciante' },
+    })
+  })
+})
+
+describe('cartões da pessoa', () => {
+  const cartao = { id: 'a', assunto: 'git', pergunta: 'P?', resposta: 'R' }
+
+  it('sem nada salvo, abre vazio, e salvar e ler devolve o cartão', () => {
+    expect(carregarCartoes(localStorage)).toEqual([])
+    expect(salvarCartoes(localStorage, [cartao])).toBe(true)
+    expect(carregarCartoes(localStorage)).toEqual([expect.objectContaining(cartao)])
+  })
+
+  it.each(['{quebrado', '{}'])('guarda à parte o texto corrompido %s', (texto) => {
+    localStorage.setItem('cartoes', texto)
+    expect(carregarCartoes(localStorage)).toEqual([])
+    expect(localStorage.getItem('cartoes_backup')).toBe(texto)
+  })
+
+  it('sem espaço, devolve falso', () => {
+    vi.spyOn(console, 'error').mockImplementationOnce(() => {})
+    expect(salvarCartoes(cheio(), [cartao])).toBe(false)
+  })
+})

@@ -74,6 +74,7 @@ export function normalizar(raw, nowIso) {
     todaySince: ehDiaValido(raw.todaySince) ? raw.todaySince : null,
     ...normalizarPrazo(raw),
     nextId: ehTextoNaoVazio(raw.nextId) ? raw.nextId : null,
+    stepId: ehTextoNaoVazio(raw.stepId) ? raw.stepId : null,
   }
 }
 

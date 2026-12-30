@@ -10,8 +10,9 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 | 4 | [Rotina diária em inglês](04-daily-routine.md) | 10 | Entregue |
 | 5 | [Sons de foco e avisos da sessão](05-focus-sounds.md) | 5 | Parte 1 entregue |
 | 6 | [Apoio ao estudo](06-study-support.md) | 3 | Rascunho |
-| 7 | [Cartões de revisão](07-review-cards.md) | 4 | Rascunho |
+| 7 | [Cartões de revisão](07-review-cards.md) | 7 | Partes 1 a 3 feitas |
 | 8 | [Conta e sincronização](08-account-and-sync.md) | 5 | Rascunho |
+| 9 | [Metas com ritmo diário](09-goals.md) | 4 | Partes 1 a 3 feitas |
 
 ## Como ler
 
@@ -24,5 +25,5 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 1. Crie `NN-short-name.md`, com o próximo número, nome em inglês e texto em português.
 2. Inclua problema, objetivos, fora do escopo, premissas, histórias com critérios de aceite, casos de borda e rastreio dos requisitos.
 3. Não escreva nome, contato nem detalhe da vida de ninguém: o repositório é público.
-4. Comece o código só depois da aprovação.
+4. Depois da aprovação, escreva o [plano](../plans/README.md) e comece o código só com o aceite dele.
 5. Quando uma decisão mudar algo já entregue, acrescente uma linha em "O que mudou depois", sem reescrever o texto antigo.

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { criarCopia, lerCopia, nomeDoArquivo, LIMITE_BYTES } from '@/backup/backup'
+import { PREFERENCIAS_PADRAO, normalizarCartoes } from '@/cards/storage'
 import { criarFoco } from '@/focos/focos'
+import { normalizarMetas } from '@/metas/model'
 import { criarTarefa } from '@/tasks/model'
+import { metaDeTeste } from '../../helpers/metas'
 
 const NOW = '2026-12-23T12:00:00.000Z'
 const tasks = [{ ...criarTarefa('Um', 'desc', NOW, 'a'), priority: 'alta', pomodorosDone: 3 }, criarTarefa('Dois', '', NOW, 'b')]
@@ -42,5 +45,40 @@ describe('cópia das tarefas', () => {
     const r = lerCopia(texto, NOW)
     expect(r.tasks).toEqual([criarTarefa('X', '', NOW, 'x')])
     expect(r.focos).toEqual([])
+  })
+
+  it('leva os cartões da pessoa, valida o que veio, e uma cópia antiga diz que não os tem', () => {
+    const cartoes = normalizarCartoes([{ id: 'a', assunto: 'git', pergunta: 'P?', resposta: 'R' }])
+    expect(cartoes).toHaveLength(1)
+    expect(lerCopia(criarCopia({ tasks, focos, cartoes, nowIso: NOW }), NOW).cartoes).toEqual(cartoes)
+    expect(lerCopia(criarCopia({ tasks, focos, cartoes: [5, {}], nowIso: NOW }), NOW).cartoes).toEqual([])
+    expect(lerCopia(copia(), NOW).cartoes).toBeUndefined()
+  })
+
+  it('leva as metas, valida o que veio, e uma cópia antiga diz que não as tem', () => {
+    const metas = normalizarMetas([metaDeTeste()])
+    expect(lerCopia(criarCopia({ tasks, focos, metas, nowIso: NOW }), NOW).metas).toEqual(metas)
+    expect(lerCopia(criarCopia({ tasks, focos, metas: [5], nowIso: NOW }), NOW).metas).toEqual([])
+    expect(lerCopia(copia(), NOW).metas).toBeUndefined()
+  })
+
+  describe('revisão de cartões', () => {
+    const revisoes = { a: { passo: 1, proxima: '2026-12-26', ultima: '2026-12-23', vezes: 1, erros: 0 } }
+    const preferencias = { ...PREFERENCIAS_PADRAO, escondidos: ['git'], niveis: { a: 'avancado' } }
+
+    it('leva o progresso e as preferências, e lê de volta', () => {
+      const texto = criarCopia({ tasks, focos, revisoes, preferencias, nowIso: NOW })
+      expect(lerCopia(texto, NOW)).toEqual({ tasks, focos, revisoes, preferencias })
+    })
+
+    it('uma cópia antiga diz que não tem esses dados, em vez de trazê-los vazios', () => {
+      const { revisoes: r, preferencias: p } = lerCopia(copia(), NOW)
+      expect([r, p]).toEqual([undefined, undefined])
+    })
+
+    it('valida o que veio do arquivo', () => {
+      const texto = criarCopia({ tasks, focos, revisoes: { ...revisoes, b: 5 }, preferencias: 'nada', nowIso: NOW })
+      expect(lerCopia(texto, NOW)).toMatchObject({ revisoes, preferencias: PREFERENCIAS_PADRAO })
+    })
   })
 })

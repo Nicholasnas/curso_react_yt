@@ -6,17 +6,20 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 
 | Pasta | Responsabilidade |
 | ----- | ---------------- |
-| `src/tasks/` | Tarefas: `model.js` (formato e `normalizar()`), `tasksReducer.js` (todas as mudanças), `TasksContext.jsx` (`useTasks`), `hoje.js`, `planejar.js` (mover entre Today e Later), `prazo.js`, `repeticao.js`, `storage.js`, `DesfazerProvider.jsx` (excluir e adiar, com Undo) |
+| `src/tasks/` | Tarefas: `model.js` (formato e `normalizar()`), `tasksReducer.js` (todas as mudanças), `TasksContext.jsx` (`useTasks`), `hoje.js`, `planejar.js` (mover entre Today e Later), `prazo.js`, `repeticao.js`, `storage.js`, `DesfazerProvider.jsx` (aviso com Undo) |
 | `src/pomodoro/` | Timer: `pomodoro.js` (um timer), `timers.js` (um por tarefa), `PomodoroProvider.jsx`, `alertas.js` (som, notificação, vibração), `avisos.js` (textos) |
 | `src/sons/` | Ruído de fundo: `ruido.js` (gera as amostras), `preferencia.js` (escolha e volume), `tocador.js` (liga e desliga o áudio do navegador), `SomProvider.jsx` (decide quando tocar) |
+| `src/tema/` | Cores do app: `tema.js` (lista e escolha salva), `TemaProvider.jsx` (aplica em `data-tema`). `public/tema.js` faz o mesmo antes da primeira pintura, para a tela não piscar |
 | `src/focos/` | Histórico de focos e contas do resumo da semana |
+| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `importar.js` (lê o arquivo da pessoa), `storage.js`, `apresentacao.json` (explicação breve de cada assunto e tema) |
+| `src/metas/` | Metas: `model.js` (formato), `lista.js` (lê a lista colada), `metasReducer.js` (todas as mudanças), `ritmo.js` (etapas do dia e previsão), `ligacao.js` (etapa e tarefa), `calendario.js` (dias do mês), `storage.js`, `MetasProvider.jsx` e `metasContexto.js` (`useMetas`) |
 | `src/backup/` | Montar e ler o arquivo de cópia |
 | `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
 | `src/lib/` | Datas e `arrayMove` |
 | `src/hooks/` | `useAgora` (relógio da tela) e `useOutraAba` (evento `storage`) |
 | `src/components/`, `src/pages/` | Interface. As cores estão em `tailwind.config.js`, e os estilos repetidos, em `folha.js`, `itemDeMenu.js` e `Button.jsx` (`variante`). As rotas estão em `src/router.jsx` |
 
-Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroProvider` → `SomProvider` → `DesfazerProvider`. Os testes usam a mesma montagem por `tests/helpers/renderApp.jsx`.
+Ordem dos providers, em `src/AppProviders.jsx`: `TemaProvider` → `TasksProvider` → `MetasProvider` → `PomodoroProvider` → `SomProvider` → `DesfazerProvider`. Os testes usam a mesma montagem por `tests/helpers/renderApp.jsx`.
 
 ## Dados no localStorage
 
@@ -27,6 +30,16 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `pomodoro` | `{ ativa, porTarefa }`: a tarefa do painel e o timer de cada uma |
 | `focos` | Um registro por foco contado: `{ id, taskId, title, em, minutos }`, por 12 meses. Sem `minutos`, vale 25 |
 | `som` | `{ tipo, volume }`: `nenhum`, `rosa`, `branco` ou `marrom`, e volume de 0 a 100. Fica fora da cópia exportada |
+| `metas` | Lista de metas, no formato abaixo |
+| `metas_backup` | Texto original de `metas` quando estava corrompido, ou as metas anteriores a um "Replace" |
+| `tema` | Texto com o tema de cores: `padrao`, `claro`, `escuro` ou `dracula`. Fica fora da cópia exportada |
+| `revisoes` | `{ [id do cartão]: { passo, proxima, ultima, vezes, erros } }`. `passo` é a posição em 1, 3, 7, 15, 30 e 60 dias, e as datas são `AAAA-MM-DD` |
+| `revisao_preferencias` | `{ nivel, formato, quantidade, tempo, escondidos, niveis }`: últimas escolhas, assuntos escondidos e níveis trocados pela pessoa |
+| `revisoes_backup` | Texto original de `revisoes` quando estava corrompido |
+| `cartoes` | Só os cartões importados pela pessoa, no formato abaixo |
+| `cartoes_backup` | Texto original de `cartoes` quando estava corrompido |
+
+O texto dos cartões prontos não vai para o localStorage nem para a cópia. Por isso uma correção publicada chega a todos sem mexer no progresso, e o `id` de um cartão pronto nunca muda.
 
 ### Tarefa
 
@@ -50,9 +63,45 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `repeatDay` | dia do mês, só na repetição mensal | dia do prazo |
 | `repeatWeekday` | dia da semana, de 0 (domingo) a 6, só na semanal | dia do prazo |
 | `nextId` | id da próxima tarefa criada pela repetição | nulo |
+| `stepId` | id da etapa de uma meta que criou a tarefa | nulo |
+
+### Meta
+
+`normalizarMetas()` roda em toda leitura. Uma meta sem id ou sem nome é descartada, e o campo inválido vira o padrão.
+
+| Campo | Valor | Padrão |
+| ----- | ----- | ------ |
+| `id`, `nome` | texto | não há |
+| `periodo` | `semana`, `mes` ou `ano` | `mes` |
+| `fimDoPeriodo` | dia `AAAA-MM-DD` | fim do período em que foi criada |
+| `ritmo` | `{ porDia, dias }`: de 1 a 3 etapas, e os dias da semana, de 0 (domingo) a 6 | nulo |
+| `pausada` | verdadeiro ou falso | falso |
+| `criadaEm`, `concluidaEm` | data e hora ISO. A segunda pode ser nula | nulo na segunda |
+| `ultimoDia` | último dia `AAAA-MM-DD` em que o ritmo colocou etapas em Today | nulo |
+| `modulos` | lista de `{ id, nome, etapas: [{ id, titulo, feitaEm }] }`. `feitaEm` é o dia, ou nulo. O nome vazio indica etapas sem módulo | vazia |
+
+### Cartão
+
+Os prontos ficam em um arquivo por assunto em `src/cards/prontos/`, com um cartão por linha. Os da pessoa usam o mesmo formato, na chave `cartoes`. Neles, o assunto novo é o próprio nome, e as alternativas podem ser duas ou mais. `tests/unit/cards/prontos.test.js` confere o formato de todos.
+
+| Campo | Valor |
+| ----- | ----- |
+| `id` | texto único, que nunca muda depois de publicado |
+| `assunto`, `tema` | id do assunto em `catalogo.js` e nome do tema |
+| `nivel` | `iniciante`, `intermediario`, `avancado` ou nulo |
+| `tipo` | `alternativas` ou `aberta` |
+| `pergunta` | texto. Trechos entre crases aparecem como código |
+| `alternativas` | quatro `{ texto, certa, motivo }`, com uma certa. Vazia na pergunta aberta |
+| `dica` | texto mostrado só em "Flashcards", ou vazio |
+| `resposta` | texto, só na pergunta aberta |
+| `fonte` | `{ titulo, url }` |
 
 ## Armadilhas conhecidas
 
+- **Etapa e tarefa:** enquanto a tarefa da etapa existe, ela diz se a etapa foi feita, e `acompanharTarefas()` copia para a meta. Mude a etapa por `marcarEtapa` do `useMetas`, que escolhe o lado certo. A tarefa usa o id `step-<id da etapa>`, para duas abas não a duplicarem.
+- **Etapa do dia uma vez só:** `ultimoDia` impede que uma etapa levada para Later volte no mesmo dia. Trocar o ritmo o zera, para a mudança valer na hora.
+- **Cartões fora do pacote principal:** `catalogo.js` usa importação dinâmica, e a lista de tarefas abre sem baixá-los. Um `import` direto de `prontos/` em qualquer tela desfaz isso. O service worker guarda todos em segundo plano, para a revisão abrir sem internet.
+- **Texto do cartão nunca vira HTML:** `TextoComCodigo.jsx` separa os trechos entre crases e devolve elementos do React.
 - **Dias e horas:** "que dia é hoje" vem de `diaLocal()`, no fuso do aparelho. Fatiar um texto ISO dá o dia em UTC e erra à noite no Brasil. Contas entre dias usam `msDoDia()` e `diaDe()`.
 - **Posição ao arrastar:** cada seção mostra só parte da lista, e outra aba pode mudá-la no meio do arraste. Por isso `planTask` recebe os ids das vizinhas, nunca índices.
 - **Altura da descrição:** em `DescricaoDaTarefa.jsx`, uma cópia invisível do texto fica atrás do campo e define a altura. As duas precisam das mesmas classes de texto (`TEXTO`), senão a altura sai errada.
@@ -70,8 +119,9 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 
 ## Testes
 
-- Regra pura vai em `tests/unit/`, tela em `tests/integration/` e caso de uso em `tests/e2e/`.
+- Regra pura vai em `tests/unit/`, tela em `tests/integration/` e caso de uso em `tests/e2e/`. Os arquivos `historias-*.spec.js` seguem as histórias das especificações, com o número do requisito e do critério no nome do teste.
 - Busque elementos pelo papel e nome acessível. Classe de estilo muda com o visual e quebra o teste.
 - Datas usam relógio simulado: `vi.setSystemTime` no Vitest e `page.clock` no Playwright. Para pular minutos, prefira `fastForward`.
 - Rode `npm test` e `npm run test:e2e` um depois do outro. Juntos, sobrecarregam a máquina e estouram o tempo.
+- Os testes de navegador não usam as notificações do sistema (`playwright.config.js`). No Linux, o ambiente gráfico às vezes fechava uma delas no meio do teste.
 - O perfil `iphone` do Playwright precisa de pacotes do sistema. Sem eles, use `--project=desktop --project=android` e registre que o Safari não foi testado.

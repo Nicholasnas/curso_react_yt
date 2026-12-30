@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import PageHeader from "../components/PageHeader";
+import BarraDoApp from "../components/BarraDoApp";
+import Title from "../components/Title";
 import { BOTAO_DE_ICONE, FOLHA } from "../components/folha";
 import { diasDaSemana, formatarMinutos, linhasDaSemana, minutosPorDia } from "../focos/resumo";
 import { carregarFocos } from "../focos/storage";
@@ -37,7 +38,8 @@ export default function SummaryPage({ storage = window.localStorage }) {
   return (
     <div className="min-h-screen px-4 py-5 sm:px-6">
       <div className="mx-auto w-full max-w-[500px] space-y-4">
-        <PageHeader>Weekly summary</PageHeader>
+        <BarraDoApp />
+        <Title>Weekly summary</Title>
 
         <div className={cartao}>
           <div className="flex items-center justify-between">

@@ -18,17 +18,16 @@ export function DesfazerProvider({ children }) {
     return () => clearTimeout(id)
   }, [aviso])
 
+  const oferecerDesfazer = (texto, desfazer) => setAviso({ texto, desfazer })
+
   function excluir(id) {
     const index = tasks.findIndex((task) => task.id === id)
     if (index === -1) return
     const task = tasks[index]
     const timer = guardar(id)
-    setAviso({
-      texto: 'Task deleted',
-      desfazer: () => {
-        restoreTask(task, index)
-        devolver(id, timer)
-      },
+    oferecerDesfazer('Task deleted', () => {
+      restoreTask(task, index)
+      devolver(id, timer)
     })
     removeTask(id)
   }
@@ -38,7 +37,7 @@ export function DesfazerProvider({ children }) {
     if (index === -1) return
     const task = tasks[index]
     const adiada = naSecao(task, secao, diaLocal(Date.now())).dueDate !== task.dueDate
-    if (adiada) setAviso({ texto: 'Moved to tomorrow', desfazer: () => unplanTask(task, index) })
+    if (adiada) oferecerDesfazer('Moved to tomorrow', () => unplanTask(task, index))
     planTask(id, secao, vizinhos)
   }
 
@@ -48,16 +47,16 @@ export function DesfazerProvider({ children }) {
   }
 
   return (
-    <DesfazerContext.Provider value={{ excluir, planejar }}>
+    <DesfazerContext.Provider value={{ excluir, planejar, oferecerDesfazer }}>
       {children}
       <div role="status" className="pointer-events-none fixed inset-x-3 top-3 z-30 flex justify-center">
         {aviso && (
-          <div className="pointer-events-auto flex items-center gap-4 rounded-2xl bg-tinta py-2 pl-4 pr-2 text-sm text-white shadow-xl">
+          <div className="pointer-events-auto flex items-center gap-4 rounded-2xl bg-painel py-2 pl-4 pr-2 text-sm text-painel-texto shadow-xl">
             <span>{aviso.texto}</span>
             <button
               type="button"
               onClick={desfazer}
-              className="min-h-10 rounded-xl bg-white px-4 font-semibold text-tinta transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="min-h-10 rounded-xl bg-painel-texto px-4 font-semibold text-painel transition-colors hover:bg-painel-fraco focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-painel-texto"
             >
               Undo
             </button>

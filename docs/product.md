@@ -8,11 +8,17 @@ Ser uma ferramenta de apoio aos estudos e às tarefas do dia a dia.
 
 Quem abre uma lista de tarefas precisa decidir sozinho por onde começar. O app responde em poucos segundos: **em que eu devo colocar minha energia agora?**
 
-Depois da escolha, muita coisa disputa a atenção. Por isso o app também cuida do foco e, nas próximas entregas, da revisão do que foi estudado. Esta página descreve só o que já está no ar, e o que vem está em [`roadmap.md`](roadmap.md).
+Depois da escolha, muita coisa disputa a atenção. Por isso o app também cuida do foco e da revisão do que foi estudado. Esta página descreve só o que já está no ar, e o que vem está em [`roadmap.md`](roadmap.md).
 
 ## Funcionalidades e regras
 
 O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas aparecem como "Dec 23".
+
+### Navegação
+
+- Uma barra no topo leva às partes do app com um toque: **Tasks**, **Goals**, **Review** e **Summary**. A atual fica destacada.
+- A engrenagem, ao lado da barra, guarda só configurações: exportar, importar e sobre.
+- As telas de dentro, como a de uma tarefa ou de um assunto, têm a seta de voltar no lugar da barra.
 
 ### Lista (`/`)
 
@@ -53,6 +59,39 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - No fim de cada período há três bipes, notificação do sistema e vibração no Android. Negar a permissão só tira a notificação.
 - Com a tela do celular apagada, o aviso chega quando a pessoa volta ao app.
 
+### Metas (`/goals`)
+
+- Uma meta tem nome e período: semana, mês ou ano, o atual ou o próximo. A data em que ele termina fica à vista.
+- As etapas entram coladas em uma lista, uma por linha. Uma linha que começa com `#` dá nome a um módulo. O app mostra quantos módulos e etapas encontrou antes de gravar. O limite é de 500 etapas, com 200 caracteres cada.
+- O ritmo vai de 1 a 3 etapas por dia, nos dias da semana escolhidos. A sugestão é 1 por dia, de segunda a sexta. Sem ritmo, nada vai para Today sozinho.
+- Nos dias do ritmo, a próxima etapa aparece em Today como uma tarefa comum, com o nome da meta. As que já estão abertas contam, então os dias parados não se acumulam.
+- Levar a etapa para Later ou excluir a tarefa tira a etapa do dia. Ela volta no próximo dia do ritmo.
+- Concluir a tarefa marca a etapa, e marcar a etapa conclui a tarefa. Excluir uma tarefa concluída não desfaz a etapa.
+- "One more step" traz mais uma etapa. "Pause" para o ritmo e esconde a previsão.
+- A meta mostra o progresso, quantas etapas cabem na semana e quando deve terminar. Se a previsão passa do período, o app mostra as duas datas e não muda o ritmo.
+- A última etapa oferece "Complete goal". Uma meta com o período encerrado vai para "Not finished" e espera a decisão da pessoa.
+- Excluir uma meta, um módulo ou uma etapa oferece Undo por 8 segundos. As tarefas já criadas continuam.
+
+### Revisão (`/review`)
+
+- Traz 635 cartões prontos: redes, Docker, Git, engenharia de software, estruturas de dados, sistemas operacionais, nuvem, banco de dados, segurança, linguagens e desenvolvimento full stack. O cartão fica em português, e os botões, em inglês.
+- Abre em um catálogo, com um bloco por assunto e um para todos. Cada bloco mostra quantos cartões existem e quantos vencem hoje.
+- Tocar em um bloco abre as escolhas da sessão: tema, nível, formato, quantidade e tempo. Todos os temas ficam à vista, com a quantidade de cartões. O app lembra das últimas escolhas, menos do tema.
+- Cada assunto e cada tema trazem uma explicação breve, em português: o que é e por que importa no trabalho. Quem nunca viu o conceito sabe do que se trata antes de responder.
+- O tempo por questão começa desligado. Ligado, dá 15 segundos em "True or false" e 30 nos outros, e pausa com o app fora da tela. No fim, conta como erro e mostra a explicação. Em "Flashcards", ele só vira o cartão.
+- Os níveis são "Beginner", "Intermediate" e "Advanced". Em "For you", o app usa as respostas anteriores: traz o básico até a pessoa ficar firme nele, depois o intermediário e o avançado, e volta ao básico se ela passar a errar. Isso é medido em cada assunto.
+- Formatos: "Flashcards", "Multiple choice" e "True or false". As perguntas abertas só entram em "Flashcards", e o app diz quantas ficaram de fora.
+- Entram primeiro os cartões vencidos, depois os novos e, se sobrar espaço, os de treino.
+- Toda resposta mostra o motivo de cada alternativa, no acerto e no erro, com a fonte.
+- Acertar leva o cartão para 3, 7, 15, 30 e 60 dias. Errar traz de volta no dia seguinte e também no fim da sessão.
+- Só a primeira resposta da sessão muda a data. Em "True or false", o acerto leva até 7 dias, porque metade dos chutes acerta.
+- O treino é avisado na tela e não muda a data.
+- Depois de responder, a pessoa pode trocar o nível do cartão. Na tela do assunto, pode escondê-lo, e o catálogo permite mostrá-lo de novo.
+- **Your cards** (`/cards`) importa um arquivo com os cartões da pessoa. Antes de gravar, o app mostra quantos são novos, alterados e repetidos. Há um arquivo de exemplo para baixar.
+- Um cartão importado entra no assunto que já existe, como Docker, e um assunto novo ganha o próprio bloco. Ele nunca troca um cartão que vem com o app.
+- Importar de novo atualiza o texto e mantém a data de revisão. Excluir um cartão ou um assunto importado tem "Undo" por 8 segundos.
+- Sair no meio mantém as respostas dadas. O fim mostra os acertos de primeira e o que vale reler.
+
 ### Prazo e repetição
 
 - O prazo é só a data. A repetição existe apenas com prazo: todo dia, dias úteis, toda semana ou todo mês.
@@ -62,12 +101,26 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - Uma tarefa mensal do dia 31 usa o último dia dos meses curtos e volta ao dia 31 depois.
 - Reabrir remove a próxima se ninguém mexeu nela. Se alguém mexeu, as duas ficam.
 
+### Resumo da semana (`/resumo`)
+
+- Mostra o tempo de foco e as tarefas concluídas na semana, minutos por dia e tudo o que foi feito.
+- Tarefas de mesmo título ficam em uma linha ("5 times", "50 min"). As que só tiveram foco aparecem como "Not completed", e as excluídas, como "Deleted".
+
+### Calendário das metas (`/goals/calendar`)
+
+- Mostra um mês por vez, com as etapas de todas as metas. A semana começa na segunda-feira.
+- Uma bolinha cheia marca o dia com etapas feitas, e uma vazada, o dia com etapas previstas.
+- Escolher um dia lista as etapas dele. Pelo teclado, as setas andam por dia e semana, e Page Up e Page Down, por mês.
+- As datas previstas são calculadas na hora, a partir do ritmo. O calendário só mostra: para mudar a ordem, a pessoa reordena as etapas na meta.
+
 ### Menu da engrenagem
 
-- **Weekly summary** (`/resumo`): tempo de foco e tarefas concluídas na semana, minutos por dia e tudo o que foi feito.
-  Tarefas de mesmo título ficam em uma linha ("5 times", "50 min"). As que só tiveram foco aparecem como "Not completed", e as excluídas, como "Deleted".
+- **Colors** troca as cores do app, com uma amostra de cada tema: "Gray" (o padrão), "Light", "Dark" e "Dracula". Vale na hora, em todas as abas, e fica guardado no aparelho.
 - **Export** baixa uma cópia em JSON. **Import** mostra uma prévia e oferece Merge ou Replace.
 - Merge nunca altera uma tarefa que já existe. Replace pede confirmação e guarda a lista anterior.
+- A cópia leva também as metas. Merge acrescenta só as novas, e Replace troca todas e guarda as anteriores. Uma cópia antiga, sem metas, não mexe nas atuais.
+- A cópia leva os cartões da pessoa, e nenhum é apagado. No mesmo cartão, Merge mantém o texto do aparelho, e Replace usa o da cópia.
+- A cópia leva também o progresso da revisão. Nos dois modos, vale a revisão mais recente de cada cartão, e nenhuma é apagada.
 - **About** (`/sobre`): como usar.
 
 ### App instalado
@@ -79,8 +132,8 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 | Item | Motivo |
 | ---- | ------ |
-| Login e sincronização | Em especificação (decisão 29). Até lá, exportar e importar leva as tarefas de um aparelho a outro |
-| Aviso com o app fechado | Exige servidor e Web Push |
+| Login e sincronização | Adiados, sem data (decisão 42). Até lá, exportar e importar leva as tarefas de um aparelho a outro |
+| Aviso com o app fechado | Exige servidor e Web Push. Para as metas, está na [especificação 9](specs/09-goals.md) |
 | Prazo com hora | Sem aviso com o app fechado, a hora prometeria mais do que entrega |
 | Etiquetas e projetos | Organizam mais, sem ajudar a escolher o que fazer agora |
 | Filtros na lista | Today já separa o que importa |

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { arrastarComToque, comTarefas, tarefasSalvas } from './helpers'
+import { arrastarComToque, comTarefas, prepararRevisao, respostaCerta, tarefasSalvas } from './helpers'
 
 const ordemSalva = async (page) => (await tarefasSalvas(page)).map((t) => t.title)
 
@@ -19,6 +19,19 @@ test.describe('reordenar com o dedo (celular)', () => {
       page.getByRole('button', { name: 'Drag: Primeira' }),
     )
     await expect.poll(() => ordemSalva(page)).toEqual(['Terceira', 'Primeira', 'Segunda'])
+  })
+
+  test('segurar e arrastar muda a ordem das etapas de uma meta', async ({ page }) => {
+    await page.evaluate(() => {
+      const etapas = ['One', 'Two', 'Three'].map((titulo) => ({ id: titulo, titulo, feitaEm: null }))
+      const meta = { id: 'm', nome: 'Course', periodo: 'ano', fimDoPeriodo: '2099-12-31', ritmo: null, modulos: [{ id: 'x', nome: '', etapas }] }
+      localStorage.setItem('metas', JSON.stringify([meta]))
+    })
+    await page.goto('/goals/m')
+    await page.getByRole('button', { name: 'Edit steps' }).tap()
+    await arrastarComToque(page, page.getByRole('button', { name: 'Drag: Three' }), page.getByRole('button', { name: 'Drag: One' }))
+    const ordem = () => page.evaluate(() => JSON.parse(localStorage.getItem('metas'))[0].modulos[0].etapas.map(({ id }) => id))
+    await expect.poll(ordem).toEqual(['Three', 'One', 'Two'])
   })
 
   test('UC-11: segurar e arrastar leva a tarefa de Later para Today', async ({ page }) => {
@@ -50,4 +63,20 @@ test.describe('reordenar com o dedo (celular)', () => {
       .poll(async () => (await tarefasSalvas(page))[0].subtasks.map((s) => s.title))
       .toEqual(['Passo B', 'Passo A'])
   })
+})
+
+test.describe('revisar com o dedo (celular)', () => {
+  for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
+    test(`CU-01: uma sessão inteira só com toque, em ${formato}`, async ({ page }) => {
+      const total = await prepararRevisao(page, { tema: 'DNS', formato })
+      await page.getByRole('button', { name: 'Start' }).tap()
+      for (let feitos = 0; feitos < total; feitos += 1) {
+        await expect(page.getByText(`${feitos} of ${total} done`)).toBeVisible()
+        if (formato === 'flashcards') await page.getByRole('button', { name: 'Show answer' }).tap()
+        await (await respostaCerta(page, formato)).tap()
+        if (formato !== 'flashcards') await page.getByRole('button', { name: 'Next' }).tap()
+      }
+      await expect(page.getByText(`${total} of ${total} right the first time`)).toBeVisible()
+    })
+  }
 })

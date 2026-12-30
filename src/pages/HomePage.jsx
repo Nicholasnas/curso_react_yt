@@ -1,10 +1,12 @@
 import Tasks from "../components/Tasks.jsx";
 import AddTask from "../components/AddTask.jsx";
 import EmAndamento from "../components/EmAndamento.jsx";
-import MenuConfiguracoes from "../components/MenuConfiguracoes.jsx";
+import BarraDoApp from "../components/BarraDoApp.jsx";
 import Title from "../components/Title.jsx";
 import { useAgora } from "../hooks/useAgora.js";
 import { diaDaSemanaEData, diaLocal } from "../lib/datas.js";
+import { metaDaEtapa } from "../metas/ligacao.js";
+import { useMetas } from "../metas/metasContexto.js";
 import { timerDe } from "../pomodoro/timers.js";
 import { useTimers } from "../pomodoro/usePomodoro.js";
 import { useAcoesComDesfazer } from "../tasks/desfazerContexto.js";
@@ -14,6 +16,7 @@ function HomePage(){
   const { tasks, getTask, addTask, toggleTask } = useTasks();
   const { planejar } = useAcoesComDesfazer();
   const { timers } = useTimers();
+  const { metas } = useMetas();
   const hoje = diaLocal(useAgora());
   const emAndamento = timers.ativa === null ? undefined : getTask(timers.ativa);
 
@@ -29,13 +32,12 @@ function HomePage(){
       }`}
     >
       <div className="space-y-5 lg:col-start-2">
-        <header className="flex items-center justify-between gap-3">
-          <Title>{diaDaSemanaEData(hoje)}</Title>
-          <MenuConfiguracoes />
-        </header>
+        <BarraDoApp />
+        <Title>{diaDaSemanaEData(hoje)}</Title>
         <AddTask hoje={hoje} onTaskSubmit={addTask} />
         <Tasks tasks={tasks}
           andamentoDe={andamentoDe}
+          metaDe={({ stepId }) => metaDaEtapa(metas, stepId)?.nome}
           onTaskClick={toggleTask}
           onPlan={planejar}
           />

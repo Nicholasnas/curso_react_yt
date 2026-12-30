@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { criarCopia } from '@/backup/backup'
 import { criarFoco } from '@/focos/focos'
+import { metaDeTeste } from '../../helpers/metas'
 import { renderApp } from '../../helpers/renderApp'
 
 const NOW = '2026-12-23T12:00:00.000Z'
@@ -98,5 +99,106 @@ describe('Seus dados', () => {
     await escolher(grande)
     expect(await screen.findByText('The file is larger than 5 MB.')).toBeInTheDocument()
     expect(grande.text).not.toHaveBeenCalled()
+  })
+
+  describe('cartões da pessoa', () => {
+    const cartao = (id, pergunta) => ({ id, assunto: 'git', pergunta, resposta: 'R' })
+    const comCartoes = arquivo(criarCopia({ tasks: doArquivo, focos: [], cartoes: [cartao('x', 'Da cópia'), cartao('y', 'Nova')], nowIso: NOW }))
+    const perguntas = () => ler('cartoes').map(({ pergunta }) => pergunta)
+    beforeEach(() => localStorage.setItem('cartoes', JSON.stringify([cartao('w', 'Só aqui'), cartao('x', 'Do aparelho')])))
+
+    it('Merge mantém os do aparelho e acrescenta os novos', async () => {
+      await escolher(comCartoes)
+      expect(await screen.findByText(/It also has 2 of your own cards\./)).toBeInTheDocument()
+      fireEvent.click(botao('Merge'))
+      expect(perguntas()).toEqual(['Só aqui', 'Do aparelho', 'Nova'])
+    })
+
+    it('Replace usa o texto da cópia, sem apagar nenhum', async () => {
+      await escolher(comCartoes)
+      fireEvent.click(await screen.findByRole('button', { name: 'Replace' }))
+      fireEvent.click(botao('Yes, replace all'))
+      expect(perguntas()).toEqual(['Só aqui', 'Da cópia', 'Nova'])
+    })
+  })
+
+  describe('metas', () => {
+    const meta = (id, nome) => metaDeTeste({ id, nome, ritmo: null })
+    const nomes = () => ler('metas').map(({ nome }) => nome)
+    const comMetas = (metas) => arquivo(criarCopia({ tasks: doArquivo, focos: [], metas, nowIso: NOW }))
+    beforeEach(() => localStorage.setItem('metas', JSON.stringify([meta('m', 'Mine')])))
+
+    it('Merge mantém a que já existe e acrescenta as novas', async () => {
+      await escolher(comMetas([meta('m', 'From file'), meta('n', 'New')]))
+      expect(await screen.findByText(/It also has 2 goals\./)).toBeInTheDocument()
+      await userEvent.click(botao('Merge'))
+      expect(nomes()).toEqual(['Mine', 'New'])
+    })
+
+    it('Replace troca as metas e guarda as anteriores', async () => {
+      await escolher(comMetas([meta('n', 'New')]))
+      await userEvent.click(await screen.findByRole('button', { name: 'Replace' }))
+      await userEvent.click(botao('Yes, replace all'))
+      expect(nomes()).toEqual(['New'])
+      expect(ler('metas_backup').map(({ nome }) => nome)).toEqual(['Mine'])
+    })
+
+    it.each(['Merge', 'Replace'])('uma cópia antiga mantém as metas, em %s', async (modo) => {
+      await escolher(arquivo())
+      await userEvent.click(await screen.findByRole('button', { name: modo }))
+      if (modo === 'Replace') await userEvent.click(botao('Yes, replace all'))
+      expect(nomes()).toEqual(['Mine'])
+    })
+  })
+
+  describe('revisão de cartões', () => {
+    const registro = (ultima, passo) => ({ passo, proxima: '2027-01-10', ultima, vezes: 1, erros: 0 })
+    const comRevisoes = (extra) => arquivo(criarCopia({ tasks: doArquivo, focos: [], nowIso: NOW, ...extra }))
+
+    it('Exportar leva o progresso, sem o texto dos cartões', async () => {
+      localStorage.setItem('revisoes', JSON.stringify({ d01: registro('2026-12-23', 1) }))
+      let blob
+      URL.createObjectURL = vi.fn((b) => ((blob = b), 'blob:x'))
+      URL.revokeObjectURL = vi.fn()
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+      renderApp('/')
+      fireEvent.click(botao('Settings'))
+      fireEvent.click(botao('Export'))
+      const conteudo = JSON.parse(await blob.text())
+      expect(conteudo.revisoes).toEqual({ d01: registro('2026-12-23', 1) })
+      expect(JSON.stringify(conteudo)).not.toContain('alternativas')
+    })
+
+    it.each(['juntar', 'substituir'])('ao %s, fica a revisão mais recente de cada cartão', async (modo) => {
+      localStorage.setItem('revisoes', JSON.stringify({ a: registro('2026-12-20', 1), b: registro('2026-12-28', 1) }))
+      await escolher(comRevisoes({ revisoes: { a: registro('2026-12-25', 3), b: registro('2026-12-01', 3) } }))
+      expect(await screen.findByText(/It also has 2 reviewed cards\./)).toBeInTheDocument()
+      if (modo === 'juntar') await userEvent.click(botao('Merge'))
+      else {
+        await userEvent.click(botao('Replace'))
+        await userEvent.click(botao('Yes, replace all'))
+      }
+      expect(ler('revisoes')).toMatchObject({ a: { passo: 3 }, b: { passo: 1 } })
+    })
+
+    it('uma cópia antiga não apaga o progresso', async () => {
+      localStorage.setItem('revisoes', JSON.stringify({ a: registro('2026-12-20', 1) }))
+      await escolher(arquivo())
+      await userEvent.click(await screen.findByRole('button', { name: 'Merge' }))
+      expect(ler('revisoes')).toEqual({ a: registro('2026-12-20', 1) })
+      expect(ler('revisao_preferencias')).toBeNull()
+    })
+
+    it('se o progresso não couber, avisa', async () => {
+      await escolher(comRevisoes({ revisoes: { a: registro('2026-12-25', 3) } }))
+      vi.spyOn(console, 'error').mockImplementation(() => {})
+      const original = Storage.prototype.setItem
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (chave, valor) {
+        if (chave === 'revisoes') throw new Error('QuotaExceeded')
+        return original.call(this, chave, valor)
+      })
+      await userEvent.click(await screen.findByRole('button', { name: 'Merge' }))
+      expect(screen.getByText('Tasks imported, but there was no space for the card reviews.')).toBeInTheDocument()
+    })
   })
 })

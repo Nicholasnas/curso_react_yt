@@ -1,0 +1,67 @@
+import { useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import Button from "../Button";
+import { FOLHA } from "../folha";
+import TextoComCodigo from "./TextoComCodigo";
+
+function respostaDe({ tipo, alternativas, resposta }) {
+  if (tipo === "aberta") return { texto: resposta, motivo: "" };
+  return alternativas.find(({ certa }) => certa);
+}
+
+export default function FimDaSessao({ sessao: { total, errados }, onNova }) {
+  const navigate = useNavigate();
+  const titulo = useRef(null);
+
+  useEffect(() => titulo.current.focus(), []);
+
+  return (
+    <div className={`${FOLHA} space-y-4 p-4 sm:p-5`}>
+      <div>
+        <h2 ref={titulo} tabIndex={-1} className="text-lg font-semibold outline-none">
+          Session complete
+        </h2>
+        <p className="text-tinta-fraca">
+          {total - errados.length} of {total} right the first time
+        </p>
+      </div>
+
+      {errados.length === 0 ? (
+        <p>No mistakes this time.</p>
+      ) : (
+        <div>
+          <h3 id="reler" className="font-semibold">
+            Worth reading again
+          </h3>
+          <ul aria-labelledby="reler" lang="pt-BR" className="divide-y divide-apagado text-sm">
+            {errados.map((cartao) => {
+              const { texto, motivo } = respostaDe(cartao);
+              return (
+                <li key={cartao.id} className="space-y-1 break-words py-3">
+                  <p className="font-medium">
+                    <TextoComCodigo texto={cartao.pergunta} />
+                  </p>
+                  <p>
+                    <TextoComCodigo texto={texto} />
+                  </p>
+                  {motivo !== "" && (
+                    <p className="text-tinta-fraca">
+                      <TextoComCodigo texto={motivo} />
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-2">
+        <Button onClick={() => navigate("/")}>Back to tasks</Button>
+        <Button variante="principal" onClick={onNova}>
+          New session
+        </Button>
+      </div>
+    </div>
+  );
+}

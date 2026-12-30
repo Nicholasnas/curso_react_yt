@@ -1,0 +1,13 @@
+export const NOMES_DOS_NIVEIS = {
+  iniciante: "Beginner",
+  intermediario: "Intermediate",
+  avancado: "Advanced",
+};
+
+export const CAMPO =
+  "min-h-10 w-full min-w-0 cursor-pointer rounded-xl border-r-8 border-transparent bg-fundo px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta";
+
+// Nome usado no endereço: /review/all
+export const TODOS_OS_ASSUNTOS = "all";
+
+export const contarCartoes = (total) => `${total} ${total === 1 ? "card" : "cards"}`;

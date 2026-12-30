@@ -30,7 +30,7 @@ export default function SomDoFoco() {
             aria-label="Volume"
             value={som.volume}
             onChange={(evento) => mudarSom({ volume: Number(evento.target.value) })}
-            className="h-10 min-w-0 flex-1 cursor-pointer accent-tinta"
+            className="h-10 min-w-0 flex-1 cursor-pointer accent-destaque"
           />
         </label>
       )}

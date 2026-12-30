@@ -60,12 +60,77 @@ async function conferir(page) {
   expect(problemas).toEqual({ sobraNaLargura: 0, poucoContraste: [], botoesPequenos: [] })
 }
 
-for (const largura of [320, 375, 1024, 1280]) {
-  test(`em ${largura} px, nada transborda, os textos têm contraste e os botões têm 40 px`, async ({ page }) => {
+async function conferirRevisao(page) {
+  await page.goto('/review/docker')
+  await page.getByRole('button', { name: 'Hide this topic' }).click()
+  await page.getByText('Hidden topics').click()
+  await conferir(page)
+  await page.getByRole('link', { name: /^React/ }).click()
+  await page.getByText('On', { exact: true }).click()
+  await conferir(page)
+  for (const [formato, resposta] of [['Flashcards', 'Show answer'], ['True or false', 'True'], ['Multiple choice', null]]) {
+    await page.getByText(formato, { exact: true }).click()
+    await page.getByRole('button', { name: 'Start' }).click()
+    await conferir(page)
+    const botoes = resposta ? page.getByRole('button', { name: resposta }) : page.getByRole('listitem').getByRole('button').first()
+    await botoes.click()
+    await conferir(page)
+    await page.getByRole('button', { name: 'End session' }).click()
+  }
+}
+
+async function conferirCartoes(page) {
+  await page.goto('/cards')
+  await conferir(page)
+  const cartoes = ['x'.repeat(200), 'Qual é a rede padrão?'].map((pergunta, i) => ({ id: `${i}`, assunto: 'y'.repeat(60), pergunta, resposta: 'R' }))
+  const arquivo = { name: 'cards.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ cartoes: [...cartoes, {}] })) }
+  await page.getByLabel('Choose file').setInputFiles(arquivo)
+  await expect(page.getByText('2 new, 0 changed, 0 repeated.')).toBeVisible()
+  await conferir(page)
+  await page.getByRole('button', { name: 'Import' }).click()
+  await page.getByText('Show cards').click()
+  await conferir(page)
+  await page.goto('/review')
+  await conferir(page)
+}
+
+async function conferirMetas(page) {
+  await page.goto('/goals')
+  await conferir(page)
+  await page.getByRole('button', { name: 'New goal' }).click()
+  await page.getByRole('button', { name: 'Save' }).click()
+  await page.getByLabel('Name').fill('Learn everything about React and write it down with my own words')
+  await page.getByLabel('Steps', { exact: true }).fill(`# Basics\n${'x'.repeat(200)}\nProps\n${'y'.repeat(201)}`)
+  await conferir(page)
+  await page.getByLabel('Steps', { exact: true }).fill(`# Basics\n${'x'.repeat(200)}\nProps\n# ${'z'.repeat(200)}\nState`)
+  await conferir(page)
+  await page.getByRole('button', { name: 'Save' }).click()
+  await page.getByRole('checkbox').first().check()
+  await conferir(page)
+  await page.getByRole('button', { name: 'Edit goal' }).click()
+  await page.getByRole('button', { name: 'Edit steps' }).click()
+  await conferir(page)
+  await page.goto('/goals')
+  await conferir(page)
+  await page.getByRole('link', { name: 'Calendar' }).click()
+  await conferir(page)
+  await page.goto('/')
+  await conferir(page)
+}
+
+const CASOS = [
+  ...[320, 375, 1024, 1280].map((largura) => ({ largura, tema: 'padrao' })),
+  ...['claro', 'escuro', 'dracula'].map((tema) => ({ largura: 375, tema })),
+]
+
+for (const { largura, tema } of CASOS) {
+  test(`em ${largura} px, no tema ${tema}, nada transborda, os textos têm contraste e os botões têm 40 px`, async ({ page }) => {
+    await page.addInitScript((valor) => localStorage.setItem('tema', JSON.stringify(valor)), tema)
     await page.setViewportSize({ width: largura, height: 800 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.clock.install({ time: new Date(2026, 11, 23, 9, 0) })
     await comTarefas(page, TAREFAS)
+    await expect(page.locator('html')).toHaveAttribute('data-tema', tema)
     await page.getByText(/^Completed/).click()
     await conferir(page)
     await page.getByRole('button', { name: 'Settings' }).click()
@@ -75,6 +140,9 @@ for (const largura of [320, 375, 1024, 1280]) {
       await page.goto(rota)
       await conferir(page)
     }
+    await conferirRevisao(page)
+    await conferirCartoes(page)
+    await conferirMetas(page)
     await page.goto('/task/a')
     await page.getByRole('button', { name: 'Start', exact: true }).click()
     await conferir(page)
@@ -120,7 +188,7 @@ test('quem pede menos movimento não vê nenhuma transição nem animação', as
         return animationName !== 'none' || transitionDuration.split(',').some((valor) => parseFloat(valor) > 0)
       }).length,
     )
-  for (const rota of ['/', '/task/a', '/resumo', '/sobre']) {
+  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/goals', '/goals/calendar', '/review', '/review/redes', '/cards']) {
     await page.goto(rota)
     await expect(page.getByRole('heading').first()).toBeVisible()
     expect(await animados(), rota).toBe(0)

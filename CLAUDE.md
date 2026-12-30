@@ -1,6 +1,6 @@
 # CLAUDE.md: App de tarefas (curso_react_yt)
 
-App que ajuda a decidir onde focar agora, a trabalhar em uma tarefa por vez e, nas próximas entregas, a revisar os estudos. É de uso diário e também
+App que ajuda a decidir onde focar agora, a trabalhar em uma tarefa por vez e a revisar os estudos. É de uso diário e também
 projeto de prática. Publicado na Vercel.
 
 ## Onde está cada coisa
@@ -15,6 +15,7 @@ Leia o que a tarefa pedir, antes de mudar o código:
 | `docs/guidelines.md` | Escrever código, tela ou teste: padrões obrigatórios e lista do que é estar pronto |
 | `docs/decisions.md` | Propor outro caminho: o que já foi decidido e por quê |
 | `docs/specs/` | Propor função nova (o texto vem antes do código) ou entender o que foi aprovado |
+| `docs/plans/` | Implementar o que foi aprovado: tarefas, testes e ordem de cada entrega |
 | `README.md` | Rodar, testar e publicar |
 
 Mudou o comportamento, o formato dos dados ou uma decisão? Atualize o arquivo correspondente no mesmo PR.
@@ -51,7 +52,7 @@ estiver errado, sem escolher em silêncio.
 ## Stack
 - React 19 + Vite 8, JSX, Tailwind CSS 3, React Router 7 (`react-router-dom`), dnd-kit, lucide-react, uuid.
 - Testes com Vitest + Testing Library e Playwright. Lint com oxlint.
-- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro` e `focos`.
+- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro`, `focos`, `som`, `tema`, `metas`, `metas_backup`, `revisoes`, `revisao_preferencias`, `revisoes_backup`, `cartoes` e `cartoes_backup`.
 
 ## Estado do plano
 - Etapas 1 a 6 (modelo de dados, Context, card, reordenar, detalhes e fallback de SPA): concluídas.
@@ -59,14 +60,21 @@ estiver errado, sem escolher em silêncio.
   instalável): concluídas em 23/12/2026.
 - PRD "Rotina diária em inglês", entregas 1 a 5 (app em inglês, novo visual, rotina diária, duração do foco e
   resumo, planejar arrastando): concluídas em 23/12/2026.
-- Sons, apoio ao estudo e cartões (especificações 5 a 7): a ordem e a situação ficam em `docs/roadmap.md`.
-- Etapa 7, conta e sincronização: servidor em Python com FastAPI (decisão 29), em `docs/specs/08-account-and-sync.md`.
-  Rascunho: nenhum código antes da aprovação.
+- Revisão com cartões, entregas 1, 3, 5 e 6 (catálogo, níveis, três formatos, tempo, importação e fundamentos) e a barra de navegação: feitas em 29/12/2026, ainda sem publicar.
+- Temas de cores, metas com ritmo diário (entrega 2 do plano) e calendário das metas (entrega 4): feitos em 29/12/2026, ainda sem publicar.
+- Sons, apoio ao estudo, cartões e metas (especificações 5 a 7 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
+- Etapa 7, conta e sincronização: adiada, sem data (decisão 42). O rascunho fica em `docs/specs/08-account-and-sync.md`, com servidor em Python e FastAPI.
+  Nenhum código de servidor antes de a pessoa retomar o assunto e aprovar.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.
 
 ## Produto e visual
-- Minimalista, simples e funcional, sem poluição visual. Só entra função que vai ser usada e que ajuda a
-  escolher, a focar ou a aprender (decisão 26).
+- **Simples e objetivo vem antes de completo (decisão 43).** O app nasceu para gerenciar tarefas. O que veio depois só
+  fica porque resolve um problema de quem o usa para trabalhar e estudar. Antes de propor ou escrever qualquer coisa:
+  1. Diga em uma frase qual problema ela resolve. Sem problema claro, não faça.
+  2. Veja se o que já existe resolve, ou se dá para tirar algo em vez de acrescentar.
+  3. Faça a menor versão que resolve. Opção, configuração, animação e enfeite que ninguém pediu ficam de fora.
+  4. Se houver dúvida se vale a pena, diga isso à pessoa e recomende o caminho mais simples.
+- Sem poluição visual. Só entra função que vai ser usada e que ajuda a escolher, a focar ou a aprender (decisão 26).
 - Textos do app em inglês simples e curtos, dizendo o que a pessoa pode fazer (decisão 16). Conversa, documentação,
   commits e nomes no código continuam em português. Só os arquivos de `docs/` têm nome em inglês (decisão 25).
 
@@ -77,20 +85,23 @@ estiver errado, sem escolher em silêncio.
 - Estado sempre imutável (spread, map, filter; copiar antes de sort/splice).
 - Ids nas keys (`key={task.id}`), nunca o índice.
 - Testes ficam fora de `src/`, na pasta `tests/`: `tests/unit/` (regras puras e hooks), `tests/integration/` (componentes, páginas e rotas), `tests/helpers/` (utilitários de teste), `tests/e2e/` (Playwright, navegador de verdade contra o build). Imports do código usam o alias `@/` (ex.: `@/components/Button`).
-- Antes de cada commit: `npm test`, `npm run lint` e `npm run build` sem erros; mudança de comportamento visível também roda `npm run test:e2e`.
+- Antes de cada commit: os testes dos arquivos que mudaram, sem erros. No fim de cada entrega, e sempre antes de push ou PR: `npm test`,
+  `npm run lint` e `npm run build`; mudança de comportamento visível também roda `npm run test:e2e` (decisão 36).
 - Teste no navegador o que mudou (`npm run dev`) e me diga o que conferir.
 - Nada de bibliotecas novas sem me explicar o motivo e pedir permissão (exceto dnd-kit, já aprovada para a etapa 4).
 
 ## Git e deploy
 - A Vercel publica a cada push na `main`. Uma branch por entrega, criada a partir da `main`, no formato
   `tipo/descricao-curta` (ex.: `feat/avisos-pomodoro`, `fix/selo-pendente`, `docs/readme`).
-- Push da branch só quando eu pedir (gera o link de pré-visualização da Vercel para eu testar no celular).
+- As entregas da revisão e das metas ficam só na máquina até eu aprovar o conjunto. Nelas, cada branch sai da anterior, e a última reúne tudo. No fim, um push
+  e um PR só (decisão 40).
+- Push da branch só quando eu pedir: todo push gera uma publicação na Vercel, mesmo fora da `main`.
 - Merge na `main` só quando eu pedir explicitamente.
 - O GitHub apaga a branch no merge. Não reaproveite uma branch já mesclada: crie outra a partir da `main`.
 - Commits pequenos, em português, no padrão Conventional Commits: `tipo(escopo): descrição`, no
   presente, com acentos, até 72 caracteres. Tipos: feat, fix, docs, style, refactor, perf, test, build,
   ci, chore. Etapa, tarefa e o porquê vão no corpo da mensagem.
-- PR com título no mesmo padrão e descrição com: descrição do problema, tipo de mudança, o que foi feito, como
+- PR com título no mesmo padrão e descrição com: descrição do problema, casos de uso e histórias atendidos, tipo de mudança, o que foi feito, como
   testar, resultado dos testes, checklist e observações. Item não feito fica desmarcado.
 - Nunca commite `.env`, tokens ou senhas.
 - O e-mail dos commits é o endereço privado do GitHub (`git config user.email` termina em `users.noreply.github.com`).

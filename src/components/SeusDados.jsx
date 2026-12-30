@@ -2,7 +2,19 @@ import { useState } from "react";
 import { DownloadIcon, UploadIcon } from "lucide-react";
 import Button from "./Button";
 import { LIMITE_BYTES, criarCopia, lerCopia, nomeDoArquivo } from "../backup/backup";
+import { juntarCartoes } from "../cards/model";
+import {
+  acrescentarRevisoes,
+  carregarCartoes,
+  carregarPreferencias,
+  carregarRevisoes,
+  juntarPreferencias,
+  salvarCartoes,
+  salvarPreferencias,
+} from "../cards/storage";
 import { acrescentarFocos, carregarFocos } from "../focos/storage";
+import { useMetas } from "../metas/metasContexto";
+import { guardarMetas } from "../metas/storage";
 import { guardarBackup } from "../tasks/storage";
 import { ITEM_DE_MENU } from "./itemDeMenu";
 import { useTasks } from "../tasks/TasksContext";
@@ -18,8 +30,36 @@ function baixar(texto, nome) {
 
 const contar = ({ length }) => `${length} ${length === 1 ? "task" : "tasks"}`;
 
+function contarMetas({ length } = []) {
+  return length === 0 ? "" : ` It also has ${length} ${length === 1 ? "goal" : "goals"}.`;
+}
+
+function contarRevisados(revisoes = {}) {
+  const total = Object.keys(revisoes).length;
+  return total === 0 ? "" : ` It also has ${total} reviewed ${total === 1 ? "card" : "cards"}.`;
+}
+
+function contarCartoes({ length } = []) {
+  return length === 0 ? "" : ` It also has ${length} of your own cards.`;
+}
+
+// Nenhum cartão é apagado. No mesmo id, Merge mantém o texto do aparelho e Replace usa o da cópia
+function importarCartoes(storage, cartoes, modo) {
+  const atuais = carregarCartoes(storage);
+  const juntos = juntarCartoes(atuais, cartoes);
+  return salvarCartoes(storage, modo === "substituir" ? juntos : juntarCartoes(juntos, atuais));
+}
+
+function importarRevisao(storage, { cartoes, revisoes, preferencias }, modo) {
+  const comCartoes = cartoes === undefined || importarCartoes(storage, cartoes, modo);
+  const salvas = (revisoes === undefined || acrescentarRevisoes(storage, revisoes)) && comCartoes;
+  if (preferencias === undefined) return salvas;
+  return salvarPreferencias(storage, juntarPreferencias(carregarPreferencias(storage), preferencias)) && salvas;
+}
+
 export default function SeusDados({ storage = window.localStorage }) {
   const { tasks, getTask, importTasks } = useTasks();
+  const { metas, importar: importarMetas } = useMetas();
   const [copia, setCopia] = useState(null);
   const [confirmando, setConfirmando] = useState(false);
   const [mensagem, setMensagem] = useState("");
@@ -32,7 +72,16 @@ export default function SeusDados({ storage = window.localStorage }) {
 
   function exportar() {
     const agora = new Date();
-    baixar(criarCopia({ tasks, focos: carregarFocos(storage), nowIso: agora.toISOString() }), nomeDoArquivo(agora));
+    const copiaAtual = criarCopia({
+      tasks,
+      focos: carregarFocos(storage),
+      metas,
+      cartoes: carregarCartoes(storage),
+      revisoes: carregarRevisoes(storage),
+      preferencias: carregarPreferencias(storage),
+      nowIso: agora.toISOString(),
+    });
+    baixar(copiaAtual, nomeDoArquivo(agora));
     limpar("Backup downloaded.");
   }
 
@@ -52,14 +101,23 @@ export default function SeusDados({ storage = window.localStorage }) {
     event.target.value = "";
   }
 
+  function guardarAtuais() {
+    return guardarBackup(storage, tasks) && (copia.metas === undefined || guardarMetas(storage, metas));
+  }
+
   function importar(modo) {
-    if (modo === "substituir" && !guardarBackup(storage, tasks)) {
+    if (modo === "substituir" && !guardarAtuais()) {
       limpar("Not enough space to back up your current list. Nothing was changed.");
       return;
     }
     acrescentarFocos(storage, copia.focos);
     importTasks(copia.tasks, modo);
-    limpar("Backup imported.");
+    if (copia.metas !== undefined) importarMetas(copia.metas, modo);
+    limpar(
+      importarRevisao(storage, copia, modo)
+        ? "Backup imported."
+        : "Tasks imported, but there was no space for the card reviews.",
+    );
   }
 
   const novas = copia?.tasks.filter((task) => !getTask(task.id)).length;
@@ -86,7 +144,9 @@ export default function SeusDados({ storage = window.localStorage }) {
             </p>
           ) : (
             <p>
-              This backup has {contar(copia.tasks)}, {novas} new to you.
+              This backup has {contar(copia.tasks)}, {novas} new to you.{contarMetas(copia.metas)}
+              {contarCartoes(copia.cartoes)}
+              {contarRevisados(copia.revisoes)}
             </p>
           )}
           <div className="flex flex-wrap gap-2">
@@ -99,7 +159,7 @@ export default function SeusDados({ storage = window.localStorage }) {
                 <Button variante="principal" onClick={() => importar("juntar")}>
                   Merge
                 </Button>
-                <Button className="bg-white" onClick={() => setConfirmando(true)}>
+                <Button className="bg-cartao" onClick={() => setConfirmando(true)}>
                   Replace
                 </Button>
               </>

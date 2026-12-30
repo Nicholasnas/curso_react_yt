@@ -4,12 +4,17 @@ import { cartao, comTarefas, tarefasSalvas } from './helpers'
 const PORTUGUES =
   /[áàâãéêíóôõúç]|\b(hoje|depois|tarefas?|etapas?|foco|focos|pausa|prazo|voltar|excluir|salvar|cancelar|iniciar|continuar|semana|dias?|mês|todo|toda|sobre|para|uma?|de|em|com|não)\b/i
 
+// O cartão fica no idioma em que foi escrito, e por isso é marcado com lang
 const textos = (page) =>
   page.evaluate(() => {
+    const cartoes = [...document.querySelectorAll('[lang="pt-BR"]')]
+    cartoes.forEach((el) => (el.hidden = true))
     const atributos = ['aria-label', 'title', 'placeholder', 'alt'].flatMap((nome) =>
-      [...document.querySelectorAll(`[${nome}]`)].map((el) => el.getAttribute(nome)),
+      [...document.querySelectorAll(`[${nome}]:not([lang="pt-BR"])`)].map((el) => el.getAttribute(nome)),
     )
-    return [document.title, ...document.body.innerText.split('\n'), ...atributos].filter((texto) => texto.trim() !== '')
+    const visiveis = document.body.innerText.split('\n')
+    cartoes.forEach((el) => (el.hidden = false))
+    return [document.title, ...visiveis, ...atributos].filter((texto) => texto.trim() !== '')
   })
 
 async function soEmIngles(page) {
@@ -47,6 +52,35 @@ test('UC-13: nenhuma tela mostra português, e o texto da pessoa fica como ela e
   await page.getByRole('button', { name: 'Skip to break' }).click()
   await soEmIngles(page)
   await page.getByRole('button', { name: 'Edit title' }).click()
+  await soEmIngles(page)
+
+  await page.goto('/goals')
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'New goal' }).click()
+  await page.getByLabel('Name').fill('Course')
+  await page.getByLabel('Steps', { exact: true }).fill('# One\nFirst\nSecond')
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('0 of 2 steps')).toBeVisible()
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'Edit steps' }).click()
+  await soEmIngles(page)
+  await page.goto('/goals/calendar')
+  await expect(page.getByRole('table')).toBeVisible()
+  await soEmIngles(page)
+
+  await page.goto('/cards')
+  await expect(page.getByText('Choose file')).toBeVisible()
+  await soEmIngles(page)
+
+  await page.goto('/review')
+  await expect(page.getByRole('link', { name: /^React/ })).toBeVisible()
+  await soEmIngles(page)
+  await page.getByRole('link', { name: /^React/ }).click()
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'Start' }).click()
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'Show answer' }).click()
   await soEmIngles(page)
 
   await page.goto('/')

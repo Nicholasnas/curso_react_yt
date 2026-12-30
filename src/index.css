@@ -3,8 +3,131 @@
 @tailwind utilities;
 
 @layer base {
+  :root,
+  [data-tema="padrao"] {
+    color-scheme: light;
+    --fundo: 233 237 244;
+    --cartao: 255 255 255;
+    --apagado: 211 217 228;
+    --borda: 124 135 157;
+    --sobre: 255 255 255;
+    --tinta: 23 33 58;
+    --tinta-fraca: 91 100 120;
+    --destaque: 23 33 58;
+    --destaque-forte: 46 59 92;
+    --tomate: 201 52 63;
+    --tomate-escuro: 179 36 47;
+    --tomate-fundo: 251 233 234;
+    --ambar: 245 158 11;
+    --ambar-escuro: 180 83 9;
+    --ceu: 14 165 233;
+    --ceu-escuro: 3 105 161;
+    --folha: 47 125 91;
+    --folha-escuro: 28 79 58;
+    --painel: 23 33 58;
+    --painel-descanso: 28 79 58;
+    --painel-texto: 255 255 255;
+    --painel-fraco: 211 217 228;
+    --painel-traco: 70 83 111;
+    --painel-foco: 255 127 134;
+    --painel-pausa: 127 209 169;
+  }
+
+  [data-tema="claro"] {
+    color-scheme: light;
+    --fundo: 255 255 255;
+    --cartao: 241 245 252;
+    --apagado: 219 229 246;
+    --borda: 113 128 156;
+    --sobre: 255 255 255;
+    --tinta: 20 32 58;
+    --tinta-fraca: 84 96 122;
+    --destaque: 36 86 199;
+    --destaque-forte: 27 68 159;
+    --tomate: 208 44 74;
+    --tomate-escuro: 176 31 59;
+    --tomate-fundo: 253 232 236;
+    --ambar: 245 158 11;
+    --ambar-escuro: 180 83 9;
+    --ceu: 14 165 233;
+    --ceu-escuro: 3 105 161;
+    --folha: 31 127 87;
+    --folha-escuro: 20 89 60;
+    --painel: 29 63 143;
+    --painel-descanso: 20 89 60;
+    --painel-texto: 255 255 255;
+    --painel-fraco: 213 224 245;
+    --painel-traco: 85 113 181;
+    --painel-foco: 255 151 163;
+    --painel-pausa: 134 221 178;
+  }
+
+  [data-tema="escuro"] {
+    color-scheme: dark;
+    --fundo: 15 20 29;
+    --cartao: 27 34 48;
+    --apagado: 48 58 78;
+    --borda: 118 130 155;
+    --sobre: 15 20 29;
+    --tinta: 233 237 245;
+    --tinta-fraca: 167 177 197;
+    --destaque: 138 180 255;
+    --destaque-forte: 169 200 255;
+    --tomate: 255 138 144;
+    --tomate-escuro: 255 163 168;
+    --tomate-fundo: 58 31 39;
+    --ambar: 249 182 75;
+    --ambar-escuro: 255 197 110;
+    --ceu: 92 200 245;
+    --ceu-escuro: 123 211 247;
+    --folha: 111 211 162;
+    --folha-escuro: 140 224 182;
+    --painel: 42 54 80;
+    --painel-descanso: 30 70 56;
+    --painel-texto: 255 255 255;
+    --painel-fraco: 201 210 227;
+    --painel-traco: 86 100 138;
+    --painel-foco: 255 138 144;
+    --painel-pausa: 127 209 169;
+  }
+
+  [data-tema="dracula"] {
+    color-scheme: dark;
+    --fundo: 40 42 54;
+    --cartao: 52 55 70;
+    --apagado: 68 71 90;
+    --borda: 124 140 192;
+    --sobre: 33 34 44;
+    --tinta: 248 248 242;
+    --tinta-fraca: 188 194 220;
+    --destaque: 189 147 249;
+    --destaque-forte: 208 178 251;
+    --tomate: 255 121 198;
+    --tomate-escuro: 255 154 212;
+    --tomate-fundo: 75 48 72;
+    --ambar: 255 184 108;
+    --ambar-escuro: 255 201 143;
+    --ceu: 139 233 253;
+    --ceu-escuro: 168 239 254;
+    --folha: 80 250 123;
+    --folha-escuro: 124 251 155;
+    --painel: 76 63 115;
+    --painel-descanso: 43 84 69;
+    --painel-texto: 248 248 242;
+    --painel-fraco: 218 213 238;
+    --painel-traco: 122 107 170;
+    --painel-foco: 255 121 198;
+    --painel-pausa: 80 250 123;
+  }
+
   body {
     @apply bg-fundo text-tinta antialiased;
+  }
+
+  /* O navegador pinta os campos com um cinza próprio nos temas escuros */
+  input,
+  textarea {
+    @apply bg-transparent;
   }
 
   @media (prefers-reduced-motion: reduce) {
