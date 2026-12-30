@@ -8,7 +8,7 @@ Ser uma ferramenta de apoio aos estudos e às tarefas do dia a dia.
 
 Quem abre uma lista de tarefas precisa decidir sozinho por onde começar. O app responde em poucos segundos: **em que eu devo colocar minha energia agora?**
 
-Depois da escolha, muita coisa disputa a atenção. Por isso o app também cuida do foco e, nas próximas entregas, da revisão do que foi estudado. Esta página descreve só o que já está no ar, e o que vem está em [`roadmap.md`](roadmap.md).
+Depois da escolha, muita coisa disputa a atenção. Por isso o app também cuida do foco e da revisão do que foi estudado. Esta página descreve só o que já está no ar, e o que vem está em [`roadmap.md`](roadmap.md).
 
 ## Funcionalidades e regras
 
@@ -53,6 +53,20 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - No fim de cada período há três bipes, notificação do sistema e vibração no Android. Negar a permissão só tira a notificação.
 - Com a tela do celular apagada, o aviso chega quando a pessoa volta ao app.
 
+### Revisão (`/review`)
+
+- Traz 405 cartões prontos: redes, Docker, Git, linguagens e desenvolvimento full stack. O cartão fica em português, e os botões, em inglês.
+- Antes de começar, a pessoa escolhe assunto, tema, nível, formato e quantidade. O app lembra das últimas escolhas e mostra quantos cartões existem e quantos vencem hoje.
+- Os níveis são "Beginner", "Intermediate" e "Advanced". Em "For you", o app usa as respostas anteriores: traz o básico até a pessoa ficar firme nele, depois o intermediário e o avançado, e volta ao básico se ela passar a errar. Isso é medido em cada assunto.
+- Formatos: "Flashcards", "Multiple choice" e "True or false". As perguntas abertas só entram em "Flashcards", e o app diz quantas ficaram de fora.
+- Entram primeiro os cartões vencidos, depois os novos e, se sobrar espaço, os de treino.
+- Toda resposta mostra o motivo de cada alternativa, no acerto e no erro, com a fonte.
+- Acertar leva o cartão para 3, 7, 15, 30 e 60 dias. Errar traz de volta no dia seguinte e também no fim da sessão.
+- Só a primeira resposta da sessão muda a data. Em "True or false", o acerto leva até 7 dias, porque metade dos chutes acerta.
+- O treino é avisado na tela e não muda a data.
+- Depois de responder, a pessoa pode trocar o nível do cartão. Na tela de início, pode esconder um assunto e mostrá-lo de novo.
+- Sair no meio mantém as respostas dadas. O fim mostra os acertos de primeira e o que vale reler.
+
 ### Prazo e repetição
 
 - O prazo é só a data. A repetição existe apenas com prazo: todo dia, dias úteis, toda semana ou todo mês.
@@ -64,10 +78,12 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 ### Menu da engrenagem
 
+- **Review cards** (`/review`): a revisão dos estudos.
 - **Weekly summary** (`/resumo`): tempo de foco e tarefas concluídas na semana, minutos por dia e tudo o que foi feito.
   Tarefas de mesmo título ficam em uma linha ("5 times", "50 min"). As que só tiveram foco aparecem como "Not completed", e as excluídas, como "Deleted".
 - **Export** baixa uma cópia em JSON. **Import** mostra uma prévia e oferece Merge ou Replace.
 - Merge nunca altera uma tarefa que já existe. Replace pede confirmação e guarda a lista anterior.
+- A cópia leva também o progresso da revisão. Nos dois modos, vale a revisão mais recente de cada cartão, e nenhuma é apagada.
 - **About** (`/sobre`): como usar.
 
 ### App instalado

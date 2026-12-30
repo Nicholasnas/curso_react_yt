@@ -4,12 +4,19 @@ import { cartao, comTarefas, tarefasSalvas } from './helpers'
 const PORTUGUES =
   /[áàâãéêíóôõúç]|\b(hoje|depois|tarefas?|etapas?|foco|focos|pausa|prazo|voltar|excluir|salvar|cancelar|iniciar|continuar|semana|dias?|mês|todo|toda|sobre|para|uma?|de|em|com|não)\b/i
 
+// O cartão fica no idioma em que foi escrito, e por isso é marcado com lang
 const textos = (page) =>
   page.evaluate(() => {
+    const cartoes = [...document.querySelectorAll('[lang="pt-BR"]')]
+    // O seletor lista também as opções escondidas, então o tema sai pelo texto
+    const temas = new Set(cartoes.filter((el) => el.matches('option')).map((el) => el.textContent.trim()))
+    cartoes.forEach((el) => (el.hidden = true))
     const atributos = ['aria-label', 'title', 'placeholder', 'alt'].flatMap((nome) =>
       [...document.querySelectorAll(`[${nome}]`)].map((el) => el.getAttribute(nome)),
     )
-    return [document.title, ...document.body.innerText.split('\n'), ...atributos].filter((texto) => texto.trim() !== '')
+    const visiveis = document.body.innerText.split('\n').filter((texto) => !temas.has(texto.trim()))
+    cartoes.forEach((el) => (el.hidden = false))
+    return [document.title, ...visiveis, ...atributos].filter((texto) => texto.trim() !== '')
   })
 
 async function soEmIngles(page) {
@@ -47,6 +54,16 @@ test('UC-13: nenhuma tela mostra português, e o texto da pessoa fica como ela e
   await page.getByRole('button', { name: 'Skip to break' }).click()
   await soEmIngles(page)
   await page.getByRole('button', { name: 'Edit title' }).click()
+  await soEmIngles(page)
+
+  await page.goto('/review')
+  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
+  await soEmIngles(page)
+  await page.getByLabel('Topic').selectOption('React')
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'Start' }).click()
+  await soEmIngles(page)
+  await page.getByRole('button', { name: 'Show answer' }).click()
   await soEmIngles(page)
 
   await page.goto('/')

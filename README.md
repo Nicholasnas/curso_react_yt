@@ -1,6 +1,6 @@
 # Gerenciador de Tarefas
 
-App de tarefas que ajuda a decidir onde focar agora e a trabalhar em uma coisa por vez, com pausas. Feito em
+App de tarefas que ajuda a decidir onde focar agora, a trabalhar em uma coisa por vez e a revisar os estudos. Feito em
 React 19 + Vite e publicado na Vercel. Não tem servidor: as tarefas ficam no navegador e nunca saem do
 aparelho. A interface é em inglês simples.
 
@@ -35,10 +35,17 @@ aparelho. A interface é em inglês simples.
 - Recolhe em "Completed" o que foi feito em dias anteriores, separado por dia.
 - O resumo da semana (`/resumo`) mostra o tempo de foco, o que foi concluído e os minutos por dia.
 
+**Lembrar do que estudou**
+
+- Em `/review` há 405 cartões prontos de redes, Docker, Git, linguagens e desenvolvimento full stack, em três níveis.
+- Responde como flashcard, múltipla escolha ou verdadeiro ou falso, sempre com o motivo de cada alternativa.
+- Cada cartão volta em 1, 3, 7, 15, 30 e 60 dias, conforme a resposta.
+
 **Proteger os dados**
 
 - "Undo" fica disponível por 8 segundos depois de excluir.
 - O menu da engrenagem exporta uma cópia em JSON e a importa, juntando com a lista ou substituindo tudo.
+  O progresso da revisão vai junto.
 - Abas abertas ao mesmo tempo mostram sempre a mesma lista.
 
 **Usar no celular**

@@ -60,6 +60,23 @@ async function conferir(page) {
   expect(problemas).toEqual({ sobraNaLargura: 0, poucoContraste: [], botoesPequenos: [] })
 }
 
+async function conferirRevisao(page) {
+  await page.goto('/review')
+  await page.getByLabel('Topic').selectOption('Docker')
+  await page.getByRole('button', { name: 'Hide this topic' }).click()
+  await page.getByText('Hidden topics').click()
+  await page.getByLabel('Topic').selectOption('React')
+  await conferir(page)
+  for (const [formato, resposta] of [['Flashcards', 'Show answer'], ['True or false', 'True'], ['Multiple choice', null]]) {
+    await page.getByText(formato, { exact: true }).click()
+    await page.getByRole('button', { name: 'Start' }).click()
+    await conferir(page)
+    await (resposta ? page.getByRole('button', { name: resposta }) : page.getByRole('listitem').getByRole('button').first()).click()
+    await conferir(page)
+    await page.getByRole('button', { name: 'End session' }).click()
+  }
+}
+
 for (const largura of [320, 375, 1024, 1280]) {
   test(`em ${largura} px, nada transborda, os textos têm contraste e os botões têm 40 px`, async ({ page }) => {
     await page.setViewportSize({ width: largura, height: 800 })
@@ -75,6 +92,7 @@ for (const largura of [320, 375, 1024, 1280]) {
       await page.goto(rota)
       await conferir(page)
     }
+    await conferirRevisao(page)
     await page.goto('/task/a')
     await page.getByRole('button', { name: 'Start', exact: true }).click()
     await conferir(page)
@@ -120,7 +138,7 @@ test('quem pede menos movimento não vê nenhuma transição nem animação', as
         return animationName !== 'none' || transitionDuration.split(',').some((valor) => parseFloat(valor) > 0)
       }).length,
     )
-  for (const rota of ['/', '/task/a', '/resumo', '/sobre']) {
+  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/review']) {
     await page.goto(rota)
     await expect(page.getByRole('heading').first()).toBeVisible()
     expect(await animados(), rota).toBe(0)

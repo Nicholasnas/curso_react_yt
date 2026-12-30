@@ -1,0 +1,92 @@
+import { expect, test } from '@playwright/test'
+import { cartaoDaTela, comTarefas, prepararRevisao, respostaCerta, tarefasSalvas } from './helpers'
+
+const ehArquivoDeCartoes = (corpo) => corpo.includes('redes-roteador-olha')
+const revisoesSalvas = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('revisoes')))
+
+for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
+  test(`CU-01: uma sessão inteira só com o teclado, em ${formato}`, async ({ page }) => {
+    const violacoes = []
+    page.on('console', (aviso) => aviso.text().includes('Content Security Policy') && violacoes.push(aviso.text()))
+    await comTarefas(page, [{ id: 'a', title: 'Read' }])
+    const total = await prepararRevisao(page, { assunto: 'redes', tema: 'DNS', formato })
+
+    await page.getByRole('button', { name: 'Start' }).focus()
+    await page.keyboard.press('Enter')
+    for (let feitos = 0; feitos < total; feitos += 1) {
+      await expect(page.getByText(`${feitos} of ${total} done`)).toBeVisible()
+      await expect(page.getByRole('heading', { level: 2 })).toBeFocused()
+      if (formato === 'flashcards') {
+        await page.keyboard.press('Tab')
+        await page.keyboard.press('Enter')
+        await expect(page.getByRole('list', { name: 'Why' })).toBeVisible()
+      }
+      const alvo = await respostaCerta(page, formato)
+      for (let i = 0; i < 12 && !(await alvo.evaluate((el) => el === document.activeElement)); i += 1) {
+        await page.keyboard.press('Tab')
+      }
+      await expect(alvo).toBeFocused()
+      await page.keyboard.press('Enter')
+      if (formato !== 'flashcards') {
+        await expect(page.getByRole('status', { name: 'Result' })).toContainText('Correct')
+        await expect(page.getByRole('list', { name: 'Why' }).getByRole('listitem')).toHaveCount(4)
+        await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
+        await page.keyboard.press('Enter')
+      }
+    }
+    await expect(page.getByRole('heading', { name: 'Session complete' })).toBeFocused()
+    await expect(page.getByText(`${total} of ${total} right the first time`)).toBeVisible()
+    expect(Object.keys(await revisoesSalvas(page))).toHaveLength(total)
+    expect((await tarefasSalvas(page)).map(({ title }) => title)).toEqual(['Read'])
+    expect(violacoes).toEqual([])
+  })
+}
+
+test('CU-01: sair no meio mantém o que foi respondido, também depois de recarregar', async ({ page }) => {
+  await prepararRevisao(page, { assunto: 'redes', formato: 'alternativas' })
+  await page.getByRole('button', { name: 'Start' }).click()
+  const { id } = await cartaoDaTela(page)
+  await (await respostaCerta(page, 'alternativas')).click()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Multiple choice' })).toBeChecked()
+  expect(await revisoesSalvas(page)).toMatchObject({ [id]: { passo: 1, vezes: 1, erros: 0 } })
+})
+
+test('depois da primeira visita, a revisão abre sem internet', async ({ page, context }) => {
+  await page.goto('/')
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
+  await context.setOffline(true)
+  await page.goto('/review')
+  await expect(page.getByText('405 cards', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Start' }).click()
+  await expect(page.getByText('0 of 10 done')).toBeVisible()
+})
+
+test.describe('sem o service worker, que guarda tudo para uso offline', () => {
+  test.use({ serviceWorkers: 'block' })
+
+  test('a lista de tarefas não baixa os cartões, e só a revisão os pede', async ({ page }) => {
+    const respostas = []
+    page.on('response', (resposta) => resposta.url().endsWith('.js') && respostas.push(resposta))
+    const comCartoes = async () => (await Promise.all(respostas.map((r) => r.text()))).filter(ehArquivoDeCartoes).length
+    await page.goto('/', { waitUntil: 'networkidle' })
+    expect(respostas.length).toBeGreaterThan(0)
+    expect(await comCartoes()).toBe(0)
+    await page.getByRole('button', { name: 'Settings' }).click()
+    await page.getByRole('link', { name: 'Review cards' }).click()
+    await expect(page.getByText('405 cards', { exact: true })).toBeVisible()
+    expect(await comCartoes()).toBeGreaterThan(0)
+  })
+
+  test('se os cartões não chegam, "Try again" busca de novo', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.route('**/*.js', (rota) => rota.abort())
+    await page.getByRole('button', { name: 'Settings' }).click()
+    await page.getByRole('link', { name: 'Review cards' }).click()
+    await expect(page.getByText('Could not load the cards.')).toBeVisible()
+    await page.unroute('**/*.js')
+    await page.getByRole('button', { name: 'Try again' }).click()
+    await expect(page.getByText('405 cards', { exact: true })).toBeVisible()
+  })
+})

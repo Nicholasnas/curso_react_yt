@@ -10,6 +10,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 | `src/pomodoro/` | Timer: `pomodoro.js` (um timer), `timers.js` (um por tarefa), `PomodoroProvider.jsx`, `alertas.js` (som, notificação, vibração), `avisos.js` (textos) |
 | `src/sons/` | Ruído de fundo: `ruido.js` (gera as amostras), `preferencia.js` (escolha e volume), `tocador.js` (liga e desliga o áudio do navegador), `SomProvider.jsx` (decide quando tocar) |
 | `src/focos/` | Histórico de focos e contas do resumo da semana |
+| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `andamento.js` (fila da sessão), `storage.js` |
 | `src/backup/` | Montar e ler o arquivo de cópia |
 | `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
 | `src/lib/` | Datas e `arrayMove` |
@@ -27,6 +28,11 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `pomodoro` | `{ ativa, porTarefa }`: a tarefa do painel e o timer de cada uma |
 | `focos` | Um registro por foco contado: `{ id, taskId, title, em, minutos }`, por 12 meses. Sem `minutos`, vale 25 |
 | `som` | `{ tipo, volume }`: `nenhum`, `rosa`, `branco` ou `marrom`, e volume de 0 a 100. Fica fora da cópia exportada |
+| `revisoes` | `{ [id do cartão]: { passo, proxima, ultima, vezes, erros } }`. `passo` é a posição em 1, 3, 7, 15, 30 e 60 dias, e as datas são `AAAA-MM-DD` |
+| `revisao_preferencias` | `{ assunto, tema, nivel, formato, quantidade, escondidos, niveis }`: últimas escolhas, assuntos escondidos e níveis trocados pela pessoa |
+| `revisoes_backup` | Texto original de `revisoes` quando estava corrompido |
+
+O texto dos cartões não vai para o localStorage nem para a cópia. Por isso uma correção publicada chega a todos sem mexer no progresso, e o `id` de um cartão pronto nunca muda.
 
 ### Tarefa
 
@@ -51,8 +57,25 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `repeatWeekday` | dia da semana, de 0 (domingo) a 6, só na semanal | dia do prazo |
 | `nextId` | id da próxima tarefa criada pela repetição | nulo |
 
+### Cartão
+
+Um arquivo por assunto em `src/cards/prontos/`, com um cartão por linha. `tests/unit/cards/prontos.test.js` confere o formato de todos.
+
+| Campo | Valor |
+| ----- | ----- |
+| `id` | texto único, que nunca muda depois de publicado |
+| `assunto`, `tema` | id do assunto em `catalogo.js` e nome do tema |
+| `nivel` | `iniciante`, `intermediario`, `avancado` ou nulo |
+| `tipo` | `alternativas` ou `aberta` |
+| `pergunta` | texto. Trechos entre crases aparecem como código |
+| `alternativas` | quatro `{ texto, certa, motivo }`, com uma certa. Vazia na pergunta aberta |
+| `resposta` | texto, só na pergunta aberta |
+| `fonte` | `{ titulo, url }` |
+
 ## Armadilhas conhecidas
 
+- **Cartões fora do pacote principal:** `catalogo.js` usa importação dinâmica, e a lista de tarefas abre sem baixá-los. Um `import` direto de `prontos/` em qualquer tela desfaz isso. O service worker guarda todos em segundo plano, para a revisão abrir sem internet.
+- **Texto do cartão nunca vira HTML:** `TextoComCodigo.jsx` separa os trechos entre crases e devolve elementos do React.
 - **Dias e horas:** "que dia é hoje" vem de `diaLocal()`, no fuso do aparelho. Fatiar um texto ISO dá o dia em UTC e erra à noite no Brasil. Contas entre dias usam `msDoDia()` e `diaDe()`.
 - **Posição ao arrastar:** cada seção mostra só parte da lista, e outra aba pode mudá-la no meio do arraste. Por isso `planTask` recebe os ids das vizinhas, nunca índices.
 - **Altura da descrição:** em `DescricaoDaTarefa.jsx`, uma cópia invisível do texto fica atrás do campo e define a altura. As duas precisam das mesmas classes de texto (`TEXTO`), senão a altura sai errada.

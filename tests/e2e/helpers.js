@@ -1,3 +1,8 @@
+import { readFileSync } from 'node:fs'
+
+const REDES = JSON.parse(readFileSync(new URL('../../src/cards/prontos/redes.json', import.meta.url), 'utf8'))
+const semCrases = (texto) => texto.replaceAll('`', '')
+
 export async function comTarefas(page, tarefas) {
   await page.goto('/')
   await page.evaluate((lista) => localStorage.setItem('tasks', JSON.stringify(lista)), tarefas)
@@ -77,4 +82,25 @@ export async function arrastarComToque(page, alca, destino, { segurarMs = 350 } 
     })
   }
   await tocar('touchend', fim)
+}
+
+export async function prepararRevisao(page, preferencias) {
+  await page.goto('/review')
+  await page.evaluate((valor) => localStorage.setItem('revisao_preferencias', JSON.stringify(valor)), preferencias)
+  await page.reload()
+  await page.getByRole('button', { name: 'Start' }).waitFor()
+  return REDES.filter(({ tema }) => !preferencias.tema || tema === preferencias.tema).length
+}
+
+export async function cartaoDaTela(page) {
+  const pergunta = await page.getByRole('heading', { level: 2 }).textContent()
+  return REDES.find((cartao) => semCrases(cartao.pergunta) === pergunta)
+}
+
+export async function respostaCerta(page, formato) {
+  if (formato === 'flashcards') return page.getByRole('button', { name: 'I knew it' })
+  const { texto } = (await cartaoDaTela(page)).alternativas.find(({ certa }) => certa)
+  if (formato === 'alternativas') return page.getByRole('button', { name: semCrases(texto), exact: true })
+  const verdadeira = (await page.getByTestId('afirmacao').textContent()) === semCrases(texto)
+  return page.getByRole('button', { name: verdadeira ? 'True' : 'False', exact: true })
 }
