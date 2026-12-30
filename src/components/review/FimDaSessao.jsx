@@ -4,21 +4,22 @@ import Button from "../Button";
 import { FOLHA } from "../folha";
 import TextoComCodigo from "./TextoComCodigo";
 
-function respostaDe({ tipo, alternativas, resposta }) {
-  if (tipo === "aberta") return { texto: resposta, motivo: "" };
-  return alternativas.find(({ certa }) => certa);
+function paraReler({ tipo, pergunta, alternativas, resposta }, formato) {
+  if (tipo === "aberta") return [pergunta, resposta, ""];
+  const { texto, motivo, afirmacao } = alternativas.find(({ certa }) => certa);
+  return formato === "verdadeiro-falso" ? [afirmacao, "", motivo] : [pergunta, texto, motivo];
 }
 
-export default function FimDaSessao({ sessao: { total, errados }, bases, onNova }) {
+export default function FimDaSessao({ sessao: { total, errados }, formato, bases, onNova }) {
   const navigate = useNavigate();
-  const titulo = useRef(null);
+  const cabecalho = useRef(null);
 
-  useEffect(() => titulo.current.focus(), []);
+  useEffect(() => cabecalho.current.focus(), []);
 
   return (
     <div className={`${FOLHA} space-y-4 p-4 sm:p-5`}>
       <div>
-        <h2 ref={titulo} tabIndex={-1} className="text-lg font-semibold outline-none">
+        <h2 ref={cabecalho} tabIndex={-1} className="text-lg font-semibold outline-none">
           Session complete
         </h2>
         <p className="text-tinta-fraca">
@@ -36,15 +37,17 @@ export default function FimDaSessao({ sessao: { total, errados }, bases, onNova 
           </h3>
           <ul aria-labelledby="reler" lang="pt-BR" className="divide-y divide-apagado text-sm">
             {errados.map((cartao) => {
-              const { texto, motivo } = respostaDe(cartao);
+              const [titulo, texto, motivo] = paraReler(cartao, formato);
               return (
                 <li key={cartao.id} className="space-y-1 break-words py-3">
                   <p className="font-medium">
-                    <TextoComCodigo texto={cartao.pergunta} />
+                    <TextoComCodigo texto={titulo} />
                   </p>
-                  <p>
-                    <TextoComCodigo texto={texto} />
-                  </p>
+                  {texto !== "" && (
+                    <p>
+                      <TextoComCodigo texto={texto} />
+                    </p>
+                  )}
                   {motivo !== "" && (
                     <p className="text-tinta-fraca">
                       <TextoComCodigo texto={motivo} />

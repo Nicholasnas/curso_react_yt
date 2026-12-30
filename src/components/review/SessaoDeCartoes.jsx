@@ -52,7 +52,12 @@ export default function SessaoDeCartoes({
         </p>
       )}
       {cartao === undefined ? (
-        <FimDaSessao sessao={sessao} bases={travou && linhaDasBases?.(carregarRevisoes(storage))} onNova={onNova} />
+        <FimDaSessao
+          sessao={sessao}
+          formato={formato}
+          bases={travou && linhaDasBases?.(carregarRevisoes(storage))}
+          onNova={onNova}
+        />
       ) : (
         <CartaoDaSessao
           key={sessao.vez}
