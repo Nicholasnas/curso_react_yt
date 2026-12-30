@@ -214,7 +214,7 @@ A revisão complementa as tarefas e o Pomodoro: a pessoa escolhe o que fazer em 
 
 - **Quem:** pessoa que já revisou tudo o que vencia hoje
 - **Caminho principal:** começa outra sessão. O app completa com cartões que ainda não venceram e avisa que são de treino
-- **Resultado:** ela pratica, e as datas continuam iguais
+- **Resultado:** ela treina, e as datas continuam iguais
 - **Requisito:** CARTAO-03
 
 ### CU-04: Esconder o que não estuda
