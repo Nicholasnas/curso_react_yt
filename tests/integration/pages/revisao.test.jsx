@@ -58,11 +58,11 @@ describe('início da revisão', () => {
     localStorage.setItem('revisoes', JSON.stringify({ 'redes-roteador-olha': registro }))
     await abrirCatalogo()
     const blocos = within(screen.getByRole('list', { name: 'Topics' })).getAllByRole('link')
-    expect(blocos).toHaveLength(13)
+    expect(blocos).toHaveLength(14)
     expect(blocos[0]).toHaveTextContent('Networks30 cards1 to review')
     expect(blocos[1]).toHaveTextContent('Web, HTML and CSS24 cards')
     expect(blocos[1]).not.toHaveTextContent('to review')
-    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('455 cards1 to review')
+    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('485 cards1 to review')
     expect(screen.queryByRole('button', { name: 'Start' })).toBeNull()
   })
 
@@ -79,7 +79,7 @@ describe('início da revisão', () => {
 
   it('"All topics" junta tudo e não pede tema', async () => {
     await abrir()
-    expect(screen.getByText('455 cards')).toBeInTheDocument()
+    expect(screen.getByText('485 cards')).toBeInTheDocument()
     expect(screen.queryByRole('group', { name: 'Theme' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Hide this topic' })).toBeNull()
   })
@@ -202,11 +202,11 @@ describe('início da revisão', () => {
     await userEvent.click(botao('Hide this topic'))
     expect(router.state.location.pathname).toBe('/review')
     expect(screen.queryByRole('link', { name: /^Docker/ })).toBeNull()
-    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('380 cards')
+    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('410 cards')
     await userEvent.click(screen.getByText('Hidden topics'))
     await userEvent.click(botao('Show Docker'))
     expect(screen.getByRole('link', { name: /^Docker/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('455 cards')
+    expect(screen.getByRole('link', { name: /^All topics/ })).toHaveTextContent('485 cards')
   })
 
   it('se os cartões não carregam, avisa e permite tentar de novo', async () => {

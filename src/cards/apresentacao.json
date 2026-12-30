@@ -126,6 +126,16 @@
       "Logs e WebSocket": "Registrar o que aconteceu para investigar depois, e manter uma conexão aberta para dados em tempo real."
     }
   },
+  "nuvem": {
+    "texto": "É alugar computadores, bancos e redes pela internet e pagar pelo uso. Os exemplos são da AWS, e as ideias valem nos outros provedores.",
+    "temas": {
+      "Modelos e responsabilidade": "O que fica com você e o que fica com o provedor, e como descrever a infraestrutura em código.",
+      "Regiões e rede": "Onde os servidores ficam e por onde os dados passam. É a base para isolar um banco e continuar no ar.",
+      "Computação e escala": "Formas de rodar o seu código, de uma máquina inteira a uma função, e o que muda quando o uso cresce.",
+      "Armazenamento e dados": "Onde guardar arquivos e bancos, e como recuperá-los depois de uma falha ou de um erro humano.",
+      "Acesso e custo": "Quem pode fazer o quê na conta, e de onde vem o valor da fatura."
+    }
+  },
   "ia": {
     "texto": "Assistentes de código já fazem parte do trabalho. Quem sabe pedir, conferir e proteger o projeto aproveita mais e aprende junto.",
     "temas": {
