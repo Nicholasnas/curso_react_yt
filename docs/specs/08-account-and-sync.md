@@ -24,6 +24,9 @@ Os dados ficam presos a um aparelho. Quem usa o celular e o computador precisa e
 | Timer em andamento e ruído escolhido em outro aparelho | O foco acontece em um aparelho por vez. O foco concluído sincroniza |
 | Aviso com o app fechado | Exige Web Push. Pode vir depois, com especificação própria |
 | Dividir em vários serviços | Um servidor só atende, e é mais fácil de entender e manter |
+| Processos `worker` e `scheduler` | Nenhuma função do app roda em segundo plano ou em hora marcada |
+| WebSocket | O app sincroniza ao abrir e ao gravar. Aviso na hora não resolve um problema de hoje |
+| Caddy | É um proxy reverso, que recebe o pedido e o repassa à API com HTTPS. A Vercel já faz isso, e no computador o Vite pode repassar `/api`. Volta se o servidor for para uma máquina própria |
 | Cartões de revisão | Entram com a [especificação 7](07-review-cards.md), usando esta mesma base |
 
 ## Princípios que mudam
@@ -101,7 +104,8 @@ tests/               mesma divisão de src/
 - **Banco:** constraints com sufixo fixo: `_pkey`, `_fkey`, `_key`, `_idx` e `_check`. Comportamento repetido vira mixin, como `TimestampMixin`, `SoftDeleteMixin` e `OptimisticLockMixin`
 - **Módulo novo:** criado por `poe create-module --module <nome>`, que gera os arquivos no formato
 - **Comandos:** `uv` cuida das bibliotecas, e `poe` roda as tarefas
-- **Processos:** a API, o `worker` e o `scheduler` usam o mesmo código. Os dois últimos entram quando houver trabalho para eles
+- **Processo:** um só, a API
+- **Contêineres:** o Docker Compose sobe a API e o PostgreSQL no computador, com `poe up`. A imagem da API é construída do `Dockerfile`, e a do banco vem pronta
 - **Desde o primeiro commit:** ruff, mypy e pytest configurados, e um teste passando
 
 ## Um ou dois repositórios
@@ -258,6 +262,7 @@ As dependências do servidor ficam separadas das do app, no repositório do serv
 | pwdlib com Argon2 | Guardar a senha |
 | pyotp e cryptography | Código do autenticador e proteção da chave dele |
 | uv e poethepoet | Bibliotecas travadas e comandos do projeto |
+| Docker e Docker Compose | A imagem da API, e a API com o banco no computador |
 | pytest, pytest-asyncio, pytest-cov, time-machine, Ruff e mypy | Testes, relógio simulado, lint e tipos |
 | pip-audit e OWASP ZAP | Bibliotecas vulneráveis e varredura da API |
 
