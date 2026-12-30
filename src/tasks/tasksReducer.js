@@ -1,8 +1,9 @@
 import { arrayMove } from '../lib/arrayMove'
 import { ehDiaValido } from '../lib/datas'
 import { MINUTOS_DE_FOCO } from '../pomodoro/pomodoro'
+import { idDaTarefa } from '../metas/ligacao'
 import { LIMITES, PRIORIDADES, criarSubtarefa, criarTarefa, ehRepeticao } from './model'
-import { desfazerPlano, planejar } from './planejar'
+import { desfazerPlano, naSecao, planejar } from './planejar'
 import { diaDaRotina } from './prazo'
 import { concluir, reabrir } from './repeticao'
 
@@ -16,6 +17,17 @@ function atualizarPassos(tasks, id, mudar) {
 
 const limitarEstimativa = (valor) =>
   Math.min(LIMITES.pomodorosMax, Math.max(LIMITES.pomodorosMin, Math.round(valor)))
+
+function colocarEtapas(tasks, { etapas, hoje, now }) {
+  const existentes = new Map(tasks.map((task) => [task.id, task]))
+  const novas = etapas
+    .filter(({ id }) => !existentes.has(idDaTarefa(id)))
+    .map(({ id, titulo }) => ({ ...criarTarefa(titulo, '', now, idDaTarefa(id)), stepId: id, todaySince: hoje }))
+  const aTrazer = new Set(etapas.map(({ id }) => idDaTarefa(id)))
+  const atuais = tasks.map((task) => (aTrazer.has(task.id) ? naSecao(task, 'hoje', hoje) : task))
+  const nadaMudou = novas.length === 0 && atuais.every((task, indice) => task === tasks[indice])
+  return nadaMudou ? tasks : [...atuais, ...novas]
+}
 
 export function tasksReducer(tasks, action) {
   switch (action.type) {
@@ -58,6 +70,9 @@ export function tasksReducer(tasks, action) {
 
     case 'setDescription':
       return atualizar(tasks, action.id, (task) => ({ ...task, description: action.description.trim() }))
+
+    case 'placeSteps':
+      return colocarEtapas(tasks, action)
 
     case 'plan':
       return planejar(tasks, action)

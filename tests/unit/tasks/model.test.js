@@ -52,6 +52,7 @@ describe('normalizar', () => {
       repeatDay: 31,
       repeatWeekday: null,
       nextId: 'outra',
+      stepId: 'etapa',
     }
     expect(normalizar(completa, NOW)).toEqual(completa)
   })
@@ -162,6 +163,7 @@ describe('criarTarefa', () => {
       repeatDay: null,
       repeatWeekday: null,
       nextId: null,
+      stepId: null,
     })
   })
 })
