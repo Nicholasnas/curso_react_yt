@@ -8,6 +8,15 @@ export function mesEDia(dia) {
   return `${MESES[Number(dia.slice(5, 7)) - 1]} ${Number(dia.slice(8, 10))}`
 }
 
+const MESES_POR_EXTENSO = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+]
+
+export function mesPorExtenso(dia) {
+  return `${MESES_POR_EXTENSO[Number(dia.slice(5, 7)) - 1]} ${dia.slice(0, 4)}`
+}
+
 const DIAS_DA_SEMANA = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export function diaDaSemanaEData(dia) {

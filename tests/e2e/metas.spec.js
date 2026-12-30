@@ -95,6 +95,24 @@ test('CU-04: a última etapa oferece concluir a meta, e as tarefas antigas não 
   expect((await tarefasSalvas(page))[0]).toEqual(antes)
 })
 
+test('CU-05: o calendário mostra o que foi feito e recalcula o que vem', async ({ page }) => {
+  await page.clock.install({ time: TERCA })
+  await cadastrarCurso(page)
+  await page.getByRole('checkbox', { name: 'Step done: JSX' }).check()
+  await page.goto('/goals')
+  await page.getByRole('link', { name: 'Calendar' }).click()
+  const hoje = page.getByRole('button', { name: 'Tue, Dec 29, 1 done' })
+  await expect(hoje).toHaveAttribute('aria-pressed', 'true')
+  await hoje.press('ArrowRight')
+  await expect(page.getByRole('button', { name: 'Wed, Dec 30, 1 planned' })).toBeFocused()
+  await expect(page.getByRole('region', { name: 'Wed, Dec 30' })).toContainText('Props')
+
+  await page.clock.fastForward(2 * DIA)
+  await expect(page.getByRole('button', { name: 'Wed, Dec 30', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Thu, Dec 31, 1 planned' }).click()
+  await expect(page.getByRole('region', { name: 'Thu, Dec 31' })).toContainText('Props')
+})
+
 test('a meta não passa de 500 etapas, somando as que já existem', async ({ page }) => {
   await page.goto('/goals')
   await page.evaluate(() => {

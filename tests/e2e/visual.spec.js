@@ -97,6 +97,8 @@ async function conferirMetas(page) {
   await conferir(page)
   await page.goto('/goals')
   await conferir(page)
+  await page.getByRole('link', { name: 'Calendar' }).click()
+  await conferir(page)
   await page.goto('/')
   await conferir(page)
 }
@@ -170,7 +172,7 @@ test('quem pede menos movimento não vê nenhuma transição nem animação', as
         return animationName !== 'none' || transitionDuration.split(',').some((valor) => parseFloat(valor) > 0)
       }).length,
     )
-  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/goals', '/review', '/review/redes']) {
+  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/goals', '/goals/calendar', '/review', '/review/redes']) {
     await page.goto(rota)
     await expect(page.getByRole('heading').first()).toBeVisible()
     expect(await animados(), rota).toBe(0)

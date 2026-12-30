@@ -103,6 +103,13 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - Mostra o tempo de foco e as tarefas concluídas na semana, minutos por dia e tudo o que foi feito.
 - Tarefas de mesmo título ficam em uma linha ("5 times", "50 min"). As que só tiveram foco aparecem como "Not completed", e as excluídas, como "Deleted".
 
+### Calendário das metas (`/goals/calendar`)
+
+- Mostra um mês por vez, com as etapas de todas as metas. A semana começa na segunda-feira.
+- Uma bolinha cheia marca o dia com etapas feitas, e uma vazada, o dia com etapas previstas.
+- Escolher um dia lista as etapas dele. Pelo teclado, as setas andam por dia e semana, e Page Up e Page Down, por mês.
+- As datas previstas são calculadas na hora, a partir do ritmo. O calendário só mostra: para mudar a ordem, a pessoa reordena as etapas na meta.
+
 ### Menu da engrenagem
 
 - **Colors** troca as cores do app, com uma amostra de cada tema: "Gray" (o padrão), "Light", "Dark" e "Dracula". Vale na hora, em todas as abas, e fica guardado no aparelho.
@@ -122,7 +129,6 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 | Item | Motivo |
 | ---- | ------ |
 | Login e sincronização | Em especificação (decisão 29). Até lá, exportar e importar leva as tarefas de um aparelho a outro |
-| Calendário das metas | Aprovado, na próxima entrega (decisão 31) |
 | Aviso com o app fechado | Exige servidor e Web Push. Para as metas, está na [especificação 9](specs/09-goals.md) |
 | Prazo com hora | Sem aviso com o app fechado, a hora prometeria mais do que entrega |
 | Etiquetas e projetos | Organizam mais, sem ajudar a escolher o que fazer agora |

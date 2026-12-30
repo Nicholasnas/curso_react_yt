@@ -1,6 +1,6 @@
 # Metas com ritmo diário
 
-**Situação:** partes 1 a 3 aprovadas, com o [plano](../plans/goals.md). A parte 4 espera o servidor
+**Situação:** partes 1 a 3 feitas, conforme o [plano](../plans/goals.md). A parte 4 espera o servidor
 **Aprovação:** 29/12/2026
 
 ## Problema
@@ -141,7 +141,16 @@ As metas complementam a lista de tarefas: a meta guarda o plano longo, e Today c
 - **Resultado:** a meta só muda de situação por decisão da pessoa
 - **Requisito:** META-01
 
-O calendário e o aviso ganham o próprio caso de uso no começo de cada parte.
+### CU-05: Ver a semana que vem
+
+- **Quem:** pessoa que organiza a rotina
+- **Antes:** existe uma meta com etapas
+- **Caminho principal:** abre Goals, toca em "Calendar" e escolhe um dia. A lista abaixo do mês mostra as etapas dele, com a meta de cada uma
+- **Outros caminhos:** a etapa de ontem não foi feita. As datas previstas andam, e o dia de ontem fica vazio
+- **Resultado:** a pessoa sabe o que foi feito e o que vem, sem mudar nenhuma etapa
+- **Requisito:** META-03
+
+O aviso ganha o próprio caso de uso no começo da parte 4.
 
 ## Interface
 
@@ -266,7 +275,7 @@ Isso muda o princípio 3 da [constituição](../constitution.md), que hoje diz q
 | --------- | -------- | ----- | -------- |
 | META-01 | P1: Metas, módulos e etapas | 1 | Feito. O critério 11 espera a sincronização |
 | META-02 | P1: Ritmo diário | 2 | Feito |
-| META-03 | P2: Calendário | 3 | Pendente |
+| META-03 | P2: Calendário | 3 | Feito |
 | META-04 | P3: Aviso com o app fechado | 4 | Pendente |
 
 ## Critérios de sucesso

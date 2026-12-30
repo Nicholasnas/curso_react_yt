@@ -25,7 +25,7 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fi
 | 3 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | Feita. Falta publicar |
 | 4 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | Feita. Falta publicar |
 | 5 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | Feita. Falta publicar |
-| 6 | Calendário das metas | [9, parte 3](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
+| 6 | Calendário das metas | [9, parte 3](specs/09-goals.md) | Feita. Falta publicar |
 | 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |
 | 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |
 | 9 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | Na fila |

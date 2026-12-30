@@ -190,7 +190,7 @@ Testes:
 
 ## Entrega 4: calendário
 
-Branch `feat/calendario-das-metas`.
+Branch `feat/calendario-das-metas`. Feita em 29/12/2026.
 
 ### Tarefa 9: calendário
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import BarraDoApp from "../components/BarraDoApp";
 import Button from "../components/Button";
 import Title from "../components/Title";
@@ -9,6 +9,7 @@ import FormularioDaMeta from "../components/goals/FormularioDaMeta";
 import { useAgora } from "../hooks/useAgora";
 import { diaLocal } from "../lib/datas";
 import { useMetas } from "../metas/metasContexto";
+import { etapasDe } from "../metas/model";
 
 const aberta = ({ concluidaEm }) => concluidaEm === null;
 
@@ -50,9 +51,19 @@ export default function GoalsPage() {
         <div className="flex items-center justify-between gap-3">
           <Title>Goals</Title>
           {!criando && (
-            <Button variante="principal" onClick={() => setCriando(true)}>
-              New goal
-            </Button>
+            <div className="flex items-center gap-1">
+              {metas.some((meta) => etapasDe(meta).length > 0) && (
+                <Link
+                  to="/goals/calendar"
+                  className="flex min-h-10 items-center rounded-xl px-3 font-medium transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta"
+                >
+                  Calendar
+                </Link>
+              )}
+              <Button variante="principal" onClick={() => setCriando(true)}>
+                New goal
+              </Button>
+            </div>
           )}
         </div>
 
