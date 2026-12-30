@@ -127,6 +127,10 @@ Em qualquer opção o servidor é um serviço só. Na parte 2, um teste confirma
 - Endereço do banco e segredos DEVEM chegar por configuração, nunca pelo código
 - O banco com dados reais não depende do crédito gratuito: esse plano [termina em seis meses ou quando o crédito acaba](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html), e a conta é fechada
 - Um alerta de gasto vem antes do primeiro recurso
+- Na AWS, a API roda como função (Lambda), e o CloudFront entrega o app guardado no S3 e repassa `/api` (decisão 60)
+- Só o que começa com `/api` chama a função. Abrir o app não chama
+- O banco não segue essa regra: o RDS [cobra por hora ligado](https://aws.amazon.com/rds/postgresql/pricing/), com ou sem acesso
+- Se a função for aberta só para o CloudFront, um envio com corpo [precisa levar o hash dele](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda.html). A forma de ligar os dois é decidida na especificação da mudança
 - A mudança tem especificação própria
 
 ## Histórias de usuário
