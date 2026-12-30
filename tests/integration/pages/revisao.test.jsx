@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppProviders } from '@/AppProviders'
 import { carregarProntos } from '@/cards/catalogo'
+import { perguntaSobre } from '@/cards/pergunta'
 import { PREFERENCIAS_PADRAO } from '@/cards/storage'
 import { diaLocal } from '@/lib/datas'
 import ReviewPage from '@/pages/ReviewPage'
@@ -22,12 +23,11 @@ const opcao = (name) => screen.getByRole('radio', { name })
 const preferir = (extra) => localStorage.setItem('revisao_preferencias', JSON.stringify({ ...PREFERENCIAS_PADRAO, ...extra }))
 const pergunta = () => screen.getByRole('heading', { level: 2 })
 const sem = (texto) => texto.replaceAll('`', '')
-const naTela = (texto) => sem(texto) === pergunta().textContent
 // O título é lido uma vez só: buscá-lo na tela a cada cartão deixava os testes no limite do tempo
 function cartaoDaTela() {
   const titulo = pergunta().textContent
   const igual = (texto) => sem(texto) === titulo
-  return cartoes.find((c) => igual(c.pergunta) || c.alternativas.some(({ afirmacao }) => igual(afirmacao)))
+  return cartoes.find((c) => igual(c.pergunta) || c.alternativas.some(({ afirmacao }) => igual(perguntaSobre(afirmacao))))
 }
 const certaDe = (cartao) => cartao.alternativas.find(({ certa }) => certa)
 
@@ -406,6 +406,14 @@ describe('responder', () => {
     expect(within(explicacoes()).getAllByText('Wrong')).toHaveLength(3)
   }
 
+  const soDe = (cartao, mostradas) => {
+    expect(screen.queryByRole('list', { name: 'Why' })).toBeNull()
+    for (const { texto, motivo } of cartao.alternativas.filter((a) => !mostradas.includes(a))) {
+      expect(screen.queryByText(sem(motivo))).toBeNull()
+      expect(screen.queryByText(sem(texto))).toBeNull()
+    }
+  }
+
   it.each([[true], [false]])('múltipla escolha mostra o motivo de todas (acerto: %s)', async (acertar) => {
     await comecar({ assunto: 'redes', formato: 'alternativas' })
     const cartao = cartaoDaTela()
@@ -419,18 +427,50 @@ describe('responder', () => {
     expect(ler('revisoes')[cartao.id]).toMatchObject({ passo: acertar ? 1 : 0, erros: acertar ? 0 : 1 })
   })
 
-  it.each([[true], [false]])('verdadeiro ou falso mostra o motivo de todas (acerto: %s)', async (acertar) => {
-    await comecar({ assunto: 'redes', formato: 'verdadeiro-falso' })
-    const cartao = cartaoDaTela()
-    const verdadeira = naTela(certaDe(cartao).afirmacao)
-    // Antes da resposta aparece só a frase para julgar, sem a pergunta e sem alternativa solta
+  it.each([
+    [true, true],
+    [true, false],
+    [false, true],
+    [false, false],
+  ])('verdadeiro ou falso explica só a frase, sem a múltipla escolha (frase: %s, acerto: %s)', async (verdadeira, acertar) => {
+    const cartao = cartoes.find(({ id }) => id === 'redes-cookie')
+    preferir({ formato: 'verdadeiro-falso' })
+    vi.spyOn(Math, 'random').mockReturnValue(verdadeira ? 0 : 0.99)
+    renderPagina(async () => [cartao])
+    await userEvent.click(await screen.findByRole('button', { name: 'Start' }))
+    const frase = cartao.alternativas.find((a) => a.afirmacao && a.certa === verdadeira)
+    // A frase inteira é a pergunta a responder, e continua na tela depois da resposta
+    const naTela = verdadeira
+      ? 'Verdadeiro ou falso: um site costuma saber que você já entrou por um cookie enviado a cada pedido?'
+      : 'Verdadeiro ou falso: o login em um site dura enquanto a conexão TCP fica aberta?'
+    expect(pergunta().textContent).toBe(naTela)
+    // Antes da resposta aparece só a pergunta sobre a frase, sem a pergunta e sem alternativa solta
     expect(screen.queryByText(sem(cartao.pergunta))).toBeNull()
     for (const { texto } of cartao.alternativas) expect(screen.queryByText(sem(texto))).toBeNull()
     await userEvent.click(botao(verdadeira === acertar ? 'True' : 'False'))
     expect(screen.getByRole('status', { name: 'Result' })).toHaveTextContent(acertar ? 'Correct' : 'Not quite')
     expect(screen.getByRole('status', { name: 'Result' })).toHaveTextContent(`The answer is ${verdadeira}`)
-    expect(screen.getByText(sem(cartao.pergunta))).toBeInTheDocument()
-    conferirExplicacoes(cartao)
+    expect(pergunta().textContent).toBe(naTela)
+    expect(screen.getByText(sem(frase.motivo))).toBeInTheDocument()
+    expect(screen.queryByText(sem(cartao.pergunta))).toBeNull()
+    soDe(cartao, [frase])
+    // A versão correta só aparece quando a frase é falsa
+    expect(screen.queryAllByText('What is true')).toHaveLength(verdadeira ? 0 : 1)
+    expect(screen.queryAllByText(sem(certaDe(cartao).afirmacao))).toHaveLength(verdadeira ? 0 : 1)
+  })
+
+  it('no fim do verdadeiro ou falso, o que foi errado aparece na versão certa da frase, sem a múltipla escolha', async () => {
+    const cartao = cartoes.find(({ id }) => id === 'redes-cookie')
+    preferir({ formato: 'verdadeiro-falso' })
+    vi.spyOn(Math, 'random').mockReturnValue(0.99)
+    renderPagina(async () => [cartao])
+    await userEvent.click(await screen.findByRole('button', { name: 'Start' }))
+    for (const resposta of ['True', 'Next', 'False', 'Next']) await userEvent.click(botao(resposta))
+    const { texto, afirmacao, motivo } = certaDe(cartao)
+    const lista = screen.getByRole('list', { name: 'Worth reading again' })
+    expect(lista).toHaveTextContent(`${sem(afirmacao)}${sem(motivo)}`)
+    expect(lista).not.toHaveTextContent(sem(cartao.pergunta))
+    expect(screen.queryByText(sem(texto))).toBeNull()
   })
 
   it('flashcard esconde a resposta até a pessoa pedir, e segue depois de "I knew it"', async () => {
@@ -439,7 +479,9 @@ describe('responder', () => {
     expect(screen.queryByText(sem(certaDe(cartao).motivo))).toBeNull()
     expect(screen.queryByRole('button', { name: 'I knew it' })).toBeNull()
     await userEvent.click(botao('Show answer'))
-    conferirExplicacoes(cartao)
+    const certa = certaDe(cartao)
+    expect(screen.getByTestId('resposta')).toHaveTextContent(`${sem(certa.texto)}${sem(certa.motivo)}`)
+    soDe(cartao, [certa])
     expect(ler('revisoes')).toBeNull()
     await userEvent.click(botao('I knew it'))
     expect(ler('revisoes')[cartao.id].passo).toBe(1)

@@ -97,6 +97,27 @@ describe('cartões prontos', () => {
       }
       expect(Math.abs(media(true) - media(false))).toBeLessThan(8)
     })
+
+    it.each([
+      ['cautela', /(?<!\p{L})(pode|podem|costuma|costumam)(?!\p{L})/iu],
+      ['certeza', /(?<!\p{L})(sempre|nunca|basta|bastam|garante|garantem|qualquer|obrigatório|obrigatória)(?!\p{L})/iu],
+    ])('palavras de %s não entregam a resposta', (_, palavras) => {
+      const comEla = afirmacoes().filter(({ afirmacao }) => palavras.test(afirmacao))
+      const verdadeiras = comEla.filter(({ certa }) => certa).length / comEla.length
+      expect(verdadeiras).toBeGreaterThan(0.35)
+      expect(verdadeiras).toBeLessThan(0.65)
+    })
+
+    it('a falsa não junta um fato certo com um motivo errado', () => {
+      expect(afirmacoes().filter(({ certa, afirmacao }) => !certa && /porque|o motivo/i.test(afirmacao))).toEqual([])
+    })
+
+    it('o motivo explica a frase sozinho, sem depender das outras alternativas', () => {
+      const depende = /^(E|Isso é|Isso são|Isso só|Isso fica|Isso esconde|Isso acontece|Esse é|Essa é|Seria|Nela|Nele|Para isso|Aqui)(?!\p{L})/u
+      const falha = (c) =>
+        c.tipo === 'alternativas' && escritas(c).some(({ motivo, afirmacao }) => depende.test(motivo) || motivo === afirmacao)
+      expect(problemas(falha)).toEqual([])
+    })
   })
 
   it('nenhum depende de outro material nem traz e-mail', () => {

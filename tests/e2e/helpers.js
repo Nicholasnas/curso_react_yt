@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect } from '@playwright/test'
+import { perguntaSobre } from '../../src/cards/pergunta.js'
 
 const REDES = JSON.parse(readFileSync(new URL('../../src/cards/prontos/redes.json', import.meta.url), 'utf8'))
 const semCrases = (texto) => texto.replaceAll('`', '')
@@ -96,14 +97,14 @@ export async function prepararRevisao(page, { tema = '', formato }) {
 export async function cartaoDaTela(page) {
   const naTela = await page.getByRole('heading', { level: 2 }).textContent()
   const igual = (texto) => texto !== undefined && semCrases(texto) === naTela
-  return REDES.find(({ pergunta, alternativas }) => igual(pergunta) || alternativas.some(({ afirmacao }) => igual(afirmacao)))
+  return REDES.find(({ pergunta, alternativas }) => igual(pergunta) || alternativas.some(({ afirmacao }) => afirmacao && igual(perguntaSobre(afirmacao))))
 }
 
 export async function respostaCerta(page, formato) {
   if (formato === 'flashcards') return page.getByRole('button', { name: 'I knew it' })
   const { texto, afirmacao } = (await cartaoDaTela(page)).alternativas.find(({ certa }) => certa)
   if (formato === 'alternativas') return page.getByRole('button', { name: semCrases(texto), exact: true })
-  const verdadeira = (await page.getByRole('heading', { level: 2 }).textContent()) === semCrases(afirmacao)
+  const verdadeira = (await page.getByRole('heading', { level: 2 }).textContent()) === semCrases(perguntaSobre(afirmacao))
   return page.getByRole('button', { name: verdadeira ? 'True' : 'False', exact: true })
 }
 

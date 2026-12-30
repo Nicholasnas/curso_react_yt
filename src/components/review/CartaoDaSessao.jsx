@@ -3,10 +3,11 @@ import { CheckIcon, XIcon } from "lucide-react";
 import Button from "../Button";
 import { FOLHA } from "../folha";
 import { nomeDoAssunto } from "../../cards/catalogo";
+import { perguntaSobre } from "../../cards/pergunta";
 import { useDuracao } from "../../cards/useDuracao";
 import { useTempo } from "../../cards/useTempo";
 import BarraDeTempo from "./BarraDeTempo";
-import Explicacoes from "./Explicacoes";
+import { ExplicacaoDaFrase, MotivosDasAlternativas, RespostaDoFlashcard } from "./Explicacoes";
 import TextoComCodigo from "./TextoComCodigo";
 import { CAMPO, NOMES_DOS_NIVEIS } from "./rotulos";
 
@@ -133,7 +134,7 @@ export default function CartaoDaSessao({
             {nomeDoAssunto(cartao.assunto)}, <span lang="pt-BR">{cartao.tema}</span>
           </p>
           <h2 ref={pergunta} tabIndex={-1} lang="pt-BR" className="break-words text-lg font-semibold leading-snug outline-none">
-            <TextoComCodigo texto={afirmacao ? afirmacao.afirmacao : cartao.pergunta} />
+            <TextoComCodigo texto={afirmacao ? perguntaSobre(afirmacao.afirmacao) : cartao.pergunta} />
           </h2>
           {flashcard && cartao.dica !== "" && (
             <p lang="pt-BR" className="break-words text-tinta-fraca">
@@ -155,16 +156,11 @@ export default function CartaoDaSessao({
 
         {revelado && (
           <div ref={resposta} tabIndex={-1} className="space-y-4 outline-none">
-            {afirmacao && (
-              <p lang="pt-BR" className="break-words font-medium">
-                <TextoComCodigo texto={cartao.pergunta} />
-              </p>
+            {flashcard && <RespostaDoFlashcard cartao={cartao} />}
+            {afirmacao && <ExplicacaoDaFrase cartao={cartao} afirmacao={afirmacao} />}
+            {formato === "alternativas" && (
+              <MotivosDasAlternativas cartao={cartao} ordem={ordem} escolhida={escolhida} />
             )}
-            <Explicacoes
-              cartao={cartao}
-              ordem={formato === "alternativas" ? ordem : undefined}
-              escolhida={escolhida}
-            />
             <RodapeDaResposta cartao={cartao} nivel={nivel} onMudarNivel={onMudarNivel} />
           </div>
         )}

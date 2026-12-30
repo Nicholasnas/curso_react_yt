@@ -100,7 +100,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - São três exercícios diferentes, e a sessão inteira usa um só:
   - **Flashcards** mostra só a pergunta. A pessoa tenta lembrar, vira o cartão e diz se sabia. Serve para todos os cartões, inclusive os de pergunta aberta.
   - **Multiple choice** mostra a pergunta e quatro alternativas, em ordem sorteada. A pessoa escolhe uma.
-  - **True or false** mostra só uma frase completa, escrita para ele, e a pessoa diz se ela é verdadeira. A pergunta e as alternativas aparecem depois da resposta.
+  - **True or false** mostra uma frase completa, escrita para ele, em forma de pergunta: "Verdadeiro ou falso: o comando `ping` usa o protocolo ICMP?". Depois da resposta, aparece o motivo daquela frase e, se ela for falsa, a versão correta. A pergunta e as alternativas do cartão ficam só em "Multiple choice".
 - Um cartão sem o conteúdo de um exercício fica fora só dele, e o app diz quantos ficaram de fora.
 - Entram primeiro os cartões vencidos, depois os novos e, se sobrar espaço, os de treino.
 - Toda resposta mostra o motivo de cada alternativa, no acerto e no erro, com a fonte.

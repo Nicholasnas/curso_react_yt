@@ -28,7 +28,7 @@ for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
       if (formato === 'flashcards') {
         await page.keyboard.press('Tab')
         await page.keyboard.press('Enter')
-        await expect(page.getByRole('list', { name: 'Why' })).toBeVisible()
+        await expect(page.getByTestId('resposta')).toBeVisible()
       }
       const alvo = await respostaCerta(page, formato)
       for (let i = 0; i < 12 && !(await alvo.evaluate((el) => el === document.activeElement)); i += 1) {
@@ -38,7 +38,7 @@ for (const formato of ['flashcards', 'alternativas', 'verdadeiro-falso']) {
       await page.keyboard.press('Enter')
       if (formato !== 'flashcards') {
         await expect(page.getByRole('status', { name: 'Result' })).toContainText('Correct')
-        await expect(page.getByRole('list', { name: 'Why' }).getByRole('listitem')).toHaveCount(4)
+        await expect(page.getByRole('list', { name: 'Why' }).getByRole('listitem')).toHaveCount(formato === 'alternativas' ? 4 : 0)
         await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
         await page.keyboard.press('Enter')
       }
@@ -86,7 +86,8 @@ test('com o tempo ligado, 15 segundos sem resposta mostram a explicação sem co
   await expect(page.getByRole('button', { name: 'True', exact: true })).toBeVisible()
   await page.clock.runFor(1500)
   await expect(page.getByRole('status', { name: 'Result' })).toContainText('Time is up')
-  await expect(page.getByRole('list', { name: 'Why' }).getByRole('listitem')).toHaveCount(4)
+  await expect(page.getByRole('link', { name: /^Source/ })).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Why' })).toHaveCount(0)
   expect(await revisoesSalvas(page)).toEqual({ [id]: { ...vencido, proxima: '2026-12-24', ultima: '2026-12-23' } })
 })
 

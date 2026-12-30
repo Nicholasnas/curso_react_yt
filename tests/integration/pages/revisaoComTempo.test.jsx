@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppProviders } from '@/AppProviders'
 import { carregarProntos } from '@/cards/catalogo'
+import { perguntaSobre } from '@/cards/pergunta'
 import { PREFERENCIAS_PADRAO } from '@/cards/storage'
 import ReviewPage from '@/pages/ReviewPage'
 
@@ -65,14 +66,15 @@ describe('tempo por questão', () => {
     expect(ler('revisao_preferencias').tempo).toBe(true)
   })
 
-  it.each([['verdadeiro-falso', 15], ['alternativas', 30]])('em %s, %i segundos sem resposta mostram a explicação, e o cartão novo continua novo', async (formato, segundos) => {
+  it.each([['verdadeiro-falso', 15, 0], ['alternativas', 30, 4]])('em %s, %i segundos sem resposta mostram a explicação, e o cartão novo continua novo', async (formato, segundos, alternativas) => {
     await comecar({ formato })
     expect(screen.getByText(`${segundos} s`)).toBeInTheDocument()
     passar(segundos - 1)
     expect(ler('revisoes')).toBeNull()
     passar(1)
     expect(resultado()).toHaveTextContent('Time is up')
-    expect(within(screen.getByRole('list', { name: 'Why' })).getAllByRole('listitem')).toHaveLength(4)
+    expect(screen.queryAllByRole('listitem')).toHaveLength(alternativas)
+    expect(screen.getByRole('link', { name: /^Source/ })).toBeInTheDocument()
     expect(screen.queryByText('Your answer')).toBeNull()
     expect(ler('revisoes')).toBeNull()
     passar(60)
@@ -95,7 +97,7 @@ describe('tempo por questão', () => {
     const certa = alternativas.find((alternativa) => alternativa.certa).texto.replaceAll('`', '')
     if (formato === 'alternativas') clicar(certa)
     else {
-      const verdadeira = alternativas.find((alternativa) => alternativa.certa).afirmacao.replaceAll('`', '')
+      const verdadeira = perguntaSobre(alternativas.find((alternativa) => alternativa.certa).afirmacao).replaceAll('`', '')
       clicar(screen.getByRole('heading', { level: 2 }).textContent === verdadeira ? 'True' : 'False')
     }
     expect(resultado()).toHaveTextContent('Correct')
