@@ -40,5 +40,6 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 34 | Os cartões gerais de Docker, Git e full stack da página de revisão atual entram prontos no app | São conceitos que servem a qualquer pessoa da área, já escritos no mesmo formato | Eles ficam públicos, por isso passam por uma leitura antes. O que vem de anotação particular continua fora do repositório |
 | 35 | Metas entram antes da sincronização | O uso diário começa já, e as metas funcionam sem servidor | Até a sincronização, a meta fica em um navegador só, e a cópia depende do Export |
 | 36 | Durante a entrega rodam só os testes do que mudou. A verificação completa roda uma vez, no fim | Pedido da pessoa, para o desenvolvimento andar mais rápido | Um problema entre partes distantes pode aparecer só no fim. Por isso nenhuma entrega vai para a `main` sem a verificação completa |
+| 37 | O nível "For you" é calculado a partir das revisões já guardadas, por assunto, sem gravar um nível à parte | O app percebe se é hora de firmar a base ou de avançar, e o dado nunca fica desencontrado do progresso | A medida é simples (5 cartões e 80% de acerto) e pode precisar de ajuste com o uso |
 
-As decisões 1 a 3 são de 18/12/2026, a 30 é de 24/12/2026, da 31 à 36 são de 29/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.
+As decisões 1 a 3 são de 18/12/2026, a 30 é de 24/12/2026, da 31 à 37 são de 29/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.

@@ -1,6 +1,6 @@
 # Cartões de revisão
 
-**Situação:** aprovada, com o [plano](../plans/review-cards.md)
+**Situação:** parte 1 feita. As outras seguem o [plano](../plans/review-cards.md)
 **Aprovação:** 29/12/2026
 
 ## Problema
@@ -47,6 +47,22 @@ O nível é da pergunta, e não do quanto a pessoa já sabe. Isso continua com o
 | Intermediário | Intermediate | Comparar, calcular ou aplicar em um caso comum |
 | Avançado | Advanced | Descobrir a causa de um problema ou conhecer limites e detalhes |
 
+### Nível escolhido pelo app
+
+Além dos três níveis, a pessoa pode escolher "For you". Nele, o app olha as respostas já guardadas e descobre, em cada assunto, o que ela precisa agora:
+
+| O que as respostas mostram | O que o app traz primeiro |
+| -------------------------- | ------------------------- |
+| Ainda não respondeu, ou erra no básico | Iniciante, para firmar os fundamentos |
+| Firme no básico | Intermediário, depois avançado |
+| Firme no básico e no intermediário | Avançado |
+
+- **Firme em um nível:** pelo menos 5 cartões respondidos nele, com acerto na última revisão de 80% deles. Se o nível tem menos de 5 cartões, vale responder todos.
+- **Vai e volta:** se a pessoa passa a errar o básico, ele volta a vir primeiro.
+- **Por assunto:** alguém pode estar no avançado em Docker e no básico em redes.
+- **Revisões do dia:** os cartões vencidos continuam vindo antes, em qualquer nível, para nada ser esquecido.
+- **Onde fica:** o nível é calculado a partir do progresso que já está no aparelho. Nada novo é guardado, e ele vai junto no Export.
+
 ## Um cartão, três formatos
 
 A pergunta é escrita uma vez, com quatro alternativas e o motivo de cada uma. O app monta os três formatos a partir dela:
@@ -84,7 +100,7 @@ As escolhas ficam à vista em uma tela só, e o app lembra das últimas.
 <  Review cards
 
 Topic    [All topics            v]
-Level    [All] [Beginner] [Intermediate] [Advanced]
+Level    [For you] [Beginner] [Intermediate] [Advanced]
 Format   [Flashcards] [Multiple choice] [True or false]
 Cards    [10] [20] [30] [All]
 
@@ -160,6 +176,8 @@ Cada assunto novo é uma entrega pequena, só com conteúdo.
 | Formatos | Flashcards, múltipla escolha e verdadeiro ou falso | Pedido da pessoa | s |
 | Temas de fundamentos | Entram prontos no app | Pedido da pessoa | s |
 | Três níveis e escolha da dificuldade | Entram | Pedido da pessoa | s |
+| "For you" no lugar de misturar os níveis | Entra na parte 1 | Pedido da pessoa: o app percebe se é hora de firmar a base ou de avançar | s |
+| Medida de "firme" | 5 cartões e 80% de acerto na última revisão | Poucas respostas já mudam o nível, e um chute isolado pesa pouco | n |
 | Acrescentar cartões a partir das anotações | Por arquivo, na parte 3 | Pedido da pessoa. O arquivo é o caminho que não exige servidor | s |
 | Público | A própria pessoa e quem é da área de tecnologia | Pedido da pessoa | s |
 | Cartões antigos, sem nível | Entram como estão, e a pessoa define o nível quando quiser | Classificar centenas de cartões antes atrasaria o uso | n |
@@ -272,14 +290,17 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 
 **Critérios de aceite**:
 
-1. O sistema DEVE oferecer "All", "Beginner", "Intermediate" e "Advanced" na tela de início, com "All" na primeira vez
+1. O sistema DEVE oferecer "For you", "Beginner", "Intermediate" e "Advanced" na tela de início, com "For you" na primeira vez
 2. QUANDO a pessoa troca o assunto ou o nível o sistema DEVE mostrar quantos cartões existem nessa combinação
 3. O sistema DEVE aplicar o nível também aos cartões vencidos, e deixar os outros vencidos para depois, sem mudar a data
-4. ENQUANTO um cartão não tem nível o sistema DEVE mostrá-lo só em "All"
+4. ENQUANTO um cartão não tem nível o sistema DEVE mostrá-lo só em "For you"
 5. O sistema DEVE permitir trocar o nível de um cartão depois de respondê-lo
 6. QUANDO um cartão é importado de novo ou atualizado o sistema DEVE manter o nível escolhido pela pessoa
 7. O sistema DEVE usar os mesmos intervalos de revisão em todos os níveis
 8. SE nenhum cartão atende à escolha o sistema DEVE dizer isso e manter "Start" desligado
+9. ENQUANTO "For you" está escolhido o sistema DEVE trazer os cartões novos e de treino pelo nível atual da pessoa em cada assunto, depois os mais difíceis e, por último, os mais fáceis
+10. QUANDO a pessoa fica firme em um nível o sistema DEVE passar ao seguinte, e voltar SE ela deixa de estar firme
+11. ENQUANTO "For you" e um assunto estão escolhidos o sistema DEVE mostrar o nível atual da pessoa nele
 
 **Teste independente**: Redes com "Advanced" abre uma sessão só com os 10 cartões avançados.
 
@@ -388,9 +409,9 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 
 | Requisito | História | Parte | Situação |
 | --------- | -------- | ----- | -------- |
-| CARTAO-01 | P1: Cartões prontos no app | 1 | Pendente |
-| CARTAO-02 | P1: Escolher a dificuldade | 1 | Pendente |
-| CARTAO-03 | P1: Sessão de revisão | 1 | Pendente |
+| CARTAO-01 | P1: Cartões prontos no app | 1 | Feito. Um progresso corrompido é guardado à parte e abre vazio, ainda sem aviso na tela |
+| CARTAO-02 | P1: Escolher a dificuldade | 1 | Feito. O critério 6 vale também para a importação, na parte 3 |
+| CARTAO-03 | P1: Sessão de revisão | 1 | Feito. Lembrar do tempo escolhido entra na parte 2 |
 | CARTAO-04 | P2: Tempo por questão | 2 | Pendente |
 | CARTAO-05 | P2: Trazer os próprios cartões | 3 | Pendente |
 | CARTAO-06 | P2: Progresso por tema | 4 | Pendente |

@@ -51,14 +51,16 @@ function alternativaMostrada({ alternativas }, verdadeira, sorteio) {
   return indices[inteiroAte(indices.length, sorteio)]
 }
 
-export function montarSessao({ cartoes, revisoes, formato, quantidade, hoje, sorteio }) {
+export function montarSessao({ cartoes, revisoes, formato, quantidade, hoje, sorteio, prioridade = () => 0 }) {
   const usaveis = formato === 'flashcards' ? cartoes : cartoes.filter(({ tipo }) => tipo === 'alternativas')
   const grupo = (nome) =>
     embaralhar(
       usaveis.filter(({ id }) => situacao(revisoes[id], hoje) === nome),
       sorteio,
     )
-  const ordenados = [...grupo('vencido'), ...grupo('novo'), ...grupo('treino')]
+  // A ordenação mantém o sorteio entre cartões de mesma prioridade. Os vencidos não esperam por nível
+  const porPrioridade = (lista) => lista.toSorted((a, b) => prioridade(a) - prioridade(b))
+  const ordenados = [...grupo('vencido'), ...porPrioridade(grupo('novo')), ...porPrioridade(grupo('treino'))]
   const escolhidos = quantidade === 0 ? ordenados : ordenados.slice(0, quantidade)
   const verdadeiras = formato === 'verdadeiro-falso' ? sortearVerdadeiras(escolhidos.length, sorteio) : []
 

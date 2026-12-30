@@ -2,13 +2,14 @@ import Button from "../Button";
 import OpcoesEmLinha from "../OpcoesEmLinha";
 import { FOLHA } from "../folha";
 import { ASSUNTOS, nomeDoAssunto } from "../../cards/catalogo";
+import { nivelAtual } from "../../cards/nivel";
 import { situacao } from "../../cards/revisao";
 import { filtrar } from "../../cards/sessao";
 import { CAMPO, NOMES_DOS_NIVEIS, contarCartoes } from "./rotulos";
 
 const TODOS = "";
 const NIVEIS = [
-  { valor: TODOS, rotulo: "All", descricao: "All levels" },
+  { valor: TODOS, rotulo: "For you" },
   ...Object.entries(NOMES_DOS_NIVEIS).map(([valor, rotulo]) => ({ valor, rotulo })),
 ];
 const FORMATOS = [
@@ -23,14 +24,14 @@ const QUANTIDADES = [
 
 const temAlternativas = ({ tipo }) => tipo === "alternativas";
 
-function Lista({ rotulo, todos, opcoes, valor, onChange }) {
+function Lista({ rotulo, todos, opcoes, idioma, valor, onChange }) {
   return (
     <label className="block text-sm">
       <span className="mb-1 block font-medium text-tinta-fraca">{rotulo}</span>
       <select value={valor ?? TODOS} onChange={(evento) => onChange(evento.target.value || null)} className={CAMPO}>
         <option value={TODOS}>{todos}</option>
         {opcoes.map(({ id, nome }) => (
-          <option key={id} value={id}>
+          <option key={id} value={id} lang={idioma}>
             {nome}
           </option>
         ))}
@@ -39,17 +40,18 @@ function Lista({ rotulo, todos, opcoes, valor, onChange }) {
   );
 }
 
-function Opcoes({ titulo, ...props }) {
+function Opcoes({ titulo, ajuda, ...props }) {
   return (
     <fieldset className="min-w-0 text-sm">
       <legend className="mb-1 font-medium text-tinta-fraca">{titulo}</legend>
       <OpcoesEmLinha {...props} />
+      {ajuda && <p className="mt-1 text-tinta-fraca">{ajuda}</p>}
     </fieldset>
   );
 }
 
 export default function InicioDaRevisao({ cartoes, revisoes, preferencias, hoje, onMudar, onComecar }) {
-  const { assunto, tema, nivel, quantidade, escondidos } = preferencias;
+  const { assunto, tema, nivel, quantidade, escondidos, niveis } = preferencias;
   const visiveis = ASSUNTOS.filter(({ id }) => !escondidos.includes(id));
   const temas = [...new Set(cartoes.filter((cartao) => cartao.assunto === assunto).map((cartao) => cartao.tema))];
 
@@ -60,6 +62,12 @@ export default function InicioDaRevisao({ cartoes, revisoes, preferencias, hoje,
   const daSessao = formato === "flashcards" ? escolhidos : comAlternativas;
   const abertasFora = escolhidos.length - daSessao.length;
   const paraHoje = daSessao.filter(({ id }) => situacao(revisoes[id], hoje) === "vencido").length;
+
+  function ajudaDoNivel() {
+    if (assunto === null) return "Follows your past answers in each topic.";
+    const doAssunto = cartoes.filter((cartao) => cartao.assunto === assunto);
+    return `Your level in ${nomeDoAssunto(assunto)}: ${NOMES_DOS_NIVEIS[nivelAtual(doAssunto, revisoes, niveis)]}`;
+  }
 
   return (
     <div className={`${FOLHA} space-y-4 p-4 sm:p-5`}>
@@ -75,12 +83,14 @@ export default function InicioDaRevisao({ cartoes, revisoes, preferencias, hoje,
           rotulo="Theme"
           todos="All themes"
           opcoes={temas.map((nome) => ({ id: nome, nome }))}
+          idioma="pt-BR"
           valor={tema}
           onChange={(novo) => onMudar({ tema: novo })}
         />
       )}
       <Opcoes
         titulo="Level"
+        ajuda={nivel === null && ajudaDoNivel()}
         nome="nivel"
         disposicao="grid grid-cols-2 sm:grid-cols-4"
         opcoes={NIVEIS}

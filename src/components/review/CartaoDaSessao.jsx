@@ -46,19 +46,21 @@ function RodapeDaResposta({ cartao, nivel, onMudarNivel }) {
           Source: <span lang="pt-BR">{cartao.fonte.titulo}</span>
         </a>
       )}
-      <select
-        aria-label="Card level"
-        value={nivel ?? ""}
-        onChange={(evento) => onMudarNivel(evento.target.value)}
-        className={`${CAMPO} max-w-40 text-tinta`}
-      >
-        {nivel === null && <option value="">No level</option>}
-        {Object.entries(NOMES_DOS_NIVEIS).map(([valor, rotulo]) => (
-          <option key={valor} value={valor}>
-            {rotulo}
-          </option>
-        ))}
-      </select>
+      <label className="flex items-center gap-2">
+        <span className="shrink-0">Card level</span>
+        <select
+          value={nivel ?? ""}
+          onChange={(evento) => onMudarNivel(evento.target.value)}
+          className={`${CAMPO} text-tinta`}
+        >
+          {nivel === null && <option value="">No level</option>}
+          {Object.entries(NOMES_DOS_NIVEIS).map(([valor, rotulo]) => (
+            <option key={valor} value={valor}>
+              {rotulo}
+            </option>
+          ))}
+        </select>
+      </label>
     </div>
   );
 }
@@ -73,11 +75,12 @@ export default function CartaoDaSessao({ sessao, formato, nivel, onResponder, on
   const proximo = useRef(null);
 
   useEffect(() => pergunta.current.focus(), []);
+  // Sem rolar: o resultado e a explicação vêm antes do botão que recebe o foco
   useEffect(() => {
-    if (respondido) proximo.current?.focus();
+    if (respondido) proximo.current?.focus({ preventScroll: true });
   }, [respondido]);
   useEffect(() => {
-    if (virado) resposta.current.focus();
+    if (virado) resposta.current.focus({ preventScroll: true });
   }, [virado]);
 
   const flashcard = formato === "flashcards";

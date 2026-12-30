@@ -39,7 +39,7 @@ A página atual de revisão tem 375 cartões de Docker, Git e desenvolvimento fu
 | Capítulos 4 e 23 | AI for developers | 26 |
 
 - **Ids:** continuam os mesmos, para o progresso atual poder ser importado depois.
-- **Ajustes de texto:** cinco cartões citam um capítulo ou experimento e são reescritos para fazer sentido sozinhos.
+- **Ajustes de texto:** os cartões que citam um capítulo, um experimento ou outra parte do material são reescritos para fazer sentido sozinhos. Foram cerca de 25.
 - **Níveis:** cada cartão recebe um nível nesta entrega. A pessoa pode trocá-lo na tela.
 - **Fonte:** os cartões novos têm fonte própria. Os reaproveitados usam uma fonte por tema, como a documentação oficial.
 - **Fora desta entrega:** os 69 cartões de inglês, que entram por importação.
@@ -62,9 +62,9 @@ A página atual de revisão tem 375 cartões de Docker, Git e desenvolvimento fu
 | Chave no localStorage | Conteúdo |
 | --------------------- | -------- |
 | `revisoes` | `{ [id do cartão]: { passo, proxima, ultima, vezes, erros } }`. `passo` vai de 0 a 5, e as datas são `AAAA-MM-DD` |
-| `revisao_preferencias` | `{ assunto, tema, nivel, formato, quantidade, tempo, escondidos: [], niveis: { [id]: nivel } }` |
+| `revisao_preferencias` | `{ assunto, tema, nivel, formato, quantidade, escondidos: [], niveis: { [id]: nivel } }` |
 
-O texto do cartão nunca é copiado para o localStorage. Assim uma correção publicada chega a todos sem mexer no progresso.
+O campo `tempo` entra na entrega 3. O texto do cartão nunca é copiado para o localStorage. Assim uma correção publicada chega a todos sem mexer no progresso.
 
 ## Arquivos
 
@@ -86,12 +86,12 @@ O texto do cartão nunca é copiado para o localStorage. Assim uma correção pu
 
 ## Entrega 1: revisão no app
 
-Branch `feat/revisao-de-cartoes`.
+Branch `feat/revisao-de-cartoes`. **Feita em 29/12/2026.**
 
 ### Tarefa 1: cartões prontos
 
 - **Cria:** `model.js`, `catalogo.js`, os 12 arquivos de `prontos/` e `tests/unit/cards/prontos.test.js`
-- **Entrega:** `normalizarCartao(raw) → cartão | null`, `ASSUNTOS: [{ id, nome, grupo }]`, `carregarProntos() → Promise<cartão[]>`
+- **Entrega:** `normalizarCartao(raw) → cartão | null`, `ASSUNTOS: [{ id, nome }]`, `carregarProntos() → Promise<cartão[]>`
 
 Testes:
 
@@ -173,7 +173,7 @@ Testes:
 Testes:
 
 - O menu leva a `/review`, e a lista de tarefas não ganha botão.
-- A primeira visita mostra "All topics", nível "All", "Flashcards" e 10 cartões.
+- A primeira visita mostra "All topics", nível "For you", "Flashcards" e 10 cartões.
 - Trocar o assunto ou o nível atualiza a contagem, com singular e plural corretos.
 - Sem cartões na combinação, aparece "No cards here yet", e "Start" fica desligado.
 - As escolhas voltam iguais depois de recarregar.
@@ -207,11 +207,28 @@ Testes no navegador, em computador e Android:
 - A lista de tarefas abre sem baixar nenhum arquivo de cartões antes de `/review`.
 - Nenhuma violação da CSP, contraste conferido e sem rolagem lateral em 320 px.
 
+### Tarefa 9: nível pelo progresso
+
+Acrescentada durante a entrega, a pedido da pessoa.
+
+- **Cria:** `nivel.js` e `tests/unit/cards/nivel.test.js`
+- **Muda:** `sessao.js`, `ReviewPage.jsx` e `InicioDaRevisao.jsx`
+- **Entrega:** `nivelAtual(cartoesDoAssunto, revisoes, niveis) → nível` e `prioridadePorNivel(cartoes, revisoes, niveis) → (cartao) => número`
+
+Testes:
+
+- Sem respostas, o nível é iniciante.
+- Com 5 cartões básicos e 4 acertos, passa a intermediário. Com 3 acertos, continua no iniciante.
+- Errar o básico depois traz a pessoa de volta.
+- Um nível com 3 cartões exige os 3 respondidos.
+- O nível trocado pela pessoa vale mais que o do arquivo.
+- Os vencidos continuam primeiro, e os novos seguem a ordem do nível atual.
+
 ## Entrega 3: tempo por questão
 
 Branch `feat/tempo-na-revisao`.
 
-### Tarefa 9: tempo
+### Tarefa 10: tempo
 
 - **Cria:** `src/cards/useTempo.js`, `src/components/review/BarraDeTempo.jsx` e os testes
 - **Entrega:** `useTempo({ ligado, segundos, aoAcabar }) → restante`
@@ -230,7 +247,7 @@ Testes com o relógio simulado:
 
 Branch `feat/importar-cartoes`.
 
-### Tarefa 10: ler o arquivo
+### Tarefa 11: ler o arquivo
 
 - **Cria:** `src/cards/importar.js` e os testes
 - **Entrega:** `lerArquivoDeCartoes(texto) → { cartoes, revisoes, incompletos, semMotivo }` e `comparar(atuais, novos) → { novos, alterados, iguais }`
@@ -244,7 +261,7 @@ Testes:
 - O progresso importado só vale se for mais recente que o atual.
 - Um arquivo inválido ou acima de 5 MB é recusado sem mudar nada.
 
-### Tarefa 11: tela de importação
+### Tarefa 12: tela de importação
 
 - **Cria:** `src/components/review/ImportarCartoes.jsx` e um arquivo de exemplo em `public/`
 - **Guarda:** os cartões importados na chave `cartoes`, que também entra no Export

@@ -51,7 +51,7 @@ describe('início da revisão', () => {
     await abrir()
     expect(screen.getByLabelText('Topic')).toHaveDisplayValue('All topics')
     expect(screen.queryByLabelText('Theme')).toBeNull()
-    for (const nome of ['All levels', 'Flashcards', '10 cards']) expect(opcao(nome)).toBeChecked()
+    for (const nome of ['For you', 'Flashcards', '10 cards']) expect(opcao(nome)).toBeChecked()
     expect(screen.getByText('405 cards')).toBeInTheDocument()
   })
 
@@ -61,10 +61,34 @@ describe('início da revisão', () => {
     expect(screen.getByText('30 cards')).toBeInTheDocument()
     await userEvent.click(opcao('Advanced'))
     expect(screen.getByText('10 cards')).toBeInTheDocument()
-    await userEvent.click(opcao('All levels'))
+    await userEvent.click(opcao('For you'))
     await userEvent.selectOptions(screen.getByLabelText('Theme'), 'DNS')
     const total = cartoes.filter((c) => c.assunto === 'redes' && c.tema === 'DNS').length
     expect(screen.getByText(`${total} cards`)).toBeInTheDocument()
+  })
+
+  it('"For you" começa pelo básico e avança quando a pessoa está firme', async () => {
+    preferir({ assunto: 'redes' })
+    const { unmount } = await abrir()
+    expect(screen.getByText('Your level in Networks: Beginner')).toBeInTheDocument()
+    await userEvent.click(botao('Start'))
+    expect(cartaoDaTela().nivel).toBe('iniciante')
+    unmount()
+
+    const registro = { passo: 2, proxima: '2099-01-01', ultima: '2026-01-01', vezes: 2, erros: 0 }
+    const basicos = cartoes.filter((c) => c.assunto === 'redes' && c.nivel === 'iniciante')
+    localStorage.setItem('revisoes', JSON.stringify(Object.fromEntries(basicos.map(({ id }) => [id, registro]))))
+    await abrir()
+    expect(screen.getByText('Your level in Networks: Intermediate')).toBeInTheDocument()
+    await userEvent.click(botao('Start'))
+    expect(cartaoDaTela().nivel).toBe('intermediario')
+  })
+
+  it('explica "For you" em todos os assuntos, e some com a frase em um nível fixo', async () => {
+    await abrir()
+    expect(screen.getByText('Follows your past answers in each topic.')).toBeInTheDocument()
+    await userEvent.click(opcao('Beginner'))
+    expect(screen.queryByText('Follows your past answers in each topic.')).toBeNull()
   })
 
   it('usa o singular e diz quantos vencem hoje', async () => {

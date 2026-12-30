@@ -16,7 +16,7 @@ export default function OpcoesEmLinha({ nome, opcoes, valor, onChange, disposica
             onChange={() => onChange(opcao.valor)}
             className="peer sr-only"
           />
-          <span className="flex h-full min-h-10 items-center justify-center rounded-lg text-center font-medium leading-tight tabular-nums transition-colors hover:bg-apagado peer-checked:bg-tinta peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-tinta">
+          <span className="flex h-full min-h-10 items-center justify-center rounded-lg px-1 text-center font-medium leading-tight tabular-nums transition-colors hover:bg-apagado peer-checked:bg-tinta peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-tinta">
             {opcao.rotulo}
           </span>
         </label>

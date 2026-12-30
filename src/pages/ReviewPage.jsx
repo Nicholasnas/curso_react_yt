@@ -7,6 +7,7 @@ import FimDaSessao from "../components/review/FimDaSessao";
 import InicioDaRevisao from "../components/review/InicioDaRevisao";
 import { avancar, iniciar, responderItem } from "../cards/andamento";
 import { carregarProntos } from "../cards/catalogo";
+import { prioridadePorNivel } from "../cards/nivel";
 import { ajustarEscolha, montarSessao, nivelDe } from "../cards/sessao";
 import {
   carregarPreferencias,
@@ -49,10 +50,13 @@ export default function ReviewPage({ storage = window.localStorage, carregar = c
   }
 
   function comecar(escolha) {
+    const revisoes = carregarRevisoes(storage);
     const { itens } = montarSessao({
       ...escolha,
       quantidade: preferencias.quantidade,
-      revisoes: carregarRevisoes(storage),
+      revisoes,
+      prioridade:
+        preferencias.nivel === null ? prioridadePorNivel(cartoes, revisoes, preferencias.niveis) : undefined,
       hoje: diaLocal(Date.now()),
       sorteio: Math.random,
     });

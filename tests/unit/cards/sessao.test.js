@@ -106,6 +106,16 @@ describe('montarSessao', () => {
   })
 })
 
+describe('prioridade na sessão', () => {
+  it('os vencidos vêm antes, e os novos e os de treino seguem a prioridade', () => {
+    const cartoes = lista(6)
+    const revisoes = { c0: registro('2027-02-01'), c1: registro('2027-02-01'), c5: registro(HOJE) }
+    const prioridade = ({ id }) => ({ c0: 2, c1: 0, c2: 1, c3: 0, c4: 2, c5: 3 })[id]
+    const { itens } = montar({ cartoes, revisoes, prioridade })
+    expect(itens.map(({ cartao }) => cartao.id)).toEqual(['c5', 'c3', 'c2', 'c4', 'c1', 'c0'])
+  })
+})
+
 describe('ajustarEscolha', () => {
   const cartoes = [aberta('a'), aberta('c', { assunto: 'redes', tema: 'DNS' })]
   const ajustar = (escolha) => ajustarEscolha({ ...TUDO, ...escolha }, cartoes)
