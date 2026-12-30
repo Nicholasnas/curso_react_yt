@@ -1,3 +1,4 @@
+import { pendentesDe } from '../metas/model'
 import { estaFirme } from './nivel'
 import dados from './trilhas.json'
 
@@ -13,8 +14,15 @@ export function situacaoDoConceito({ assunto, tema }, cartoes, revisoes) {
   return estaFirme(doTema, revisoes) ? 'firme' : 'aprendendo'
 }
 
-export const conceitoSugerido = ({ conceitos }, { cartoes, revisoes }) =>
-  conceitos.find((conceito) => situacaoDoConceito(conceito, cartoes, revisoes) !== 'firme')
+// Quem segue a trilha recebe a ordem da própria meta, a mesma de Today
+export function conceitoSugerido({ conceitos }, { cartoes, revisoes, meta }) {
+  if (meta === undefined) {
+    return conceitos.find((conceito) => situacaoDoConceito(conceito, cartoes, revisoes) !== 'firme')
+  }
+  return pendentesDe(meta)
+    .map(({ conceitoId }) => conceitos.find(({ id }) => id === conceitoId))
+    .find((conceito) => conceito !== undefined)
+}
 
 export const enderecoDaTrilha = ({ id }) => `/review/path/${id}`
 

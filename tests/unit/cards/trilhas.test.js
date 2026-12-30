@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { carregarProntos } from '@/cards/catalogo'
+import { normalizarMeta } from '@/metas/model'
 import {
   TRILHAS,
   conceitoPorId,
@@ -83,6 +84,28 @@ describe('conceitoSugerido', () => {
     expect(sugerido({})).toBe('so-processos')
     expect(sugerido(respondidos('bd-transacoes', 6))).toBe('so-processos')
     expect(sugerido(respondidos('so-processos', 5))).toBe('so-memoria')
+  })
+
+  describe('para quem segue', () => {
+    const HOJE = '2026-12-29'
+    const doConceito = (id, feitaEm = null) => ({ id: `e-${id}`, titulo: id, conceitoId: id, feitaEm })
+    const seguindo = (...etapas) => {
+      const meta = normalizarMeta({ id: 'm', nome: 'T', trilhaId: trilha.id, modulos: [{ id: 'x', nome: '', etapas }] })
+      return conceitoSugerido(trilha, { cartoes, revisoes: respondidos('so-memoria', 6), meta })?.id
+    }
+
+    it('é a próxima etapa pendente da meta, na ordem dela', () => {
+      expect(seguindo(doConceito('so-memoria', HOJE), doConceito('eng-falhas'), doConceito('py-tarefas'))).toBe('eng-falhas')
+      expect(seguindo(doConceito('so-memoria'), doConceito('eng-falhas'))).toBe('so-memoria')
+    })
+
+    it('pula as etapas próprias e as de um conceito que saiu do app', () => {
+      expect(seguindo({ id: 'e', titulo: 'Minha' }, doConceito('saiu'), doConceito('py-tarefas'))).toBe('py-tarefas')
+    })
+
+    it('sem etapa pendente com conceito, não sugere nada', () => {
+      expect(seguindo(doConceito('so-memoria', HOJE), { id: 'e', titulo: 'Minha' })).toBeUndefined()
+    })
   })
 
   it('com todos firmes, não sugere nada', () => {

@@ -64,16 +64,38 @@ describe('criarMeta e normalizarMeta', () => {
     })
     expect(meta).toEqual({
       id: 'id1', nome: 'React', periodo: 'mes', fimDoPeriodo: '2026-12-31', ritmo: { porDia: 1, dias: [1, 5] },
-      pausada: false, criadaEm: AGORA, concluidaEm: null, ultimoDia: null,
-      modulos: [{ id: 'id2', nome: 'A', etapas: [{ id: 'id3', titulo: 'x', feitaEm: null }, { id: 'id4', titulo: 'y', feitaEm: null }] }],
+      pausada: false, criadaEm: AGORA, concluidaEm: null, ultimoDia: null, trilhaId: null,
+      modulos: [{ id: 'id2', nome: 'A', etapas: [{ id: 'id3', titulo: 'x', feitaEm: null, conceitoId: null }, { id: 'id4', titulo: 'y', feitaEm: null, conceitoId: null }] }],
     })
   })
 
   it('campo inválido vira o padrão, e sem id ou nome a meta é descartada', () => {
     const meta = normalizarMeta({ ...base, periodo: 'seculo', fimDoPeriodo: 'x', ritmo: { porDia: 9, dias: [8] }, pausada: 'sim', modulos: [null, { etapas: [{ titulo: '' }, { titulo: 'ok', feitaEm: 'ontem' }] }], ultimoDia: 3 })
     expect(meta).toMatchObject({ periodo: 'mes', fimDoPeriodo: '2026-12-31', ritmo: null, pausada: false, ultimoDia: null, concluidaEm: null })
-    expect(etapasDe(meta)).toEqual([{ id: expect.any(String), titulo: 'ok', feitaEm: null }])
+    expect(etapasDe(meta)).toEqual([{ id: expect.any(String), titulo: 'ok', feitaEm: null, conceitoId: null }])
     for (const ruim of [null, [], {}, { ...base, id: '' }, { ...base, nome: '  ' }]) expect(normalizarMeta(ruim)).toBeNull()
+  })
+
+  it('a meta de uma trilha guarda a trilha, e a etapa guarda o conceito', () => {
+    const etapas = [{ titulo: 'Memória', conceitoId: 'so-memoria' }, 'Minha etapa']
+    const meta = criarMeta({
+      nome: 'Concurrency', periodo: 'mes', proximo: false, ritmo: null, trilhaId: 'concorrencia',
+      modulos: [{ nome: '', etapas }], hoje: '2026-12-29', agora: AGORA, novoId: ids(),
+    })
+    expect(meta.trilhaId).toBe('concorrencia')
+    expect(etapasDe(meta).map(({ titulo, conceitoId }) => [titulo, conceitoId])).toEqual([['Memória', 'so-memoria'], ['Minha etapa', null]])
+  })
+
+  it.each([undefined, 3, '', '  ', {}, ['a']])('trilha e conceito com o valor %j viram nulo, e o resto fica', (ruim) => {
+    const modulos = [{ id: 'a', nome: '', etapas: [{ id: 'e', titulo: '1', conceitoId: ruim }] }]
+    const meta = normalizarMeta({ ...base, trilhaId: ruim, modulos })
+    expect(meta).toMatchObject({ nome: 'React', trilhaId: null })
+    expect(etapasDe(meta)).toEqual([{ id: 'e', titulo: '1', feitaEm: null, conceitoId: null }])
+  })
+
+  it('um conceito que saiu do app é mantido', () => {
+    const modulos = [{ id: 'a', nome: '', etapas: [{ id: 'e', titulo: '1', conceitoId: 'saiu' }] }]
+    expect(etapasDe(normalizarMeta({ ...base, modulos }))[0].conceitoId).toBe('saiu')
   })
 
   it('ritmo sem nenhum dia é o mesmo que sem ritmo', () => {
