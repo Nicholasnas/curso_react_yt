@@ -52,7 +52,7 @@ estiver errado, sem escolher em silêncio.
 ## Stack
 - React 19 + Vite 8, JSX, Tailwind CSS 3, React Router 7 (`react-router-dom`), dnd-kit, lucide-react, uuid.
 - Testes com Vitest + Testing Library e Playwright. Lint com oxlint.
-- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro`, `focos`, `som`, `tema`, `metas`, `metas_backup`, `revisoes`, `revisao_preferencias`, `revisoes_backup`, `cartoes` e `cartoes_backup`.
+- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro`, `focos`, `som`, `tema`, `metas`, `metas_backup`, `revisoes`, `respostas`, `revisao_preferencias`, `revisoes_backup`, `cartoes` e `cartoes_backup`.
 
 ## Estado do plano
 - Etapas 1 a 6 (modelo de dados, Context, card, reordenar, detalhes e fallback de SPA): concluídas.
@@ -60,21 +60,26 @@ estiver errado, sem escolher em silêncio.
   instalável): concluídas em 23/12/2026.
 - PRD "Rotina diária em inglês", entregas 1 a 5 (app em inglês, novo visual, rotina diária, duração do foco e
   resumo, planejar arrastando): concluídas em 23/12/2026.
-- Revisão com cartões, entregas 1, 3, 5 e 6 (catálogo, níveis, três formatos, tempo, importação e fundamentos) e a barra de navegação: feitas em 29/12/2026, ainda sem publicar.
-- Temas de cores, metas com ritmo diário (entrega 2 do plano) e calendário das metas (entrega 4): feitos em 29/12/2026, ainda sem publicar.
-- Sons, apoio ao estudo, cartões e metas (especificações 5 a 7 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
+- Revisão com cartões, entregas 1, 3, 5 e 6 (catálogo, níveis, três formatos, tempo, importação e fundamentos) e a barra de navegação: publicadas em 30/12/2026.
+- Temas de cores, metas com ritmo diário (entrega 2 do plano) e calendário das metas (entrega 4): publicados em 30/12/2026.
+- Tempo esgotado sem contar erro e histórico de respostas (especificação 10): feitos em 30/12/2026, ainda sem publicar.
+- Cartões do dia em Today, progresso por tema, avisos da sessão, mensagens e tarefa de estudo com revisão (especificações 5 a 7): feitos em 30/12/2026, ainda sem publicar.
+- O que falta dos sons e das metas (especificações 5 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
 - Etapa 7, conta e sincronização: adiada, sem data (decisão 42). O rascunho fica em `docs/specs/08-account-and-sync.md`, com servidor em Python e FastAPI.
   Nenhum código de servidor antes de a pessoa retomar o assunto e aprovar.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.
 
 ## Produto e visual
-- **Simples e objetivo vem antes de completo (decisão 43).** O app nasceu para gerenciar tarefas. O que veio depois só
-  fica porque resolve um problema de quem o usa para trabalhar e estudar. Antes de propor ou escrever qualquer coisa:
+- **A regra é a seção "Simples na tela" de `docs/constitution.md` (decisão 44).** A pessoa entra, faz o que veio fazer e
+  volta para a atividade. Nada no app existe para segurá-la na tela. Antes de propor ou escrever qualquer coisa:
   1. Diga em uma frase qual problema ela resolve. Sem problema claro, não faça.
   2. Veja se o que já existe resolve, ou se dá para tirar algo em vez de acrescentar.
-  3. Faça a menor versão que resolve. Opção, configuração, animação e enfeite que ninguém pediu ficam de fora.
-  4. Se houver dúvida se vale a pena, diga isso à pessoa e recomende o caminho mais simples.
-- Sem poluição visual. Só entra função que vai ser usada e que ajuda a escolher, a focar ou a aprender (decisão 26).
+  3. Mostre na tela a menor versão que resolve, sem opção, animação ou enfeite que ninguém pediu.
+  4. Confira se ela não prende a pessoa: sem pontos, medalhas, ranking, sequência de dias ou mensagem para voltar.
+  5. Se houver dúvida se vale a pena, diga isso à pessoa e recomende o caminho mais simples.
+- A regra é sobre a tela. Não corte por causa dela validação, segurança, acessibilidade, teste ou proteção dos dados. Sobre
+  um dado que não aparece, explique o custo e pergunte.
+- Só entra função que vai ser usada e que ajuda a escolher, a focar ou a aprender (decisão 26).
 - Textos do app em inglês simples e curtos, dizendo o que a pessoa pode fazer (decisão 16). Conversa, documentação,
   commits e nomes no código continuam em português. Só os arquivos de `docs/` têm nome em inglês (decisão 25).
 

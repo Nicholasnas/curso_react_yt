@@ -50,6 +50,8 @@ export function ehDiaValido(valor) {
   return !Number.isNaN(ms) && new Date(ms).toISOString().startsWith(valor)
 }
 
+export const somarDias = (dia, dias) => diaDe(msDoDia(dia) + dias * UM_DIA_MS)
+
 export function diasEntre(de, ate) {
   return Math.round((msDoDia(ate) - msDoDia(de)) / UM_DIA_MS)
 }
@@ -59,4 +61,13 @@ export function diasPendente(task, nowMs) {
   const passou = nowMs - Date.parse(task.createdAt)
   if (passou < UM_DIA_MS) return null
   return Math.floor(passou / UM_DIA_MS)
+}
+
+const MESES_GUARDADOS = 12
+
+// Vale para os históricos, em que cada registro traz o instante em `em`
+export function descartarAntigos(registros, agora) {
+  const limite = new Date(agora)
+  limite.setMonth(limite.getMonth() - MESES_GUARDADOS)
+  return registros.filter(({ em }) => Date.parse(em) > limite.getTime())
 }

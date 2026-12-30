@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from '../../helpers/renderApp'
 
-const tocadorFalso = () => ({ tocar: vi.fn(), parar: vi.fn(), mudarVolume: vi.fn(), acordar: vi.fn() })
+const tocadorFalso = () => ({ tocar: vi.fn(), parar: vi.fn(), mudarVolume: vi.fn(), acordar: vi.fn(), abaixar: vi.fn() })
 const botao = (name) => screen.getByRole('button', { name })
 const opcao = (name) => screen.getByRole('radio', { name })
 const ultimo = ({ tocar, parar }) => {

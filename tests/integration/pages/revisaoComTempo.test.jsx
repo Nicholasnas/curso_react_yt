@@ -1,15 +1,18 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { AppProviders } from '@/AppProviders'
 import { carregarProntos } from '@/cards/catalogo'
 import { PREFERENCIAS_PADRAO } from '@/cards/storage'
 import ReviewPage from '@/pages/ReviewPage'
 
 let cartoes
+let prontos
 beforeAll(async () => {
-  cartoes = (await carregarProntos()).filter(({ assunto }) => assunto === 'redes').slice(0, 2)
+  prontos = (await carregarProntos()).filter(({ assunto }) => assunto === 'redes').slice(0, 2)
 })
 beforeEach(() => {
+  cartoes = prontos
   localStorage.clear()
   vi.useFakeTimers()
 })
@@ -26,11 +29,13 @@ async function abrir(preferencias) {
   localStorage.setItem('revisao_preferencias', JSON.stringify({ ...PREFERENCIAS_PADRAO, ...preferencias }))
   await act(async () => {
     render(
-      <MemoryRouter initialEntries={['/review/redes']}>
-        <Routes>
-          <Route path="/review/:assunto?" element={<ReviewPage carregar={carregar} />} />
-        </Routes>
-      </MemoryRouter>,
+      <AppProviders>
+        <MemoryRouter initialEntries={['/review/redes']}>
+          <Routes>
+            <Route path="/review/:assunto?" element={<ReviewPage carregar={carregar} />} />
+          </Routes>
+        </MemoryRouter>
+      </AppProviders>,
     )
   })
 }
@@ -60,7 +65,7 @@ describe('tempo por questão', () => {
     expect(ler('revisao_preferencias').tempo).toBe(true)
   })
 
-  it.each([['verdadeiro-falso', 15], ['alternativas', 30]])('em %s, %i segundos sem resposta contam como erro, com a explicação', async (formato, segundos) => {
+  it.each([['verdadeiro-falso', 15], ['alternativas', 30]])('em %s, %i segundos sem resposta mostram a explicação, e o cartão novo continua novo', async (formato, segundos) => {
     await comecar({ formato })
     expect(screen.getByText(`${segundos} s`)).toBeInTheDocument()
     passar(segundos - 1)
@@ -69,9 +74,45 @@ describe('tempo por questão', () => {
     expect(resultado()).toHaveTextContent('Time is up')
     expect(within(screen.getByRole('list', { name: 'Why' })).getAllByRole('listitem')).toHaveLength(4)
     expect(screen.queryByText('Your answer')).toBeNull()
-    expect(Object.values(ler('revisoes'))).toMatchObject([{ passo: 0, vezes: 1, erros: 1 }])
+    expect(ler('revisoes')).toBeNull()
     passar(60)
     expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument()
+  })
+
+  it.each([['verdadeiro-falso', 15], ['alternativas', 30]])('em %s, o cartão vencido mantém o passo, volta amanhã e se repete na sessão', async (formato, segundos) => {
+    vi.setSystemTime(new Date(2027, 2, 10, 9, 0))
+    const vencido = { passo: 4, proxima: '2027-03-10', ultima: '2027-02-08', vezes: 6, erros: 1 }
+    cartoes = cartoes.slice(0, 1)
+    const { id, alternativas } = cartoes[0]
+    localStorage.setItem('revisoes', JSON.stringify({ [id]: vencido }))
+    await comecar({ formato })
+    passar(segundos)
+    const adiado = { [id]: { ...vencido, proxima: '2027-03-11', ultima: '2027-03-10' } }
+    expect(ler('revisoes')).toEqual(adiado)
+
+    clicar('Next')
+    expect(screen.getByText('0 of 1 done')).toBeInTheDocument()
+    const certa = alternativas.find((alternativa) => alternativa.certa).texto.replaceAll('`', '')
+    if (formato === 'alternativas') clicar(certa)
+    else clicar(screen.getByTestId('afirmacao').textContent === certa ? 'True' : 'False')
+    expect(resultado()).toHaveTextContent('Correct')
+    expect(ler('revisoes')).toEqual(adiado)
+
+    clicar('Next')
+    expect(screen.getByText('0 of 1 right the first time')).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: 'Worth reading again' })).toBeInTheDocument()
+  })
+
+  it('um toque que chega junto com o fim do tempo não vale como resposta', async () => {
+    await comecar({ formato: 'verdadeiro-falso' })
+    const verdadeiro = screen.getByRole('button', { name: 'True' })
+    // Sem esperar a tela mudar entre o fim do tempo e o toque
+    act(() => {
+      vi.advanceTimersByTime(15_000)
+      verdadeiro.click()
+    })
+    expect(resultado()).toHaveTextContent('Time is up')
+    expect(ler('revisoes')).toBeNull()
   })
 
   it('em flashcards, o fim do tempo vira o cartão e espera a pessoa', async () => {

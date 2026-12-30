@@ -40,7 +40,16 @@ describe('linhasDaSemana', () => {
     const tasks = dias.map((dia) => t(`d${dia}`, 'Duolingo', dia))
     const focos = dias.map((dia) => f(`d${dia}`, 'Duolingo', dia))
     expect(linhasDaSemana(tasks, focos, SEMANA)).toEqual([
-      { title: 'Duolingo', vezes: 5, minutos: 50, excluida: false, estimados: 5, feitos: 5 },
+      { title: 'Duolingo', vezes: 5, minutos: 50, revisao: false, excluida: false, estimados: 5, feitos: 5 },
+    ])
+  })
+
+  it('o foco da revisão tem linha própria, sem aparecer como tarefa excluída', () => {
+    const tasks = [t('a', 'Review', 22)]
+    const focos = [f('review', 'Review', 22, 25), f('review', 'Review', 23, 25), f('a', 'Review', 22, 10)]
+    expect(linhasDaSemana(tasks, focos, SEMANA)).toMatchObject([
+      { title: 'Review', revisao: true, excluida: false, minutos: 50, feitos: 2, vezes: 0 },
+      { title: 'Review', revisao: false, excluida: false, minutos: 10, vezes: 1 },
     ])
   })
 
@@ -53,16 +62,16 @@ describe('linhasDaSemana', () => {
       { ...t('e', 'Sem data', null), iscompleted: true },
     ]
     expect(linhasDaSemana(tasks, [f('b', 'Aberta com foco', 23, 25), f('d', 'Semana passada', 20)], SEMANA)).toEqual([
-      { title: 'Aberta com foco', vezes: 0, minutos: 25, excluida: false, estimados: 2, feitos: 1 },
-      { title: 'Sem timer', vezes: 1, minutos: 0, excluida: false, estimados: 1, feitos: 0 },
+      { title: 'Aberta com foco', vezes: 0, minutos: 25, revisao: false, excluida: false, estimados: 2, feitos: 1 },
+      { title: 'Sem timer', vezes: 1, minutos: 0, revisao: false, excluida: false, estimados: 1, feitos: 0 },
     ])
   })
 
   it('mantém os focos de tarefas excluídas, sozinhas ou junto de outra de mesmo título', () => {
     const focos = [f('x', 'Excluída', 21, 30), f('y', 'Ler', 22), f('z', 'Ler', 23)]
     expect(linhasDaSemana([t('z', 'Ler', 23)], focos, SEMANA)).toEqual([
-      { title: 'Excluída', vezes: 0, minutos: 30, excluida: true, estimados: 0, feitos: 1 },
-      { title: 'Ler', vezes: 1, minutos: 20, excluida: false, estimados: 1, feitos: 2 },
+      { title: 'Excluída', vezes: 0, minutos: 30, revisao: false, excluida: true, estimados: 0, feitos: 1 },
+      { title: 'Ler', vezes: 1, minutos: 20, revisao: false, excluida: false, estimados: 1, feitos: 2 },
     ])
   })
 

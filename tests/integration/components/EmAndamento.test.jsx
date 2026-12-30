@@ -1,12 +1,13 @@
 import { act, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from '../../helpers/renderApp'
+import { alertasFalsos } from '../../helpers/alertas'
 
 const MIN = 60_000
 const painel = () => screen.queryByRole('complementary', { name: 'In progress' })
 const noPainel = () => within(painel())
 const botao = (name) => screen.getByRole('button', { name })
-const alertas = { prepararNoGesto: vi.fn(), avisar: vi.fn() }
+const alertas = alertasFalsos()
 
 async function iniciarEVoltar() {
   const app = renderApp('/task/a', { alertas })

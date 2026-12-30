@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Ser uma ferramenta de apoio aos estudos e às tarefas do dia a dia.
+Ser uma ferramenta de apoio aos estudos e às tarefas do dia a dia. A pessoa entra, faz o que veio fazer e volta para a atividade ([constituição](constitution.md#simples-na-tela)).
 
 ## Problema
 
@@ -29,6 +29,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - Today mostra o progresso ("2 of 5 done"), contando só as tarefas do dia, e "All done for today" no fim. Não há limite de tarefas.
 - O que ficou aberto continua em Today no dia seguinte, com o selo "From yesterday" ou "From N days ago".
 - **Later** mostra as outras. **Completed (N)** recolhe o que foi concluído em dias anteriores, em grupos por dia: "Yesterday", "Mon, Dec 21" e "Earlier" para as sem data.
+- Quando há cartões vencidos, Today termina com a linha "Review N cards", que abre a sessão com eles. Ela fica fora da contagem e some quando a revisão do dia acaba.
 - Uma tarefa concluída continua à vista até o dia virar.
 - Arrastar reordena dentro da seção e leva a tarefa de Today para Later e de volta, na posição em que foi solta. Os botões "Do today" e "Move to Later" fazem o mesmo.
 - Ir para Today não muda o prazo. Ir para Later muda só o de quem vence hoje ou está atrasada, para amanhã, com "Moved to tomorrow" e Undo por 8 segundos.
@@ -56,8 +57,19 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - A pausa é de 5 minutos, e de 15 a cada 4 focos. Qualquer duração conta 1 pomodoro, e pular o foco também.
 - Só uma tarefa roda por vez. Iniciar outra pausa a anterior.
 - Se o foco terminar com o app fechado, ele conta ao reabrir, sem som.
+- O foco começa com dois tons subindo, e a pausa, com dois descendo. Resume não repete o início. A 1 minuto do fim toca um tom suave, uma vez.
 - No fim de cada período há três bipes, notificação do sistema e vibração no Android. Negar a permissão só tira a notificação.
+- O ruído baixa durante cada aviso. Com o app em duas abas, só uma avisa.
+- Uma linha no timer pede para afastar o celular no foco ("Keep your phone out of reach") ou, em tela de toque, para virá-lo para baixo. Na pausa, ela sugere um descanso longe da tela, que muda a cada pausa e vai também na notificação.
+- **Study task**, desligada por padrão, marca a tarefa de estudo. Nela, a pausa começa com o convite "What do you remember? Name three things without looking", que vira a sugestão de descanso no Start. A próxima ocorrência herda a marcação.
 - Com a tela do celular apagada, o aviso chega quando a pessoa volta ao app.
+
+### Revisão de uma tarefa de estudo
+
+- Concluir uma tarefa de estudo, pela lista, pelo painel ou pela meta, pergunta "Review it again?". A sugestão vem em destaque, com até duas outras opções e "No review".
+- A sequência é de 1, 3, 7, 15, 30 e 60 dias. "Tomorrow" está sempre entre as opções e recomeça a sequência. Depois da revisão de 60 dias, o app não pergunta mais.
+- A escolha cria uma tarefa comum, "Review: título", com prazo no dia, a mesma descrição e Undo por 8 segundos.
+- A pergunta espera sem tempo. Um toque fora dela a fecha sem criar nada. Reabrir a tarefa mantém a revisão já criada.
 
 ### Metas (`/goals`)
 
@@ -78,7 +90,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - Abre em um catálogo, com um bloco por assunto e um para todos. Cada bloco mostra quantos cartões existem e quantos vencem hoje.
 - Tocar em um bloco abre as escolhas da sessão: tema, nível, formato, quantidade e tempo. Todos os temas ficam à vista, com a quantidade de cartões. O app lembra das últimas escolhas, menos do tema.
 - Cada assunto e cada tema trazem uma explicação breve, em português: o que é e por que importa no trabalho. Quem nunca viu o conceito sabe do que se trata antes de responder.
-- O tempo por questão começa desligado. Ligado, dá 15 segundos em "True or false" e 30 nos outros, e pausa com o app fora da tela. No fim, conta como erro e mostra a explicação. Em "Flashcards", ele só vira o cartão.
+- O tempo por questão começa desligado. Ligado, dá 15 segundos em "True or false" e 30 nos outros, e pausa com o app fora da tela. No fim, o app mostra a explicação sem contar erro: o cartão vencido mantém o intervalo e volta amanhã, e o novo continua novo. Ele também se repete no fim da sessão. Em "Flashcards", o tempo só vira o cartão.
 - Os níveis são "Beginner", "Intermediate" e "Advanced". Em "For you", o app usa as respostas anteriores: traz o básico até a pessoa ficar firme nele, depois o intermediário e o avançado, e volta ao básico se ela passar a errar. Isso é medido em cada assunto.
 - Formatos: "Flashcards", "Multiple choice" e "True or false". As perguntas abertas só entram em "Flashcards", e o app diz quantas ficaram de fora.
 - Entram primeiro os cartões vencidos, depois os novos e, se sobrar espaço, os de treino.
@@ -86,6 +98,10 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - Acertar leva o cartão para 3, 7, 15, 30 e 60 dias. Errar traz de volta no dia seguinte e também no fim da sessão.
 - Só a primeira resposta da sessão muda a data. Em "True or false", o acerto leva até 7 dias, porque metade dos chutes acerta.
 - O treino é avisado na tela e não muda a data.
+- O app guarda, por 12 meses, cada resposta que muda a data de um cartão: se acertou, em qual formato, quantos dias depois da última revisão e quanto tempo levou. O histórico fica no aparelho e ainda não aparece em nenhuma tela.
+- **Your progress**, recolhido na tela do assunto, mostra em cada tema os cartões para hoje, a próxima data, o acerto e quantos são novos, estão sendo aprendidos, estão firmando ou foram dominados. O primeiro tema com cartões para hoje traz "Review first", e tocar em um tema o escolhe. Em "All topics", a lista é por assunto já começado.
+- "Focus for 25 min" inicia um foco sem criar tarefa. Os minutos entram no resumo da semana como "Review".
+- A sessão aberta por Today traz só os vencidos de todos os assuntos, com o último formato e a última quantidade. Se só restam perguntas abertas, ela usa "Flashcards".
 - Depois de responder, a pessoa pode trocar o nível do cartão. Na tela do assunto, pode escondê-lo, e o catálogo permite mostrá-lo de novo.
 - **Your cards** (`/cards`) importa um arquivo com os cartões da pessoa. Antes de gravar, o app mostra quantos são novos, alterados e repetidos. Há um arquivo de exemplo para baixar.
 - Um cartão importado entra no assunto que já existe, como Docker, e um assunto novo ganha o próprio bloco. Ele nunca troca um cartão que vem com o app.
@@ -104,7 +120,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 ### Resumo da semana (`/resumo`)
 
 - Mostra o tempo de foco e as tarefas concluídas na semana, minutos por dia e tudo o que foi feito.
-- Tarefas de mesmo título ficam em uma linha ("5 times", "50 min"). As que só tiveram foco aparecem como "Not completed", e as excluídas, como "Deleted".
+- Tarefas de mesmo título ficam em uma linha ("5 times", "50 min"). As que só tiveram foco aparecem como "Not completed", e as excluídas, como "Deleted". Os focos da revisão ficam em uma linha própria, "Review".
 
 ### Calendário das metas (`/goals/calendar`)
 
@@ -120,7 +136,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - Merge nunca altera uma tarefa que já existe. Replace pede confirmação e guarda a lista anterior.
 - A cópia leva também as metas. Merge acrescenta só as novas, e Replace troca todas e guarda as anteriores. Uma cópia antiga, sem metas, não mexe nas atuais.
 - A cópia leva os cartões da pessoa, e nenhum é apagado. No mesmo cartão, Merge mantém o texto do aparelho, e Replace usa o da cópia.
-- A cópia leva também o progresso da revisão. Nos dois modos, vale a revisão mais recente de cada cartão, e nenhuma é apagada.
+- A cópia leva também o progresso da revisão e o histórico de respostas. Nos dois modos, vale a revisão mais recente de cada cartão, as respostas se somam sem repetir, e nada é apagado.
 - **About** (`/sobre`): como usar.
 
 ### App instalado
@@ -137,4 +153,5 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 | Prazo com hora | Sem aviso com o app fechado, a hora prometeria mais do que entrega |
 | Etiquetas e projetos | Organizam mais, sem ajudar a escolher o que fazer agora |
 | Filtros na lista | Today já separa o que importa |
+| Pontos, medalhas, ranking e sequência de dias | Prendem a pessoa no app, e a atenção é da atividade (decisão 44) |
 | Ordenar por prioridade sozinho | Desfaria a ordem arrastada à mão |

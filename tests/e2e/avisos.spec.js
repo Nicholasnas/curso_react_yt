@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { comTarefas } from './helpers'
 
+const TONS_DO_INICIO = 2
+
 const espionarAvisos = () => {
   window.__avisos = { bipes: 0, pedidosDePermissao: 0 }
   const Original = window.Notification
@@ -53,8 +55,13 @@ test.describe('avisos do Pomodoro', () => {
     await expect(page.getByText('Short break')).toBeVisible()
     await expect
       .poll(() => notificacoes(page))
-      .toEqual([{ titulo: 'Focus complete!', corpo: 'Time for a short break: 5 minutes.' }])
-    expect((await avisos(page)).bipes).toBe(3)
+      .toEqual([
+        {
+          titulo: 'Focus complete!',
+          corpo: 'Time for a short break: 5 minutes. Stretch or walk a little. Leave the feeds for later.',
+        },
+      ])
+    expect((await avisos(page)).bipes).toBe(TONS_DO_INICIO + 3)
   })
 
   test('o fim da pausa avisa para voltar ao foco', async ({ page, context }) => {
@@ -119,7 +126,7 @@ test.describe('avisos do Pomodoro', () => {
     await page.clock.fastForward(25 * 60_000 + 1_000)
     await expect(page.getByText('Short break')).toBeVisible()
     expect(await notificacoes(page)).toEqual([])
-    expect((await avisos(page)).bipes).toBe(3)
+    expect((await avisos(page)).bipes).toBe(TONS_DO_INICIO + 3)
   })
 
   test('o título da aba mostra a contagem enquanto roda e volta ao normal ao pausar', async ({ page }) => {

@@ -1,14 +1,16 @@
 import { expect, test } from '@playwright/test'
 import { comTarefas } from './helpers'
 
-// Liga um medidor à saída de som, para o teste ouvir o que a pessoa ouviria
+// Liga um medidor a cada saída de som, para o teste ouvir o que a pessoa ouviria. Os avisos e o ruído têm saídas separadas
 const instalarMedidor = () => {
   window.__fontes = 0
+  window.__medidores = new Map()
   const conectar = AudioNode.prototype.connect
   AudioNode.prototype.connect = function (destino, ...resto) {
     if (destino === this.context.destination) {
-      window.__medidor ??= this.context.createAnalyser()
-      if (window.__medidor.context === this.context) conectar.call(this, window.__medidor)
+      const { context } = this
+      if (!window.__medidores.has(context)) window.__medidores.set(context, context.createAnalyser())
+      conectar.call(this, window.__medidores.get(context))
     }
     return conectar.call(this, destino, ...resto)
   }
@@ -21,10 +23,13 @@ const instalarMedidor = () => {
 
 const volume = (page) =>
   page.evaluate(() => {
-    if (!window.__medidor || window.__medidor.context.state !== 'running') return 0
-    const amostras = new Float32Array(window.__medidor.fftSize)
-    window.__medidor.getFloatTimeDomainData(amostras)
-    return Math.sqrt(amostras.reduce((soma, v) => soma + v * v, 0) / amostras.length)
+    const volumes = [...window.__medidores].map(([context, medidor]) => {
+      if (context.state !== 'running') return 0
+      const amostras = new Float32Array(medidor.fftSize)
+      medidor.getFloatTimeDomainData(amostras)
+      return Math.sqrt(amostras.reduce((soma, v) => soma + v * v, 0) / amostras.length)
+    })
+    return Math.max(0, ...volumes)
   })
 
 const ouveSom = (page) => expect.poll(() => volume(page)).toBeGreaterThan(0.005)

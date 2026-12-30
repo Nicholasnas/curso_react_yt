@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { criarFoco } from '../focos/focos'
+import { REVISAO } from '../focos/revisao'
 import { limparFocosAntigos, registrarFoco } from '../focos/storage'
 import { useOutraAba } from '../hooks/useOutraAba'
 import { useTasks } from '../tasks/TasksContext'
 import { criarAlertas } from './alertas'
 import { mensagemDoAviso, tituloDaAba } from './avisos'
 import { RelogioContext, TimersContext } from './contextos'
-import { FOCO_PADRAO, pausar, restante, voltarAoFoco } from './pomodoro'
+import { FOCO_PADRAO, estadoInicial, naRetaFinal, naoComecou, pausar, restante, voltarAoFoco } from './pomodoro'
 import { carregarTimers, salvarTimers } from './storage'
 import {
   alterarTimer,
@@ -38,35 +39,67 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
   const [agora, setAgora] = useState(() => Date.now())
   const timersRef = useRef(timers)
   const tituloOriginal = useRef(null)
+  const retaAvisada = useRef(null)
+  const ouvintes = useRef(new Set())
 
   const definir = useCallback((novo) => {
     timersRef.current = novo
     setTimers(novo)
   }, [])
 
-  const minutosDe = useCallback((id) => getTask(id)?.focusMinutes ?? FOCO_PADRAO, [getTask])
+  const itemDe = useCallback((id) => (id === REVISAO.id ? REVISAO : getTask(id)), [getTask])
+  const minutosDe = useCallback((id) => itemDe(id)?.focusMinutes ?? FOCO_PADRAO, [itemDe])
 
   const contarFoco = useCallback(
     (id, instante, minutos) => {
-      const foco = criarFoco({ taskId: id, title: getTask(id)?.title ?? '', instante, minutos })
+      const foco = criarFoco({ taskId: id, title: itemDe(id)?.title ?? '', instante, minutos })
       comTrava(() => {
         if (registrarFoco(storage, foco)) incrementPomodoro(id)
       })
     },
-    [storage, getTask, incrementPomodoro],
+    [storage, itemDe, incrementPomodoro],
+  )
+
+  const ouvirAvisos = useCallback((ouvinte) => {
+    ouvintes.current.add(ouvinte)
+    return () => ouvintes.current.delete(ouvinte)
+  }, [])
+
+  // O som pode sair em outra aba. Por isso, todas as abas ficam sabendo, e a que tem ruído o abaixa
+  const anunciar = useCallback(() => ouvintes.current.forEach((ouvinte) => ouvinte()), [])
+
+  const conferirRetaFinal = useCallback(
+    (instante, avisar) => {
+      const { ativa } = timersRef.current
+      if (ativa === null) return
+      const estado = timerDe(timersRef.current, ativa)
+      if (retaAvisada.current === estado.fimEm || !naRetaFinal(estado, instante)) return
+      retaAvisada.current = estado.fimEm
+      if (!avisar) return
+      anunciar()
+      avisos.tocar('reta', estado.fimEm)
+    },
+    [avisos, anunciar],
   )
 
   const conferir = useCallback(
     ({ avisar }) => {
       const instante = Date.now()
       setAgora(instante)
+      conferirRetaFinal(instante, avisar)
       const { timers: novo, evento } = avancarTimers(timersRef.current, instante)
       if (evento === null) return
       definir(novo)
       if (evento.focoConcluido) contarFoco(evento.id, evento.fimEm, evento.minutos)
-      if (avisar) avisos.avisar(mensagemDoAviso(evento.terminado, evento.proximo, minutosDe(evento.id)))
+      if (!avisar) return
+      anunciar()
+      const { focosConcluidos } = timerDe(novo, evento.id)
+      avisos.avisar(
+        mensagemDoAviso(evento.terminado, evento.proximo, minutosDe(evento.id), focosConcluidos),
+        evento.fimEm,
+      )
     },
-    [avisos, definir, contarFoco, minutosDe],
+    [avisos, anunciar, conferirRetaFinal, definir, contarFoco, minutosDe],
   )
 
   const conferirRef = useRef(conferir)
@@ -76,7 +109,7 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
 
   useEffect(() => {
     const abertas = tasks.filter((task) => !task.iscompleted).map((task) => task.id)
-    const novo = manterApenas(timersRef.current, abertas)
+    const novo = manterApenas(timersRef.current, [...abertas, REVISAO.id])
     if (novo !== timersRef.current) definir(novo)
   }, [tasks, definir])
 
@@ -134,8 +167,14 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
     }
     return {
       timers,
+      ouvirAvisos,
       iniciar: (id) => {
         avisos.prepararNoGesto()
+        const estado = timerDe(timersRef.current, id, minutosDe(id))
+        if (naoComecou(estado)) {
+          anunciar()
+          avisos.tocar(estado.periodo === 'foco' ? 'foco' : 'descanso')
+        }
         noInstante((atual, instante) => iniciarTimer(atual, id, instante, minutosDe(id)))
       },
       pausar: (id) =>
@@ -149,8 +188,9 @@ export function PomodoroProvider({ storage = window.localStorage, alertas, child
       guardar: (id) => guardarTimer(timersRef.current, id, Date.now()),
       devolver: (id, guardado) => definir(devolverTimer(timersRef.current, id, guardado)),
       voltarAoFoco: (id) => definir(alterarTimer(timersRef.current, id, voltarAoFoco)),
+      encerrar: (id) => definir(alterarTimer(reiniciarTimer(timersRef.current, id), id, () => estadoInicial())),
     }
-  }, [timers, avisos, definir, contarFoco, minutosDe])
+  }, [timers, avisos, anunciar, ouvirAvisos, definir, contarFoco, minutosDe])
 
   return (
     <TimersContext.Provider value={value}>

@@ -1,3 +1,4 @@
+import { REVISAO } from './revisao'
 import { diaDe, diaLocal, msDoDia } from '../lib/datas'
 
 const UM_DIA_MS = 24 * 60 * 60 * 1000
@@ -20,14 +21,15 @@ export function minutosPorDia(focos, dias) {
   return dias.map((dia) => somar(focos.filter((foco) => diaDoFoco(foco) === dia), ({ minutos }) => minutos))
 }
 
-function linha(title, tasks, focos, dias) {
+function linha({ title, revisao, tasks, focos }, dias) {
   const existentes = new Set(tasks.map(({ id }) => id))
   const deExcluidas = focos.filter(({ taskId }) => !existentes.has(taskId)).length
   return {
     title,
+    revisao,
     vezes: tasks.filter((task) => concluidaEm(task, dias)).length,
     minutos: somar(focos, ({ minutos }) => minutos),
-    excluida: tasks.length === 0,
+    excluida: tasks.length === 0 && !revisao,
     estimados: somar(tasks, (task) => task.pomodorosEstimated),
     feitos: somar(tasks, (task) => task.pomodorosDone) + deExcluidas,
   }
@@ -38,17 +40,21 @@ export function linhasDaSemana(tasks, focos, dias) {
   const comFoco = new Set(daSemana.map(({ taskId }) => taskId))
   const tituloAtual = new Map(tasks.map((task) => [task.id, task.title]))
   const grupos = new Map()
-  const grupo = (title) => {
-    if (!grupos.has(title)) grupos.set(title, { tasks: [], focos: [] })
-    return grupos.get(title)
+  const grupo = (title, revisao = false) => {
+    const chave = `${revisao}:${title}`
+    if (!grupos.has(chave)) grupos.set(chave, { title, revisao, tasks: [], focos: [] })
+    return grupos.get(chave)
   }
   for (const task of tasks) {
     if (concluidaEm(task, dias) || comFoco.has(task.id)) grupo(task.title).tasks.push(task)
   }
-  for (const foco of daSemana) grupo(tituloAtual.get(foco.taskId) ?? foco.title).focos.push(foco)
+  for (const foco of daSemana) {
+    const revisao = foco.taskId === REVISAO.id
+    grupo(tituloAtual.get(foco.taskId) ?? foco.title, revisao).focos.push(foco)
+  }
 
-  return [...grupos]
-    .map(([title, itens]) => linha(title, itens.tasks, itens.focos, dias))
+  return [...grupos.values()]
+    .map((itens) => linha(itens, dias))
     .sort((a, b) => b.minutos - a.minutos || b.vezes - a.vezes)
 }
 

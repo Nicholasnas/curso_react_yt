@@ -97,6 +97,16 @@ export function voltarAoFoco(estado) {
   return entrarEm('foco', estado.focosConcluidos, estado.minutos)
 }
 
+const RETA_FINAL = MINUTO
+const ATRASO_ACEITO = 30_000
+
+// Fora: a sessão retomada com menos de 1 minuto e o aparelho que dormiu e acordou depois da hora
+export function naRetaFinal(estado, agora) {
+  if (!estado.rodando || estado.restanteMs <= RETA_FINAL) return false
+  const falta = restante(estado, agora)
+  return falta <= RETA_FINAL && falta >= RETA_FINAL - ATRASO_ACEITO
+}
+
 export function rotuloIniciar(estado) {
   return naoComecou(estado) ? 'Start' : 'Resume'
 }

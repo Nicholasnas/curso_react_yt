@@ -9,7 +9,7 @@ function marcaDe(id, alvo) {
   return alvo?.antesDe === null && alvo.depoisDe === id ? "depois" : null;
 }
 
-export default function SecaoDoDia({ secao, titulo, resumo = null, convite, tasks, alvo, renderTask }) {
+export default function SecaoDoDia({ secao, titulo, resumo = null, convite, tasks, alvo, renderTask, children }) {
   const vazia = tasks.length === 0;
   const { setNodeRef } = useDroppable({ id: idDaSecao(secao), data: { secao, vazia } });
 
@@ -22,13 +22,15 @@ export default function SecaoDoDia({ secao, titulo, resumo = null, convite, task
         {resumo && <p className="text-sm text-tinta-fraca">{resumo}</p>}
       </div>
       {vazia ? (
-        <p
-          className={`rounded-2xl border-2 border-dashed px-4 py-4 text-sm ${
-            alvo ? "border-destaque bg-cartao text-tinta" : "border-apagado text-tinta-fraca"
-          }`}
-        >
-          {convite}
-        </p>
+        convite && (
+          <p
+            className={`rounded-2xl border-2 border-dashed px-4 py-4 text-sm ${
+              alvo ? "border-destaque bg-cartao text-tinta" : "border-apagado text-tinta-fraca"
+            }`}
+          >
+            {convite}
+          </p>
+        )
       ) : (
         <SortableContext id={secao} items={tasks.map(({ id }) => id)} strategy={verticalListSortingStrategy}>
           <ul className={`${FOLHA} px-1 py-1 ${alvo ? "outline outline-2 outline-tinta" : ""}`}>
@@ -40,6 +42,7 @@ export default function SecaoDoDia({ secao, titulo, resumo = null, convite, task
           </ul>
         </SortableContext>
       )}
+      {children}
     </section>
   );
 }

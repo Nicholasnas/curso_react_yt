@@ -6,20 +6,15 @@ import Title from "../components/Title";
 import { FOLHA } from "../components/folha";
 import Catalogo from "../components/review/Catalogo";
 import EstudoDoAssunto from "../components/review/EstudoDoAssunto";
-import { TODOS_OS_ASSUNTOS } from "../components/review/rotulos";
+import RevisaoDoDia from "../components/review/RevisaoDoDia";
+import { REVISAO_DO_DIA, TODOS_OS_ASSUNTOS } from "../components/review/rotulos";
 import { carregarProntos } from "../cards/catalogo";
-import { carregarCartoes, carregarPreferencias, carregarRevisoes, salvarPreferencias } from "../cards/storage";
+import { carregarPreferencias, carregarRevisoes, comOsDaPessoa, salvarPreferencias } from "../cards/storage";
 import { useAgora } from "../hooks/useAgora";
 import { diaLocal } from "../lib/datas";
 
 const FALHOU = "falhou";
 const CATALOGO = "/review";
-
-// Os prontos vêm primeiro e nunca são trocados por um cartão da pessoa com o mesmo id
-function comOsDaPessoa(prontos, storage) {
-  const ids = new Set(prontos.map(({ id }) => id));
-  return [...prontos, ...carregarCartoes(storage).filter(({ id }) => !ids.has(id))];
-}
 
 export default function ReviewPage({ storage = window.localStorage, carregar = carregarProntos }) {
   const { assunto } = useParams();
@@ -56,6 +51,11 @@ export default function ReviewPage({ storage = window.localStorage, carregar = c
   }
 
   function conteudo() {
+    if (assunto === REVISAO_DO_DIA && Array.isArray(cartoes)) {
+      return (
+        <RevisaoDoDia storage={storage} cartoes={cartoes} preferencias={preferencias} onMudar={mudarPreferencias} />
+      );
+    }
     if (assunto !== undefined && Array.isArray(cartoes)) {
       const todos = assunto === TODOS_OS_ASSUNTOS;
       const existe = todos || (!escondidos.includes(assunto) && cartoes.some((cartao) => cartao.assunto === assunto));

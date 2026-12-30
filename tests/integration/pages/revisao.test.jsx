@@ -2,6 +2,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { AppProviders } from '@/AppProviders'
 import { carregarProntos } from '@/cards/catalogo'
 import { PREFERENCIAS_PADRAO } from '@/cards/storage'
 import { diaLocal } from '@/lib/datas'
@@ -26,11 +27,13 @@ const certaDe = (cartao) => cartao.alternativas.find(({ certa }) => certa)
 
 const renderPagina = (carregar, caminho = '/review/all') =>
   render(
-    <MemoryRouter initialEntries={[caminho]}>
-      <Routes>
-        <Route path="/review/:assunto?" element={<ReviewPage carregar={carregar} />} />
-      </Routes>
-    </MemoryRouter>,
+    <AppProviders>
+      <MemoryRouter initialEntries={[caminho]}>
+        <Routes>
+          <Route path="/review/:assunto?" element={<ReviewPage carregar={carregar} />} />
+        </Routes>
+      </MemoryRouter>
+    </AppProviders>,
   )
 
 async function abrirCatalogo() {

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DndContext, DragOverlay } from "@dnd-kit/core";
 import { GripVerticalIcon } from "lucide-react";
 import SecaoDoDia from "./SecaoDoDia";
+import LinhaDaRevisao from "./review/LinhaDaRevisao";
 import TaskCard from "./TaskCard";
 import { colisaoEntreSecoes, coordenadasEntreSecoes, destinoDoArraste, useSensoresDeArraste } from "./arraste";
 import { BOTAO_DE_ICONE, FOLHA } from "./folha";
@@ -11,16 +12,28 @@ import { concluidaAntesDe, concluidasPorDia, estaEmHoje, progressoDeHoje, seloDe
 
 const mesmoAlvo = (a, b) => a?.secao === b?.secao && a?.antesDe === b?.antesDe && a?.depoisDe === b?.depoisDe;
 
-function Tasks({ tasks, andamentoDe, metaDe, onTaskClick, onPlan }) {
+function Tasks({ tasks, paraRevisar = 0, andamentoDe, metaDe, onTaskClick, onPlan }) {
   const agora = useAgora();
   const sensors = useSensoresDeArraste(coordenadasEntreSecoes);
   const [verConcluidas, setVerConcluidas] = useState(false);
   const [arrastada, setArrastada] = useState(null);
   const [alvo, setAlvo] = useState(null);
 
+  const revisao = paraRevisar > 0 && <LinhaDaRevisao total={paraRevisar} />;
+
   if (tasks.length === 0) {
     return (
-      <p className={`${FOLHA} p-6 text-center text-tinta-fraca`}>No tasks yet. Add your first one above!</p>
+      <div className="flex flex-col gap-5">
+        <p className={`${FOLHA} p-6 text-center text-tinta-fraca`}>No tasks yet. Add your first one above!</p>
+        {revisao && (
+          <section aria-labelledby="hoje" className="space-y-2">
+            <h2 id="hoje" className="px-1 text-lg font-semibold">
+              Today
+            </h2>
+            {revisao}
+          </section>
+        )}
+      </div>
     );
   }
 
@@ -86,16 +99,18 @@ function Tasks({ tasks, andamentoDe, metaDe, onTaskClick, onPlan }) {
         onDragEnd={soltar}
         onDragCancel={terminar}
       >
-        {(deHoje.length > 0 || temOutrasAbertas) && (
+        {(deHoje.length > 0 || temOutrasAbertas || revisao) && (
           <SecaoDoDia
             secao="hoje"
             titulo="Today"
             resumo={deHoje.length > 0 ? progressoDeHoje(deHoje) : null}
-            convite="Drag a task here, or tap its sun, to do it today."
+            convite={temOutrasAbertas ? "Drag a task here, or tap its sun, to do it today." : null}
             tasks={deHoje}
             alvo={alvoEm("hoje")}
             renderTask={cartao}
-          />
+          >
+            {revisao}
+          </SecaoDoDia>
         )}
 
         {(outras.length > 0 || arrastandoAberta) && (

@@ -1,7 +1,5 @@
 import { minutosDeFoco } from '../pomodoro/pomodoro'
 
-const MESES_GUARDADOS = 12
-
 const ehTexto = (valor) => typeof valor === 'string' && valor !== ''
 
 export function criarFoco({ taskId, title, instante, minutos }) {
@@ -30,10 +28,4 @@ export function juntarFocos(atuais, novos) {
     if (!porId.has(foco.id)) porId.set(foco.id, foco)
   }
   return porId.size === atuais.length ? atuais : [...porId.values()]
-}
-
-export function descartarAntigos(focos, agora) {
-  const limite = new Date(agora)
-  limite.setMonth(limite.getMonth() - MESES_GUARDADOS)
-  return focos.filter((foco) => Date.parse(foco.em) > limite.getTime())
 }

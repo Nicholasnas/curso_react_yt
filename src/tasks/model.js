@@ -1,4 +1,5 @@
 import { v4 } from 'uuid'
+import { PASSOS } from '../cards/revisao'
 import { ehDiaValido } from '../lib/datas'
 import { minutosDeFoco } from '../pomodoro/pomodoro'
 import { REPETICOES, diaDaRotina } from './prazo'
@@ -75,6 +76,8 @@ export function normalizar(raw, nowIso) {
     ...normalizarPrazo(raw),
     nextId: ehTextoNaoVazio(raw.nextId) ? raw.nextId : null,
     stepId: ehTextoNaoVazio(raw.stepId) ? raw.stepId : null,
+    study: raw.study === true,
+    reviewDays: PASSOS.includes(raw.reviewDays) ? raw.reviewDays : null,
   }
 }
 

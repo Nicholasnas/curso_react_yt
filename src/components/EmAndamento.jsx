@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { CheckIcon, PauseIcon, PlayIcon } from "lucide-react";
 import Tracos from "./Tracos";
+import { REVISAO } from "../focos/revisao";
 import { ROTULOS, duracaoDe, formatarMmSs, passoAtual, rotuloIniciar } from "../pomodoro/pomodoro";
 import { usePomodoro } from "../pomodoro/usePomodoro";
 import { useTasks } from "../tasks/TasksContext";
@@ -14,13 +15,14 @@ function situacao(estado) {
 }
 
 export default function EmAndamento({ task }) {
-  const { estado, restanteMs, iniciar, pausar } = usePomodoro(task);
+  const { estado, restanteMs, iniciar, pausar, encerrar } = usePomodoro(task);
   const { toggleTask, toggleSubtask } = useTasks();
+  const daRevisao = task.id === REVISAO.id;
   const etapa = task.subtasks.findIndex((sub) => !sub.done);
   const emFoco = estado.periodo === "foco";
   const Icone = estado.rodando ? PauseIcon : PlayIcon;
   const linkDaTarefa = (
-    <Link to={`/task/${encodeURIComponent(task.id)}`} className={`rounded underline-offset-4 hover:underline ${foco}`}>
+    <Link to={daRevisao ? "/review" : `/task/${encodeURIComponent(task.id)}`} className={`rounded underline-offset-4 hover:underline ${foco}`}>
       {task.title}
     </Link>
   );
@@ -60,14 +62,20 @@ export default function EmAndamento({ task }) {
       />
 
       <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => (etapa === -1 ? toggleTask(task.id) : toggleSubtask(task.id, task.subtasks[etapa].id))}
-          className={`${botao} bg-painel-texto/10 hover:bg-painel-texto/20`}
-        >
-          <CheckIcon className="h-4 w-4" aria-hidden="true" />
-          {etapa === -1 ? "Complete task" : "Complete step"}
-        </button>
+        {daRevisao ? (
+          <button type="button" onClick={encerrar} className={`${botao} bg-painel-texto/10 hover:bg-painel-texto/20`}>
+            {emFoco ? "End focus" : "End break"}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => (etapa === -1 ? toggleTask(task.id) : toggleSubtask(task.id, task.subtasks[etapa].id))}
+            className={`${botao} bg-painel-texto/10 hover:bg-painel-texto/20`}
+          >
+            <CheckIcon className="h-4 w-4" aria-hidden="true" />
+            {etapa === -1 ? "Complete task" : "Complete step"}
+          </button>
+        )}
         <button
           type="button"
           onClick={estado.rodando ? pausar : iniciar}

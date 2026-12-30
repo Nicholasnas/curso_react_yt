@@ -36,7 +36,7 @@ Como escrever código neste projeto. Os limites do que um assistente de IA pode 
 - Cores vêm dos nomes de `tailwind.config.js`, com os valores de cada tema em `src/index.css`: `tinta` nos textos, `cartao` nos blocos, `destaque` no que está escolhido, `sobre` no texto em cima de uma cor, `tomate` para foco e atraso, `folha` para concluído, `ambar` e `ceu` para prioridade média e baixa, e `painel` para o foco em andamento. `white` e cor fixa são proibidas, porque quebram nos temas escuros. Texto tem contraste de 4,5 para 1, e botão tem pelo menos 40 px. O teste `visual.spec.js` confere os dois.
 - Quem pede menos movimento no aparelho não vê animação nem transição. Uma regra única no `src/index.css` cuida disso, e o teste `visual.spec.js` confere.
 - Cor nunca é a única informação: o ponto de prioridade também tem texto.
-- Elemento novo na tela principal precisa ajudar a escolher ou manter o foco. Uma parte nova do app entra em `BarraDoApp.jsx`, e configuração, no menu da engrenagem.
+- Elemento novo, em qualquer tela, segue a seção ["Simples na tela"](constitution.md#simples-na-tela) da constituição. Na tela principal, ele também precisa ajudar a escolher ou a manter o foco. Uma parte nova do app entra em `BarraDoApp.jsx`, e configuração, no menu da engrenagem.
 
 ## Segurança e privacidade
 
@@ -57,7 +57,7 @@ Como escrever código neste projeto. Os limites do que um assistente de IA pode 
 
 ## Pronto quando
 
-- [ ] Resolve o problema pedido na menor versão possível, sem função, opção ou enfeite extra (decisão 43)
+- [ ] Resolve o problema pedido e respeita ["Simples na tela"](constitution.md#simples-na-tela): nada sobrando e nada que prenda a pessoa
 - [ ] Tarefas no formato antigo continuam abrindo
 - [ ] No fim da entrega, `npm test`, `npm run lint` e `npm run build` sem erros, e `npm run test:e2e` se a mudança aparece na tela
 - [ ] Conferido no navegador, em tamanho de computador e de celular

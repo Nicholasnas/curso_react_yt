@@ -1,7 +1,16 @@
 # Cartões de revisão
 
-**Situação:** partes 1 a 3 feitas. As outras seguem o [plano](../plans/review-cards.md)
+**Situação:** partes 1 a 3 entregues. As partes 4 e 5 estão feitas e seguem o [plano](../plans/focus-and-study.md)
 **Aprovação:** 29/12/2026
+
+## O que mudou depois
+
+Este texto é o retrato do que foi aprovado na época. Onde ele difere da tabela, vale a coluna "Como é hoje".
+
+| Como foi especificado | Como é hoje | Onde mudou |
+| --- | --- | --- |
+| O tempo esgotado conta como erro | O cartão mantém o intervalo e volta amanhã | Decisão 45 |
+| Assuntos com capítulos mostram os temas dentro deles | Nenhum cartão tem capítulo, então a lista é só por tema | Decisão 50 |
 
 ## Problema
 
@@ -442,8 +451,8 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 | CARTAO-03 | P1: Sessão de revisão | 1 | Feito |
 | CARTAO-04 | P2: Tempo por questão | 2 | Feito |
 | CARTAO-05 | P2: Trazer os próprios cartões | 3 | Feito |
-| CARTAO-06 | P2: Progresso por tema | 4 | Pendente |
-| CARTAO-07 | P2: Revisão no dia a dia | 5 | Pendente |
+| CARTAO-06 | P2: Progresso por tema | 4 | Feito. O critério 4 não se aplica, porque os cartões não têm capítulo |
+| CARTAO-07 | P2: Revisão no dia a dia | 5 | Feito |
 
 ## Critérios de sucesso
 

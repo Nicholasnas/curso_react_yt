@@ -1,14 +1,33 @@
 import { useEffect, useState } from 'react'
-import { diaLocal } from '../lib/datas'
+import PerguntaDeRevisao from '../components/PerguntaDeRevisao'
+import { anoSeDiferente, diaLocal, mesEDia, somarDias } from '../lib/datas'
 import { useTimers } from '../pomodoro/usePomodoro'
 import { DesfazerContext } from './desfazerContexto'
 import { naSecao } from './planejar'
+import { opcoesDeRevisao } from './revisao'
 import { useTasks } from './TasksContext'
 
 const TEMPO_PARA_DESFAZER_MS = 8_000
 
+function quandoSera(dias) {
+  if (dias === 1) return 'tomorrow'
+  const hoje = diaLocal(Date.now())
+  const dia = somarDias(hoje, dias)
+  return `${mesEDia(dia)}${anoSeDiferente(dia, hoje)}`
+}
+
 export function DesfazerProvider({ children }) {
-  const { tasks, removeTask, restoreTask, planTask, unplanTask } = useTasks()
+  const {
+    tasks,
+    getTask,
+    removeTask,
+    restoreTask,
+    planTask,
+    unplanTask,
+    addReview,
+    estudoConcluido,
+    fecharEstudoConcluido,
+  } = useTasks()
   const { guardar, devolver } = useTimers()
   const [aviso, setAviso] = useState(null)
 
@@ -41,6 +60,15 @@ export function DesfazerProvider({ children }) {
     planTask(id, secao, vizinhos)
   }
 
+  const estudada = estudoConcluido === null ? undefined : getTask(estudoConcluido)
+  const revisoes = estudada?.iscompleted ? opcoesDeRevisao(estudada) : []
+
+  function revisar(dias) {
+    const id = addReview(estudada.id, dias)
+    fecharEstudoConcluido()
+    oferecerDesfazer(`Review set for ${quandoSera(dias)}`, () => removeTask(id))
+  }
+
   function desfazer() {
     aviso.desfazer()
     setAviso(null)
@@ -49,7 +77,7 @@ export function DesfazerProvider({ children }) {
   return (
     <DesfazerContext.Provider value={{ excluir, planejar, oferecerDesfazer }}>
       {children}
-      <div role="status" className="pointer-events-none fixed inset-x-3 top-3 z-30 flex justify-center">
+      <div role="status" className="pointer-events-none fixed inset-x-3 top-3 z-30 flex flex-col items-center gap-2">
         {aviso && (
           <div className="pointer-events-auto flex items-center gap-4 rounded-2xl bg-painel py-2 pl-4 pr-2 text-sm text-painel-texto shadow-xl">
             <span>{aviso.texto}</span>
@@ -61,6 +89,14 @@ export function DesfazerProvider({ children }) {
               Undo
             </button>
           </div>
+        )}
+        {revisoes.length > 0 && (
+          <PerguntaDeRevisao
+            key={estudada.id}
+            opcoes={revisoes}
+            onEscolher={revisar}
+            onFechar={fecharEstudoConcluido}
+          />
         )}
       </div>
     </DesfazerContext.Provider>

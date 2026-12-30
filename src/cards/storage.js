@@ -1,14 +1,15 @@
-import { ehDiaValido } from '../lib/datas'
-import { NIVEIS, normalizarCartao } from './model'
-import { PASSOS, responder } from './revisao'
+import { descartarAntigos, ehDiaValido } from '../lib/datas'
+import { FORMATOS, NIVEIS, normalizarCartao } from './model'
+import { criarResposta, juntarRespostas, normalizarRespostas } from './respostas'
+import { PASSOS, esgotarTempo, responder } from './revisao'
 
 const REVISOES = 'revisoes'
 const REVISOES_BACKUP = 'revisoes_backup'
+const RESPOSTAS = 'respostas'
 const PREFERENCIAS = 'revisao_preferencias'
 const CARTOES = 'cartoes'
 const CARTOES_BACKUP = 'cartoes_backup'
 
-export const FORMATOS = ['flashcards', 'alternativas', 'verdadeiro-falso']
 // Zero quer dizer todos os cartões da escolha
 export const QUANTIDADES = [10, 20, 30, 0]
 
@@ -81,11 +82,37 @@ export function carregarRevisoes(storage) {
   return {}
 }
 
+export const carregarRespostas = (storage) => normalizarRespostas(lerJson(storage.getItem(RESPOSTAS)))
+
+export function acrescentarRespostas(storage, novas, agora) {
+  const atuais = carregarRespostas(storage)
+  const juntas = juntarRespostas(atuais, novas)
+  return juntas === atuais || gravar(storage, RESPOSTAS, descartarAntigos(juntas, agora))
+}
+
 // Lê de novo antes de gravar, para não apagar uma resposta dada em outra aba
-export function registrarResposta(storage, id, resposta) {
+function mudarRevisao(storage, id, mudar, aoSalvar = () => {}) {
   const revisoes = carregarRevisoes(storage)
-  const registro = responder(revisoes[id], resposta)
-  return registro === revisoes[id] || gravar(storage, REVISOES, { ...revisoes, [id]: registro })
+  const anterior = revisoes[id]
+  const registro = mudar(anterior)
+  if (registro === anterior) return true
+  if (!gravar(storage, REVISOES, { ...revisoes, [id]: registro })) return false
+  aoSalvar(anterior)
+  return true
+}
+
+// O histórico vem depois do progresso: sem espaço para ele, a revisão continua valendo
+export function registrarResposta(storage, id, resposta) {
+  return mudarRevisao(
+    storage,
+    id,
+    (registro) => responder(registro, resposta),
+    (anterior) => acrescentarRespostas(storage, [criarResposta(id, anterior, resposta)], resposta.agora),
+  )
+}
+
+export function registrarTempoEsgotado(storage, id, hoje) {
+  return mudarRevisao(storage, id, (registro) => esgotarTempo(registro, hoje))
 }
 
 export function acrescentarRevisoes(storage, novas) {
@@ -138,4 +165,10 @@ export function carregarCartoes(storage) {
 
 export function salvarCartoes(storage, cartoes) {
   return gravar(storage, CARTOES, cartoes)
+}
+
+// Os prontos vêm primeiro e nunca são trocados por um cartão da pessoa com o mesmo id
+export function comOsDaPessoa(prontos, storage) {
+  const ids = new Set(prontos.map(({ id }) => id))
+  return [...prontos, ...carregarCartoes(storage).filter(({ id }) => !ids.has(id))]
 }

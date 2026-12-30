@@ -5,7 +5,8 @@ import apresentacao from "../../cards/apresentacao.json";
 import { nomeDoAssunto } from "../../cards/catalogo";
 import { nivelAtual } from "../../cards/nivel";
 import { situacao } from "../../cards/revisao";
-import { filtrar, segundosPorCartao } from "../../cards/sessao";
+import { filtrar, segundosPorCartao, temAlternativas } from "../../cards/sessao";
+import Progresso from "./Progresso";
 import TextoComCodigo from "./TextoComCodigo";
 import { NOMES_DOS_NIVEIS, contarCartoes } from "./rotulos";
 
@@ -27,8 +28,6 @@ const TEMPO = [
   { valor: "off", rotulo: "Off" },
   { valor: "on", rotulo: "On" },
 ];
-
-const temAlternativas = ({ tipo }) => tipo === "alternativas";
 
 function Temas({ cartoes, valor, onChange }) {
   const nomes = [...new Set(cartoes.map(({ tema }) => tema))];
@@ -125,6 +124,13 @@ export default function InicioDaRevisao({
           </div>
         </>
       )}
+      <Progresso
+        cartoes={assunto === null ? cartoes.filter((cartao) => !preferencias.escondidos.includes(cartao.assunto)) : doAssunto}
+        revisoes={revisoes}
+        porAssunto={assunto === null}
+        hoje={hoje}
+        onEscolherTema={onMudarTema}
+      />
       <Opcoes
         titulo="Level"
         ajuda={nivel === null && ajudaDoNivel()}

@@ -28,6 +28,14 @@ export function filtrar(cartoes, { assunto, tema, nivel, escondidos, niveis }) {
   )
 }
 
+export const temAlternativas = ({ tipo }) => tipo === 'alternativas'
+
+export function cartoesDoDia(cartoes, { revisoes, escondidos, hoje }) {
+  return cartoes.filter(
+    ({ id, assunto }) => !escondidos.includes(assunto) && situacao(revisoes[id], hoje) === 'vencido',
+  )
+}
+
 // Diz, para cada posição da sessão, se a afirmação mostrada será a verdadeira
 function sortearVerdadeiras(total, sorteio) {
   if (total < MINIMO_PARA_EQUILIBRAR) return Array.from({ length: total }, () => sorteio() < 0.5)
@@ -46,7 +54,7 @@ function alternativaMostrada({ alternativas }, verdadeira, sorteio) {
 }
 
 export function montarSessao({ cartoes, revisoes, formato, quantidade, hoje, sorteio, prioridade = () => 0 }) {
-  const usaveis = formato === 'flashcards' ? cartoes : cartoes.filter(({ tipo }) => tipo === 'alternativas')
+  const usaveis = formato === 'flashcards' ? cartoes : cartoes.filter(temAlternativas)
   const grupo = (nome) =>
     embaralhar(
       usaveis.filter(({ id }) => situacao(revisoes[id], hoje) === nome),

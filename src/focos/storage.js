@@ -1,4 +1,5 @@
-import { descartarAntigos, juntarFocos, normalizarFocos } from './focos'
+import { descartarAntigos } from '../lib/datas'
+import { juntarFocos, normalizarFocos } from './focos'
 
 const CHAVE = 'focos'
 
