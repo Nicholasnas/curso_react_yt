@@ -1,7 +1,15 @@
 # Sons de foco e avisos da sessão
 
-**Situação:** parte 1 entregue, e as outras em rascunho
-**Aprovação:** a pessoa pediu para começar pelos sons em 23/12/2026. As escolhas marcadas com `n` são conferidas no uso
+**Situação:** parte 1 entregue e parte 2 feita. As outras estão em rascunho
+**Aprovação:** a pessoa pediu para começar pelos sons em 23/12/2026. As escolhas marcadas com `n` são conferidas no uso. A parte 2 foi aprovada em 30/12/2026
+
+## O que mudou depois
+
+Este texto é o retrato do que foi aprovado na época. Onde ele difere da tabela, vale a coluna "Como é hoje".
+
+| Como foi especificado | Como é hoje | Onde mudou |
+| --- | --- | --- |
+| O aviso cuja hora passou fica de fora | Vale para a reta final. O de fim toca quando o app volta a rodar, porque a sessão acabou mesmo | Decisão 49 |
 
 ## Problema
 
@@ -151,7 +159,7 @@ Falta testar com a tela apagada em aparelhos de verdade. No iPhone há [relatos 
 | --------- | -------- | ----- | -------- |
 | SOM-01 | P1: Ruído durante o foco | 1 | Verificado |
 | SOM-02 | P1: Som em segundo plano | 1 | Falta o teste em celular de verdade |
-| AVISO-01 | P2: Avisos da sessão | 2 | Pendente |
+| AVISO-01 | P2: Avisos da sessão | 2 | Feito. Falta ouvir em celular de verdade |
 | SOM-03 | P3: Chuva e mar | 3 | Pendente |
 | SOM-04 | P3: Música instrumental | 4 | Pendente |
 

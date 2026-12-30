@@ -1,7 +1,7 @@
 # Apoio ao estudo
 
-**Situação:** rascunho
-**Aprovação:** pendente
+**Situação:** feita, falta publicar. Segue o [plano](../plans/focus-and-study.md)
+**Aprovação:** 30/12/2026
 
 ## Problema
 
@@ -122,9 +122,9 @@ O app passa a reunir em um só lugar as tarefas, o foco e a revisão do que foi 
 
 | Requisito | História | Parte | Situação |
 | --------- | -------- | ----- | -------- |
-| MENSAGEM-01 | P1: Mensagens no foco e na pausa | 1 | Pendente |
-| LEMBRAR-01 | P2: Lembrar antes de descansar | 2 | Pendente |
-| REVISAR-01 | P2: Revisão espaçada | 3 | Pendente |
+| MENSAGEM-01 | P1: Mensagens no foco e na pausa | 1 | Feito |
+| LEMBRAR-01 | P2: Lembrar antes de descansar | 2 | Feito |
+| REVISAR-01 | P2: Revisão espaçada | 3 | Feito |
 
 ## Critérios de sucesso
 

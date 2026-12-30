@@ -63,7 +63,8 @@ estiver errado, sem escolher em silêncio.
 - Revisão com cartões, entregas 1, 3, 5 e 6 (catálogo, níveis, três formatos, tempo, importação e fundamentos) e a barra de navegação: publicadas em 30/12/2026.
 - Temas de cores, metas com ritmo diário (entrega 2 do plano) e calendário das metas (entrega 4): publicados em 30/12/2026.
 - Tempo esgotado sem contar erro e histórico de respostas (especificação 10): feitos em 30/12/2026, ainda sem publicar.
-- Sons, apoio ao estudo, cartões e metas (especificações 5 a 7 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
+- Cartões do dia em Today, progresso por tema, avisos da sessão, mensagens e tarefa de estudo com revisão (especificações 5 a 7): feitos em 30/12/2026, ainda sem publicar.
+- O que falta dos sons e das metas (especificações 5 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
 - Etapa 7, conta e sincronização: adiada, sem data (decisão 42). O rascunho fica em `docs/specs/08-account-and-sync.md`, com servidor em Python e FastAPI.
   Nenhum código de servidor antes de a pessoa retomar o assunto e aprovar.
 - Uma etapa por vez. Atualize esta seção a cada etapa concluída.

@@ -6,12 +6,12 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 
 | Pasta | Responsabilidade |
 | ----- | ---------------- |
-| `src/tasks/` | Tarefas: `model.js` (formato e `normalizar()`), `tasksReducer.js` (todas as mudanças), `TasksContext.jsx` (`useTasks`), `hoje.js`, `planejar.js` (mover entre Today e Later), `prazo.js`, `repeticao.js`, `storage.js`, `DesfazerProvider.jsx` (aviso com Undo) |
-| `src/pomodoro/` | Timer: `pomodoro.js` (um timer), `timers.js` (um por tarefa), `PomodoroProvider.jsx`, `alertas.js` (som, notificação, vibração), `avisos.js` (textos) |
+| `src/tasks/` | Tarefas: `model.js` (formato e `normalizar()`), `tasksReducer.js` (todas as mudanças), `TasksContext.jsx` (`useTasks`), `hoje.js`, `planejar.js` (mover entre Today e Later), `prazo.js`, `repeticao.js`, `revisao.js` (quando rever uma tarefa de estudo), `storage.js`, `DesfazerProvider.jsx` (aviso com Undo e a pergunta da revisão) |
+| `src/pomodoro/` | Timer: `pomodoro.js` (um timer), `timers.js` (um por tarefa), `PomodoroProvider.jsx`, `alertas.js` (som, notificação, vibração), `avisos.js` (textos da notificação e da situação), `mensagens.js` (linha do foco e da pausa) |
 | `src/sons/` | Ruído de fundo: `ruido.js` (gera as amostras), `preferencia.js` (escolha e volume), `tocador.js` (liga e desliga o áudio do navegador), `SomProvider.jsx` (decide quando tocar) |
 | `src/tema/` | Cores do app: `tema.js` (lista e escolha salva), `TemaProvider.jsx` (aplica em `data-tema`). `public/tema.js` faz o mesmo antes da primeira pintura, para a tela não piscar |
-| `src/focos/` | Histórico de focos e contas do resumo da semana |
-| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `importar.js` (lê o arquivo da pessoa), `storage.js`, `apresentacao.json` (explicação breve de cada assunto e tema) |
+| `src/focos/` | Histórico de focos, contas do resumo da semana e `revisao.js` (o item fixo que recebe os focos da revisão) |
+| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `progresso.js` (números por tema ou assunto), `useCartoesDoDia.js` (conta da linha em Today), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `importar.js` (lê o arquivo da pessoa), `storage.js`, `apresentacao.json` (explicação breve de cada assunto e tema) |
 | `src/metas/` | Metas: `model.js` (formato), `lista.js` (lê a lista colada), `metasReducer.js` (todas as mudanças), `ritmo.js` (etapas do dia e previsão), `ligacao.js` (etapa e tarefa), `calendario.js` (dias do mês), `storage.js`, `MetasProvider.jsx` e `metasContexto.js` (`useMetas`) |
 | `src/backup/` | Montar e ler o arquivo de cópia |
 | `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
@@ -28,7 +28,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TemaProvider` → `TasksProvide
 | `tasks` | Lista de tarefas, na ordem da tela |
 | `tasks_backup` | Texto original de `tasks` quando estava corrompido, ou a lista anterior a um "Replace" |
 | `pomodoro` | `{ ativa, porTarefa }`: a tarefa do painel e o timer de cada uma |
-| `focos` | Um registro por foco contado: `{ id, taskId, title, em, minutos }`, por 12 meses. Sem `minutos`, vale 25 |
+| `focos` | Um registro por foco contado: `{ id, taskId, title, em, minutos }`, por 12 meses. Sem `minutos`, vale 25. O foco feito na revisão tem `taskId` igual a `review`, também usado em `pomodoro` |
 | `som` | `{ tipo, volume }`: `nenhum`, `rosa`, `branco` ou `marrom`, e volume de 0 a 100. Fica fora da cópia exportada |
 | `metas` | Lista de metas, no formato abaixo |
 | `metas_backup` | Texto original de `metas` quando estava corrompido, ou as metas anteriores a um "Replace" |
@@ -65,6 +65,8 @@ O texto dos cartões prontos não vai para o localStorage nem para a cópia. Por
 | `repeatWeekday` | dia da semana, de 0 (domingo) a 6, só na semanal | dia do prazo |
 | `nextId` | id da próxima tarefa criada pela repetição | nulo |
 | `stepId` | id da etapa de uma meta que criou a tarefa | nulo |
+| `study` | tarefa de estudo: verdadeiro ou falso | falso |
+| `reviewDays` | intervalo que criou esta revisão: 1, 3, 7, 15, 30, 60 ou nulo | nulo |
 
 ### Meta
 
@@ -101,7 +103,7 @@ Os prontos ficam em um arquivo por assunto em `src/cards/prontos/`, com um cart�
 
 - **Etapa e tarefa:** enquanto a tarefa da etapa existe, ela diz se a etapa foi feita, e `acompanharTarefas()` copia para a meta. Mude a etapa por `marcarEtapa` do `useMetas`, que escolhe o lado certo. A tarefa usa o id `step-<id da etapa>`, para duas abas não a duplicarem.
 - **Etapa do dia uma vez só:** `ultimoDia` impede que uma etapa levada para Later volte no mesmo dia. Trocar o ritmo o zera, para a mudança valer na hora.
-- **Cartões fora do pacote principal:** `catalogo.js` usa importação dinâmica, e a lista de tarefas abre sem baixá-los. Um `import` direto de `prontos/` em qualquer tela desfaz isso. O service worker guarda todos em segundo plano, para a revisão abrir sem internet.
+- **Cartões fora do pacote principal:** `catalogo.js` usa importação dinâmica, e a lista de tarefas abre sem baixá-los. A exceção é o dia com revisão vencida: `useCartoesDoDia` os baixa depois que a lista já abriu (decisão 47). Um `import` direto de `prontos/` em qualquer tela desfaz isso. O service worker guarda todos em segundo plano, para a revisão abrir sem internet.
 - **Texto do cartão nunca vira HTML:** `TextoComCodigo.jsx` separa os trechos entre crases e devolve elementos do React.
 - **Dias e horas:** "que dia é hoje" vem de `diaLocal()`, no fuso do aparelho. Fatiar um texto ISO dá o dia em UTC e erra à noite no Brasil. Contas entre dias usam `msDoDia()` e `diaDe()`.
 - **Posição ao arrastar:** cada seção mostra só parte da lista, e outra aba pode mudá-la no meio do arraste. Por isso `planTask` recebe os ids das vizinhas, nunca índices.
@@ -114,6 +116,10 @@ Os prontos ficam em um arquivo por assunto em `src/cards/prontos/`, com um cart�
 - **CSP:** scripts e estilos só da própria origem, sem código inline. O `npm run preview` envia os mesmos cabeçalhos da Vercel, e o servidor de desenvolvimento não.
 - **Som bloqueado:** o navegador só libera áudio depois de um toque. Por isso `SomProvider.jsx` tenta acordar o som a cada toque enquanto o foco roda.
 - **Som em duas abas:** `navigator.locks` guarda a vez de tocar. Quem chega depois espera, e assume quando a primeira para ou fecha.
+- **Aviso em duas abas:** `alertas.js` pede uma trava por aviso e a segura por 90 segundos, porque uma aba escondida pode chegar atrasada. Uma aba sem áudio liberado não pede a vez, senão o aviso sairia mudo.
+- **Reta final depois de recarregar:** a primeira conferência da página marca o aviso como dado, sem tocar. Sem isso, recarregar no último minuto o repetiria.
+- **Duas saídas de áudio:** os avisos e o ruído usam contextos separados. O provider do timer avisa o do som por `ouvirAvisos`, e o tocador baixa o ruído.
+- **Pergunta da revisão:** nasce em `toggleTask`, por onde passam todas as formas de concluir. Quem concluir uma tarefa por outro caminho deixa a pergunta de fora.
 - **Arquivo de áudio por `blob:`:** a CSP bloqueia. O ruído sai direto da Web Audio, sem arquivo.
 - **Service worker:** existe só no build. Apagar o `sw.js` não remove o app de quem já o instalou: é preciso publicar um `sw.js` que limpe o cache e se desregistre.
 - **Notificação no Android:** o Chrome de lá recusa `new Notification()`. Por isso `alertas.js` pede a notificação ao service worker e usa a forma comum só quando ele não existe, como no `npm run dev`. O toque nela é tratado em `pwa/sw.js`.

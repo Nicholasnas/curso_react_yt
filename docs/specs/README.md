@@ -8,9 +8,9 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 | 2 | [Timer persistente e detalhes da tarefa](02-persistent-timer.md) | 5 | Entregue |
 | 3 | [Direcionar o foco](03-daily-focus.md) | 11 | Entregue |
 | 4 | [Rotina diária em inglês](04-daily-routine.md) | 10 | Entregue |
-| 5 | [Sons de foco e avisos da sessão](05-focus-sounds.md) | 5 | Parte 1 entregue |
-| 6 | [Apoio ao estudo](06-study-support.md) | 3 | Rascunho |
-| 7 | [Cartões de revisão](07-review-cards.md) | 7 | Partes 1 a 3 feitas |
+| 5 | [Sons de foco e avisos da sessão](05-focus-sounds.md) | 5 | Parte 1 entregue. Parte 2 feita, falta publicar |
+| 6 | [Apoio ao estudo](06-study-support.md) | 3 | Feita. Falta publicar |
+| 7 | [Cartões de revisão](07-review-cards.md) | 7 | Partes 1 a 3 entregues. Partes 4 e 5 feitas, falta publicar |
 | 8 | [Conta e sincronização](08-account-and-sync.md) | 5 | Rascunho |
 | 9 | [Metas com ritmo diário](09-goals.md) | 4 | Partes 1 a 3 feitas |
 | 10 | [Histórico de respostas e tempo esgotado](10-answer-history.md) | 2 | Feita. Falta publicar |
