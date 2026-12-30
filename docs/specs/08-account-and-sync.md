@@ -121,6 +121,28 @@ A escolha foi pela terceira opção (decisão 58).
 
 Em qualquer opção o servidor é um serviço só. Na parte 2, um teste confirma que o cookie passa pelo repasse antes de o login ser escrito.
 
+## Verificação automática
+
+Roda no GitHub Actions a cada PR, nos dois repositórios (decisão 63). Cada linha é um job separado, para o erro aparecer pelo nome.
+
+| Job | `trilhei-web` | `trilhei-api` |
+| --- | ------------- | ------------- |
+| Lint | `oxlint` | `ruff check` |
+| Formatação | A escolher | `ruff format --check` |
+| Tipos | `tsc --noEmit`, com o TypeScript | `mypy` |
+| Testes | Vitest | pytest, com um PostgreSQL de verdade |
+| Navegador | Playwright, computador e Android | Não se aplica |
+| Build | `vite build` | Imagem do `Dockerfile` |
+| Segurança | Alerta de biblioteca vulnerável | `pip-audit` e o mesmo alerta |
+| Contrato | Tipos gerados do OpenAPI, quando o servidor existir | Aviso se o OpenAPI mudar |
+
+- No app, os jobs de tipos e de formatação entram junto com o TypeScript. Os outros já podem rodar hoje
+- No repositório privado do plano gratuito, a verificação mostra a falha, mas não impede o merge
+
+## Documentos nos dois repositórios
+
+`trilhei-api` nasce com `README.md`, `CLAUDE.md` e a mesma pasta `docs/`: constituição, produto, plano, arquitetura, padrões, decisões, especificações e planos. O que vale para os dois, como o contrato da API, é escrito no repositório do servidor e citado no do app.
+
 ## Preparação para a AWS
 
 - O servidor DEVE rodar do mesmo contêiner no computador, na Vercel e na AWS
@@ -142,7 +164,7 @@ Em qualquer opção o servidor é um serviço só. Na parte 2, um teste confirma
 **Critérios de aceite**:
 
 1. QUANDO um PR é aberto ou atualizado o sistema DEVE rodar lint, testes, build e testes de navegador
-2. SE uma verificação falha o sistema DEVE impedir o merge na `main`
+2. SE uma verificação falha o sistema DEVE mostrar a falha no PR e, no repositório público, impedir o merge na `main`
 3. O sistema DEVE recusar push direto e push forçado na `main`
 4. QUANDO uma biblioteca usada tem falha conhecida o sistema DEVE abrir um alerta e propor a correção
 5. SE um segredo aparece em um commit o sistema DEVE recusar o push

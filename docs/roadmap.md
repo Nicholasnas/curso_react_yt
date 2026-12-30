@@ -29,7 +29,7 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fo
 | 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | No ar |
 | 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | No ar |
 | 9 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | No ar |
-| 10 | Proteção do repositório | [8, parte 1](specs/08-account-and-sync.md) | Aguarda aprovação |
+| 10 | Verificação automática e proteção do repositório | [8, parte 1](specs/08-account-and-sync.md#verificação-automática) | A próxima |
 | 11 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |
 | 12 | Entrar na conta | [8, parte 3](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |
 | 13 | Sincronizar tarefas e focos | [8, parte 4](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |
@@ -48,6 +48,7 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fo
 | 26 | Seguir a trilha como uma meta | [11, parte 2](specs/11-learning-paths.md) | No ar |
 | 27 | Base que ajuda a entender um conceito | [11, parte 3](specs/11-learning-paths.md) | No ar |
 | 28 | Cartões de lógica e matemática | [7, parte 6](specs/07-review-cards.md#lógica-e-matemática) | No ar |
+| 29 | TypeScript nas regras e nos formatos de dados | A escrever | Depois da 10 (decisão 62) |
 
 ## O que decide se uma ideia entra
 
