@@ -12,7 +12,7 @@ O que foi aprovado antes de cada entrega, e os rascunhos à espera de aprovaçã
 | 6 | [Apoio ao estudo](06-study-support.md) | 3 | Rascunho |
 | 7 | [Cartões de revisão](07-review-cards.md) | 7 | Aprovada |
 | 8 | [Conta e sincronização](08-account-and-sync.md) | 5 | Rascunho |
-| 9 | [Metas com ritmo diário](09-goals.md) | 4 | Rascunho |
+| 9 | [Metas com ritmo diário](09-goals.md) | 4 | Partes 1 a 3 aprovadas |
 
 ## Como ler
 

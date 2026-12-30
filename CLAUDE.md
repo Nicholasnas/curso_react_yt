@@ -78,7 +78,8 @@ estiver errado, sem escolher em silêncio.
 - Estado sempre imutável (spread, map, filter; copiar antes de sort/splice).
 - Ids nas keys (`key={task.id}`), nunca o índice.
 - Testes ficam fora de `src/`, na pasta `tests/`: `tests/unit/` (regras puras e hooks), `tests/integration/` (componentes, páginas e rotas), `tests/helpers/` (utilitários de teste), `tests/e2e/` (Playwright, navegador de verdade contra o build). Imports do código usam o alias `@/` (ex.: `@/components/Button`).
-- Antes de cada commit: `npm test`, `npm run lint` e `npm run build` sem erros; mudança de comportamento visível também roda `npm run test:e2e`.
+- Antes de cada commit: os testes dos arquivos que mudaram, sem erros. No fim de cada entrega, e sempre antes de push ou PR: `npm test`,
+  `npm run lint` e `npm run build`; mudança de comportamento visível também roda `npm run test:e2e` (decisão 36).
 - Teste no navegador o que mudou (`npm run dev`) e me diga o que conferir.
 - Nada de bibliotecas novas sem me explicar o motivo e pedir permissão (exceto dnd-kit, já aprovada para a etapa 4).
 
@@ -91,7 +92,7 @@ estiver errado, sem escolher em silêncio.
 - Commits pequenos, em português, no padrão Conventional Commits: `tipo(escopo): descrição`, no
   presente, com acentos, até 72 caracteres. Tipos: feat, fix, docs, style, refactor, perf, test, build,
   ci, chore. Etapa, tarefa e o porquê vão no corpo da mensagem.
-- PR com título no mesmo padrão e descrição com: descrição do problema, tipo de mudança, o que foi feito, como
+- PR com título no mesmo padrão e descrição com: descrição do problema, casos de uso e histórias atendidos, tipo de mudança, o que foi feito, como
   testar, resultado dos testes, checklist e observações. Item não feito fica desmarcado.
 - Nunca commite `.env`, tokens ou senhas.
 - O e-mail dos commits é o endereço privado do GitHub (`git config user.email` termina em `users.noreply.github.com`).

@@ -1,6 +1,6 @@
 # Cartões de revisão
 
-**Situação:** aprovada, aguardando o [plano](../plans/review-cards.md)
+**Situação:** aprovada, com o [plano](../plans/review-cards.md)
 **Aprovação:** 29/12/2026
 
 ## Problema
@@ -78,17 +78,21 @@ False. The answer is TCP.
 
 ## Tela de início da sessão
 
-As escolhas ficam à vista, com um toque em cada uma. O app lembra da última.
+As escolhas ficam à vista em uma tela só, e o app lembra das últimas.
 
 ```text
-Topic       [All]  [Networks]  [Data structures]  ...
-Level       [All levels]  [Beginner]  [Intermediate]  [Advanced]
-Format      [Flashcards]  [Multiple choice]  [True or false]
-Cards       [10]  [20]  [30]  [All]
-Time limit  [Off]  [On]
+<  Review cards
 
+Topic    [All topics            v]
+Level    [All] [Beginner] [Intermediate] [Advanced]
+Format   [Flashcards] [Multiple choice] [True or false]
+Cards    [10] [20] [30] [All]
+
+405 cards, 12 to review today
 [Start]
 ```
+
+Ao escolher um assunto, aparece a lista de temas dele. "Time limit" entra na parte 2.
 
 ## Fundamentos
 
@@ -177,6 +181,73 @@ Cada assunto novo é uma entrega pequena, só com conteúdo.
 
 **Dúvidas em aberto:** nenhuma. As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 
+## Casos de uso
+
+A revisão complementa as tarefas e o Pomodoro: a pessoa escolhe o que fazer em Today, foca com o timer e usa os cartões para lembrar do que estudou.
+
+### CU-01: Revisar um assunto
+
+- **Quem:** pessoa que tem alguns minutos para estudar
+- **Começa quando:** ela abre "Review cards" no menu da engrenagem
+- **Caminho principal:**
+  1. O app mostra as últimas escolhas e quantos cartões existem nelas
+  2. A pessoa troca o assunto, o nível, o formato ou a quantidade, se quiser, e toca em "Start"
+  3. O app mostra um cartão por vez, com a posição na sessão
+  4. A pessoa responde, lê a explicação e toca em "Next"
+  5. No fim, o app mostra os acertos de primeira e o que vale reler
+- **Outros caminhos:**
+  - Errou: o cartão volta no fim da sessão, até acertar, e fica marcado para o dia seguinte
+  - Saiu no meio: o que foi respondido continua salvo
+  - Nenhum cartão na combinação: o app diz isso, e "Start" fica desligado
+- **Resultado:** cada cartão respondido tem uma nova data de revisão
+- **Requisitos:** CARTAO-01 e CARTAO-03
+
+### CU-02: Treinar em um nível
+
+- **Quem:** pessoa que domina o básico de um assunto
+- **Caminho principal:** escolhe o assunto e "Advanced", vê a contagem mudar e começa
+- **Outros caminhos:** achou o cartão fácil ou difícil demais. Depois de responder, troca o nível dele, e a escolha fica salva
+- **Resultado:** a sessão só tem cartões daquele nível
+- **Requisito:** CARTAO-02
+
+### CU-03: Praticar fora da data
+
+- **Quem:** pessoa que já revisou tudo o que vencia hoje
+- **Caminho principal:** começa outra sessão. O app completa com cartões que ainda não venceram e avisa que são de treino
+- **Resultado:** ela pratica, e as datas continuam iguais
+- **Requisito:** CARTAO-03
+
+### CU-04: Esconder o que não estuda
+
+- **Quem:** pessoa que não usa uma das tecnologias
+- **Caminho principal:** escolhe o assunto e toca em "Hide this topic". Ele sai da lista e de "All topics"
+- **Outros caminhos:** mudou de ideia. Abre "Hidden topics" e toca em "Show"
+- **Resultado:** o assunto some sem perder o progresso
+- **Requisito:** CARTAO-01
+
+### CU-05: Levar o progresso
+
+- **Quem:** pessoa que troca de navegador ou de aparelho
+- **Caminho principal:** usa Export no primeiro e Import no segundo, como já faz com as tarefas
+- **Resultado:** cada cartão fica com a revisão mais recente dos dois lados
+- **Requisito:** CARTAO-01
+
+Os casos de tempo por questão, importação, progresso por tema e revisão em Today estão descritos nas histórias P2 e ganham o próprio caso de uso no começo de cada parte.
+
+## Interface
+
+A revisão usa o mesmo modelo das telas que já existem, para parecer parte do mesmo app:
+
+| Elemento | De onde vem |
+| -------- | ----------- |
+| Página com seta de voltar, título e coluna de 500 px | "Weekly summary" |
+| Blocos brancos com cantos arredondados | Lista de tarefas |
+| Assunto e tema em listas de escolha | Campo "Repeat" da criação de tarefa |
+| Nível, formato e quantidade em opções lado a lado | Duração do foco |
+| Botão vermelho só para começar, e escuro para avançar | Timer do Pomodoro |
+| Verde para certo e vermelho para errado, sempre com ícone e texto | Tarefa concluída e tarefa atrasada |
+| Um cartão por vez, sem nada em volta | Tela da tarefa, que mostra uma coisa de cada vez |
+
 ## Histórias de usuário
 
 ### P1: Cartões prontos no app ⭐ MVP
@@ -201,10 +272,10 @@ Cada assunto novo é uma entrega pequena, só com conteúdo.
 
 **Critérios de aceite**:
 
-1. O sistema DEVE oferecer "All levels", "Beginner", "Intermediate" e "Advanced" na tela de início, com "All levels" na primeira vez
+1. O sistema DEVE oferecer "All", "Beginner", "Intermediate" e "Advanced" na tela de início, com "All" na primeira vez
 2. QUANDO a pessoa troca o assunto ou o nível o sistema DEVE mostrar quantos cartões existem nessa combinação
 3. O sistema DEVE aplicar o nível também aos cartões vencidos, e deixar os outros vencidos para depois, sem mudar a data
-4. ENQUANTO um cartão não tem nível o sistema DEVE mostrá-lo só em "All levels"
+4. ENQUANTO um cartão não tem nível o sistema DEVE mostrá-lo só em "All"
 5. O sistema DEVE permitir trocar o nível de um cartão depois de respondê-lo
 6. QUANDO um cartão é importado de novo ou atualizado o sistema DEVE manter o nível escolhido pela pessoa
 7. O sistema DEVE usar os mesmos intervalos de revisão em todos os níveis

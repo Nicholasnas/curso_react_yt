@@ -21,20 +21,20 @@ Uma entrega por vez, cada uma com branch e PR próprios. A próxima começa depo
 | Nº | Entrega | Especificação | Situação |
 | -- | ------- | ------------- | -------- |
 | 1 | Ruídos com volume no foco | [5, parte 1](specs/05-focus-sounds.md) | No ar. Falta testar com a tela do celular apagada |
-| 2 | Cartões prontos de redes, níveis e sessão de revisão | [7, parte 1](specs/07-review-cards.md) | Especificação aprovada. Aguarda o [plano](plans/README.md) |
-| 3 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | Aguarda aprovação |
-| 4 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | Aguarda aprovação |
-| 5 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | Especificação aprovada. Aguarda o [plano](plans/README.md) |
-| 6 | Calendário das metas | [9, parte 3](specs/09-goals.md) | Aguarda aprovação |
-| 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | Especificação aprovada. Aguarda o [plano](plans/README.md) |
-| 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | Especificação aprovada. Aguarda o [plano](plans/README.md) |
+| 2 | Cartões prontos de redes, níveis e sessão de revisão | [7, parte 1](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |
+| 3 | Metas, módulos e etapas | [9, parte 1](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
+| 4 | Ritmo diário das metas em Today | [9, parte 2](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
+| 5 | Tempo por questão | [7, parte 2](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |
+| 6 | Calendário das metas | [9, parte 3](specs/09-goals.md) | [Plano](plans/README.md) aprovado |
+| 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |
+| 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | [Plano](plans/README.md) aprovado |
 | 9 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | Na fila |
 | 10 | Proteção do repositório | [8, parte 1](specs/08-account-and-sync.md) | Aguarda aprovação |
 | 11 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Aguarda aprovação |
 | 12 | Entrar na conta | [8, parte 3](specs/08-account-and-sync.md) | Aguarda aprovação |
 | 13 | Sincronizar tarefas e focos | [8, parte 4](specs/08-account-and-sync.md) | Aguarda aprovação |
-| 14 | Progresso por tema | [7, parte 4](specs/07-review-cards.md) | Especificação aprovada. Aguarda o [plano](plans/README.md) |
-| 15 | Cartões do dia em Today | [7, parte 5](specs/07-review-cards.md) | Especificação aprovada. Aguarda o [plano](plans/README.md) |
+| 14 | Progresso por tema | [7, parte 4](specs/07-review-cards.md) | Na fila |
+| 15 | Cartões do dia em Today | [7, parte 5](specs/07-review-cards.md) | Na fila |
 | 16 | Mensagens no foco e na pausa | [6, parte 1](specs/06-study-support.md) | Aguarda aprovação |
 | 17 | Tarefa de estudo e convite para lembrar | [6, parte 2](specs/06-study-support.md) | Aguarda aprovação |
 | 18 | Revisão espaçada de tarefas sem cartões | [6, parte 3](specs/06-study-support.md) | Aguarda aprovação |

@@ -1,7 +1,7 @@
 # Metas com ritmo diário
 
-**Situação:** rascunho
-**Aprovação:** pendente
+**Situação:** partes 1 a 3 aprovadas, com o [plano](../plans/goals.md). A parte 4 espera o servidor
+**Aprovação:** 29/12/2026
 
 ## Problema
 
@@ -91,6 +91,67 @@ Calendar      Module 1 Basics       8 of 8
 **Dúvida em aberto, só para a parte 4:** quem dispara o aviso na hora marcada? No plano gratuito da Vercel, uma tarefa agendada [roda no máximo uma vez por dia, sem minuto exato](https://vercel.com/docs/cron-jobs/usage-and-pricing). A sugestão é fazer essa parte depois da mudança para a AWS. As partes 1 a 3 não dependem disso.
 
 As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
+
+## Casos de uso
+
+As metas complementam a lista de tarefas: a meta guarda o plano longo, e Today continua mostrando só o que fazer agora.
+
+### CU-01: Cadastrar um curso
+
+- **Quem:** pessoa que começou um curso com vários módulos
+- **Começa quando:** ela abre "Goals" no menu da engrenagem e toca em "New goal"
+- **Caminho principal:**
+  1. Dá um nome e escolhe semana, mês ou ano
+  2. Cola a lista de aulas, com `#` no começo do nome de cada módulo
+  3. Confere quantos módulos e etapas o app encontrou
+  4. Mantém o ritmo sugerido ou escolhe outro, e salva
+- **Outros caminhos:**
+  - Uma linha passa do limite: o app diz qual é, e nada é gravado
+  - Meta sem etapas: salva só com o nome e marca como concluída com um toque
+- **Resultado:** a meta mostra o progresso e a data prevista de término
+- **Requisitos:** META-01 e META-02
+
+### CU-02: Fazer a etapa do dia
+
+- **Quem:** pessoa com uma meta em andamento
+- **Começa quando:** ela abre o app em um dia do ritmo
+- **Caminho principal:**
+  1. A etapa da vez já está em Today, com o nome da meta
+  2. Ela inicia o foco, como em qualquer tarefa
+  3. Ao concluir a tarefa, a etapa fica feita na meta
+- **Outros caminhos:**
+  - Não deu tempo: amanhã a mesma etapa continua em Today, sem somar outra
+  - Sobrou tempo: na meta, "One more step" traz a próxima
+  - Não quer hoje: leva a tarefa para Later, e ela não volta no mesmo dia
+- **Resultado:** a meta avança um pouco por dia
+- **Requisito:** META-02
+
+### CU-03: Ajustar o plano
+
+- **Quem:** pessoa que mudou de rotina, entrou de férias ou reorganizou o curso
+- **Caminho principal:** abre a meta e pausa, troca o ritmo ou reordena as etapas
+- **Resultado:** as datas previstas mudam na hora, e nada se acumula
+- **Requisitos:** META-01 e META-02
+
+### CU-04: Fechar a meta
+
+- **Quem:** pessoa que terminou a última etapa
+- **Caminho principal:** o app oferece "Complete goal", e ela confirma com um toque
+- **Outros caminhos:** o período acabou antes. A meta vai para "Not finished", e a pessoa decide se troca o período, conclui ou exclui
+- **Resultado:** a meta só muda de situação por decisão da pessoa
+- **Requisito:** META-01
+
+O calendário e o aviso ganham o próprio caso de uso no começo de cada parte.
+
+## Interface
+
+| Elemento | De onde vem |
+| -------- | ----------- |
+| Página com seta de voltar, título e coluna de 500 px | "Weekly summary" |
+| Etapa com círculo para marcar | Lista de tarefas e etapas da tarefa |
+| Reordenar com alça, toque e teclado | Today e Later |
+| Etapa do dia como cartão comum, com timer | Today |
+| Excluir com Undo por 8 segundos | Excluir tarefa |
 
 ## Histórias de usuário
 

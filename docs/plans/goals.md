@@ -16,6 +16,8 @@
 - Interface em inglês, com singular e plural corretos. A tela principal não ganha botão.
 - Limites: 500 etapas por meta, 200 caracteres por etapa e até 3 etapas por dia.
 - A semana começa na segunda-feira.
+- A tela segue a seção "Interface" da especificação e reaproveita os componentes que já existem.
+- Durante a tarefa rodam só os testes dela. A verificação completa fica na tarefa 8.
 
 ## Formato dos dados
 

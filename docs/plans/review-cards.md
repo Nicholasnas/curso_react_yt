@@ -15,6 +15,8 @@
 - Interface em inglês, cartão no idioma em que foi escrito, nomes do código em português.
 - Telas de 320 px ao computador, botões de 40 px, foco visível e contraste de 4,5 para 1.
 - A CSP não muda, e nenhum texto de cartão vira HTML.
+- A tela segue a seção "Interface" da especificação e reaproveita os componentes que já existem.
+- Durante a tarefa rodam só os testes dela. A verificação completa fica na tarefa 8.
 - Intervalos: `[1, 3, 7, 15, 30, 60]` dias.
 
 ## O que é reaproveitado
@@ -171,7 +173,7 @@ Testes:
 Testes:
 
 - O menu leva a `/review`, e a lista de tarefas não ganha botão.
-- A primeira visita mostra "All topics", "All levels", "Flashcards" e 10 cartões.
+- A primeira visita mostra "All topics", nível "All", "Flashcards" e 10 cartões.
 - Trocar o assunto ou o nível atualiza a contagem, com singular e plural corretos.
 - Sem cartões na combinação, aparece "No cards here yet", e "Start" fica desligado.
 - As escolhas voltam iguais depois de recarregar.

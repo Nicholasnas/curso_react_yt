@@ -4,12 +4,12 @@ A [especificação](../specs/README.md) diz o que o app deve fazer. O plano diz 
 
 | Plano | Especificação | Situação |
 | ----- | ------------- | -------- |
-| [Revisão com cartões](review-cards.md) | [7](../specs/07-review-cards.md) | Aguarda aprovação |
-| [Metas com ritmo diário](goals.md) | [9](../specs/09-goals.md) | Aguarda aprovação |
+| [Revisão com cartões](review-cards.md) | [7](../specs/07-review-cards.md) | Aprovado em 29/12/2026 |
+| [Metas com ritmo diário](goals.md) | [9](../specs/09-goals.md) | Aprovado em 29/12/2026 |
 
 ## Ordem
 
-Cada linha é uma branch, com testes e conferência na tela antes da seguinte.
+Cada linha é uma branch com o próprio PR. A verificação completa acontece uma vez, no fim de cada entrega.
 
 | Nº | Entrega | O que a pessoa já consegue fazer no fim dela |
 | -- | ------- | -------------------------------------------- |
@@ -21,6 +21,22 @@ Cada linha é uma branch, com testes e conferência na tela antes da seguinte.
 | 6 | Mais fundamentos | Estruturas de dados, engenharia de software, Python, sistemas operacionais, banco de dados e segurança, com 30 cartões cada |
 
 As entregas 1 e 2 vêm primeiro porque já servem sozinhas para o uso diário. A 6 é só conteúdo e pode avançar um assunto por vez.
+
+## Ritmo de verificação
+
+| Quando | O que roda | Tempo aproximado |
+| ------ | ---------- | ---------------- |
+| Durante a tarefa | Só os testes dos arquivos que mudaram | Segundos |
+| No fim da entrega | Todos os testes, lint, build, navegador e conferência na tela | Alguns minutos |
+
+O teste continua sendo escrito antes do código. Uma entrega só vai para a `main` depois da verificação completa (decisão 36).
+
+## O que o PR de cada entrega traz
+
+- Os casos de uso e as histórias atendidos, com o número do requisito
+- Uma imagem da tela em tamanho de celular e de computador
+- Como testar cada caminho principal
+- O resultado da verificação completa e o que não foi testado
 
 ## Riscos
 

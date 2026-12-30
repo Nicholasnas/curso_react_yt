@@ -59,7 +59,7 @@ Como escrever código neste projeto. Os limites do que um assistente de IA pode 
 
 - [ ] Atende ao que foi pedido, sem função extra
 - [ ] Tarefas no formato antigo continuam abrindo
-- [ ] `npm test`, `npm run lint` e `npm run build` sem erros, e `npm run test:e2e` se a mudança aparece na tela
+- [ ] No fim da entrega, `npm test`, `npm run lint` e `npm run build` sem erros, e `npm run test:e2e` se a mudança aparece na tela
 - [ ] Conferido no navegador, em tamanho de computador e de celular
 - [ ] Documentação atualizada no mesmo PR
 - [ ] O que não foi testado está dito com todas as letras
