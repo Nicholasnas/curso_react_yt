@@ -2,6 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import PomodoroTimer from '@/components/PomodoroTimer'
 import { renderComTimer } from '../../helpers/renderComTimer'
+import { alertasFalsos } from '../../helpers/alertas'
 
 const MIN = 60_000
 
@@ -105,7 +106,6 @@ describe('PomodoroTimer', () => {
   })
 
   describe('avisos', () => {
-    const alertasFalsos = () => ({ prepararNoGesto: vi.fn(), avisar: vi.fn() })
 
     afterEach(() => {
       document.title = 'Task Manager'
@@ -125,7 +125,7 @@ describe('PomodoroTimer', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Start' }))
       act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
       expect(alertas.avisar).toHaveBeenCalledTimes(1)
-      expect(alertas.avisar).toHaveBeenCalledWith({ titulo: 'Focus complete!', corpo: 'Time for a short break: 5 minutes.' })
+      expect(alertas.avisar).toHaveBeenCalledWith({ titulo: 'Focus complete!', corpo: 'Time for a short break: 5 minutes.' }, expect.any(Number))
     })
 
     it('no fim da pausa avisa para voltar ao foco', () => {
@@ -135,7 +135,7 @@ describe('PomodoroTimer', () => {
       act(() => vi.advanceTimersByTime(25 * MIN + 1_000))
       fireEvent.click(screen.getByRole('button', { name: 'Start' }))
       act(() => vi.advanceTimersByTime(5 * MIN + 1_000))
-      expect(alertas.avisar).toHaveBeenLastCalledWith({ titulo: 'Break is over!', corpo: 'Time to focus again for 25 minutes.' })
+      expect(alertas.avisar).toHaveBeenLastCalledWith({ titulo: 'Break is over!', corpo: 'Time to focus again for 25 minutes.' }, expect.any(Number))
     })
 
     it('com o timer rodando, o título da aba mostra o tempo e o período', () => {
@@ -163,7 +163,7 @@ describe('PomodoroTimer', () => {
   })
 
   describe('pular e voltar ao foco', () => {
-    const alertas = () => ({ prepararNoGesto: vi.fn(), avisar: vi.fn() })
+    const alertas = alertasFalsos
 
     it('na pausa troca "Skip to break" por "Back to focus"', () => {
       renderComTimer(PomodoroTimer, tarefa, alertas())

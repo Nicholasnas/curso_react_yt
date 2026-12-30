@@ -1,6 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from '../../helpers/renderApp'
+import { alertasFalsos } from '../../helpers/alertas'
 
 const MIN = 60_000
 const ler = (chave) => JSON.parse(localStorage.getItem(chave))
@@ -11,7 +12,7 @@ const excluir = async (router, id) => {
   await act(async () => fireEvent.click(botao('Delete task')))
 }
 const passar = (ms) => act(() => vi.advanceTimersByTime(ms))
-const alertas = { prepararNoGesto: vi.fn(), avisar: vi.fn() }
+const alertas = alertasFalsos()
 
 describe('desfazer exclusão', () => {
   beforeEach(() => {

@@ -12,7 +12,7 @@ let tocadorDoNavegador = null
 const tocadorPadrao = () => (tocadorDoNavegador ??= criarTocador(window))
 
 export function SomProvider({ storage = window.localStorage, tocador = tocadorPadrao(), children }) {
-  const { timers } = useTimers()
+  const { timers, ouvirAvisos } = useTimers()
   const [som, setSom] = useState(() => carregarSom(storage))
   const estado = timers.ativa === null ? null : timerDe(timers, timers.ativa)
   const emFoco = estado !== null && estado.rodando && estado.periodo === 'foco'
@@ -30,6 +30,8 @@ export function SomProvider({ storage = window.localStorage, tocador = tocadorPa
   useOutraAba(storage, 'som', (valor) => setSom(normalizarSom(valor)))
 
   useEffect(() => tocador.mudarVolume(som.volume), [tocador, som.volume])
+
+  useEffect(() => ouvirAvisos(() => tocador.abaixar()), [tocador, ouvirAvisos])
 
   useEffect(() => {
     if (tocando) tocador.tocar(som.tipo)

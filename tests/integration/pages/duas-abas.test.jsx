@@ -2,9 +2,10 @@ import { act, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { iniciarTimer, timersVazios } from '@/pomodoro/timers'
 import { renderApp } from '../../helpers/renderApp'
+import { alertasFalsos } from '../../helpers/alertas'
 
 const tarefa = (id, extra = {}) => ({ id, title: `Tarefa ${id}`, ...extra })
-const alertas = { prepararNoGesto: vi.fn(), avisar: vi.fn() }
+const alertas = alertasFalsos()
 
 function outraAbaGrava(chave, valor) {
   const texto = typeof valor === 'string' || valor === null ? valor : JSON.stringify(valor)

@@ -2,8 +2,9 @@ import { act, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { etapa, metaDeTeste } from '../../helpers/metas'
 import { renderApp } from '../../helpers/renderApp'
+import { alertasFalsos } from '../../helpers/alertas'
 
-const alertas = { prepararNoGesto: vi.fn(), avisar: vi.fn() }
+const alertas = alertasFalsos()
 const ler = (chave) => JSON.parse(localStorage.getItem(chave))
 const abrir = (caminho, metas = [metaDeTeste()]) => {
   localStorage.setItem('metas', JSON.stringify(metas))

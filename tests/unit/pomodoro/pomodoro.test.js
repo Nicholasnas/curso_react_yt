@@ -12,7 +12,8 @@ import {
   pausar,
   proximoPeriodo,
   reiniciar,
-  restante, pular, voltarAoFoco } from '@/pomodoro/pomodoro'
+  restante, pular, voltarAoFoco, naRetaFinal,
+} from '@/pomodoro/pomodoro'
 
 const MIN = 60_000
 const T0 = 1_000_000
@@ -202,5 +203,26 @@ describe('comMinutos', () => {
     const mudada = comMinutos(pausa, 10)
     expect(mudada.restanteMs).toBe(5 * MIN)
     expect(voltarAoFoco(mudada).restanteMs).toBe(10 * MIN)
+  })
+})
+
+describe('naRetaFinal', () => {
+  const FIM = 1_000_000_000
+  const rodando = (restanteMs = 25 * 60_000) => ({ ...estadoInicial(), rodando: true, fimEm: FIM, restanteMs })
+  const faltando = (segundos) => FIM - segundos * 1_000
+
+  it.each([
+    ['com mais de 1 minuto', 60.1, false],
+    ['com 1 minuto', 60, true],
+    ['com 30 segundos, depois de um atraso', 30, true],
+    ['com 29 segundos, porque a hora já passou', 29, false],
+    ['no fim', 0, false],
+  ])('%s', (_caso, segundos, esperado) => {
+    expect(naRetaFinal(rodando(), faltando(segundos))).toBe(esperado)
+  })
+
+  it('não vale para a sessão retomada com menos de 1 minuto nem para a pausada', () => {
+    expect(naRetaFinal(rodando(50_000), faltando(50))).toBe(false)
+    expect(naRetaFinal({ ...estadoInicial(), restanteMs: 50_000 }, faltando(50))).toBe(false)
   })
 })

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { criarAlertas } from '@/pomodoro/alertas'
 
 function navegadorFalso({ permissao = 'default', comAudio = true, comNotificacao = true, comVibracao = true } = {}) {
@@ -154,6 +154,110 @@ describe('criarAlertas', () => {
       const alertas = criarAlertas(n.janela)
       expect(() => alertas.prepararNoGesto()).not.toThrow()
       expect(() => alertas.avisar(MENSAGEM)).not.toThrow()
+    })
+  })
+
+  describe('tocar', () => {
+    const frequencias = ({ osciladores }) => osciladores.map((o) => o.frequency.value)
+
+    function pronto(n = navegadorFalso()) {
+      const alertas = criarAlertas(n.janela)
+      alertas.prepararNoGesto()
+      return { ...n, alertas }
+    }
+
+    it('o início do foco sobe, e o do descanso desce', () => {
+      const foco = pronto()
+      foco.alertas.tocar('foco')
+      const [grave, agudo] = frequencias(foco)
+      expect(frequencias(foco)).toHaveLength(2)
+      expect(agudo).toBeGreaterThan(grave)
+      const descanso = pronto()
+      descanso.alertas.tocar('descanso')
+      expect(frequencias(descanso)).toEqual([agudo, grave])
+    })
+
+    it('a reta final é um tom só', () => {
+      const n = pronto()
+      n.alertas.tocar('reta')
+      expect(n.osciladores).toHaveLength(1)
+    })
+
+    it('sem áudio liberado, o aviso é deixado de lado e não toca atrasado', async () => {
+      vi.useFakeTimers()
+      const n = navegadorFalso()
+      const alertas = criarAlertas(n.janela)
+      alertas.prepararNoGesto()
+      const [contexto] = n.contextos
+      contexto.state = 'suspended'
+      let liberar
+      contexto.resume = vi.fn(() => new Promise((ok) => (liberar = ok)))
+      alertas.tocar('reta', 1)
+      await vi.advanceTimersByTimeAsync(10_000)
+      liberar()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(n.osciladores).toHaveLength(0)
+      vi.useRealTimers()
+    })
+  })
+
+  describe('duas abas', () => {
+    function travasDoNavegador() {
+      const presas = new Set()
+      return {
+        async request(nome, { ifAvailable }, tarefa) {
+          expect(ifAvailable).toBe(true)
+          if (presas.has(nome)) return tarefa(null)
+          presas.add(nome)
+          await tarefa({ name: nome })
+          presas.delete(nome)
+        },
+      }
+    }
+
+    function abas(quantas) {
+      const locks = travasDoNavegador()
+      return Array.from({ length: quantas }, () => {
+        const n = navegadorFalso({ permissao: 'granted' })
+        n.janela.navigator.locks = locks
+        return { ...n, alertas: criarAlertas(n.janela) }
+      })
+    }
+
+    beforeEach(() => vi.useFakeTimers())
+    afterEach(() => vi.useRealTimers())
+
+    it('o fim da sessão toca e notifica em uma aba só, mesmo com a outra atrasada', async () => {
+      const [a, b] = abas(2)
+      a.alertas.prepararNoGesto()
+      b.alertas.prepararNoGesto()
+      a.alertas.avisar(MENSAGEM, 1_000)
+      await vi.advanceTimersByTimeAsync(60_000)
+      b.alertas.avisar(MENSAGEM, 1_000)
+      await vi.advanceTimersByTimeAsync(0)
+      expect([a, b].map((aba) => aba.osciladores.length)).toEqual([3, 0])
+      expect([a, b].map((aba) => aba.notificacoes.length)).toEqual([1, 0])
+    })
+
+    it('a aba sem áudio liberado não fica com a vez de tocar', async () => {
+      const [muda, comAudio] = abas(2)
+      muda.alertas.prepararNoGesto()
+      muda.contextos[0].state = 'suspended'
+      muda.contextos[0].resume = () => new Promise(() => {})
+      comAudio.alertas.prepararNoGesto()
+      muda.alertas.tocar('reta', 1_000)
+      comAudio.alertas.tocar('reta', 1_000)
+      await vi.advanceTimersByTimeAsync(0)
+      expect(comAudio.osciladores).toHaveLength(1)
+    })
+
+    it('a sessão seguinte volta a avisar', async () => {
+      const [a] = abas(1)
+      a.alertas.prepararNoGesto()
+      a.alertas.tocar('reta', 1_000)
+      a.alertas.tocar('reta', 2_000)
+      await vi.advanceTimersByTimeAsync(0)
+      expect(a.osciladores).toHaveLength(2)
     })
   })
 })

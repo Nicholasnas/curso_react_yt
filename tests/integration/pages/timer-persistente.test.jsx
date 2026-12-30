@@ -1,6 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from '../../helpers/renderApp'
+import { alertasFalsos } from '../../helpers/alertas'
 
 const MIN = 60_000
 const clicar = (name) => fireEvent.click(screen.getByRole('button', { name }))
@@ -17,7 +18,7 @@ describe('timer persistente', () => {
     vi.setSystemTime(new Date(2026, 11, 23, 9, 0))
     localStorage.clear()
     localStorage.setItem('tasks', JSON.stringify([{ id: 'a', title: 'Tarefa A' }, { id: 'b', title: 'Tarefa B' }]))
-    alertas = { prepararNoGesto: vi.fn(), avisar: vi.fn() }
+    alertas = alertasFalsos()
   })
 
   afterEach(() => vi.useRealTimers())

@@ -178,4 +178,38 @@ describe('criarTocador', () => {
       expect(() => { tocador.mudarVolume(50); tocador.tocar('rosa'); tocador.acordar(); tocador.parar() }).not.toThrow()
     }
   })
+
+  describe('abaixar durante um aviso', () => {
+    const quedas = ({ ganhos }) =>
+      ganhos.flatMap(({ gain }) => gain.setTargetAtTime.mock.calls).filter(([valor]) => valor === 0.2 || valor === 1)
+
+    it('baixa o ruído e devolve o volume depois do aviso', () => {
+      const { janela, contextos } = janelaFalsa()
+      const tocador = criarTocador(janela)
+      tocador.tocar('rosa')
+      tocador.abaixar()
+      const [[baixo, comeco], [normal, fim]] = quedas(contextos[0])
+      expect([baixo, normal]).toEqual([0.2, 1])
+      expect(fim).toBeGreaterThan(comeco)
+      expect(tocando(contextos[0])).toHaveLength(1)
+    })
+
+    it('o aviso de início vem antes do ruído, e ele já começa baixo', () => {
+      const { janela, contextos } = janelaFalsa()
+      const tocador = criarTocador(janela)
+      tocador.abaixar()
+      expect(contextos).toHaveLength(0)
+      tocador.tocar('rosa')
+      expect(quedas(contextos[0]).map(([valor]) => valor)).toEqual([0.2, 1])
+    })
+
+    it('um aviso antigo não baixa o ruído que começa depois', () => {
+      const { janela, contextos } = janelaFalsa()
+      const tocador = criarTocador(janela)
+      tocador.abaixar()
+      vi.advanceTimersByTime(5_000)
+      tocador.tocar('rosa')
+      expect(quedas(contextos[0])).toEqual([])
+    })
+  })
 })

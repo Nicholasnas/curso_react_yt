@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PomodoroProvider } from '@/pomodoro/PomodoroProvider'
 import { usePomodoro, useTimers } from '@/pomodoro/usePomodoro'
 import { TasksProvider } from '@/tasks/TasksContext'
+import { alertasFalsos } from '../../helpers/alertas'
 
 const MIN = 60_000
 
@@ -12,7 +13,7 @@ const feitos = () => JSON.parse(localStorage.getItem('tasks'))[0].pomodorosDone
 function renderPomodoro() {
   localStorage.clear()
   localStorage.setItem('tasks', JSON.stringify([{ id: 'a', title: 'A' }]))
-  const alertas = { prepararNoGesto: vi.fn(), avisar: vi.fn() }
+  const alertas = alertasFalsos()
   const wrapper = ({ children }) => (
     <StrictMode>
       <TasksProvider>

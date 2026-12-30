@@ -2,9 +2,10 @@ import { act, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { metaDeTeste } from '../../helpers/metas'
 import { renderApp } from '../../helpers/renderApp'
+import { alertasFalsos } from '../../helpers/alertas'
 
 const DIA = 24 * 60 * 60 * 1000
-const alertas = { prepararNoGesto: vi.fn(), avisar: vi.fn() }
+const alertas = alertasFalsos()
 const ler = (chave) => JSON.parse(localStorage.getItem(chave))
 const gravar = (metas) => localStorage.setItem('metas', JSON.stringify(metas))
 const abrir = (caminho = '/') => renderApp(caminho, { alertas })
