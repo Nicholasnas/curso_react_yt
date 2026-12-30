@@ -8,7 +8,7 @@ A [especificação](../specs/README.md) diz o que o app deve fazer. O plano diz 
 | [Metas com ritmo diário](goals.md) | [9](../specs/09-goals.md) | Feito em 29/12/2026 |
 | [Histórico de respostas e tempo esgotado](answer-history.md) | [10](../specs/10-answer-history.md) | Feito em 30/12/2026 |
 | [Foco, revisão do dia e tarefa de estudo](focus-and-study.md) | [5](../specs/05-focus-sounds.md), [6](../specs/06-study-support.md) e [7](../specs/07-review-cards.md) | Feito em 30/12/2026 |
-| [Trilhas de conhecimento](learning-paths.md) | [11](../specs/11-learning-paths.md) | Feito. Falta publicar |
+| [Trilhas de conhecimento](learning-paths.md) | [11](../specs/11-learning-paths.md) | Feito em 30/12/2026 |
 
 ## Ordem
 

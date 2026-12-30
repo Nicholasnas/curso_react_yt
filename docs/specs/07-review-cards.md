@@ -1,6 +1,6 @@
 # Cartões de revisão
 
-**Situação:** partes 1 a 5 entregues. As partes 4 e 5 seguiram o [plano](../plans/focus-and-study.md). As frases próprias de "True or false" e a parte 6 estão feitas, falta publicar
+**Situação:** entregue. As partes 4 e 5 seguiram o [plano](../plans/focus-and-study.md). As frases próprias de "True or false" vieram depois (decisão 53)
 **Aprovação:** 29/12/2026, partes 1 a 5. 30/12/2026, parte 6
 
 ## O que mudou depois
@@ -583,7 +583,7 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 | CARTAO-05 | P2: Trazer os próprios cartões | 3 | Feito |
 | CARTAO-06 | P2: Progresso por tema | 4 | Feito. O critério 4 não se aplica, porque os cartões não têm capítulo |
 | CARTAO-07 | P2: Revisão no dia a dia | 5 | Feito |
-| CARTAO-08 | P2: Firmar a base de lógica e matemática | 6 | Feito. Falta publicar |
+| CARTAO-08 | P2: Firmar a base de lógica e matemática | 6 | Feito |
 
 ## Critérios de sucesso
 

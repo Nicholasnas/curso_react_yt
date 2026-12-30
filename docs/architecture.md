@@ -134,4 +134,6 @@ Os prontos ficam em um arquivo por assunto em `src/cards/prontos/`, com um cart�
 - Datas usam relógio simulado: `vi.setSystemTime` no Vitest e `page.clock` no Playwright. Para pular minutos, prefira `fastForward`.
 - Rode `npm test` e `npm run test:e2e` um depois do outro. Juntos, sobrecarregam a máquina e estouram o tempo.
 - Os testes de navegador não usam as notificações do sistema (`playwright.config.js`). No Linux, o ambiente gráfico às vezes fechava uma delas no meio do teste.
-- O perfil `iphone` do Playwright precisa de pacotes do sistema. Sem eles, use `--project=desktop --project=android` e registre que o Safari não foi testado.
+- O perfil `iphone` do Playwright precisa de pacotes do sistema. Sem eles, use `--project=desktop --project=android` e registre que o perfil não rodou na máquina. A verificação automática roda os três perfis em cada PR.
+- **WebKit não é o Safari do iPhone:** o perfil `iphone` usa o motor do Safari no Linux. Instalação, som e tela apagada pedem um aparelho de verdade.
+- **Verificação automática:** roda em UTC, com as actions fixadas pelo commit e um token que só lê o repositório. Um teste intermitente falha na primeira vez, sem nova tentativa.

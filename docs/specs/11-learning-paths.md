@@ -1,6 +1,6 @@
 # Trilhas de conhecimento
 
-**Situação:** as três partes feitas, ainda sem publicar, conforme o [plano](../plans/learning-paths.md)
+**Situação:** entregue, conforme o [plano](../plans/learning-paths.md)
 **Aprovação:** 30/12/2026, as três partes
 
 ## Problema

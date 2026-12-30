@@ -109,6 +109,20 @@ npm test && npm run lint && npm run build
 
 Se a mudança aparece na tela, rode também `npm run test:e2e`, depois que o `npm test` terminar.
 
+## Verificação automática
+
+Cada PR passa por quatro jobs no GitHub Actions (`.github/workflows/ci.yml`), que rodam ao mesmo tempo:
+
+| Job | Comando |
+| --- | ------- |
+| Lint | `npm run lint` |
+| Testes | `npm test` |
+| Build | `npm run build` |
+| Navegador | `npm run test:e2e`, nos três perfis, com o iPhone |
+
+A `main` passa pelos mesmos jobs depois do merge. Quando o job Navegador falha, o relatório do Playwright fica na página da
+execução por 7 dias, em `playwright-report`.
+
 ## Deploy
 
 A Vercel publica a cada push na `main`. O `vercel.json` faz três coisas: devolve o `index.html`
