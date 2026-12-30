@@ -60,6 +60,7 @@ Como escrever código neste projeto. Os limites do que um assistente de IA pode 
 - [ ] Resolve o problema pedido e respeita ["Simples na tela"](constitution.md#simples-na-tela): nada sobrando e nada que prenda a pessoa
 - [ ] Tarefas no formato antigo continuam abrindo
 - [ ] No fim da entrega, `npm test`, `npm run lint` e `npm run build` sem erros, e `npm run test:e2e` se a mudança aparece na tela
+- [ ] Os quatro jobs da verificação automática passaram no PR
 - [ ] Conferido no navegador, em tamanho de computador e de celular
 - [ ] Documentação atualizada no mesmo PR
 - [ ] O que não foi testado está dito com todas as letras

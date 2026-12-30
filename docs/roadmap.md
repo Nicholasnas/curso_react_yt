@@ -29,7 +29,7 @@ Uma entrega por vez, cada uma com branch própria. As da revisão e das metas fo
 | 7 | Importar os próprios cartões | [7, parte 3](specs/07-review-cards.md) | No ar |
 | 8 | Mais fundamentos, um assunto por vez | [7](specs/07-review-cards.md) | No ar |
 | 9 | Avisos de início e de reta final | [5, parte 2](specs/05-focus-sounds.md) | No ar |
-| 10 | Verificação automática e proteção do repositório | [8, parte 1](specs/08-account-and-sync.md#verificação-automática) | A próxima |
+| 10 | Verificação automática e proteção do repositório | [8, parte 1](specs/08-account-and-sync.md#verificação-automática) | CI escrita, falta rodar no GitHub e proteger a `main` |
 | 11 | Servidor e banco no ar | [8, parte 2](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |
 | 12 | Entrar na conta | [8, parte 3](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |
 | 13 | Sincronizar tarefas e focos | [8, parte 4](specs/08-account-and-sync.md) | Adiada, sem data (decisão 42) |

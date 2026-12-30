@@ -131,12 +131,12 @@ Roda no GitHub Actions a cada PR, nos dois repositórios (decisão 63). Cada lin
 | Formatação | A escolher | `ruff format --check` |
 | Tipos | `tsc --noEmit`, com o TypeScript | `mypy` |
 | Testes | Vitest | pytest, com um PostgreSQL de verdade |
-| Navegador | Playwright, computador e Android | Não se aplica |
+| Navegador | Playwright, em computador, Android e iPhone (WebKit) | Não se aplica |
 | Build | `vite build` | Imagem do `Dockerfile` |
 | Segurança | Alerta de biblioteca vulnerável | `pip-audit` e o mesmo alerta |
 | Contrato | Tipos gerados do OpenAPI, quando o servidor existir | Aviso se o OpenAPI mudar |
 
-- No app, os jobs de tipos e de formatação entram junto com o TypeScript. Os outros já podem rodar hoje
+- No app, os jobs de tipos e de formatação entram junto com o TypeScript. Lint, testes, navegador e build estão em `.github/workflows/ci.yml`
 - No repositório privado do plano gratuito, a verificação mostra a falha, mas não impede o merge
 
 ## Documentos nos dois repositórios
