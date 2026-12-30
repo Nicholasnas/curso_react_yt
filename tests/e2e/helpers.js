@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { expect } from '@playwright/test'
 
 const REDES = JSON.parse(readFileSync(new URL('../../src/cards/prontos/redes.json', import.meta.url), 'utf8'))
 const semCrases = (texto) => texto.replaceAll('`', '')
@@ -103,4 +104,29 @@ export async function respostaCerta(page, formato) {
   if (formato === 'alternativas') return page.getByRole('button', { name: semCrases(texto), exact: true })
   const verdadeira = (await page.getByTestId('afirmacao').textContent()) === semCrases(texto)
   return page.getByRole('button', { name: verdadeira ? 'True' : 'False', exact: true })
+}
+
+export async function salvarNoNavegador(page, dados) {
+  await page.goto('/')
+  await page.evaluate((itens) => {
+    for (const [chave, valor] of Object.entries(itens)) localStorage.setItem(chave, JSON.stringify(valor))
+  }, dados)
+}
+
+export const lerDoNavegador = (page, chave) => page.evaluate((nome) => JSON.parse(localStorage.getItem(nome)), chave)
+
+export async function exportarCopia(page) {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Settings' }).click()
+  const baixando = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export' }).click()
+  return readFileSync(await (await baixando).path())
+}
+
+export async function importarCopia(page, buffer) {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.getByLabel('Import').setInputFiles({ name: 'copia.json', mimeType: 'application/json', buffer })
+  await page.getByRole('button', { name: 'Merge' }).click()
+  await expect(page.getByText('Backup imported.')).toBeVisible()
 }
