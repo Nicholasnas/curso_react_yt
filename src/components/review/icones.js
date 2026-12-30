@@ -13,6 +13,7 @@ import {
   LayersIcon,
   ListTreeIcon,
   NetworkIcon,
+  ShieldCheckIcon,
   TerminalIcon,
   TriangleIcon,
   WrenchIcon,
@@ -34,6 +35,7 @@ export const ICONES_DOS_ASSUNTOS = {
   sistemas: CpuIcon,
   arquitetura: LayersIcon,
   banco: DatabaseIcon,
+  seguranca: ShieldCheckIcon,
   nuvem: CloudIcon,
   ia: BrainIcon,
 };

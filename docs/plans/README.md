@@ -4,7 +4,7 @@ A [especificação](../specs/README.md) diz o que o app deve fazer. O plano diz 
 
 | Plano | Especificação | Situação |
 | ----- | ------------- | -------- |
-| [Revisão com cartões](review-cards.md) | [7](../specs/07-review-cards.md) | Aprovado em 29/12/2026. Entregas 1 e 3 feitas, e parte da 6 |
+| [Revisão com cartões](review-cards.md) | [7](../specs/07-review-cards.md) | Feito em 30/12/2026 |
 | [Metas com ritmo diário](goals.md) | [9](../specs/09-goals.md) | Feito em 29/12/2026 |
 
 ## Ordem
@@ -13,7 +13,7 @@ Cada linha é uma branch local, criada a partir da anterior. Elas são publicada
 
 | Nº | Entrega | O que a pessoa já consegue fazer no fim dela |
 | -- | ------- | -------------------------------------------- |
-| 1 | Revisão no app | Revisar 605 cartões prontos nos três formatos, por assunto e nível |
+| 1 | Revisão no app | Revisar 635 cartões prontos nos três formatos, por assunto e nível |
 | 2 | Metas e ritmo | Cadastrar um curso e receber a etapa do dia em Today |
 | 3 | Tempo por questão | Ligar o tempo na tela de início da revisão |
 | 4 | Calendário das metas | Ver o que foi feito e o que vem |

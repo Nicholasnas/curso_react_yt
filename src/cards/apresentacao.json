@@ -161,6 +161,16 @@
       "Operação": "Cuidar do banco em produção: cópias, conexões, limpeza e mudanças sem parar o sistema."
     }
   },
+  "seguranca": {
+    "texto": "É proteger as pessoas que confiam os dados ao sistema. A maior parte das falhas vem de descuidos simples, que dá para evitar desde o desenho.",
+    "temas": {
+      "Senhas e sessões": "Provar quem é a pessoa e mantê-la conectada sem que outra se passe por ela.",
+      "Ataques na web": "Os ataques mais comuns a sites e APIs, e a defesa que resolve a causa de cada um.",
+      "Controle de acesso": "Decidir o que cada pessoa pode fazer. É a falha mais comum, porque o sistema parece funcionar.",
+      "Criptografia": "Proteger dados guardados e em trânsito, e saber o que cada técnica garante.",
+      "Segurança no dia a dia": "Segredos, bibliotecas e mensagens de erro: os descuidos de rotina que viram incidentes."
+    }
+  },
   "nuvem": {
     "texto": "É alugar computadores, bancos e redes pela internet e pagar pelo uso. Os exemplos são da AWS, e as ideias valem nos outros provedores.",
     "temas": {
