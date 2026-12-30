@@ -1,7 +1,7 @@
 # Cartões de revisão
 
-**Situação:** entregue. As partes 4 e 5 seguiram o [plano](../plans/focus-and-study.md). As frases próprias de "True or false" estão feitas, falta publicar
-**Aprovação:** 29/12/2026
+**Situação:** partes 1 a 5 entregues. As partes 4 e 5 seguiram o [plano](../plans/focus-and-study.md). As frases próprias de "True or false" e a parte 6 estão feitas, falta publicar
+**Aprovação:** 29/12/2026, partes 1 a 5. 30/12/2026, parte 6
 
 ## O que mudou depois
 
@@ -224,12 +224,35 @@ Os assuntos partem do [currículo de referência da ACM e da IEEE](https://csed.
 | 4 | Banco de dados | Modelagem, SQL, índices, transações |
 | 5 | Engenharia de software | TDD, código limpo, arquitetura limpa (casos de uso e direção das dependências), DDD (agregados e contextos), microsserviços, mensageria (filas, partições e entrega) e controle de versão |
 | 6 | Segurança | Autenticação, criptografia, falhas comuns na web |
+| 7 | Lógica e matemática | Lógica, conjuntos e relações, contagem e probabilidade, recursão e indução, grafos |
 
 Os temas dos assuntos 2 e 5 foram comparados com os de um site de quiz usado como referência. Dele vêm só os conceitos, e as perguntas são escritas do zero.
 
 Depois dos fundamentos vêm as linguagens e ferramentas: Docker, Git, Python, JavaScript, TypeScript, HTML, CSS e AWS.
 
 O segundo assunto só começa depois que os cartões de redes forem usados e o formato estiver bom.
+
+### Lógica e matemática
+
+**Problema:** a lógica e a matemática por trás de condições, consultas e algoritmos não têm nenhum tema próprio nos cartões, e quem quer firmar essa base não encontra por onde começar.
+
+**Menor versão que resolve:** um assunto a mais no catálogo, "Logic and math", com 30 cartões. Nenhuma tela, opção ou dado novo.
+
+Os temas vêm da parte de matemática discreta do [currículo de referência](https://csed.acm.org/mathematical-and-statistical-foundations/), que a considera essencial para quem estuda computação. Cada um tem 6 cartões, 2 por nível, já com as frases de "True or false":
+
+| Tema | O que entra | Onde aparece no código | Exemplo de pergunta |
+| ---- | ----------- | ---------------------- | ------------------- |
+| Lógica | E, OU, NÃO, "se, então", tabela-verdade e negação de uma condição | `if`, filtros e `WHERE` | Qual é o contrário de "está logado e é admin"? |
+| Conjuntos e relações | União, interseção, diferença, pares e funções | Comparar listas, tirar repetidos, chaves de tabela | Você tem duas listas de ids. Que operação mostra os que estão só na primeira? |
+| Contagem e probabilidade | Multiplicar possibilidades, permutação, combinação e chance de repetir | Força de senhas, colisão de hash, casos de teste | Quantas senhas de 4 dígitos existem? |
+| Recursão e indução | Caso base, passo e por que um processo termina | Funções recursivas, pastas e árvores | O que falta em uma função recursiva que nunca para? |
+| Grafos | Vértice, aresta, caminho, ciclo e direção | Dependências, rotas e permissões | O pacote A depende do B, e o B depende do A. Que nome isso tem em um grafo? |
+
+"Data structures" continua com o custo dos algoritmos, as árvores e as buscas em grafos. Aqui ficam só os conceitos, sem repetir pergunta.
+
+**O que fica de fora:** equações diferenciais, cálculo, álgebra linear, estatística e aritmética modular. Lógica de programação, como laços e variáveis, se aprende escrevendo código.
+
+**O limite dos cartões:** eles ajudam a lembrar o conceito, e a prática vem de resolver exercícios. Quem quiser praticar pode criar uma meta de exercícios em Goals, que já existe.
 
 ## O que os estudos dizem
 
@@ -267,6 +290,7 @@ A leitura foi dos resumos dos artigos, e não dos textos completos.
 | 3 | Importar os próprios cartões e o progresso da página atual |
 | 4 | Progresso por tema e sugestão do que rever primeiro |
 | 5 | Cartões do dia em Today e revisão com o timer |
+| 6 | Lógica e matemática, com 30 cartões prontos |
 
 Cada assunto novo é uma entrega pequena, só com conteúdo.
 
@@ -302,6 +326,10 @@ Cada assunto novo é uma entrega pequena, só com conteúdo.
 | Onde ficam os cartões | No aparelho, em chaves próprias, e na cópia exportada | Um erro nos cartões não atinge as tarefas | n |
 | Lugar no app | Tela própria, `/review`, em uma barra no topo com Tasks e Summary | Pedido da pessoa: o app cresceu, e a engrenagem fica só com configurações | s |
 | Idioma | Botões em inglês, e o cartão no idioma em que foi escrito | Decisão 16 | n |
+| Lógica e matemática entre os fundamentos | Entra na parte 6 | Pedido da pessoa: fortalecer a base | s |
+| Os cinco temas da parte 6 | Lógica, conjuntos e relações, contagem e probabilidade, recursão e indução, grafos | São os de uso mais direto ao programar | s |
+| Nome no catálogo | "Logic and math" | Curto e simples (decisão 16) | s |
+| Símbolos matemáticos | Sempre com o significado em palavras | Quem esqueceu a notação ainda consegue responder | s |
 
 **Dúvidas em aberto:** nenhuma. As linhas com `n` são escolhas para a pessoa conferir antes de aprovar.
 
@@ -511,6 +539,21 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 
 **Teste independente**: com 3 cartões vencidos aparece "Review 3 cards", e a linha some ao terminar.
 
+### P2: Firmar a base de lógica e matemática
+
+**História**: Como pessoa que programa, quero revisar a lógica e a matemática que uso no código para entender melhor por que uma solução funciona.
+
+**Critérios de aceite**:
+
+1. O sistema DEVE trazer o assunto "Logic and math" com 30 cartões, 10 por nível e 6 em cada um dos cinco temas
+2. O sistema DEVE mostrar a explicação breve do assunto e de cada tema, em até 200 caracteres
+3. Cada cartão DEVE seguir o critério 6 de CARTAO-01 e ligar o conceito a uma situação de programação, na pergunta ou na explicação
+4. SE um cartão usa um símbolo matemático o texto DEVE dizer em palavras o que ele significa
+5. O sistema DEVE tratar o assunto como os outros, nos níveis, formatos, intervalos, progresso e cartões do dia
+6. QUANDO a pessoa atualiza o app o sistema DEVE manter as respostas e as datas dos outros assuntos
+
+**Teste independente**: abrir "Logic and math" mostra 30 cartões e cinco temas, e uma sessão de "Lógica" tem 6 cartões.
+
 ## Casos de borda
 
 - SE os cartões guardados estão corrompidos o sistema DEVE manter as tarefas intactas e avisar que os cartões não abriram
@@ -539,6 +582,7 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 | CARTAO-05 | P2: Trazer os próprios cartões | 3 | Feito |
 | CARTAO-06 | P2: Progresso por tema | 4 | Feito. O critério 4 não se aplica, porque os cartões não têm capítulo |
 | CARTAO-07 | P2: Revisão no dia a dia | 5 | Feito |
+| CARTAO-08 | P2: Firmar a base de lógica e matemática | 6 | Feito. Falta publicar |
 
 ## Critérios de sucesso
 

@@ -16,12 +16,12 @@ Cada linha é uma branch local, criada a partir da anterior. Elas são publicada
 
 | Nº | Entrega | O que a pessoa já consegue fazer no fim dela |
 | -- | ------- | -------------------------------------------- |
-| 1 | Revisão no app | Revisar 635 cartões prontos nos três formatos, por assunto e nível |
+| 1 | Revisão no app | Revisar 665 cartões prontos nos três formatos, por assunto e nível |
 | 2 | Metas e ritmo | Cadastrar um curso e receber a etapa do dia em Today |
 | 3 | Tempo por questão | Ligar o tempo na tela de início da revisão |
 | 4 | Calendário das metas | Ver o que foi feito e o que vem |
 | 5 | Importar cartões e progresso | Acrescentar os próprios cartões e trazer as datas da página atual |
-| 6 | Mais fundamentos | Engenharia de software e arquitetura, nuvem, banco de dados com Postgres, Python, estruturas de dados, sistemas operacionais e segurança, com 30 cartões cada |
+| 6 | Mais fundamentos | Engenharia de software e arquitetura, nuvem, banco de dados com Postgres, Python, estruturas de dados, sistemas operacionais, segurança, e lógica e matemática, com 30 cartões cada |
 
 As entregas 1 e 2 vêm primeiro porque já servem sozinhas para o uso diário. A 6 é só conteúdo e pode avançar um assunto por vez.
 

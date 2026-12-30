@@ -126,6 +126,16 @@
       "Busca e ordenação": "Achar e ordenar com pouco esforço, e reconhecer quando dividir o problema ajuda."
     }
   },
+  "matematica": {
+    "texto": "É a base por trás de condições, consultas e algoritmos. Com ela, você entende por que uma solução funciona, e não só que ela funciona.",
+    "temas": {
+      "Lógica": "Como combinar e negar condições sem erro. Aparece em todo `if`, filtro e `WHERE`.",
+      "Conjuntos e relações": "Como comparar listas, tirar repetidos e ligar uma coisa a outra. É a base das tabelas e dos dicionários.",
+      "Contagem e probabilidade": "Quantos casos existem e qual a chance de cada um. Ajuda a pensar em senhas, testes, falhas e alertas.",
+      "Recursão e indução": "Resolver um problema com partes menores dele mesmo, e provar que a solução termina e acerta.",
+      "Grafos": "Um desenho de coisas e ligações. Serve para dependências, redes, rotas e conflitos."
+    }
+  },
   "sistemas": {
     "texto": "É o que existe entre o seu código e a máquina. Explica por que um programa trava, some ou fica lento, e como os containers funcionam.",
     "temas": {
