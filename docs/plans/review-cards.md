@@ -257,7 +257,7 @@ Branch `feat/catalogo-da-revisao`. **Feita em 29/12/2026**, a pedido da pessoa, 
 
 ## Entrega 5: importar cartões e progresso
 
-Branch `feat/importar-cartoes`.
+Branch `feat/importar-cartoes`. Feita em 29/12/2026.
 
 ### Tarefa 11: ler o arquivo
 

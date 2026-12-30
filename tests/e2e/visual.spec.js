@@ -79,6 +79,21 @@ async function conferirRevisao(page) {
   }
 }
 
+async function conferirCartoes(page) {
+  await page.goto('/cards')
+  await conferir(page)
+  const cartoes = ['x'.repeat(200), 'Qual é a rede padrão?'].map((pergunta, i) => ({ id: `${i}`, assunto: 'y'.repeat(60), pergunta, resposta: 'R' }))
+  const arquivo = { name: 'cards.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ cartoes: [...cartoes, {}] })) }
+  await page.getByLabel('Choose file').setInputFiles(arquivo)
+  await expect(page.getByText('2 new, 0 changed, 0 repeated.')).toBeVisible()
+  await conferir(page)
+  await page.getByRole('button', { name: 'Import' }).click()
+  await page.getByText('Show cards').click()
+  await conferir(page)
+  await page.goto('/review')
+  await conferir(page)
+}
+
 async function conferirMetas(page) {
   await page.goto('/goals')
   await conferir(page)
@@ -126,6 +141,7 @@ for (const { largura, tema } of CASOS) {
       await conferir(page)
     }
     await conferirRevisao(page)
+    await conferirCartoes(page)
     await conferirMetas(page)
     await page.goto('/task/a')
     await page.getByRole('button', { name: 'Start', exact: true }).click()
@@ -172,7 +188,7 @@ test('quem pede menos movimento não vê nenhuma transição nem animação', as
         return animationName !== 'none' || transitionDuration.split(',').some((valor) => parseFloat(valor) > 0)
       }).length,
     )
-  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/goals', '/goals/calendar', '/review', '/review/redes']) {
+  for (const rota of ['/', '/task/a', '/resumo', '/sobre', '/goals', '/goals/calendar', '/review', '/review/redes', '/cards']) {
     await page.goto(rota)
     await expect(page.getByRole('heading').first()).toBeVisible()
     expect(await animados(), rota).toBe(0)

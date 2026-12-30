@@ -9,7 +9,7 @@ const valido = { id: 'a', assunto: 'redes', tema: 'Transporte', nivel: 'iniciant
 
 describe('normalizarCartao', () => {
   it('mantém um cartão com alternativas e diz o tipo', () => {
-    expect(normalizarCartao(valido)).toEqual({ ...valido, tipo: 'alternativas', resposta: '', fonte: null })
+    expect(normalizarCartao(valido)).toEqual({ ...valido, tipo: 'alternativas', dica: '', resposta: '', fonte: null })
   })
 
   it('aceita uma pergunta aberta, com resposta e sem alternativas', () => {

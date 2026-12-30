@@ -101,6 +101,27 @@ describe('Seus dados', () => {
     expect(grande.text).not.toHaveBeenCalled()
   })
 
+  describe('cartões da pessoa', () => {
+    const cartao = (id, pergunta) => ({ id, assunto: 'git', pergunta, resposta: 'R' })
+    const comCartoes = arquivo(criarCopia({ tasks: doArquivo, focos: [], cartoes: [cartao('x', 'Da cópia'), cartao('y', 'Nova')], nowIso: NOW }))
+    const perguntas = () => ler('cartoes').map(({ pergunta }) => pergunta)
+    beforeEach(() => localStorage.setItem('cartoes', JSON.stringify([cartao('w', 'Só aqui'), cartao('x', 'Do aparelho')])))
+
+    it('Merge mantém os do aparelho e acrescenta os novos', async () => {
+      await escolher(comCartoes)
+      expect(await screen.findByText(/It also has 2 of your own cards\./)).toBeInTheDocument()
+      fireEvent.click(botao('Merge'))
+      expect(perguntas()).toEqual(['Só aqui', 'Do aparelho', 'Nova'])
+    })
+
+    it('Replace usa o texto da cópia, sem apagar nenhum', async () => {
+      await escolher(comCartoes)
+      fireEvent.click(await screen.findByRole('button', { name: 'Replace' }))
+      fireEvent.click(botao('Yes, replace all'))
+      expect(perguntas()).toEqual(['Só aqui', 'Da cópia', 'Nova'])
+    })
+  })
+
   describe('metas', () => {
     const meta = (id, nome) => metaDeTeste({ id, nome, ritmo: null })
     const nomes = () => ler('metas').map(({ nome }) => nome)

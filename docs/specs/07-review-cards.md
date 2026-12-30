@@ -1,6 +1,6 @@
 # Cartões de revisão
 
-**Situação:** partes 1 e 2 feitas. As outras seguem o [plano](../plans/review-cards.md)
+**Situação:** partes 1 a 3 feitas. As outras seguem o [plano](../plans/review-cards.md)
 **Aprovação:** 29/12/2026
 
 ## Problema
@@ -267,7 +267,16 @@ A revisão complementa as tarefas e o Pomodoro: a pessoa escolhe o que fazer em 
 - **Resultado:** cada cartão fica com a revisão mais recente dos dois lados
 - **Requisito:** CARTAO-01
 
-Os casos de tempo por questão, importação, progresso por tema e revisão em Today estão descritos nas histórias P2 e ganham o próprio caso de uso no começo de cada parte.
+### CU-06: Trazer as próprias anotações
+
+- **Quem:** pessoa que está estudando um assunto agora
+- **Antes:** ela tem um arquivo de cartões, no formato do app ou no da página atual
+- **Caminho principal:** abre Review, toca em "Your cards", escolhe o arquivo, lê a prévia e toca em "Import"
+- **Outros caminhos:** o arquivo não é de cartões, e nada muda. Um cartão está incompleto, e o app importa os outros e diz quantos ficaram de fora
+- **Resultado:** os cartões aparecem junto com os prontos, com a data de revisão que já tinham
+- **Requisito:** CARTAO-05
+
+Os casos de tempo por questão, progresso por tema e revisão em Today estão descritos nas histórias P2 e ganham o próprio caso de uso no começo de cada parte.
 
 ## Interface
 
@@ -432,7 +441,7 @@ A revisão usa o mesmo modelo das telas que já existem, para parecer parte do m
 | CARTAO-02 | P1: Escolher a dificuldade | 1 | Feito. O critério 6 vale também para a importação, na parte 3 |
 | CARTAO-03 | P1: Sessão de revisão | 1 | Feito |
 | CARTAO-04 | P2: Tempo por questão | 2 | Feito |
-| CARTAO-05 | P2: Trazer os próprios cartões | 3 | Pendente |
+| CARTAO-05 | P2: Trazer os próprios cartões | 3 | Feito |
 | CARTAO-06 | P2: Progresso por tema | 4 | Pendente |
 | CARTAO-07 | P2: Revisão no dia a dia | 5 | Pendente |
 

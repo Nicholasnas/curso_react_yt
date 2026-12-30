@@ -69,6 +69,10 @@ test('UC-13: nenhuma tela mostra português, e o texto da pessoa fica como ela e
   await expect(page.getByRole('table')).toBeVisible()
   await soEmIngles(page)
 
+  await page.goto('/cards')
+  await expect(page.getByText('Choose file')).toBeVisible()
+  await soEmIngles(page)
+
   await page.goto('/review')
   await expect(page.getByRole('link', { name: /^React/ })).toBeVisible()
   await soEmIngles(page)

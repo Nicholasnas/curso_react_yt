@@ -87,6 +87,9 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - Só a primeira resposta da sessão muda a data. Em "True or false", o acerto leva até 7 dias, porque metade dos chutes acerta.
 - O treino é avisado na tela e não muda a data.
 - Depois de responder, a pessoa pode trocar o nível do cartão. Na tela do assunto, pode escondê-lo, e o catálogo permite mostrá-lo de novo.
+- **Your cards** (`/cards`) importa um arquivo com os cartões da pessoa. Antes de gravar, o app mostra quantos são novos, alterados e repetidos. Há um arquivo de exemplo para baixar.
+- Um cartão importado entra no assunto que já existe, como Docker, e um assunto novo ganha o próprio bloco. Ele nunca troca um cartão que vem com o app.
+- Importar de novo atualiza o texto e mantém a data de revisão. Excluir um cartão ou um assunto importado tem "Undo" por 8 segundos.
 - Sair no meio mantém as respostas dadas. O fim mostra os acertos de primeira e o que vale reler.
 
 ### Prazo e repetição
@@ -116,6 +119,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 - **Export** baixa uma cópia em JSON. **Import** mostra uma prévia e oferece Merge ou Replace.
 - Merge nunca altera uma tarefa que já existe. Replace pede confirmação e guarda a lista anterior.
 - A cópia leva também as metas. Merge acrescenta só as novas, e Replace troca todas e guarda as anteriores. Uma cópia antiga, sem metas, não mexe nas atuais.
+- A cópia leva os cartões da pessoa, e nenhum é apagado. No mesmo cartão, Merge mantém o texto do aparelho, e Replace usa o da cópia.
 - A cópia leva também o progresso da revisão. Nos dois modos, vale a revisão mais recente de cada cartão, e nenhuma é apagada.
 - **About** (`/sobre`): como usar.
 

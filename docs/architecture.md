@@ -11,7 +11,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 | `src/sons/` | Ruído de fundo: `ruido.js` (gera as amostras), `preferencia.js` (escolha e volume), `tocador.js` (liga e desliga o áudio do navegador), `SomProvider.jsx` (decide quando tocar) |
 | `src/tema/` | Cores do app: `tema.js` (lista e escolha salva), `TemaProvider.jsx` (aplica em `data-tema`). `public/tema.js` faz o mesmo antes da primeira pintura, para a tela não piscar |
 | `src/focos/` | Histórico de focos e contas do resumo da semana |
-| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `storage.js`, `apresentacao.json` (explicação breve de cada assunto e tema) |
+| `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `importar.js` (lê o arquivo da pessoa), `storage.js`, `apresentacao.json` (explicação breve de cada assunto e tema) |
 | `src/metas/` | Metas: `model.js` (formato), `lista.js` (lê a lista colada), `metasReducer.js` (todas as mudanças), `ritmo.js` (etapas do dia e previsão), `ligacao.js` (etapa e tarefa), `calendario.js` (dias do mês), `storage.js`, `MetasProvider.jsx` e `metasContexto.js` (`useMetas`) |
 | `src/backup/` | Montar e ler o arquivo de cópia |
 | `src/pwa/` e `pwa/` | Aviso de versão nova no app, e geração do `sw.js` no build |
@@ -36,8 +36,10 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TemaProvider` → `TasksProvide
 | `revisoes` | `{ [id do cartão]: { passo, proxima, ultima, vezes, erros } }`. `passo` é a posição em 1, 3, 7, 15, 30 e 60 dias, e as datas são `AAAA-MM-DD` |
 | `revisao_preferencias` | `{ nivel, formato, quantidade, tempo, escondidos, niveis }`: últimas escolhas, assuntos escondidos e níveis trocados pela pessoa |
 | `revisoes_backup` | Texto original de `revisoes` quando estava corrompido |
+| `cartoes` | Só os cartões importados pela pessoa, no formato abaixo |
+| `cartoes_backup` | Texto original de `cartoes` quando estava corrompido |
 
-O texto dos cartões não vai para o localStorage nem para a cópia. Por isso uma correção publicada chega a todos sem mexer no progresso, e o `id` de um cartão pronto nunca muda.
+O texto dos cartões prontos não vai para o localStorage nem para a cópia. Por isso uma correção publicada chega a todos sem mexer no progresso, e o `id` de um cartão pronto nunca muda.
 
 ### Tarefa
 
@@ -80,7 +82,7 @@ O texto dos cartões não vai para o localStorage nem para a cópia. Por isso um
 
 ### Cartão
 
-Um arquivo por assunto em `src/cards/prontos/`, com um cartão por linha. `tests/unit/cards/prontos.test.js` confere o formato de todos.
+Os prontos ficam em um arquivo por assunto em `src/cards/prontos/`, com um cartão por linha. Os da pessoa usam o mesmo formato, na chave `cartoes`. Neles, o assunto novo é o próprio nome, e as alternativas podem ser duas ou mais. `tests/unit/cards/prontos.test.js` confere o formato de todos.
 
 | Campo | Valor |
 | ----- | ----- |
@@ -90,6 +92,7 @@ Um arquivo por assunto em `src/cards/prontos/`, com um cartão por linha. `tests
 | `tipo` | `alternativas` ou `aberta` |
 | `pergunta` | texto. Trechos entre crases aparecem como código |
 | `alternativas` | quatro `{ texto, certa, motivo }`, com uma certa. Vazia na pergunta aberta |
+| `dica` | texto mostrado só em "Flashcards", ou vazio |
 | `resposta` | texto, só na pergunta aberta |
 | `fonte` | `{ titulo, url }` |
 

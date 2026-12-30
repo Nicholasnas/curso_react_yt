@@ -1,10 +1,12 @@
 import { ehDiaValido } from '../lib/datas'
-import { NIVEIS } from './model'
+import { NIVEIS, normalizarCartao } from './model'
 import { PASSOS, responder } from './revisao'
 
 const REVISOES = 'revisoes'
 const REVISOES_BACKUP = 'revisoes_backup'
 const PREFERENCIAS = 'revisao_preferencias'
+const CARTOES = 'cartoes'
+const CARTOES_BACKUP = 'cartoes_backup'
 
 export const FORMATOS = ['flashcards', 'alternativas', 'verdadeiro-falso']
 // Zero quer dizer todos os cartões da escolha
@@ -62,16 +64,20 @@ export function normalizarRevisoes(raw) {
   )
 }
 
+function guardarCorrompido(storage, chave, texto) {
+  try {
+    storage.setItem(chave, texto)
+  } catch (erro) {
+    console.error('Não foi possível guardar a revisão corrompida.', erro)
+  }
+}
+
 export function carregarRevisoes(storage) {
   const texto = storage.getItem(REVISOES)
   if (texto === null) return {}
   const valor = lerJson(texto)
   if (ehObjeto(valor)) return normalizarRevisoes(valor)
-  try {
-    storage.setItem(REVISOES_BACKUP, texto)
-  } catch (erro) {
-    console.error('Não foi possível guardar a revisão corrompida.', erro)
-  }
+  guardarCorrompido(storage, REVISOES_BACKUP, texto)
   return {}
 }
 
@@ -116,4 +122,20 @@ export function juntarPreferencias(atuais, novas) {
     escondidos: [...new Set([...atuais.escondidos, ...novas.escondidos])],
     niveis: { ...novas.niveis, ...atuais.niveis },
   }
+}
+
+export const normalizarCartoes = (raw) => (Array.isArray(raw) ? raw.map(normalizarCartao).filter(Boolean) : [])
+
+// Só os cartões da pessoa. Os prontos vêm com o app e nunca são gravados aqui
+export function carregarCartoes(storage) {
+  const texto = storage.getItem(CARTOES)
+  if (texto === null) return []
+  const valor = lerJson(texto)
+  if (Array.isArray(valor)) return normalizarCartoes(valor)
+  guardarCorrompido(storage, CARTOES_BACKUP, texto)
+  return []
+}
+
+export function salvarCartoes(storage, cartoes) {
+  return gravar(storage, CARTOES, cartoes)
 }

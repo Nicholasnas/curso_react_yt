@@ -8,7 +8,7 @@ const PASSOS = [
   ["Start the focus timer", "Choose 5 to 30 minutes for a single task. The timer keeps running even if you leave the page. You can also turn on a background noise."],
   ["Take a break", "After each focus session you get a 5-minute break, and a 15-minute break after every 4 sessions."],
   ["Finish it", "Complete the steps and the task right in the panel. Done early? Skip to the break, and the session still counts."],
-  ["Review what you study", "Open Review at the top, choose a topic and a level, and answer a few cards. Each one comes back later, so you remember it longer."],
+  ["Review what you study", "Open Review at the top, choose a topic and a level, and answer a few cards. Each one comes back later, so you remember it longer. To study from your own notes, import them in Your cards."],
 ];
 
 export default function AboutPage() {

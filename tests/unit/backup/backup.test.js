@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { criarCopia, lerCopia, nomeDoArquivo, LIMITE_BYTES } from '@/backup/backup'
-import { PREFERENCIAS_PADRAO } from '@/cards/storage'
+import { PREFERENCIAS_PADRAO, normalizarCartoes } from '@/cards/storage'
 import { criarFoco } from '@/focos/focos'
 import { normalizarMetas } from '@/metas/model'
 import { criarTarefa } from '@/tasks/model'
@@ -45,6 +45,14 @@ describe('cópia das tarefas', () => {
     const r = lerCopia(texto, NOW)
     expect(r.tasks).toEqual([criarTarefa('X', '', NOW, 'x')])
     expect(r.focos).toEqual([])
+  })
+
+  it('leva os cartões da pessoa, valida o que veio, e uma cópia antiga diz que não os tem', () => {
+    const cartoes = normalizarCartoes([{ id: 'a', assunto: 'git', pergunta: 'P?', resposta: 'R' }])
+    expect(cartoes).toHaveLength(1)
+    expect(lerCopia(criarCopia({ tasks, focos, cartoes, nowIso: NOW }), NOW).cartoes).toEqual(cartoes)
+    expect(lerCopia(criarCopia({ tasks, focos, cartoes: [5, {}], nowIso: NOW }), NOW).cartoes).toEqual([])
+    expect(lerCopia(copia(), NOW).cartoes).toBeUndefined()
   })
 
   it('leva as metas, valida o que veio, e uma cópia antiga diz que não as tem', () => {

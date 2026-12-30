@@ -8,12 +8,18 @@ import Catalogo from "../components/review/Catalogo";
 import EstudoDoAssunto from "../components/review/EstudoDoAssunto";
 import { TODOS_OS_ASSUNTOS } from "../components/review/rotulos";
 import { carregarProntos } from "../cards/catalogo";
-import { carregarPreferencias, carregarRevisoes, salvarPreferencias } from "../cards/storage";
+import { carregarCartoes, carregarPreferencias, carregarRevisoes, salvarPreferencias } from "../cards/storage";
 import { useAgora } from "../hooks/useAgora";
 import { diaLocal } from "../lib/datas";
 
 const FALHOU = "falhou";
 const CATALOGO = "/review";
+
+// Os prontos vêm primeiro e nunca são trocados por um cartão da pessoa com o mesmo id
+function comOsDaPessoa(prontos, storage) {
+  const ids = new Set(prontos.map(({ id }) => id));
+  return [...prontos, ...carregarCartoes(storage).filter(({ id }) => !ids.has(id))];
+}
 
 export default function ReviewPage({ storage = window.localStorage, carregar = carregarProntos }) {
   const { assunto } = useParams();
@@ -27,7 +33,7 @@ export default function ReviewPage({ storage = window.localStorage, carregar = c
     if (cartoes !== null) return undefined;
     let ativo = true;
     carregar().then(
-      (lista) => ativo && setCartoes(lista),
+      (lista) => ativo && setCartoes(comOsDaPessoa(lista, storage)),
       (erro) => {
         console.error("Não foi possível carregar os cartões.", erro);
         if (ativo) setCartoes(FALHOU);
@@ -36,7 +42,7 @@ export default function ReviewPage({ storage = window.localStorage, carregar = c
     return () => {
       ativo = false;
     };
-  }, [cartoes, carregar]);
+  }, [cartoes, carregar, storage]);
 
   function mudarPreferencias(mudanca) {
     const novas = { ...preferencias, ...mudanca };

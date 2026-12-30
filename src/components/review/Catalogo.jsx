@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LibraryIcon } from "lucide-react";
+import { LibraryIcon, NotebookPenIcon } from "lucide-react";
 import Button from "../Button";
 import { FOLHA } from "../folha";
 import { ASSUNTOS, nomeDoAssunto } from "../../cards/catalogo";
@@ -21,10 +21,11 @@ function Contagem({ cartoes, revisoes, hoje }) {
 
 export default function Catalogo({ cartoes, revisoes, escondidos, hoje, onMostrar }) {
   const visiveis = cartoes.filter(({ assunto }) => !escondidos.includes(assunto));
-  const blocos = ASSUNTOS.map(({ id, nome }) => ({
+  const ids = new Set([...ASSUNTOS.map(({ id }) => id), ...visiveis.map(({ assunto }) => assunto)]);
+  const blocos = [...ids].map((id) => ({
     id,
-    nome,
-    Icone: ICONES_DOS_ASSUNTOS[id],
+    nome: nomeDoAssunto(id),
+    Icone: ICONES_DOS_ASSUNTOS[id] ?? NotebookPenIcon,
     doAssunto: visiveis.filter(({ assunto }) => assunto === id),
   })).filter(({ doAssunto }) => doAssunto.length > 0);
 
@@ -40,16 +41,22 @@ export default function Catalogo({ cartoes, revisoes, escondidos, hoje, onMostra
       <ul aria-label="Topics" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {blocos.map(({ id, nome, Icone, doAssunto }) => (
           <li key={id}>
-            <Link to={`/review/${id}`} className={`${BLOCO} h-full min-h-32 flex-col justify-between gap-3 p-4`}>
+            <Link to={`/review/${encodeURIComponent(id)}`} className={`${BLOCO} h-full min-h-32 flex-col justify-between gap-3 p-4`}>
               <Icone className="h-6 w-6" aria-hidden="true" />
-              <span>
-                <span className="block font-semibold leading-tight">{nome}</span>
+              <span className="min-w-0">
+                <span className="block break-words font-semibold leading-tight">{nome}</span>
                 <Contagem cartoes={doAssunto} revisoes={revisoes} hoje={hoje} />
               </span>
             </Link>
           </li>
         ))}
       </ul>
+      <Link
+        to="/cards"
+        className="flex min-h-10 w-fit items-center rounded-xl px-1 text-sm font-medium text-tinta-fraca transition-colors hover:text-tinta focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta"
+      >
+        Your cards
+      </Link>
       {escondidos.length > 0 && (
         <details className="text-sm">
           <summary className="flex min-h-10 cursor-pointer items-center rounded-xl px-1 text-tinta-fraca focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta">

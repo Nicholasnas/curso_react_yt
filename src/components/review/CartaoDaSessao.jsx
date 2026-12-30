@@ -123,6 +123,11 @@ export default function CartaoDaSessao({
           <h2 ref={pergunta} tabIndex={-1} lang="pt-BR" className="break-words text-lg font-semibold leading-snug outline-none">
             <TextoComCodigo texto={cartao.pergunta} />
           </h2>
+          {flashcard && cartao.dica !== "" && (
+            <p lang="pt-BR" className="break-words text-tinta-fraca">
+              {cartao.dica}
+            </p>
+          )}
           {treino && <p className="text-sm text-tinta-fraca">Practice: the review date stays the same.</p>}
         </div>
 

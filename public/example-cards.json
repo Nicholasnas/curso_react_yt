@@ -1,0 +1,32 @@
+{
+  "help": [
+    "Put your cards in the list called cartoes and import this file in Review, Your cards.",
+    "id: your own code for the card. Keep it when you change the text, so the review date stays.",
+    "assunto: the topic. Docker or Git join the cards of the app, and a new name creates a topic.",
+    "tema: the theme inside the topic. nivel: iniciante, intermediario or avancado. You can leave it out.",
+    "alternativas: one right answer (certa: true) and the wrong ones, each with its reason (motivo).",
+    "resposta: use it in place of alternativas for an open question. It works as a flashcard.",
+    "dica: a hint, shown only in flashcards. You can leave it out."
+  ],
+  "cartoes": [
+    {
+      "id": "exemplo-1",
+      "assunto": "Docker",
+      "tema": "Networks",
+      "nivel": "iniciante",
+      "pergunta": "Em uma rede criada por você, como um container encontra o outro?",
+      "alternativas": [
+        { "texto": "Pelo nome do container", "certa": true, "motivo": "O Docker tem um DNS interno nas redes criadas por você." },
+        { "texto": "Só pelo endereço IP", "certa": false, "motivo": "O IP funciona, mas pode mudar quando o container é recriado." }
+      ]
+    },
+    {
+      "id": "exemplo-2",
+      "assunto": "Inglês",
+      "tema": "Verbos",
+      "pergunta": "We _____ the image before we run the container.",
+      "dica": "construir",
+      "resposta": "build. Nós construímos a imagem antes de rodar o container."
+    }
+  ]
+}

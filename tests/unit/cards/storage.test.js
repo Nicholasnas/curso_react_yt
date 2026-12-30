@@ -2,12 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   PREFERENCIAS_PADRAO,
   acrescentarRevisoes,
+  carregarCartoes,
   carregarPreferencias,
   carregarRevisoes,
   juntarPreferencias,
   normalizarPreferencias,
   normalizarRevisoes,
   registrarResposta,
+  salvarCartoes,
   salvarPreferencias,
 } from '@/cards/storage'
 
@@ -89,5 +91,26 @@ describe('preferências', () => {
     expect(juntarPreferencias(atual, copia)).toEqual({
       ...atual, escondidos: ['git', 'docker'], niveis: { a: 'avancado', b: 'iniciante' },
     })
+  })
+})
+
+describe('cartões da pessoa', () => {
+  const cartao = { id: 'a', assunto: 'git', pergunta: 'P?', resposta: 'R' }
+
+  it('sem nada salvo, abre vazio, e salvar e ler devolve o cartão', () => {
+    expect(carregarCartoes(localStorage)).toEqual([])
+    expect(salvarCartoes(localStorage, [cartao])).toBe(true)
+    expect(carregarCartoes(localStorage)).toEqual([expect.objectContaining(cartao)])
+  })
+
+  it.each(['{quebrado', '{}'])('guarda à parte o texto corrompido %s', (texto) => {
+    localStorage.setItem('cartoes', texto)
+    expect(carregarCartoes(localStorage)).toEqual([])
+    expect(localStorage.getItem('cartoes_backup')).toBe(texto)
+  })
+
+  it('sem espaço, devolve falso', () => {
+    vi.spyOn(console, 'error').mockImplementationOnce(() => {})
+    expect(salvarCartoes(cheio(), [cartao])).toBe(false)
   })
 })

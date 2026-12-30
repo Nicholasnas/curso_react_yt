@@ -1,5 +1,6 @@
 import AboutPage from './pages/AboutPage'
 import CalendarPage from './pages/CalendarPage'
+import CardsPage from './pages/CardsPage'
 import GoalPage from './pages/GoalPage'
 import GoalsPage from './pages/GoalsPage'
 import HomePage from './pages/HomePage'
@@ -27,6 +28,10 @@ export const routes = [
   {
     path: '/goals/:id',
     element: <GoalPage />,
+  },
+  {
+    path: '/cards',
+    element: <CardsPage />,
   },
   {
     path: '/review/:assunto?',

@@ -31,8 +31,16 @@ export function normalizarCartao(raw) {
     nivel: NIVEIS.includes(raw.nivel) ? raw.nivel : null,
     tipo: alternativas.length > 0 ? 'alternativas' : 'aberta',
     pergunta,
+    dica: texto(raw.dica),
     alternativas,
     resposta,
     fonte: normalizarFonte(raw.fonte),
   }
+}
+
+// O cartão de mesmo id troca de texto no lugar em que estava. O progresso fica à parte, pelo id
+export function juntarCartoes(atuais, novos) {
+  const porId = new Map(atuais.map((cartao) => [cartao.id, cartao]))
+  for (const cartao of novos) porId.set(cartao.id, cartao)
+  return [...porId.values()]
 }

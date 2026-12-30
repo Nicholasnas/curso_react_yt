@@ -2,11 +2,14 @@ import { useState } from "react";
 import { DownloadIcon, UploadIcon } from "lucide-react";
 import Button from "./Button";
 import { LIMITE_BYTES, criarCopia, lerCopia, nomeDoArquivo } from "../backup/backup";
+import { juntarCartoes } from "../cards/model";
 import {
   acrescentarRevisoes,
+  carregarCartoes,
   carregarPreferencias,
   carregarRevisoes,
   juntarPreferencias,
+  salvarCartoes,
   salvarPreferencias,
 } from "../cards/storage";
 import { acrescentarFocos, carregarFocos } from "../focos/storage";
@@ -36,8 +39,20 @@ function contarRevisados(revisoes = {}) {
   return total === 0 ? "" : ` It also has ${total} reviewed ${total === 1 ? "card" : "cards"}.`;
 }
 
-function importarRevisao(storage, { revisoes, preferencias }) {
-  const salvas = revisoes === undefined || acrescentarRevisoes(storage, revisoes);
+function contarCartoes({ length } = []) {
+  return length === 0 ? "" : ` It also has ${length} of your own cards.`;
+}
+
+// Nenhum cartão é apagado. No mesmo id, Merge mantém o texto do aparelho e Replace usa o da cópia
+function importarCartoes(storage, cartoes, modo) {
+  const atuais = carregarCartoes(storage);
+  const juntos = juntarCartoes(atuais, cartoes);
+  return salvarCartoes(storage, modo === "substituir" ? juntos : juntarCartoes(juntos, atuais));
+}
+
+function importarRevisao(storage, { cartoes, revisoes, preferencias }, modo) {
+  const comCartoes = cartoes === undefined || importarCartoes(storage, cartoes, modo);
+  const salvas = (revisoes === undefined || acrescentarRevisoes(storage, revisoes)) && comCartoes;
   if (preferencias === undefined) return salvas;
   return salvarPreferencias(storage, juntarPreferencias(carregarPreferencias(storage), preferencias)) && salvas;
 }
@@ -61,6 +76,7 @@ export default function SeusDados({ storage = window.localStorage }) {
       tasks,
       focos: carregarFocos(storage),
       metas,
+      cartoes: carregarCartoes(storage),
       revisoes: carregarRevisoes(storage),
       preferencias: carregarPreferencias(storage),
       nowIso: agora.toISOString(),
@@ -98,7 +114,7 @@ export default function SeusDados({ storage = window.localStorage }) {
     importTasks(copia.tasks, modo);
     if (copia.metas !== undefined) importarMetas(copia.metas, modo);
     limpar(
-      importarRevisao(storage, copia)
+      importarRevisao(storage, copia, modo)
         ? "Backup imported."
         : "Tasks imported, but there was no space for the card reviews.",
     );
@@ -128,7 +144,9 @@ export default function SeusDados({ storage = window.localStorage }) {
             </p>
           ) : (
             <p>
-              This backup has {contar(copia.tasks)}, {novas} new to you.{contarMetas(copia.metas)}{contarRevisados(copia.revisoes)}
+              This backup has {contar(copia.tasks)}, {novas} new to you.{contarMetas(copia.metas)}
+              {contarCartoes(copia.cartoes)}
+              {contarRevisados(copia.revisoes)}
             </p>
           )}
           <div className="flex flex-wrap gap-2">

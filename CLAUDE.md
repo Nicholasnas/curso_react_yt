@@ -52,7 +52,7 @@ estiver errado, sem escolher em silêncio.
 ## Stack
 - React 19 + Vite 8, JSX, Tailwind CSS 3, React Router 7 (`react-router-dom`), dnd-kit, lucide-react, uuid.
 - Testes com Vitest + Testing Library e Playwright. Lint com oxlint.
-- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro`, `focos`, `som`, `tema`, `metas`, `metas_backup`, `revisoes`, `revisao_preferencias` e `revisoes_backup`.
+- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro`, `focos`, `som`, `tema`, `metas`, `metas_backup`, `revisoes`, `revisao_preferencias`, `revisoes_backup`, `cartoes` e `cartoes_backup`.
 
 ## Estado do plano
 - Etapas 1 a 6 (modelo de dados, Context, card, reordenar, detalhes e fallback de SPA): concluídas.
@@ -60,7 +60,7 @@ estiver errado, sem escolher em silêncio.
   instalável): concluídas em 23/12/2026.
 - PRD "Rotina diária em inglês", entregas 1 a 5 (app em inglês, novo visual, rotina diária, duração do foco e
   resumo, planejar arrastando): concluídas em 23/12/2026.
-- Revisão com cartões, entregas 1 e 3 (catálogo, níveis, três formatos e tempo) e a barra de navegação: feitas em 29/12/2026, ainda sem publicar.
+- Revisão com cartões, entregas 1, 3 e 5 (catálogo, níveis, três formatos, tempo e importação) e a barra de navegação: feitas em 29/12/2026, ainda sem publicar.
 - Temas de cores, metas com ritmo diário (entrega 2 do plano) e calendário das metas (entrega 4): feitos em 29/12/2026, ainda sem publicar.
 - Sons, apoio ao estudo, cartões e metas (especificações 5 a 7 e 9): a ordem e a situação ficam em `docs/roadmap.md`.
 - Etapa 7, conta e sincronização: servidor em Python com FastAPI (decisão 29), em `docs/specs/08-account-and-sync.md`.
