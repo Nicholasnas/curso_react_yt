@@ -12,6 +12,7 @@ export const ASSUNTOS = [
   { id: 'docker', nome: 'Docker' },
   { id: 'ferramentas', nome: 'Tools and testing' },
   { id: 'engenharia', nome: 'Software engineering' },
+  { id: 'estruturas', nome: 'Data structures' },
   { id: 'arquitetura', nome: 'Architecture and deploy' },
   { id: 'banco', nome: 'Databases' },
   { id: 'nuvem', nome: 'Cloud' },

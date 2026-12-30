@@ -116,6 +116,16 @@
       "Decisões e qualidade": "Definir o que é bom o bastante, testar com bom custo e mudar dados sem derrubar quem está usando."
     }
   },
+  "estruturas": {
+    "texto": "São as formas de organizar dados e resolver problemas sem desperdiçar tempo. Aparecem em entrevistas e explicam por que um código fica lento.",
+    "temas": {
+      "Custo de um algoritmo": "Como o tempo e a memória crescem quando os dados crescem. É o que separa um código que aguenta de um que trava.",
+      "Listas, pilhas e filas": "Guardar itens em sequência. A escolha depende de onde você coloca e de onde você tira.",
+      "Tabelas hash e conjuntos": "Achar um item direto pela chave, sem procurar um por um. Estão por trás dos dicionários e dos caches.",
+      "Árvores e grafos": "Dados com hierarquia ou ligações, como pastas, índices de banco e rotas em um mapa.",
+      "Busca e ordenação": "Achar e ordenar com pouco esforço, e reconhecer quando dividir o problema ajuda."
+    }
+  },
   "arquitetura": {
     "texto": "São as decisões difíceis de mudar depois: como as partes se dividem, se protegem e chegam ao ar. É o que costuma diferenciar um nível pleno.",
     "temas": {
