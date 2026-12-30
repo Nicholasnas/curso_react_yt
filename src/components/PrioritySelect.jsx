@@ -20,7 +20,7 @@ export default function PrioritySelect({ priority, onChange }) {
               className="peer sr-only"
             />
             <span
-              className={`flex items-center justify-center min-h-10 gap-1.5 rounded-lg px-2 text-sm font-medium transition-colors hover:bg-apagado peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-tinta ${cor}`}
+              className={`flex items-center justify-center min-h-10 gap-1.5 rounded-lg px-2 text-sm font-medium transition-colors hover:bg-apagado peer-checked:text-sobre peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-tinta ${cor}`}
             >
               {priority !== valor && <span className={`h-2 w-2 rounded-full ${ponto}`} />}
               {rotulo}

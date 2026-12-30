@@ -9,6 +9,7 @@ App de uma página, sem servidor. As regras ficam em funções puras, e os compo
 | `src/tasks/` | Tarefas: `model.js` (formato e `normalizar()`), `tasksReducer.js` (todas as mudanças), `TasksContext.jsx` (`useTasks`), `hoje.js`, `planejar.js` (mover entre Today e Later), `prazo.js`, `repeticao.js`, `storage.js`, `DesfazerProvider.jsx` (excluir e adiar, com Undo) |
 | `src/pomodoro/` | Timer: `pomodoro.js` (um timer), `timers.js` (um por tarefa), `PomodoroProvider.jsx`, `alertas.js` (som, notificação, vibração), `avisos.js` (textos) |
 | `src/sons/` | Ruído de fundo: `ruido.js` (gera as amostras), `preferencia.js` (escolha e volume), `tocador.js` (liga e desliga o áudio do navegador), `SomProvider.jsx` (decide quando tocar) |
+| `src/tema/` | Cores do app: `tema.js` (lista e escolha salva), `TemaProvider.jsx` (aplica em `data-tema`). `public/tema.js` faz o mesmo antes da primeira pintura, para a tela não piscar |
 | `src/focos/` | Histórico de focos e contas do resumo da semana |
 | `src/cards/` | Revisão: `prontos/` (um JSON por assunto), `catalogo.js` (nomes e carga), `model.js` (formato), `revisao.js` (intervalos), `nivel.js` (nível atual da pessoa por assunto), `sessao.js` (filtrar e montar), `andamento.js` (fila da sessão), `useTempo.js` (tempo por questão), `storage.js` |
 | `src/backup/` | Montar e ler o arquivo de cópia |
@@ -28,6 +29,7 @@ Ordem dos providers, em `src/AppProviders.jsx`: `TasksProvider` → `PomodoroPro
 | `pomodoro` | `{ ativa, porTarefa }`: a tarefa do painel e o timer de cada uma |
 | `focos` | Um registro por foco contado: `{ id, taskId, title, em, minutos }`, por 12 meses. Sem `minutos`, vale 25 |
 | `som` | `{ tipo, volume }`: `nenhum`, `rosa`, `branco` ou `marrom`, e volume de 0 a 100. Fica fora da cópia exportada |
+| `tema` | Texto com o tema de cores: `padrao`, `claro`, `escuro` ou `dracula`. Fica fora da cópia exportada |
 | `revisoes` | `{ [id do cartão]: { passo, proxima, ultima, vezes, erros } }`. `passo` é a posição em 1, 3, 7, 15, 30 e 60 dias, e as datas são `AAAA-MM-DD` |
 | `revisao_preferencias` | `{ nivel, formato, quantidade, tempo, escondidos, niveis }`: últimas escolhas, assuntos escondidos e níveis trocados pela pessoa |
 | `revisoes_backup` | Texto original de `revisoes` quando estava corrompido |

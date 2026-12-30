@@ -91,6 +91,7 @@ O app é todo em inglês. O que a pessoa escreve nunca é traduzido, e as datas 
 
 ### Menu da engrenagem
 
+- **Colors** troca as cores do app, com uma amostra de cada tema: "Gray" (o padrão), "Light", "Dark" e "Dracula". Vale na hora, em todas as abas, e fica guardado no aparelho.
 - **Export** baixa uma cópia em JSON. **Import** mostra uma prévia e oferece Merge ou Replace.
 - Merge nunca altera uma tarefa que já existe. Replace pede confirmação e guarda a lista anterior.
 - A cópia leva também o progresso da revisão. Nos dois modos, vale a revisão mais recente de cada cartão, e nenhuma é apagada.

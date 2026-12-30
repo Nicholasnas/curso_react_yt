@@ -1,6 +1,6 @@
 const VARIANTES = {
-  foco: "bg-tomate text-white hover:bg-tomate-escuro",
-  principal: "bg-tinta text-white hover:bg-tinta-suave",
+  foco: "bg-tomate text-sobre hover:bg-tomate-escuro",
+  principal: "bg-destaque text-sobre hover:bg-destaque-forte",
   secundario: "bg-fundo text-tinta hover:bg-apagado",
   discreto: "text-tinta-fraca hover:bg-fundo hover:text-tinta",
   perigo: "text-tomate-escuro hover:bg-tomate-fundo",

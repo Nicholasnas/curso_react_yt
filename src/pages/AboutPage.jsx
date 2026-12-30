@@ -15,7 +15,7 @@ export default function AboutPage() {
     <div className="min-h-screen px-4 py-5 sm:px-6">
       <div className="mx-auto w-full max-w-[500px] space-y-4">
         <PageHeader>About</PageHeader>
-        <div className="space-y-4 rounded-2xl bg-white p-5">
+        <div className="space-y-4 rounded-2xl bg-cartao p-5">
           <p>
             This app helps you decide where to put your attention now and work on one thing at a time, with breaks.
           </p>
@@ -24,7 +24,7 @@ export default function AboutPage() {
               <li key={titulo} className="flex gap-3">
                 <span
                   aria-hidden="true"
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tinta text-xs font-semibold text-white"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-destaque text-xs font-semibold text-sobre"
                 >
                   {indice + 1}
                 </span>

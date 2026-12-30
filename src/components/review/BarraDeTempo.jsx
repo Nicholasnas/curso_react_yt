@@ -6,7 +6,7 @@ export default function BarraDeTempo({ restante, segundos }) {
     <div className="flex items-center gap-3">
       <span aria-hidden="true" className="h-1.5 flex-1 overflow-hidden rounded-full bg-apagado">
         <span
-          className={`block h-full transition-all ${acabando ? "bg-tomate" : "bg-tinta"}`}
+          className={`block h-full transition-all ${acabando ? "bg-tomate" : "bg-destaque"}`}
           style={{ width: `${(restante / segundos) * 100}%` }}
         />
       </span>

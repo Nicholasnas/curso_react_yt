@@ -14,13 +14,13 @@ const SECAO =
 export default function BarraDoApp() {
   return (
     <div className="flex items-center gap-3">
-      <nav aria-label="Main" className="flex flex-1 rounded-xl bg-white p-1">
+      <nav aria-label="Main" className="flex flex-1 rounded-xl bg-cartao p-1">
         {SECOES.map(({ caminho, nome, Icone }) => (
           <NavLink
             key={caminho}
             to={caminho}
             end
-            className={({ isActive }) => `${SECAO} ${isActive ? "bg-tinta text-white" : "text-tinta-fraca hover:bg-fundo"}`}
+            className={({ isActive }) => `${SECAO} ${isActive ? "bg-destaque text-sobre" : "text-tinta-fraca hover:bg-fundo"}`}
           >
             <Icone className="hidden h-4 w-4 shrink-0 min-[360px]:block" aria-hidden="true" />
             {nome}

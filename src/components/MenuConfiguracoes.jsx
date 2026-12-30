@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { InfoIcon, SettingsIcon } from "lucide-react";
+import EscolhaDeCores from "./EscolhaDeCores";
 import SeusDados from "./SeusDados";
 import { ITEM_DE_MENU } from "./itemDeMenu";
 
@@ -45,8 +46,9 @@ export default function MenuConfiguracoes() {
         <div
           role="group"
           aria-label="Settings"
-          className="absolute right-0 top-full mt-2 w-64 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-apagado"
+          className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-cartao p-2 shadow-xl ring-1 ring-apagado"
         >
+          <EscolhaDeCores />
           <SeusDados />
           <Link to="/sobre" className={ITEM_DE_MENU}>
             <InfoIcon className="h-5 w-5" aria-hidden="true" />

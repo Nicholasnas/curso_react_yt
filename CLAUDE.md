@@ -52,7 +52,7 @@ estiver errado, sem escolher em silêncio.
 ## Stack
 - React 19 + Vite 8, JSX, Tailwind CSS 3, React Router 7 (`react-router-dom`), dnd-kit, lucide-react, uuid.
 - Testes com Vitest + Testing Library e Playwright. Lint com oxlint.
-- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro`, `focos`, `som`, `revisoes`, `revisao_preferencias` e `revisoes_backup`.
+- Sem servidor: os dados ficam no localStorage, nas chaves `tasks`, `tasks_backup`, `pomodoro`, `focos`, `som`, `tema`, `revisoes`, `revisao_preferencias` e `revisoes_backup`.
 
 ## Estado do plano
 - Etapas 1 a 6 (modelo de dados, Context, card, reordenar, detalhes e fallback de SPA): concluídas.

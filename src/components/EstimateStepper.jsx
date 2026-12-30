@@ -2,7 +2,7 @@ import { MinusIcon, PlusIcon } from "lucide-react";
 import { LIMITES } from "../tasks/model";
 
 const botao =
-  "flex h-10 w-10 items-center justify-center rounded-lg bg-white transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta disabled:cursor-not-allowed disabled:opacity-40";
+  "flex h-10 w-10 items-center justify-center rounded-lg bg-cartao transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta disabled:cursor-not-allowed disabled:opacity-40";
 
 export default function EstimateStepper({ estimate, done, onChange }) {
   const extras = done - estimate;

@@ -52,12 +52,12 @@ export function DesfazerProvider({ children }) {
       {children}
       <div role="status" className="pointer-events-none fixed inset-x-3 top-3 z-30 flex justify-center">
         {aviso && (
-          <div className="pointer-events-auto flex items-center gap-4 rounded-2xl bg-tinta py-2 pl-4 pr-2 text-sm text-white shadow-xl">
+          <div className="pointer-events-auto flex items-center gap-4 rounded-2xl bg-painel py-2 pl-4 pr-2 text-sm text-painel-texto shadow-xl">
             <span>{aviso.texto}</span>
             <button
               type="button"
               onClick={desfazer}
-              className="min-h-10 rounded-xl bg-white px-4 font-semibold text-tinta transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="min-h-10 rounded-xl bg-painel-texto px-4 font-semibold text-painel transition-colors hover:bg-painel-fraco focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-painel-texto"
             >
               Undo
             </button>

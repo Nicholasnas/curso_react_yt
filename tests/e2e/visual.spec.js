@@ -79,12 +79,19 @@ async function conferirRevisao(page) {
   }
 }
 
-for (const largura of [320, 375, 1024, 1280]) {
-  test(`em ${largura} px, nada transborda, os textos têm contraste e os botões têm 40 px`, async ({ page }) => {
+const CASOS = [
+  ...[320, 375, 1024, 1280].map((largura) => ({ largura, tema: 'padrao' })),
+  ...['claro', 'escuro', 'dracula'].map((tema) => ({ largura: 375, tema })),
+]
+
+for (const { largura, tema } of CASOS) {
+  test(`em ${largura} px, no tema ${tema}, nada transborda, os textos têm contraste e os botões têm 40 px`, async ({ page }) => {
+    await page.addInitScript((valor) => localStorage.setItem('tema', JSON.stringify(valor)), tema)
     await page.setViewportSize({ width: largura, height: 800 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.clock.install({ time: new Date(2026, 11, 23, 9, 0) })
     await comTarefas(page, TAREFAS)
+    await expect(page.locator('html')).toHaveAttribute('data-tema', tema)
     await page.getByText(/^Completed/).click()
     await conferir(page)
     await page.getByRole('button', { name: 'Settings' }).click()

@@ -4,11 +4,11 @@ import { BOTAO_DE_ICONE } from "./folha";
 
 const paraCss = (t) => (t ? `translate3d(${t.x}px, ${t.y}px, 0)` : undefined);
 
-const LINHA = "relative before:pointer-events-none before:absolute before:inset-x-3 before:h-0.5 before:rounded-full before:bg-tinta";
+const LINHA = "relative before:pointer-events-none before:absolute before:inset-x-3 before:h-0.5 before:rounded-full before:bg-destaque";
 const ONDE_ENTRA = { antes: `${LINHA} before:-top-px`, depois: `${LINHA} before:-bottom-px` };
 
 const EM_ARRASTE = {
-  direto: "relative z-10 rounded-xl bg-white shadow-lg",
+  direto: "relative z-10 rounded-xl bg-cartao shadow-lg",
   comCopia: "opacity-30",
 };
 

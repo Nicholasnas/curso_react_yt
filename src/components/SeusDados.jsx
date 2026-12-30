@@ -128,7 +128,7 @@ export default function SeusDados({ storage = window.localStorage }) {
                 <Button variante="principal" onClick={() => importar("juntar")}>
                   Merge
                 </Button>
-                <Button className="bg-white" onClick={() => setConfirmando(true)}>
+                <Button className="bg-cartao" onClick={() => setConfirmando(true)}>
                   Replace
                 </Button>
               </>

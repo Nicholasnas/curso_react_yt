@@ -110,7 +110,7 @@ function Tasks({ tasks, andamentoDe, onTaskClick, onPlan }) {
 
         <DragOverlay dropAnimation={null}>
           {emArraste && (
-            <div aria-hidden="true" inert className="flex items-center rounded-xl bg-white opacity-90 shadow-lg">
+            <div aria-hidden="true" inert className="flex items-center rounded-xl bg-cartao opacity-90 shadow-lg">
               {cartao(emArraste)}
               <span className={BOTAO_DE_ICONE}>
                 <GripVerticalIcon className="h-5 w-5" />

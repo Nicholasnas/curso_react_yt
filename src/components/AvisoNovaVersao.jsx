@@ -11,12 +11,12 @@ export default function AvisoNovaVersao({ container = doNavegador, recarregar = 
   return (
     <div role="status">
       {registro && (
-        <p className="flex items-center justify-center gap-4 bg-tinta px-4 py-2 text-sm text-white">
+        <p className="flex items-center justify-center gap-4 bg-painel px-4 py-2 text-sm text-painel-texto">
           A new version of the app is available.
           <button
             type="button"
             onClick={() => aplicarVersao(container, registro, recarregar)}
-            className="min-h-10 rounded-xl bg-white px-4 font-semibold text-tinta transition-colors hover:bg-apagado focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="min-h-10 rounded-xl bg-painel-texto px-4 font-semibold text-painel transition-colors hover:bg-painel-fraco focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-painel-texto"
           >
             Update
           </button>

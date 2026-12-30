@@ -3,8 +3,8 @@ const MINUTO = 60_000;
 const TONS = {
   foco: { vivo: "bg-tomate", apagado: "bg-apagado" },
   descanso: { vivo: "bg-folha", apagado: "bg-apagado" },
-  focoNoEscuro: { vivo: "bg-tomate-claro", apagado: "bg-tinta-claro" },
-  descansoNoEscuro: { vivo: "bg-folha-claro", apagado: "bg-tinta-claro" },
+  focoNoEscuro: { vivo: "bg-painel-foco", apagado: "bg-painel-traco" },
+  descansoNoEscuro: { vivo: "bg-painel-pausa", apagado: "bg-painel-traco" },
 };
 
 export default function Tracos({ duracaoMs, restanteMs, tom, className = "h-7" }) {

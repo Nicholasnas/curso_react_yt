@@ -20,7 +20,7 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 14 | Merge só com pedido explícito | Todo push na `main` vai para produção | A entrega espera a revisão |
 | 15 | Substituída pela 29. Login e servidor adiados, sem data | O app tem uma pessoa só, e exportar e importar atende à troca de aparelho | A cópia entre aparelhos continua manual |
 | 16 | App em inglês, sem troca de idioma, com datas como "Dec 23" | O uso diário vira contato com o idioma, e o mês por extenso não se confunde com o dia | Quem não lê inglês depende da tradução do navegador |
-| 17 | Visual claro, com fonte do aparelho e traços de minuto no foco | Aparência mais atual e leve, sem baixar fonte nem biblioteca | Não há modo escuro |
+| 17 | Visual claro, com fonte do aparelho e traços de minuto no foco. A cor fixa foi substituída pela 41 | Aparência mais atual e leve, sem baixar fonte nem biblioteca | Nenhuma perda relevante |
 | 18 | O círculo conclui, o título abre os detalhes, e a exclusão fica só nos detalhes | Menos ícones por tarefa, e ninguém conclui ou exclui sem querer | Excluir pede um toque a mais |
 | 19 | Progresso do dia no lugar do limite de 3 | Uma rotina diária passa de 3 tarefas, e o aviso apareceria sempre | O app não avisa sobre dias cheios |
 | 20 | Tarefa nova vence hoje e se repete todo dia | É o caso mais comum no uso diário | Uma tarefa avulsa exige escolher "Don't repeat" |
@@ -44,5 +44,6 @@ Registro curto do que foi decidido e por quê. Para mudar uma decisão, acrescen
 | 38 | Tasks, Review e Summary em uma barra no topo, e a engrenagem só com configurações | O app deixou de cuidar só de tarefas, e a revisão ficava a dois toques, dentro de um menu | Uma linha a mais no topo. Cada parte nova do app disputa lugar na barra |
 | 39 | A revisão abre em um catálogo de blocos, e as escolhas vêm depois do toque no assunto | Mostra o que existe sem procurar em uma lista | Um toque a mais até a primeira pergunta |
 | 40 | As entregas da revisão e das metas ficam locais, em branches encadeadas, e são publicadas juntas no fim | Cada push gera uma publicação na Vercel, e a cota gratuita é limitada. A pessoa testa tudo na máquina antes | O PR final é maior, e o teste no celular fica para o fim. Por isso cada entrega tem commits próprios e verificação completa |
+| 41 | Quatro temas de cores, trocados por variáveis de CSS, com a escolha em amostras na engrenagem. O moderno usa a [paleta do Dracula](https://draculatheme.com/spec), que tem licença MIT | A pessoa deixa o app com a cara dela, e o escuro cansa menos à noite. Um tema novo é só mais um bloco em `src/index.css` | Toda cor nova precisa de quatro valores, e o contraste é conferido em cada tema |
 
-As decisões 1 a 3 são de 18/12/2026, a 30 é de 24/12/2026, da 31 à 40 são de 29/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.
+As decisões 1 a 3 são de 18/12/2026, a 30 é de 24/12/2026, da 31 à 41 são de 29/12/2026, e as outras, de 23/12/2026 ou da etapa em que foram implementadas.

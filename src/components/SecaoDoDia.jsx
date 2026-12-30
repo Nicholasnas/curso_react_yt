@@ -24,7 +24,7 @@ export default function SecaoDoDia({ secao, titulo, resumo = null, convite, task
       {vazia ? (
         <p
           className={`rounded-2xl border-2 border-dashed px-4 py-4 text-sm ${
-            alvo ? "border-tinta bg-white text-tinta" : "border-apagado text-tinta-fraca"
+            alvo ? "border-destaque bg-cartao text-tinta" : "border-apagado text-tinta-fraca"
           }`}
         >
           {convite}

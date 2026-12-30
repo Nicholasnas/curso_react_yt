@@ -47,7 +47,7 @@ export default function TaskCard({ task, agora, hoje, andamento = null, selo = n
             task.iscompleted ? "border-folha bg-folha" : "border-borda group-hover:border-folha"
           }`}
         >
-          {task.iscompleted && <CheckIcon className="h-4 w-4 text-white" strokeWidth={3} aria-hidden="true" />}
+          {task.iscompleted && <CheckIcon className="h-4 w-4 text-sobre" strokeWidth={3} aria-hidden="true" />}
         </span>
       </button>
 

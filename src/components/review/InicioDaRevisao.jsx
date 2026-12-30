@@ -54,7 +54,7 @@ function Temas({ cartoes, valor, onChange }) {
               onChange={() => onChange(tema)}
               className="peer sr-only"
             />
-            <span className="flex min-h-10 items-center gap-2 rounded-xl bg-fundo px-3 font-medium transition-colors hover:bg-apagado peer-checked:bg-tinta peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-tinta">
+            <span className="flex min-h-10 items-center gap-2 rounded-xl bg-fundo px-3 font-medium transition-colors hover:bg-apagado peer-checked:bg-destaque peer-checked:text-sobre peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-tinta">
               <span lang={idioma}>{nome}</span>
               <span className="tabular-nums opacity-80">{total}</span>
             </span>
