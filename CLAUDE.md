@@ -39,6 +39,9 @@ Uma autorização vale só para o que foi pedido naquele momento.
 - apagar, pular ou afrouxar teste para passar;
 - dizer que testou o que não testou. Falha e verificação pulada são informadas.
 
+Função nova: antes da especificação, questione a ideia e as dúvidas, uma pergunta por vez e com a sua recomendação, como em
+`docs/specs/README.md`. Mostre a tela com conteúdo real antes de pedir a aprovação.
+
 Pedido ambíguo que mude o resultado: pergunte. Se o código e a documentação discordarem, avise e corrija o que
 estiver errado, sem escolher em silêncio.
 
